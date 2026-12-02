@@ -1,0 +1,159 @@
+// jpackage org.allbinary.graphics.displayable.screen
+// jclass CommandForm extends Form implements MyCommandInterface MenuListener
+// jfield CommandForm logUtil commonStrings repaintProcessor commandStack
+var CommandForm__sinit: int = 0
+var CommandForm__sv_NULL_COMMAND_FORM: int = 0
+fn CommandForm__sget_NULL_COMMAND_FORM(): int {
+	CommandForm__clinit()
+	return CommandForm__sv_NULL_COMMAND_FORM
+}
+fn CommandForm__sset_NULL_COMMAND_FORM(v: int): int {
+	CommandForm__clinit()
+	CommandForm__sv_NULL_COMMAND_FORM = v
+	return v
+}
+fn CommandForm__clinit(): int {
+	if (CommandForm__sinit != 0) {
+		return 0
+	}
+	CommandForm__sinit = 1
+	Form__clinit()
+	CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+}
+fn CommandForm__initFields(this: int): int {
+	CommandForm__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	CommandForm__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	CommandForm__uset_repaintProcessor(this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__s_getNullCommandForm_0(): int {
+	CommandForm__clinit()
+	if jt(jb((CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())))) {
+		CommandForm__sset_NULL_COMMAND_FORM(CommandForm__new_4(NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return CommandForm__sget_NULL_COMMAND_FORM()
+}
+fn CommandForm__init_4(this: int, p_commandListener: int, p_formTitle: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
+	var l_commandListener: int = p_commandListener
+	var l_formTitle: int = p_formTitle
+	var l_backgrounBasicColor: int = p_backgrounBasicColor
+	var l_foregroundBasicColor: int = p_foregroundBasicColor
+	Form__init_1(this, l_formTitle)
+	if (jexc != 0) {
+		return 0
+	}
+	CommandForm__initFields(this)
+	CommandForm__uset_commandStack(this, jm_createStack_0(StdUtil__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	for true {
+		jm_process_0(CommandForm__uget_repaintProcessor(this))
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		jm_put_4__hSOSU(CommandForm__uget_logUtil(this), jgetf_EXCEPTION(CommandForm__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(CommandForm__uget_commonStrings(this)), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__new_4(p_commandListener: int, p_formTitle: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
+	CommandForm__clinit()
+	var this: int = jnew(jcid_CommandForm, jsize_CommandForm)
+	CommandForm__init_4(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CommandForm__m_initCommands_1__pO(this: int, p_cmdListener: int): int {
+	var l_cmdListener: int = p_cmdListener
+	return 0
+}
+fn CommandForm__m_open_0(this: int): int {
+	jm_putF_3__hSOS(CommandForm__uget_logUtil(this), jgetf_START(CommandForm__uget_commonStrings(this)), this, jr_str("open"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_close_0(this: int): int {
+	jm_putF_3__hSOS(CommandForm__uget_logUtil(this), jgetf_START(CommandForm__uget_commonStrings(this)), this, jgetf_CLOSE(CommandForm__uget_commonStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_update_0(this: int): int {
+	jm_process_0(CommandForm__uget_repaintProcessor(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_getSourceId_0(this: int): int {
+	return 0
+}
+fn CommandForm__m_addCommand_1__pO(this: int, p_command: int): int {
+	var l_command: int = p_command
+	jm_push_1__hO(CommandForm__uget_commandStack(this), l_command)
+	if (jexc != 0) {
+		return 0
+	}
+	Form__m_addCommand_1__hO(this, l_command)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CommandForm__m_removeAllCommands_0(this: int): int {
+	var l_size: int = jm_size_0(CommandForm__uget_commandStack(this))
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		var l_index: int = 0
+		var jfirst_N77903: bool = true
+		for true {
+			if (!jfirst_N77903) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N77903 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			Form__m_removeCommand_1__hO(this, jm_pop_0(CommandForm__uget_commandStack(this)))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

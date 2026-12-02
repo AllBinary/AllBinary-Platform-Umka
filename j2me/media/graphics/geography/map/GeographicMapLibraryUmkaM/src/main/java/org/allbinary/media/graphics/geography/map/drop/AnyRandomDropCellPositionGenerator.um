@@ -1,0 +1,100 @@
+// jpackage org.allbinary.media.graphics.geography.map.drop
+// jclass AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator
+// jfield AnyRandomDropCellPositionGenerator list geographicMapInterface
+var AnyRandomDropCellPositionGenerator__sinit: int = 0
+fn AnyRandomDropCellPositionGenerator__clinit(): int {
+	if (AnyRandomDropCellPositionGenerator__sinit != 0) {
+		return 0
+	}
+	AnyRandomDropCellPositionGenerator__sinit = 1
+	BaseDropCellPositionGenerator__clinit()
+	return 0
+}
+fn AnyRandomDropCellPositionGenerator__initFields(this: int): int {
+	AnyRandomDropCellPositionGenerator__uset_list(this, BasicArrayListD__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	AnyRandomDropCellPositionGenerator__uset_geographicMapInterface(this, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AnyRandomDropCellPositionGenerator__init_0(this: int): int {
+	BaseDropCellPositionGenerator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return AnyRandomDropCellPositionGenerator__initFields(this)
+}
+fn AnyRandomDropCellPositionGenerator__new_0(): int {
+	AnyRandomDropCellPositionGenerator__clinit()
+	var this: int = jnew(jcid_AnyRandomDropCellPositionGenerator, jsize_AnyRandomDropCellPositionGenerator)
+	AnyRandomDropCellPositionGenerator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AnyRandomDropCellPositionGenerator__m_update_2__pOO(this: int, p_allBinaryGameLayerManager: int, p_geographicMapInterface: int): int {
+	var l_allBinaryGameLayerManager: int = p_allBinaryGameLayerManager
+	var l_geographicMapInterface: int = p_geographicMapInterface
+	AnyRandomDropCellPositionGenerator__uset_geographicMapInterface(this, l_geographicMapInterface)
+	var l_basicGeographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_randomFactory: int = MyRandomFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_tiledLayer: int = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_total: int = ji((jm_getColumns_0(l_tiledLayer) * jm_getRows_0(l_tiledLayer)))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_randomColumn: int = 0
+	var l_randomRow: int = 0
+	var l_geographicMapCellPosition: int = 0
+	{
+		var l_index: int = l_total
+		var jfirst_N71238: bool = true
+		for true {
+			jfirst_N71238 = false
+			if (!jt(jb((jr_predec(&l_index) >= 0)))) {
+				break
+			}
+			l_randomColumn = jm_getAbsoluteNextInt_1__hI(l_randomFactory, jm_getColumns_0(l_tiledLayer))
+			if (jexc != 0) {
+				break
+			}
+			l_randomRow = jm_getAbsoluteNextInt_1__hI(l_randomFactory, jm_getRows_0(l_tiledLayer))
+			if (jexc != 0) {
+				break
+			}
+			l_geographicMapCellPosition = jm_getAt_2__hII(l_basicGeographicMapCellPositionFactory, l_randomColumn, l_randomRow)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jm_isDropAllowedAt_1__hO(this, l_geographicMapCellPosition)) {
+				jm_add_1__hO(AnyRandomDropCellPositionGenerator__uget_list(this), l_geographicMapCellPosition)
+				if (jexc != 0) {
+					break
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AnyRandomDropCellPositionGenerator__m_processTick_1__pO(this: int, p_allBinaryLayerManager: int): int {
+	var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+	return 0
+}
+

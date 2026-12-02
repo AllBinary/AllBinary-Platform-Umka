@@ -1,0 +1,231 @@
+// jpackage org.allbinary.input.motion.button
+// jclass TouchButtonRecognizer extends Object
+// jfield TouchButtonRecognizer logUtil rectangleCollisionUtil upGameKeyEventHandler downGameKeyEventHandler lastPressedTouchButtonInput currentlyPressedTouchButtonSingleton releaseHelper
+var TouchButtonRecognizer__sinit: int = 0
+fn TouchButtonRecognizer__clinit(): int {
+	if (TouchButtonRecognizer__sinit != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn TouchButtonRecognizer__initFields(this: int): int {
+	TouchButtonRecognizer__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__uset_rectangleCollisionUtil(this, RectangleCollisionUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__uset_upGameKeyEventHandler(this, UpGameKeyEventHandler__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__uset_downGameKeyEventHandler(this, DownGameKeyEventHandler__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__uset_lastPressedTouchButtonInput(this, jgetf_NONE(BasicTouchInputFactory__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__uset_currentlyPressedTouchButtonSingleton(this, CurrentlyPressedTouchButtonSingleton__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TouchButtonRecognizer__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TouchButtonRecognizer__initFields(this)
+	if jt(jm_isMultiTouch_0(TouchScreenFactory__s_getInstance_0())) {
+		TouchButtonRecognizer__uset_releaseHelper(this, MultitouchReleaseHelper__new_1(this))
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		TouchButtonRecognizer__uset_releaseHelper(this, ReleaseHelper__new_1(this))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn TouchButtonRecognizer__new_0(): int {
+	TouchButtonRecognizer__clinit()
+	var this: int = jnew(jcid_TouchButtonRecognizer, jsize_TouchButtonRecognizer)
+	TouchButtonRecognizer__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TouchButtonRecognizer__m_processRelease_2__pOI(this: int, p_touchButtonInput: int, p_deviceId: int): int {
+	var l_touchButtonInput: int = p_touchButtonInput
+	var l_deviceId: int = p_deviceId
+	jm_release_2__hOI(TouchButtonRecognizer__uget_releaseHelper(this), l_touchButtonInput, l_deviceId)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_gameKeyEvent: int = jm_getGameKeyEvent_0(l_touchButtonInput)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_fireEvent_1__hO(TouchButtonRecognizer__uget_upGameKeyEventHandler(this), l_gameKeyEvent)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_upGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_remove_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton(this), l_touchButtonInput)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII(this: int, p_x: int, p_y: int, p_deviceId: int): int {
+	var l_x: int = p_x
+	var l_y: int = p_y
+	var l_deviceId: int = p_deviceId
+	var l_touchButtonInput: int = TouchButtonRecognizer__uget_lastPressedTouchButtonInput(this)
+	if jt(jm_contains_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton(this), l_touchButtonInput)) {
+		TouchButtonRecognizer__uset_lastPressedTouchButtonInput(this, jgetf_NONE(BasicTouchInputFactory__s_getInstance_0()))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_processRelease_2__hOI(this, l_touchButtonInput, l_deviceId)
+		if (jexc != 0) {
+			return 0
+		}
+		return 1
+	} else {
+		var l_list: int = jm_getList_0(TouchButtonFactory__s_getInstance_0())
+		if (jexc != 0) {
+			return 0
+		}
+		var l_rectangle: int = 0
+		var l_point: int = 0
+		var l_touchButton: int = 0
+		{
+			var l_index: int = ji((jm_size_0(l_list) - 1))
+			var jfirst_N70813: bool = true
+			for true {
+				if (!jfirst_N70813) {
+					l_index = ji((l_index - 1))
+				}
+				jfirst_N70813 = false
+				if (!jt(jb((l_index >= 0)))) {
+					break
+				}
+				l_touchButton = jr_aget(jgetf_objectArray(l_list), l_index)
+				if (jexc != 0) {
+					break
+				}
+				l_rectangle = jm_getRectangle_0(l_touchButton)
+				if (jexc != 0) {
+					break
+				}
+				l_point = jm_getPoint_0(l_rectangle)
+				if (jexc != 0) {
+					break
+				}
+				if jt(jm_isInside_6__hIIIIII(TouchButtonRecognizer__uget_rectangleCollisionUtil(this), jm_getX_0(l_point), jm_getY_0(l_point), jm_getMaxX_0(l_rectangle), jm_getMaxY_0(l_rectangle), l_x, l_y)) {
+					l_touchButtonInput = jm_getTouchButtonInput_0(l_touchButton)
+					if (jexc != 0) {
+						break
+					}
+					jm_processRelease_2__hOI(this, l_touchButtonInput, l_deviceId)
+					if (jexc != 0) {
+						break
+					}
+					return 1
+				}
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII(this: int, p_x: int, p_y: int, p_deviceId: int): int {
+	var l_x: int = p_x
+	var l_y: int = p_y
+	var l_deviceId: int = p_deviceId
+	var l_list: int = jm_getList_0(TouchButtonFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	var l_rectangle: int = 0
+	var l_point: int = 0
+	var l_touchButton: int = 0
+	var l_touchButtonInput: int = 0
+	var l_gameKeyEvent: int = 0
+	{
+		var l_index: int = ji((jm_size_0(l_list) - 1))
+		var jfirst_N71611: bool = true
+		for true {
+			if (!jfirst_N71611) {
+				l_index = ji((l_index - 1))
+			}
+			jfirst_N71611 = false
+			if (!jt(jb((l_index >= 0)))) {
+				break
+			}
+			l_touchButton = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc != 0) {
+				break
+			}
+			l_rectangle = jm_getRectangle_0(l_touchButton)
+			if (jexc != 0) {
+				break
+			}
+			l_point = jm_getPoint_0(l_rectangle)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jm_isInside_6__hIIIIII(TouchButtonRecognizer__uget_rectangleCollisionUtil(this), jm_getX_0(l_point), jm_getY_0(l_point), jm_getMaxX_0(l_rectangle), jm_getMaxY_0(l_rectangle), l_x, l_y)) {
+				l_touchButtonInput = jm_getTouchButtonInput_0(l_touchButton)
+				if (jexc != 0) {
+					break
+				}
+				if jt(jnot(jm_contains_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton(this), l_touchButtonInput))) {
+					jm_release_2__hOI(TouchButtonRecognizer__uget_releaseHelper(this), l_touchButtonInput, l_deviceId)
+					if (jexc != 0) {
+						break
+					}
+					TouchButtonRecognizer__uset_lastPressedTouchButtonInput(this, l_touchButtonInput)
+					jm_add_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton(this), l_touchButtonInput)
+					if (jexc != 0) {
+						break
+					}
+					l_gameKeyEvent = jm_getGameKeyEvent_0(l_touchButtonInput)
+					if (jexc != 0) {
+						break
+					}
+					jm_fireEvent_1__hO(TouchButtonRecognizer__uget_downGameKeyEventHandler(this), l_gameKeyEvent)
+					if (jexc != 0) {
+						break
+					}
+					jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_downGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
+					if (jexc != 0) {
+						break
+					}
+				}
+				return 1
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

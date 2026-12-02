@@ -1,0 +1,248 @@
+// jpackage org.allbinary.logic.io.file.path
+// jclass AbPathUtilOld extends Object
+// jfield AbPathUtilOld logUtil abPathData filePathData
+var AbPathUtilOld__sinit: int = 0
+var AbPathUtilOld__sv_instance: int = 0
+fn AbPathUtilOld__sget_instance(): int {
+	AbPathUtilOld__clinit()
+	return AbPathUtilOld__sv_instance
+}
+fn AbPathUtilOld__sset_instance(v: int): int {
+	AbPathUtilOld__clinit()
+	AbPathUtilOld__sv_instance = v
+	return v
+}
+var AbPathUtilOld__sv_MIN: int = 0
+fn AbPathUtilOld__sget_MIN(): int {
+	AbPathUtilOld__clinit()
+	return AbPathUtilOld__sv_MIN
+}
+fn AbPathUtilOld__sset_MIN(v: int): int {
+	AbPathUtilOld__clinit()
+	AbPathUtilOld__sv_MIN = v
+	return v
+}
+fn AbPathUtilOld__clinit(): int {
+	if (AbPathUtilOld__sinit != 0) {
+		return 0
+	}
+	AbPathUtilOld__sinit = 1
+	Object__clinit()
+	AbPathUtilOld__sv_instance = AbPathUtilOld__new_0()
+	AbPathUtilOld__sv_MIN = 4
+	return 0
+}
+fn AbPathUtilOld__initFields(this: int): int {
+	AbPathUtilOld__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	AbPathUtilOld__uset_abPathData(this, AbPathData__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	AbPathUtilOld__uset_filePathData(this, FilePathData__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AbPathUtilOld__s_getInstance_0(): int {
+	AbPathUtilOld__clinit()
+	return AbPathUtilOld__sget_instance()
+}
+fn AbPathUtilOld__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	AbPathUtilOld__initFields(this)
+	return 0
+}
+fn AbPathUtilOld__new_0(): int {
+	AbPathUtilOld__clinit()
+	var this: int = jnew(jcid_AbPathUtilOld, jsize_AbPathUtilOld)
+	AbPathUtilOld__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AbPathUtilOld__m_getExtension_1__pO(this: int, p_abFilePath: int): int {
+	var l_abFilePath: int = p_abFilePath
+	return jm_getExtension_1__hS(this, jm_toString_0(l_abFilePath))
+}
+fn AbPathUtilOld__m_getExtension_1__pO(this: int, p_abPath: int): int {
+	var l_abPath: int = p_abPath
+	return jm_getExtension_1__hS(this, jm_toString_0(l_abPath))
+}
+fn AbPathUtilOld__m_getExtension_1__pS(this: int, p_filePath: int): int {
+	var l_filePath: int = p_filePath
+	if jt(jb((jm_length_0(l_filePath) < AbPathUtilOld__sget_MIN()))) {
+		jthrow(Exception__new_1(jr_str("Could not be a file path since its less that 4 characters")))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	var l_beginIndex: int = ji((jm_length_0(l_filePath) - AbPathUtilOld__sget_MIN()))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_extension: int = jm_substring_1__hI(l_filePath, ji((l_beginIndex + 1)))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+		jm_putF_3__hSOS(AbPathUtilOld__uget_logUtil(this), jr_concat(jr_str("FileExtension: "), l_extension), this, jr_str("getExtension()"))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return l_extension
+}
+fn AbPathUtilOld__m_getWithoutExtension_1__pO(this: int, p_abFilePath: int): int {
+	var l_abFilePath: int = p_abFilePath
+	return jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abFilePath))
+}
+fn AbPathUtilOld__m_getWithoutExtension_1__pO(this: int, p_abPath: int): int {
+	var l_abPath: int = p_abPath
+	return jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abPath))
+}
+fn AbPathUtilOld__m_getWithoutExtension_1__pS(this: int, p_filePath: int): int {
+	var l_filePath: int = p_filePath
+	if jt(jb((jm_length_0(l_filePath) < AbPathUtilOld__sget_MIN()))) {
+		jthrow(Exception__new_1(jr_str("Could not be a file path since its less that 4 characters")))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	var l_endIndex: int = ji((jm_length_0(l_filePath) - AbPathUtilOld__sget_MIN()))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_pathWithoutExtension: int = jm_substring_2__hII(l_filePath, 0, l_endIndex)
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+		jm_putF_3__hSOS(AbPathUtilOld__uget_logUtil(this), jr_concat(jr_str("FileWithoutExtension: "), l_pathWithoutExtension), this, jr_str("getWithoutExtension()"))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return l_pathWithoutExtension
+}
+fn AbPathUtilOld__m_isValid_1__pS(this: int, p_path: int): int {
+	var l_path: int = p_path
+	if jt(jm_isValidStart_1__hS(this, l_path)) {
+		if jt(jm_isValidEnd_1__hS(this, l_path)) {
+			return 1
+		}
+	}
+	return 0
+}
+fn AbPathUtilOld__m_isValidStart_1__pS(this: int, p_path: int): int {
+	var l_path: int = p_path
+	if jt(jb((jm_charAt_1__hI(l_path, 0) == jgetf_SEPARATORCHAR(AbPathUtilOld__uget_abPathData(this))))) {
+		return 1
+	} else {
+		return 0
+	}
+	return 0
+}
+fn AbPathUtilOld__m_isValidEnd_1__pS(this: int, p_path: int): int {
+	var l_path: int = p_path
+	if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path)) {
+		return 0
+	}
+	if jt(jb((jm_charAt_1__hI(l_path, ji((jm_length_0(l_path) - 1))) == jgetf_SEPARATORCHAR(AbPathUtilOld__uget_abPathData(this))))) {
+		return 1
+	} else {
+		return 0
+	}
+	return 0
+}
+fn AbPathUtilOld__m_adjustStart_1__pS(this: int, p_path: int): int {
+	var l_path: int = p_path
+	if jt(jnot(jm_isValidStart_1__hS(this, l_path))) {
+		l_path = jr_concat(jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)), l_path)
+	}
+	return l_path
+}
+fn AbPathUtilOld__m_adjustEnd_1__pS(this: int, p_path: int): int {
+	var l_path: int = p_path
+	if jt(jnot(jm_isValidEnd_1__hS(this, l_path))) {
+		l_path = jr_concat(l_path, jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)))
+	}
+	return l_path
+}
+fn AbPathUtilOld__m_adjust_1__pS(this: int, p_path: int): int {
+	var l_path: int = p_path
+	if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path)) {
+		return jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this))
+	}
+	if jt(jb((jm_indexOf_1__hS(l_path, jr_str("\\")) >= 0))) {
+		l_path = String__m_replaceChar_2(l_path, 92, jgetf_SEPARATORCHAR(AbPathUtilOld__uget_abPathData(this)))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return l_path
+}
+fn AbPathUtilOld__m_getNameFromPath_1__pS(this: int, p_categoryPath: int): int {
+	var l_categoryPath: int = p_categoryPath
+	var l_endIndex: int = jm_lastIndexOf_1__hS(l_categoryPath, jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_endIndex < 0))) {
+		l_endIndex = String__m_lastIndexOfChar_1(l_categoryPath, jgetf_SEPARATORCHAR(AbPathUtilOld__uget_filePathData(this)))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if jt(jb((l_endIndex < 0))) {
+		return l_categoryPath
+	}
+	if jt(jb((jm_length_0(l_categoryPath) == ji((l_endIndex + 1))))) {
+		var l_categoryName: int = jm_substring_2__hII(l_categoryPath, 0, l_endIndex)
+		if (jexc != 0) {
+			return 0
+		}
+		return jm_getNameFromPath_1__hS(this, l_categoryName)
+	} else {
+		var l_categoryName_d1: int = jm_substring_1__hI(l_categoryPath, ji((l_endIndex + 1)))
+		if (jexc != 0) {
+			return 0
+		}
+		return l_categoryName_d1
+	}
+	return 0
+}
+fn AbPathUtilOld__m_removeNameFromPath_1__pS(this: int, p_categoryPath: int): int {
+	var l_categoryPath: int = p_categoryPath
+	var l_endIndex: int = jm_lastIndexOf_1__hS(l_categoryPath, jgetf_SEPARATOR(AbPathUtilOld__uget_abPathData(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_endIndex < 0))) {
+		l_endIndex = String__m_lastIndexOfChar_1(l_categoryPath, jgetf_SEPARATORCHAR(AbPathUtilOld__uget_filePathData(this)))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if jt(jb((l_endIndex < 0))) {
+		return AbPath__s_createAbPath_0()
+	}
+	if jt(jb((jm_length_0(l_categoryPath) == ji((l_endIndex + 1))))) {
+		return jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_categoryPath, 0, ji((l_endIndex - 1))))
+	} else {
+		var l_categoryName: int = jm_substring_2__hII(l_categoryPath, 0, l_endIndex)
+		if (jexc != 0) {
+			return 0
+		}
+		return AbPath__new_2(l_categoryName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	}
+	return 0
+}
+

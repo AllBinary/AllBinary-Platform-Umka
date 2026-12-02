@@ -1,0 +1,113 @@
+// jpackage org.allbinary.game.layer.weapon
+// jclass CollidableDamageWeaponBehavior extends CollidableDestroyableDamageableBehavior
+// jfield CollidableDamageWeaponBehavior collided collisionHelper
+var CollidableDamageWeaponBehavior__sinit: int = 0
+fn CollidableDamageWeaponBehavior__clinit(): int {
+	if (CollidableDamageWeaponBehavior__sinit != 0) {
+		return 0
+	}
+	CollidableDamageWeaponBehavior__sinit = 1
+	CollidableDestroyableDamageableBehavior__clinit()
+	return 0
+}
+fn CollidableDamageWeaponBehavior__initFields(this: int): int {
+	return 0
+}
+fn CollidableDamageWeaponBehavior__init_1(this: int, p_collidable: int): int {
+	var l_collidable: int = p_collidable
+	CollidableDestroyableDamageableBehavior__init_1(this, l_collidable)
+	if (jexc != 0) {
+		return 0
+	}
+	CollidableDamageWeaponBehavior__initFields(this)
+	jm_setCollided_1__hZ(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setCollidable_1__hZ(this, 1)
+	if (jexc != 0) {
+		return 0
+	}
+	CollidableDamageWeaponBehavior__uset_collisionHelper(this, CollidableHelperFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CollidableDamageWeaponBehavior__new_1(p_collidable: int): int {
+	CollidableDamageWeaponBehavior__clinit()
+	var this: int = jnew(jcid_CollidableDamageWeaponBehavior, jsize_CollidableDamageWeaponBehavior)
+	CollidableDamageWeaponBehavior__init_1(this, p_collidable)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CollidableDamageWeaponBehavior__m_init_1__pO(this: int, p_sourceLayerInterface: int): int {
+	var l_sourceLayerInterface: int = p_sourceLayerInterface
+	jm_setCollided_1__hZ(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setOwnerLayerInterface_1__hO(CollidableDamageWeaponBehavior__uget_collisionHelper(this), l_sourceLayerInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CollidableDamageWeaponBehavior__m_isCollision_2__pOO(this: int, p_ownerLayer: int, p_collisionLayer: int): int {
+	var l_ownerLayer: int = p_ownerLayer
+	var l_collisionLayer: int = p_collisionLayer
+	if jt(jm_isCollidable_1__hO(CollidableDamageWeaponBehavior__uget_collisionHelper(this), l_collisionLayer)) {
+		if jt(jb((jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0)))) {
+			return CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO(this, l_ownerLayer, l_collisionLayer)
+		}
+	}
+	return 0
+}
+fn CollidableDamageWeaponBehavior__m_collide_2__pOO(this: int, p_ownerLayer: int, p_collisionLayer: int): int {
+	var l_ownerLayer: int = p_ownerLayer
+	var l_collisionLayer: int = p_collisionLayer
+	CollidableDestroyableDamageableBehavior__m_collide_2__hOO(this, l_ownerLayer, l_collisionLayer)
+	if (jexc != 0) {
+		return 0
+	}
+	CollidableDamageWeaponBehavior__uset_collided(this, 1)
+	return 0
+}
+fn CollidableDamageWeaponBehavior__m_isCollisionInterface_2__pOO(this: int, p_ownerLayer: int, p_collidableInterfaceCompositeInterface: int): int {
+	var l_ownerLayer: int = p_ownerLayer
+	var l_collidableInterfaceCompositeInterface: int = p_collidableInterfaceCompositeInterface
+	if jt(jm_isCollidable_1__hO(CollidableDamageWeaponBehavior__uget_collisionHelper(this), l_collidableInterfaceCompositeInterface)) {
+		var l_layerInterface: int = l_collidableInterfaceCompositeInterface
+		if jt(jb((jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0) != jr_aget(jm_getGroupInterface_0(l_layerInterface), 0)))) {
+			if jt(jm_isCollision_2__hOO(CollidableDamageWeaponBehavior__uget_layerCollisionUtil(this), l_ownerLayer, l_layerInterface)) {
+				return 1
+			}
+		}
+	}
+	return 0
+}
+fn CollidableDamageWeaponBehavior__m_collideInterface_2__pOO(this: int, p_ownerLayer: int, p_collidableInterfaceCompositeInterface: int): int {
+	var l_ownerLayer: int = p_ownerLayer
+	var l_collidableInterfaceCompositeInterface: int = p_collidableInterfaceCompositeInterface
+	jm_process_2__hOO(CollidableDamageWeaponBehavior__uget_damageUtil(this), l_ownerLayer, l_collidableInterfaceCompositeInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	CollidableDamageWeaponBehavior__uset_collided(this, 1)
+	return 0
+}
+fn CollidableDamageWeaponBehavior__m_getCollisionTypeWith_1__pO(this: int, p_layerInterface: int): int {
+	var l_layerInterface: int = p_layerInterface
+	return jgetf_COLLISION(CollisionTypeFactory__s_getInstance_0())
+}
+fn CollidableDamageWeaponBehavior__m_isCollided_0(this: int): int {
+	return CollidableDamageWeaponBehavior__uget_collided(this)
+}
+fn CollidableDamageWeaponBehavior__m_setCollided_1__pZ(this: int, p_collided: int): int {
+	var l_collided: int = p_collided
+	CollidableDamageWeaponBehavior__uset_collided(this, l_collided)
+	return 0
+}
+

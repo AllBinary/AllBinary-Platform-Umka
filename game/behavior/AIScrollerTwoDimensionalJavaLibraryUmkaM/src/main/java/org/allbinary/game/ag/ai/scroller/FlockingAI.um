@@ -1,0 +1,150 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass FlockingAI extends BasicAI
+// jfield FlockingAI allowedDistance
+var FlockingAI__sinit: int = 0
+fn FlockingAI__clinit(): int {
+	if (FlockingAI__sinit != 0) {
+		return 0
+	}
+	FlockingAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+}
+fn FlockingAI__initFields(this: int): int {
+	return 0
+}
+fn FlockingAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
+	var l_hashtable: int = p_hashtable
+	var l_ownerLayerInterface: int = p_ownerLayerInterface
+	var l_gameInput: int = p_gameInput
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	FlockingAI__initFields(this)
+	var l_allowedDistance: int = jm_get_1__hU(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE())
+	if (jexc != 0) {
+		return 0
+	}
+	FlockingAI__uset_allowedDistance(this, jm_intValue_0(l_allowedDistance))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn FlockingAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
+	FlockingAI__clinit()
+	var this: int = jnew(jcid_FlockingAI, jsize_FlockingAI)
+	FlockingAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn FlockingAI__m_processAI_1__pO(this: int, p_allBinaryLayerManager: int): int {
+	var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+	var l_maxDistance: int = 0
+	var l_farAllbinaryLayer: int = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
+	var l_groupLayerManagerListener: int = GroupLayerManagerListener__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_list: int = jm_getList_1__hU(l_groupLayerManagerListener, jgetf_ENEMY(BasicGroupFactory__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size: int = jm_size_0(l_list)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_allBinaryLayer: int = 0
+	var l_ownerLayerInterface: int = 0
+	{
+		var l_index: int = 0
+		var jfirst_N80771: bool = true
+		for true {
+			if (!jfirst_N80771) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N80771 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_allBinaryLayer = jm_get_1__hI(l_list, l_index)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jm_getType_0(l_allBinaryLayer) != WeaponLayer__s_getStaticType_0()))) {
+				var l_distance: int = jm_getXYDistance_1__hO(this, l_allBinaryLayer)
+				if (jexc != 0) {
+					break
+				}
+				if jt(jb((l_distance > l_maxDistance))) {
+					l_maxDistance = l_distance
+					l_farAllbinaryLayer = l_allBinaryLayer
+					if jt(jb((l_distance > FlockingAI__uget_allowedDistance(this)))) {
+						break
+					}
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_maxDistance > FlockingAI__uget_allowedDistance(this)))) {
+		if jt(jb((l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()))) {
+			l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this)
+			if (jexc != 0) {
+				return 0
+			}
+			if jt(jb((jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface)))) {
+				jm_processKeyAI_1__hU(this, Canvas__sget_LEFT())
+				if (jexc != 0) {
+					return 0
+				}
+			} else if jt(jb((jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface)))) {
+				jm_processKeyAI_1__hU(this, Canvas__sget_RIGHT())
+				if (jexc != 0) {
+					return 0
+				}
+			} else if jt(jb((jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface)))) {
+				jm_processKeyAI_1__hU(this, Canvas__sget_UP())
+				if (jexc != 0) {
+					return 0
+				}
+			} else if jt(jb((jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface)))) {
+				jm_processKeyAI_1__hU(this, Canvas__sget_DOWN())
+				if (jexc != 0) {
+					return 0
+				}
+			}
+		}
+	}
+	return 0
+}
+fn FlockingAI__m_getXYDistance_1__pO(this: int, p_allBinaryLayer: int): int {
+	var l_allBinaryLayer: int = p_allBinaryLayer
+	var l_ownerLayerInterface: int = jm_getOwnerLayerInterface_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_xTotalDistance: int = ji(((ji((jm_getXP_0(l_allBinaryLayer) + jm_getHalfWidth_0(l_allBinaryLayer)))) - (ji((jm_getXP_0(l_ownerLayerInterface) + jm_getHalfWidth_0(l_ownerLayerInterface))))))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_yTotalDistance: int = ji(((ji((jm_getYP_0(l_allBinaryLayer) + jm_getHalfHeight_0(l_allBinaryLayer)))) - (ji((jm_getYP_0(l_ownerLayerInterface) + jm_getHalfHeight_0(l_ownerLayerInterface))))))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_mathUtil: int = MathUtil__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_totalDistance: int = ji((jm_abs_1__hI(l_mathUtil, l_xTotalDistance) + jm_abs_1__hI(l_mathUtil, l_yTotalDistance)))
+	if (jexc != 0) {
+		return 0
+	}
+	return l_totalDistance
+}
+

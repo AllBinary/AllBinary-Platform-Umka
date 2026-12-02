@@ -1,0 +1,87 @@
+// jpackage org.allbinary.system
+// jclass Memory extends Object
+var Memory__sinit: int = 0
+fn Memory__clinit(): int {
+	if (Memory__sinit != 0) {
+		return 0
+	}
+	Memory__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn Memory__initFields(this: int): int {
+	return 0
+}
+fn Memory__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return Memory__initFields(this)
+}
+fn Memory__new_0(): int {
+	Memory__clinit()
+	var this: int = jnew(jcid_Memory, jsize_Memory)
+	Memory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn Memory__s_getInfo_0(): int {
+	Memory__clinit()
+	var l_stringBuffer: int = StringMaker__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_maxUtilizedMemoryAvailable: int = jm_maxMemory_0(Runtime__s_getRuntime_0())
+	if (jexc != 0) {
+		return 0
+	}
+	var l_memoryUsed: int = jm_totalMemory_0(Runtime__s_getRuntime_0())
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("APK Memory: Available: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendlong_1__hL(l_stringBuffer, l_maxUtilizedMemoryAvailable)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("/"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendlong_1__hL(l_stringBuffer, jm_maxMemory_0(Runtime__s_getRuntime_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str(" Used: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendlong_1__hL(l_stringBuffer, l_memoryUsed)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str(" Free: "))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendlong_1__hL(l_stringBuffer, jlsub(l_maxUtilizedMemoryAvailable, l_memoryUsed))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jr_str("/"))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendlong_1__hL(l_stringBuffer, jlsub(jm_maxMemory_0(Runtime__s_getRuntime_0()), l_memoryUsed))
+	if (jexc != 0) {
+		return 0
+	}
+	return jm_toString_0(l_stringBuffer)
+}
+

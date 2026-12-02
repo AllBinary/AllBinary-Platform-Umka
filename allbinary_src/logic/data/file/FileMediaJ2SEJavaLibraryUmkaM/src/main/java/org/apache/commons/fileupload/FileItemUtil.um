@@ -1,0 +1,146 @@
+// jpackage org.apache.commons.fileupload
+// jclass FileItemUtil extends Object
+// jfield FileItemUtil logUtil DEFAULT_CHARSET
+var FileItemUtil__sinit: int = 0
+var FileItemUtil__sv_instance: int = 0
+fn FileItemUtil__sget_instance(): int {
+	FileItemUtil__clinit()
+	return FileItemUtil__sv_instance
+}
+fn FileItemUtil__sset_instance(v: int): int {
+	FileItemUtil__clinit()
+	FileItemUtil__sv_instance = v
+	return v
+}
+fn FileItemUtil__clinit(): int {
+	if (FileItemUtil__sinit != 0) {
+		return 0
+	}
+	FileItemUtil__sinit = 1
+	Object__clinit()
+	FileItemUtil__sv_instance = FileItemUtil__new_0()
+	return 0
+}
+fn FileItemUtil__initFields(this: int): int {
+	FileItemUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	FileItemUtil__uset_DEFAULT_CHARSET(this, jr_str("ISO-8859-1"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn FileItemUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return FileItemUtil__initFields(this)
+}
+fn FileItemUtil__new_0(): int {
+	FileItemUtil__clinit()
+	var this: int = jnew(jcid_FileItemUtil, jsize_FileItemUtil)
+	FileItemUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn FileItemUtil__s_getInstance_0(): int {
+	FileItemUtil__clinit()
+	return FileItemUtil__sget_instance()
+}
+fn FileItemUtil__m_getString_1__pA(this: int, p_byteArray: int): int {
+	var l_byteArray: int = p_byteArray
+	return jr_newString1(l_byteArray)
+}
+fn FileItemUtil__m_getString_1__pO(this: int, p_fileItem: int): int {
+	var l_fileItem: int = p_fileItem
+	return jr_newString1(jm_getBytes_1__hO(this, l_fileItem))
+}
+fn FileItemUtil__m_getBytes_1__pO(this: int, p_fileItem: int): int {
+	var l_fileItem: int = p_fileItem
+	var l_streamUtil: int = StreamUtil__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_inputStream: int = 0
+	var l_outputStream: int = 0
+	for true {
+		l_inputStream = jm_openStream_0(l_fileItem)
+		if (jexc != 0) {
+			break
+		}
+		l_outputStream = ByteArrayOutputStream__new_0()
+		if (jexc != 0) {
+			break
+		}
+		if jt(jm_isFormField_0(l_fileItem)) {
+			jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this), jr_concat(jr_str("FileItemStream FieldName: "), jr_strOf(jm_getFieldName_0(l_fileItem))), this, jr_str("write()"))
+			if (jexc != 0) {
+				break
+			}
+		} else {
+			var l_stringBuffer: int = StringMaker__new_0()
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jr_str("Uploaded File FieldName: "))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jr_str(" name = "))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("write()"))
+			if (jexc != 0) {
+				break
+			}
+		}
+		l_outputStream = jm_get_3__hOOA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384))
+		if (jexc != 0) {
+			break
+		}
+		return jm_toByteArray_0(l_outputStream)
+	}
+	{
+		var jsave_N70239: int = jexc
+		jexc = 0
+		jm_close_1__hO(l_streamUtil, l_outputStream)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_close_1__hO(l_streamUtil, l_inputStream)
+		if (jexc != 0) {
+			return 0
+		}
+		if (jexc == 0) {
+			jexc = jsave_N70239
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn FileItemUtil__m_write_2__pOO(this: int, p_fileItem: int, p_file: int): int {
+	var l_fileItem: int = p_fileItem
+	var l_file: int = p_file
+	jm_write_1__hU(l_fileItem, AbFileNativeUtil__s_get_1__hO(l_file))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

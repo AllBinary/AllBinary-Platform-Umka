@@ -1,0 +1,351 @@
+// jpackage org.allbinary.game.input
+// jclass TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface
+// jfield TestingInputSingleton inputProcessorArray testInputPaintable
+var TestingInputSingleton__sinit: int = 0
+var TestingInputSingleton__sv_instance: int = 0
+fn TestingInputSingleton__sget_instance(): int {
+	TestingInputSingleton__clinit()
+	return TestingInputSingleton__sv_instance
+}
+fn TestingInputSingleton__sset_instance(v: int): int {
+	TestingInputSingleton__clinit()
+	TestingInputSingleton__sv_instance = v
+	return v
+}
+fn TestingInputSingleton__clinit(): int {
+	if (TestingInputSingleton__sinit != 0) {
+		return 0
+	}
+	TestingInputSingleton__sinit = 1
+	AllBinaryGameLayer__clinit()
+	TestingInputSingleton__sv_instance = TestingInputSingleton__new_0()
+	return 0
+}
+fn TestingInputSingleton__initFields(this: int): int {
+	TestingInputSingleton__uset_inputProcessorArray(this, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton__uset_testInputPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TestingInputSingleton__s_getInstance_0(): int {
+	TestingInputSingleton__clinit()
+	return TestingInputSingleton__sget_instance()
+}
+fn TestingInputSingleton__init_0(this: int): int {
+	AllBinaryGameLayer__init_3(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RectangleFactory__sget_SINGLETON(), ViewPosition__s_getInstanceD_0())
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton__initFields(this)
+	GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TestingInputSingleton__new_0(): int {
+	TestingInputSingleton__clinit()
+	var this: int = jnew(jcid_TestingInputSingleton, jsize_TestingInputSingleton)
+	TestingInputSingleton__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton__m_initInputProcessors_0(this: int): int {
+	return 0
+}
+fn TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO(this: int, p_aTestInputInterface: int): int {
+	var l_aTestInputInterface: int = p_aTestInputInterface
+	var l_testInputInterface: int = l_aTestInputInterface
+	TestingInputSingleton__uset_testInputPaintable(this, l_testInputInterface)
+	jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_UP(), TestingInputSingleton_1__new_2(this, l_testInputInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_DOWN(), TestingInputSingleton_2__new_2(this, l_testInputInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_LEFT(), TestingInputSingleton_3__new_2(this, l_testInputInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_RIGHT(), TestingInputSingleton_4__new_2(this, l_testInputInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_KEY_NUM7(), TestingInputSingleton_5__new_2(this, l_testInputInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	jr_aset(TestingInputSingleton__uget_inputProcessorArray(this), Canvas__sget_KEY_NUM9(), TestingInputSingleton_6__new_2(this, l_testInputInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TestingInputSingleton__m_processInputList_2__pOO(this: int, p_allbinaryLayerManager: int, p_list: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_list: int = p_list
+	var l_key: int = 0
+	var l_gameKeyEvent: int = 0
+	var l_size: int = jm_size_0(l_list)
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		var l_index: int = 0
+		var jfirst_N79115: bool = true
+		for true {
+			if (!jfirst_N79115) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N79115 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_gameKeyEvent = (jr_aget(jgetf_objectArray(l_list), l_index))
+			if (jexc != 0) {
+				break
+			}
+			l_key = jm_getKey_0(l_gameKeyEvent)
+			if (jexc != 0) {
+				break
+			}
+			jm_processEvent_2__hOU(jr_aget(TestingInputSingleton__uget_inputProcessorArray(this), l_key), l_allbinaryLayerManager, GameKeyEvent__sget_NONE())
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TestingInputSingleton__m_processInput_1__pO(this: int, p_allbinaryLayerManager: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	jm_processInputList_2__hOU(this, l_allbinaryLayerManager, jm_getGameKeyEventList_0(this))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_clear_0(jm_getGameKeyEventList_0(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TestingInputSingleton__m_paint_1__pO(this: int, p_graphics: int): int {
+	var l_graphics: int = p_graphics
+	jm_paint_1__hO(TestingInputSingleton__uget_testInputPaintable(this), l_graphics)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TestingInputSingleton__m_implmentsGameInputInterface_0(this: int): int {
+	return 1
+}
+// jclass TestingInputSingleton_1 extends GameInputProcessor
+// jfield TestingInputSingleton_1 jouter c_testInputInterface
+// jouter TestingInputSingleton_1 TestingInputSingleton
+fn TestingInputSingleton_1__clinit(): int {
+	return 0
+}
+fn TestingInputSingleton_1__initFields(this: int): int {
+	return 0
+}
+fn TestingInputSingleton_1__new_2(p_jouter: int, p_c_testInputInterface: int): int {
+	var this: int = jnew(jcid_TestingInputSingleton_1, jsize_TestingInputSingleton_1)
+	TestingInputSingleton_1__uset_jouter(this, p_jouter)
+	TestingInputSingleton_1__uset_c_testInputInterface(this, p_c_testInputInterface)
+	GameInputProcessor__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton_1__initFields(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton_1__m_processEvent_2__pOO(this: int, p_allbinaryLayerManager: int, p_gameKeyEvent: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_gameKeyEvent: int = p_gameKeyEvent
+	jm_up_0(TestingInputSingleton_1__uget_c_testInputInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+// jclass TestingInputSingleton_2 extends GameInputProcessor
+// jfield TestingInputSingleton_2 jouter c_testInputInterface
+// jouter TestingInputSingleton_2 TestingInputSingleton
+fn TestingInputSingleton_2__clinit(): int {
+	return 0
+}
+fn TestingInputSingleton_2__initFields(this: int): int {
+	return 0
+}
+fn TestingInputSingleton_2__new_2(p_jouter: int, p_c_testInputInterface: int): int {
+	var this: int = jnew(jcid_TestingInputSingleton_2, jsize_TestingInputSingleton_2)
+	TestingInputSingleton_2__uset_jouter(this, p_jouter)
+	TestingInputSingleton_2__uset_c_testInputInterface(this, p_c_testInputInterface)
+	GameInputProcessor__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton_2__initFields(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton_2__m_processEvent_2__pOO(this: int, p_allbinaryLayerManager: int, p_gameKeyEvent: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_gameKeyEvent: int = p_gameKeyEvent
+	jm_down_0(TestingInputSingleton_2__uget_c_testInputInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+// jclass TestingInputSingleton_3 extends GameInputProcessor
+// jfield TestingInputSingleton_3 jouter c_testInputInterface
+// jouter TestingInputSingleton_3 TestingInputSingleton
+fn TestingInputSingleton_3__clinit(): int {
+	return 0
+}
+fn TestingInputSingleton_3__initFields(this: int): int {
+	return 0
+}
+fn TestingInputSingleton_3__new_2(p_jouter: int, p_c_testInputInterface: int): int {
+	var this: int = jnew(jcid_TestingInputSingleton_3, jsize_TestingInputSingleton_3)
+	TestingInputSingleton_3__uset_jouter(this, p_jouter)
+	TestingInputSingleton_3__uset_c_testInputInterface(this, p_c_testInputInterface)
+	GameInputProcessor__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton_3__initFields(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton_3__m_processEvent_2__pOO(this: int, p_allbinaryLayerManager: int, p_gameKeyEvent: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_gameKeyEvent: int = p_gameKeyEvent
+	jm_left_0(TestingInputSingleton_3__uget_c_testInputInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+// jclass TestingInputSingleton_4 extends GameInputProcessor
+// jfield TestingInputSingleton_4 jouter c_testInputInterface
+// jouter TestingInputSingleton_4 TestingInputSingleton
+fn TestingInputSingleton_4__clinit(): int {
+	return 0
+}
+fn TestingInputSingleton_4__initFields(this: int): int {
+	return 0
+}
+fn TestingInputSingleton_4__new_2(p_jouter: int, p_c_testInputInterface: int): int {
+	var this: int = jnew(jcid_TestingInputSingleton_4, jsize_TestingInputSingleton_4)
+	TestingInputSingleton_4__uset_jouter(this, p_jouter)
+	TestingInputSingleton_4__uset_c_testInputInterface(this, p_c_testInputInterface)
+	GameInputProcessor__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton_4__initFields(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton_4__m_processEvent_2__pOO(this: int, p_allbinaryLayerManager: int, p_gameKeyEvent: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_gameKeyEvent: int = p_gameKeyEvent
+	jm_right_0(TestingInputSingleton_4__uget_c_testInputInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+// jclass TestingInputSingleton_5 extends GameInputProcessor
+// jfield TestingInputSingleton_5 jouter c_testInputInterface
+// jouter TestingInputSingleton_5 TestingInputSingleton
+fn TestingInputSingleton_5__clinit(): int {
+	return 0
+}
+fn TestingInputSingleton_5__initFields(this: int): int {
+	return 0
+}
+fn TestingInputSingleton_5__new_2(p_jouter: int, p_c_testInputInterface: int): int {
+	var this: int = jnew(jcid_TestingInputSingleton_5, jsize_TestingInputSingleton_5)
+	TestingInputSingleton_5__uset_jouter(this, p_jouter)
+	TestingInputSingleton_5__uset_c_testInputInterface(this, p_c_testInputInterface)
+	GameInputProcessor__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton_5__initFields(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton_5__m_processEvent_2__pOO(this: int, p_allbinaryLayerManager: int, p_gameKeyEvent: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_gameKeyEvent: int = p_gameKeyEvent
+	jm_strafeLeft_0(TestingInputSingleton_5__uget_c_testInputInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+// jclass TestingInputSingleton_6 extends GameInputProcessor
+// jfield TestingInputSingleton_6 jouter c_testInputInterface
+// jouter TestingInputSingleton_6 TestingInputSingleton
+fn TestingInputSingleton_6__clinit(): int {
+	return 0
+}
+fn TestingInputSingleton_6__initFields(this: int): int {
+	return 0
+}
+fn TestingInputSingleton_6__new_2(p_jouter: int, p_c_testInputInterface: int): int {
+	var this: int = jnew(jcid_TestingInputSingleton_6, jsize_TestingInputSingleton_6)
+	TestingInputSingleton_6__uset_jouter(this, p_jouter)
+	TestingInputSingleton_6__uset_c_testInputInterface(this, p_c_testInputInterface)
+	GameInputProcessor__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TestingInputSingleton_6__initFields(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TestingInputSingleton_6__m_processEvent_2__pOO(this: int, p_allbinaryLayerManager: int, p_gameKeyEvent: int): int {
+	var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+	var l_gameKeyEvent: int = p_gameKeyEvent
+	jm_strafeRight_0(TestingInputSingleton_6__uget_c_testInputInterface(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

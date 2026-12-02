@@ -1,0 +1,155 @@
+// jpackage org.allbinary.game.ag.ai
+// jclass MultiKeyPressesAI extends KeyPressesAI
+// jfield MultiKeyPressesAI toggleTimeHelper gameTickTimeDelayHelper
+var MultiKeyPressesAI__sinit: int = 0
+fn MultiKeyPressesAI__clinit(): int {
+	if (MultiKeyPressesAI__sinit != 0) {
+		return 0
+	}
+	MultiKeyPressesAI__sinit = 1
+	KeyPressesAI__clinit()
+	return 0
+}
+fn MultiKeyPressesAI__initFields(this: int): int {
+	MultiKeyPressesAI__uset_toggleTimeHelper(this, TimeDelayHelper__new_1(600))
+	if (jexc != 0) {
+		return 0
+	}
+	MultiKeyPressesAI__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn MultiKeyPressesAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
+	var l_hashtable: int = p_hashtable
+	var l_ownerLayerInterface: int = p_ownerLayerInterface
+	var l_gameInput: int = p_gameInput
+	KeyPressesAI__init_3(this, l_hashtable, l_ownerLayerInterface, l_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	MultiKeyPressesAI__initFields(this)
+	jm_update_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn MultiKeyPressesAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
+	MultiKeyPressesAI__clinit()
+	var this: int = jnew(jcid_MultiKeyPressesAI, jsize_MultiKeyPressesAI)
+	MultiKeyPressesAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn MultiKeyPressesAI__m_processAI_1__pO(this: int, p_allBinaryLayerManager: int): int {
+	var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+	return 0
+}
+fn MultiKeyPressesAI__m_update_0(this: int): int {
+	var l_gameInput: int = jm_getGameInput_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_keys: int = MultiKeyPressesAI__uget_keys(this)
+	var l_size: int = jr_alen(l_keys)
+	if jt(jm_isOn_0(this)) {
+		{
+			var l_index: int = 0
+			var jfirst_N71785: bool = true
+			for true {
+				if (!jfirst_N71785) {
+					l_index = ji((l_index + 1))
+				}
+				jfirst_N71785 = false
+				if (!jt(jb((l_index < l_size)))) {
+					break
+				}
+				var l_key: int = jm_intValue_0(jr_aget(l_keys, l_index))
+				if (jexc != 0) {
+					break
+				}
+				if jt(jb((l_key != (-1)))) {
+					jm_add_1__hU(l_gameInput, jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory(this), this, l_key))
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		{
+			var l_index_d1: int = 0
+			var jfirst_N71564: bool = true
+			for true {
+				if (!jfirst_N71564) {
+					l_index_d1 = ji((l_index_d1 + 1))
+				}
+				jfirst_N71564 = false
+				if (!jt(jb((l_index_d1 < l_size)))) {
+					break
+				}
+				var l_key_d1: int = jm_intValue_0(jr_aget(l_keys, l_index_d1))
+				if (jexc != 0) {
+					break
+				}
+				if jt(jb((l_key_d1 != (-1)))) {
+					jm_addForRemoval_1__hU(l_gameInput, jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory(this), this, l_key_d1))
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn MultiKeyPressesAI__m_toggle_0(this: int): int {
+	if jt(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
+		KeyPressesAI__m_toggle_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_update_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn MultiKeyPressesAI__m_disable_0(this: int): int {
+	if jt(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
+		KeyPressesAI__m_disable_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_update_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn MultiKeyPressesAI__m_enable_0(this: int): int {
+	if jt(jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper(this), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper(this)))) {
+		KeyPressesAI__m_enable_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_update_0(this)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+

@@ -1,0 +1,209 @@
+// jpackage org.allbinary.game.ag.ai.scroller
+// jclass PacePatrolAI extends BasePatrolAI implements TrackingEventListenerInterface
+// jfield PacePatrolAI trackingList firingDistance isFollowLimitedByTerrain
+var PacePatrolAI__sinit: int = 0
+fn PacePatrolAI__clinit(): int {
+	if (PacePatrolAI__sinit != 0) {
+		return 0
+	}
+	PacePatrolAI__sinit = 1
+	BasePatrolAI__clinit()
+	return 0
+}
+fn PacePatrolAI__initFields(this: int): int {
+	PacePatrolAI__uset_isFollowLimitedByTerrain(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PacePatrolAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
+	var l_hashtable: int = p_hashtable
+	var l_ownerLayerInterface: int = p_ownerLayerInterface
+	var l_gameInput: int = p_gameInput
+	BasePatrolAI__init_3(this, l_hashtable, l_ownerLayerInterface, l_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	PacePatrolAI__initFields(this)
+	jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0(), this)
+	if (jexc != 0) {
+		return 0
+	}
+	PacePatrolAI__uset_trackingList(this, BasicArrayListD__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PacePatrolAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
+	PacePatrolAI__clinit()
+	var this: int = jnew(jcid_PacePatrolAI, jsize_PacePatrolAI)
+	PacePatrolAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn PacePatrolAI__m_processAI_1__pO(this: int, p_allBinaryLayerManager: int): int {
+	var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+	jm_update_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_direction: int = jm_setFiringDirectionForTargetIfInRange_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_directionFactory: int = DirectionFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_direction == jgetf_LEFT(l_directionFactory)))) {
+		if jt(jb((jt(jb((PacePatrolAI__uget_lastKeyDirection(this) != PacePatrolAI__uget_keyDirection(this)))) || jt(jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this)))))) {
+			BasePatrolAI__m_processKeyAI_1__hU(this, Canvas__sget_LEFT())
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		PacePatrolAI__uset_keyDirection(this, Canvas__sget_LEFT())
+		PacePatrolAI__uset_lastKeyDirection(this, PacePatrolAI__uget_keyDirection(this))
+		PacePatrolAI__uset_xTotalDistance(this, 0)
+		BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
+		if (jexc != 0) {
+			return 0
+		}
+	} else if jt(jb((l_direction == jgetf_RIGHT(l_directionFactory)))) {
+		if jt(jb((jt(jb((PacePatrolAI__uget_lastKeyDirection(this) != PacePatrolAI__uget_keyDirection(this)))) || jt(jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this)))))) {
+			BasePatrolAI__m_processKeyAI_1__hU(this, Canvas__sget_RIGHT())
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		PacePatrolAI__uset_keyDirection(this, Canvas__sget_RIGHT())
+		PacePatrolAI__uset_lastKeyDirection(this, PacePatrolAI__uget_keyDirection(this))
+		PacePatrolAI__uset_xTotalDistance(this, 0)
+		BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		BasePatrolAI__m_processKeyAI_1__hU(this, PacePatrolAI__uget_keyDirection(this))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: int): int {
+	var l_directionFactory: int = DirectionFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_ownerLayerInterface: int = jm_getOwnerLayerInterface_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_direction: int = jgetf_NOT_BORDERED_WITH(l_directionFactory)
+	var l_lastTrackingEvent: int = 0
+	var l_lastTrackingLayerInterface: int = 0
+	var l_directionCompositeInterface: int = 0
+	var l_size: int = jm_size_0(PacePatrolAI__uget_trackingList(this))
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		var l_index: int = 0
+		var jfirst_N79276: bool = true
+		for true {
+			if (!jfirst_N79276) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N79276 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_lastTrackingEvent = jm_get_1__hI(PacePatrolAI__uget_trackingList(this), 0)
+			if (jexc != 0) {
+				break
+			}
+			l_lastTrackingLayerInterface = jm_getLayerInterface_0(l_lastTrackingEvent)
+			if (jexc != 0) {
+				break
+			}
+			var l_x: int = jm_getXP_0(l_lastTrackingLayerInterface)
+			if (jexc != 0) {
+				break
+			}
+			var l_y: int = jm_getYP_0(l_lastTrackingLayerInterface)
+			if (jexc != 0) {
+				break
+			}
+			var l_yDistance: int = ji((ji((jm_getYP_0(l_ownerLayerInterface) - l_y)) - jm_getHeight_0(l_ownerLayerInterface)))
+			if (jexc != 0) {
+				break
+			}
+			var l_xDistance: int = ji((ji((jm_getXP_0(l_ownerLayerInterface) - l_x)) - jm_getWidth_0(l_ownerLayerInterface)))
+			if (jexc != 0) {
+				break
+			}
+			var l_absXDistance: int = jr_iabs(l_xDistance)
+			if (jexc != 0) {
+				break
+			}
+			var l_absYDistance: int = jr_iabs(l_yDistance)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((l_absYDistance <= 100))) {
+				if jt(jb((l_absXDistance < jidiv(PacePatrolAI__u_getFiringDistance_0(this), 2)))) {
+					l_directionCompositeInterface = jm_getOwnerLayerInterface_0(this)
+					if (jexc != 0) {
+						break
+					}
+					if jt(jb((jt(jb((l_xDistance < 0))) && jt(jb((jm_getDirection_0(l_directionCompositeInterface) == jgetf_RIGHT(l_directionFactory))))))) {
+						l_direction = jgetf_RIGHT(l_directionFactory)
+					} else if jt(jb((jt(jb((l_xDistance > 0))) && jt(jb((jm_getDirection_0(l_directionCompositeInterface) == jgetf_LEFT(l_directionFactory))))))) {
+						l_direction = jgetf_LEFT(l_directionFactory)
+					}
+				}
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return l_direction
+}
+fn PacePatrolAI__m_disable_0(this: int): int {
+	return 0
+}
+fn PacePatrolAI__m_onEvent_1__pO(this: int, p_eventObject: int): int {
+	var l_eventObject: int = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PacePatrolAI__m_onMovement_1__pO(this: int, p_trackingEvent: int): int {
+	var l_trackingEvent: int = p_trackingEvent
+	jm_clear_0(PacePatrolAI__uget_trackingList(this))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hO(PacePatrolAI__uget_trackingList(this), l_trackingEvent)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PacePatrolAI__m_getFiringDistance_0(this: int): int {
+	return PacePatrolAI__uget_firingDistance(this)
+}
+fn PacePatrolAI__m_setFiringDistance_1__pI(this: int, p_firingDistance: int): int {
+	var l_firingDistance: int = p_firingDistance
+	PacePatrolAI__uset_firingDistance(this, l_firingDistance)
+	return 0
+}
+

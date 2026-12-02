@@ -1,0 +1,100 @@
+// jpackage org.allbinary.input.motion.gesture
+// jclass MirrorMotionGestureEventUtil extends Object
+// jfield MirrorMotionGestureEventUtil motionEventCircularPool
+var MirrorMotionGestureEventUtil__sinit: int = 0
+var MirrorMotionGestureEventUtil__sv_instance: int = 0
+fn MirrorMotionGestureEventUtil__sget_instance(): int {
+	MirrorMotionGestureEventUtil__clinit()
+	return MirrorMotionGestureEventUtil__sv_instance
+}
+fn MirrorMotionGestureEventUtil__sset_instance(v: int): int {
+	MirrorMotionGestureEventUtil__clinit()
+	MirrorMotionGestureEventUtil__sv_instance = v
+	return v
+}
+fn MirrorMotionGestureEventUtil__clinit(): int {
+	if (MirrorMotionGestureEventUtil__sinit != 0) {
+		return 0
+	}
+	MirrorMotionGestureEventUtil__sinit = 1
+	Object__clinit()
+	MirrorMotionGestureEventUtil__sv_instance = MirrorMotionGestureEventUtil__new_0()
+	return 0
+}
+fn MirrorMotionGestureEventUtil__initFields(this: int): int {
+	return 0
+}
+fn MirrorMotionGestureEventUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	MirrorMotionGestureEventUtil__initFields(this)
+	MirrorMotionGestureEventUtil__uset_motionEventCircularPool(this, MotionEventCircularPool__s_createPool_1__hI(Integer__sget_MAX_VALUE()))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn MirrorMotionGestureEventUtil__new_0(): int {
+	MirrorMotionGestureEventUtil__clinit()
+	var this: int = jnew(jcid_MirrorMotionGestureEventUtil, jsize_MirrorMotionGestureEventUtil)
+	MirrorMotionGestureEventUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI(this: int, p_motionGestureEvent: int, p_halfWidth: int): int {
+	var l_motionGestureEvent: int = p_motionGestureEvent
+	var l_halfWidth: int = p_halfWidth
+	var l_event: int = jm_getInstance_1__hU(MirrorMotionGestureEventUtil__uget_motionEventCircularPool(this), jm_getMotionGesture_0(l_motionGestureEvent))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_previousNewX: int = jm_getNewX_2__hII(this, jm_getX_0(jm_getPreviousPoint_0(l_motionGestureEvent)), l_halfWidth)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_currentNewX: int = jm_getNewX_2__hII(this, jm_getX_0(jm_getCurrentPoint_0(l_motionGestureEvent)), l_halfWidth)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_pointFactory: int = PointFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_mirroredPreviousPoint: int = jm_createXY_2__hII(l_pointFactory, l_previousNewX, jm_getY_0(jm_getPreviousPoint_0(l_motionGestureEvent)))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_mirroredCurrentPoint: int = jm_createXY_2__hII(l_pointFactory, l_currentNewX, jm_getY_0(jm_getCurrentPoint_0(l_motionGestureEvent)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setPreviousPoint_1__hO(l_event, l_mirroredPreviousPoint)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setCurrentPoint_1__hO(l_event, l_mirroredCurrentPoint)
+	if (jexc != 0) {
+		return 0
+	}
+	return l_event
+}
+fn MirrorMotionGestureEventUtil__m_getNewX_2__pII(this: int, p_x: int, p_halfWidth: int): int {
+	var l_x: int = p_x
+	var l_halfWidth: int = p_halfWidth
+	var l_newX: int = 0
+	if jt(jb((l_x > l_halfWidth))) {
+		l_newX = ji((l_halfWidth - (ji((l_x - l_halfWidth)))))
+	} else {
+		l_newX = ji((l_halfWidth + (ji((l_halfWidth - l_x)))))
+	}
+	return l_newX
+}
+fn MirrorMotionGestureEventUtil__s_getInstance_0(): int {
+	MirrorMotionGestureEventUtil__clinit()
+	return MirrorMotionGestureEventUtil__sget_instance()
+}
+

@@ -1,0 +1,2 @@
+// jpackage jsinterop.annotations
+

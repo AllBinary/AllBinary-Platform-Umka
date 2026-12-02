@@ -1,0 +1,198 @@
+// jpackage org.allbinary.game.health
+// jclass HealthBarThreedAnimation extends HealthBarAnimation
+// jfield HealthBarThreedAnimation rectangle basicColorFactory object3dProcessor
+var HealthBarThreedAnimation__sinit: int = 0
+fn HealthBarThreedAnimation__clinit(): int {
+	if (HealthBarThreedAnimation__sinit != 0) {
+		return 0
+	}
+	HealthBarThreedAnimation__sinit = 1
+	HealthBarAnimation__clinit()
+	return 0
+}
+fn HealthBarThreedAnimation__initFields(this: int): int {
+	HealthBarThreedAnimation__uset_basicColorFactory(this, BasicColorFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	HealthBarThreedAnimation__uset_object3dProcessor(this, jm_getInstanceObject3dProcessor_0(Object3dProcessorUtil__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HealthBarThreedAnimation__init_2(this: int, p_layerInterface: int, p_location: int): int {
+	var l_layerInterface: int = p_layerInterface
+	var l_location: int = p_location
+	HealthBarAnimation__init_2(this, l_layerInterface, l_location)
+	if (jexc != 0) {
+		return 0
+	}
+	HealthBarThreedAnimation__initFields(this)
+	HealthBarThreedAnimation__uset_basicColor(this, jgetf_GREEN(HealthBarThreedAnimation__uget_basicColorFactory(this)))
+	HealthBarThreedAnimation__uset_colorP(this, jm_intValue_0(HealthBarThreedAnimation__uget_basicColor(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	HealthBarThreedAnimation__uset_rectangle(this, Rectangle__new_5(0, 0, 1, 1, HealthBarThreedAnimation__uget_basicColor(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setDoubleSidedEnabled_1__hZ(HealthBarThreedAnimation__uget_rectangle(this), 1)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setNormalsEnabled_1__hZ(HealthBarThreedAnimation__uget_rectangle(this), 0)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setTexturesEnabled_1__hZ(HealthBarThreedAnimation__uget_rectangle(this), 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HealthBarThreedAnimation__new_2(p_layerInterface: int, p_location: int): int {
+	HealthBarThreedAnimation__clinit()
+	var this: int = jnew(jcid_HealthBarThreedAnimation, jsize_HealthBarThreedAnimation)
+	HealthBarThreedAnimation__init_2(this, p_layerInterface, p_location)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn HealthBarThreedAnimation__m_updateColor_0(this: int): int {
+	var l_colorBufferList: int = jm_getColor4BufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size: int = jm_size_0(l_colorBufferList)
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		var l_index: int = l_size
+		var jfirst_N73483: bool = true
+		for true {
+			jfirst_N73483 = false
+			if (!jt(jb((jr_predec(&l_index) >= 0)))) {
+				break
+			}
+			jm_set_2__hIU(l_colorBufferList, l_index, HealthBarThreedAnimation__uget_basicColor(this))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HealthBarThreedAnimation__m_updateSize_0(this: int): int {
+	var l_number3dBufferList: int = jm_getPointsOnFacesNumber3dBufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_width: int = HealthBarThreedAnimation__uget_x2(this)
+	var l_height: int = ji((HealthBarThreedAnimation__uget_thickness(this) * 2))
+	var l_segsH: int = 1
+	var l_segsW: int = 1
+	var l_row: int = 0
+	var l_col: int = 0
+	var l_w: int = jd2f(jl2d(jidiv(l_width, l_segsW)))
+	var l_h: int = jd2f(jl2d(jidiv(l_height, l_segsH)))
+	var l_width5: int = jd2f(jd(jr_ddiv(jf(jd2f(jl2d(l_width))), jf(jd(2.0)))))
+	var l_height5: int = jd2f(jd(jr_ddiv(jf(jd2f(jl2d(l_height))), jf(jd(2.0)))))
+	var l_index: int = 0
+	{
+		l_row = 0
+		var jfirst_N74046: bool = true
+		for true {
+			if (!jfirst_N74046) {
+				l_row = ji((l_row + 1))
+			}
+			jfirst_N74046 = false
+			if (!jt(jb((l_row <= l_segsH)))) {
+				break
+			}
+			{
+				l_col = 0
+				var jfirst_N74054: bool = true
+				for true {
+					if (!jfirst_N74054) {
+						l_col = ji((l_col + 1))
+					}
+					jfirst_N74054 = false
+					if (!jt(jb((l_col <= l_segsW)))) {
+						break
+					}
+					jm_set_4__hIDDD(l_number3dBufferList, jr_postinc(&l_index), jd2f(jd((jf(jd2f(jd((jf(jd2f(jl2d(l_col))) * jf(l_w))))) - jf(l_width5)))), jd2f(jd((jf(jd2f(jd((jf(jd2f(jl2d(l_row))) * jf(l_h))))) - jf(l_height5)))), jd(0.0))
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HealthBarThreedAnimation__m_onHealthChange_1__pI(this: int, p_newX2: int): int {
+	var l_newX2: int = p_newX2
+	HealthBarAnimation__m_onHealthChange_1__hI(this, l_newX2)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_updateColor_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_updateSize_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII(this: int, p_graphics: int, p_x: int, p_y: int, p_z: int): int {
+	var l_graphics: int = p_graphics
+	var l_x: int = p_x
+	var l_y: int = p_y
+	var l_z: int = p_z
+	var l_openGLESGraphics: int = l_graphics
+	var l_gl: int = jm_getGl10_0(l_openGLESGraphics)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_viewPosition: int = jm_getViewPosition_0(HealthBarThreedAnimation__uget_allbinaryLayer(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_positionNumber3d: int = jm_getPosition_0(HealthBarThreedAnimation__uget_rectangle(this))
+	if (jexc != 0) {
+		return 0
+	}
+	jsetf_x(l_positionNumber3d, jd((0.0 - jf((jd2f(jl2d(jm_getX_0(l_viewPosition))))))))
+	if (jexc != 0) {
+		return 0
+	}
+	jsetf_z(l_positionNumber3d, jd((0.0 - jf((jd2f(jl2d(jm_getY_0(l_viewPosition))))))))
+	if (jexc != 0) {
+		return 0
+	}
+	jsetf_y(l_positionNumber3d, jd2f(jl2d(ji((jm_getZ_0(l_viewPosition) + jm_getHeight_0(HealthBarThreedAnimation__uget_allbinaryLayer(this)))))))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_drawObject_2__hOO(HealthBarThreedAnimation__uget_object3dProcessor(this), l_gl, HealthBarThreedAnimation__uget_rectangle(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

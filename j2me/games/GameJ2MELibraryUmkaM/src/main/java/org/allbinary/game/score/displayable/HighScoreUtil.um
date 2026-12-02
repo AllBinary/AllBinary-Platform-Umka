@@ -1,0 +1,163 @@
+// jpackage org.allbinary.game.score.displayable
+// jclass HighScoreUtil extends Object implements HighScoresResultsListener
+// jfield HighScoreUtil logUtil commonStrings highScoresFactoryInterface highScoresArray highScore abeClientInformation gameInfo highScoresHelper firstTime
+var HighScoreUtil__sinit: int = 0
+var HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND: int = 0
+fn HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND(): int {
+	HighScoreUtil__clinit()
+	return HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND
+}
+fn HighScoreUtil__sset_SUBMIT_TEXTBOX_COMMAND(v: int): int {
+	HighScoreUtil__clinit()
+	HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = v
+	return v
+}
+fn HighScoreUtil__clinit(): int {
+	if (HighScoreUtil__sinit != 0) {
+		return 0
+	}
+	HighScoreUtil__sinit = 1
+	Object__clinit()
+	HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = Command__new_4(jr_str("Submit"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1)
+	return 0
+}
+fn HighScoreUtil__initFields(this: int): int {
+	HighScoreUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoreUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoreUtil__uset_firstTime(this, 1)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoreUtil__init_7(this: int, p_highScoresFactoryInterface: int, p_highScoresHelper: int, p_abeClientInformation: int, p_gameInfo: int, p_cmdListener: int, p_name: int, p_highScore: int): int {
+	var l_highScoresFactoryInterface: int = p_highScoresFactoryInterface
+	var l_highScoresHelper: int = p_highScoresHelper
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_gameInfo: int = p_gameInfo
+	var l_cmdListener: int = p_cmdListener
+	var l_name: int = p_name
+	var l_highScore: int = p_highScore
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoreUtil__initFields(this)
+	HighScoreUtil__uset_highScoresFactoryInterface(this, l_highScoresFactoryInterface)
+	HighScoreUtil__uset_highScoresHelper(this, l_highScoresHelper)
+	HighScoreUtil__uset_highScoresArray(this, jm_getHighScoresArray_0(HighScoreUtil__uget_highScoresHelper(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoreUtil__uset_highScore(this, l_highScore)
+	HighScoreUtil__uset_abeClientInformation(this, l_abeClientInformation)
+	HighScoreUtil__uset_gameInfo(this, l_gameInfo)
+	return 0
+}
+fn HighScoreUtil__new_7(p_highScoresFactoryInterface: int, p_highScoresHelper: int, p_abeClientInformation: int, p_gameInfo: int, p_cmdListener: int, p_name: int, p_highScore: int): int {
+	HighScoreUtil__clinit()
+	var this: int = jnew(jcid_HighScoreUtil, jsize_HighScoreUtil)
+	HighScoreUtil__init_7(this, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn HighScoreUtil__m_setHighScoresArray_1__pA(this: int, p_highScoresArray: int): int {
+	var l_highScoresArray: int = p_highScoresArray
+	HighScoreUtil__uset_highScoresArray(this, l_highScoresArray)
+	HighScoreUtil__uset_firstTime(this, 0)
+	jm_saveHighScore_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoreUtil__m_update_1__pS(this: int, p_name: int): int {
+	var l_name: int = p_name
+	jm_save_3__hOOS(HighScoreNamePersistanceSingleton__s_getInstance_0(), HighScoreUtil__uget_abeClientInformation(this), HighScoreUtil__uget_gameInfo(this), l_name)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setName_1__hS(HighScoreUtil__uget_highScore(this), l_name)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoreUtil__m_saveHighScore_0(this: int): int {
+	jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START(HighScoreUtil__uget_commonStrings(this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), HighScoreUtil__uget_highScore(this)))), this, jr_str("saveHighScore"))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size: int = jr_alen(HighScoreUtil__uget_highScoresArray(this))
+	if jt(jb((jt(HighScoreUtil__uget_firstTime(this)) && jt(jb((l_size == 0)))))) {
+		jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this), jr_str("Games canvas did not give us any HighScores"), this, jr_str("saveHighScore"))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_fetchHighScores_2__hOO(HighScoreUtil__uget_highScoresFactoryInterface(this), HighScoreUtil__uget_gameInfo(this), this)
+		if (jexc != 0) {
+			return 0
+		}
+		return 0
+	}
+	var l_highScores: int = 0
+	var l_highScoresAsString: int = 0
+	{
+		var l_index: int = 0
+		var jfirst_N80081: bool = true
+		for true {
+			if (!jfirst_N80081) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N80081 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_highScores = jr_aget(HighScoreUtil__uget_highScoresArray(this), l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_addHighScore_1__hO(l_highScores, HighScoreUtil__uget_highScore(this))
+			if (jexc != 0) {
+				break
+			}
+			l_highScoresAsString = jm_toString_0(l_highScores)
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Added/Adding Score: ")), l_highScoresAsString)), this, jr_str("saveHighScore"))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setHighScoresArray_1__hA(HighScoreUtil__uget_highScoresHelper(this), HighScoreUtil__uget_highScoresArray(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoreUtil__m_submit_1__pO(this: int, p_myCanvas: int): int {
+	var l_myCanvas: int = p_myCanvas
+	var l_commandListener: int = jm_getCustomCommandListener_0(l_myCanvas)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_commandAction_2__hOO(l_commandListener, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND(), l_myCanvas)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

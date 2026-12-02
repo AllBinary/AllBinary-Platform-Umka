@@ -1,0 +1,166 @@
+// jpackage org.allbinary.data.generator
+// jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
+// jfield UniqueIdGenerator logUtil newFile id
+var UniqueIdGenerator__sinit: int = 0
+var UniqueIdGenerator__sv_EXT: int = 0
+fn UniqueIdGenerator__sget_EXT(): int {
+	UniqueIdGenerator__clinit()
+	return UniqueIdGenerator__sv_EXT
+}
+fn UniqueIdGenerator__sset_EXT(v: int): int {
+	UniqueIdGenerator__clinit()
+	UniqueIdGenerator__sv_EXT = v
+	return v
+}
+fn UniqueIdGenerator__clinit(): int {
+	if (UniqueIdGenerator__sinit != 0) {
+		return 0
+	}
+	UniqueIdGenerator__sinit = 1
+	Object__clinit()
+	UniqueIdGenerator__sv_EXT = jr_str(".unq")
+	return 0
+}
+fn UniqueIdGenerator__initFields(this: int): int {
+	UniqueIdGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	UniqueIdGenerator__uset_id(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UniqueIdGenerator__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	UniqueIdGenerator__initFields(this)
+	return 0
+}
+fn UniqueIdGenerator__new_0(): int {
+	UniqueIdGenerator__clinit()
+	var this: int = jnew(jcid_UniqueIdGenerator, jsize_UniqueIdGenerator)
+	UniqueIdGenerator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn UniqueIdGenerator__m_initialize_1__pI(this: int, p_value: int): int {
+	var l_value: int = p_value
+	for true {
+		jm_createNewFile_0(UniqueIdGenerator__uget_newFile(this))
+		if (jexc != 0) {
+			break
+		}
+		var l_idData: int = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), UniqueIdGenerator__uget_newFile(this))
+		if (jexc != 0) {
+			break
+		}
+		jm_writeLong_1__hI(l_idData, l_value)
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+			var l_commonStrings: int = CommonStrings__s_getInstance_0()
+			if (jexc != 0) {
+				return 0
+			}
+			jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("initialize"), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UniqueIdGenerator__m_setFile_2__pSS(this: int, p_filePathName: int, p_name: int): int {
+	var l_filePathName: int = p_filePathName
+	var l_name: int = p_name
+	UniqueIdGenerator__uset_newFile(this, AbFile__s_createAbFile_1__hS(l_filePathName))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UniqueIdGenerator__m_getNext_0(this: int): int {
+	var l_idData: int = 0
+	var l_idOutData: int = 0
+	for true {
+		var l_idFile: int = AbFileInputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this))
+		if (jexc != 0) {
+			break
+		}
+		l_idData = AbDataInputStream__new_1(l_idFile)
+		if (jexc != 0) {
+			break
+		}
+		UniqueIdGenerator__uset_id(this, jm_readLong_0(l_idData))
+		if (jexc != 0) {
+			break
+		}
+		var l_idOutFile: int = AbFileOutputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this))
+		if (jexc != 0) {
+			break
+		}
+		l_idOutData = AbDataOutputStream__new_1(l_idOutFile)
+		if (jexc != 0) {
+			break
+		}
+		jm_writeLong_1__hL(l_idOutData, jladd(UniqueIdGenerator__uget_id(this), 1))
+		if (jexc != 0) {
+			break
+		}
+		var l_idLong: int = Long__new_1(UniqueIdGenerator__uget_id(this))
+		if (jexc != 0) {
+			break
+		}
+		return jm_toString_0(l_idLong)
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+			var l_commonStrings: int = CommonStrings__s_getInstance_0()
+			if (jexc != 0) {
+				return 0
+			}
+			jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getNext"), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		return jr_str("Error")
+	}
+	{
+		var jsave_N73346: int = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idData)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idOutData)
+		if (jexc != 0) {
+			return 0
+		}
+		if (jexc == 0) {
+			jexc = jsave_N73346
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

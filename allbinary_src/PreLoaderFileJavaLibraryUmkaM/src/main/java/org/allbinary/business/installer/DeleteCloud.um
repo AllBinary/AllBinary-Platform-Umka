@@ -1,0 +1,175 @@
+// jpackage org.allbinary.business.installer
+// jclass DeleteCloud extends Object
+// jfield DeleteCloud logUtil
+var DeleteCloud__sinit: int = 0
+fn DeleteCloud__clinit(): int {
+	if (DeleteCloud__sinit != 0) {
+		return 0
+	}
+	DeleteCloud__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn DeleteCloud__initFields(this: int): int {
+	DeleteCloud__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn DeleteCloud__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	DeleteCloud__initFields(this)
+	return 0
+}
+fn DeleteCloud__new_0(): int {
+	DeleteCloud__clinit()
+	var this: int = jnew(jcid_DeleteCloud, jsize_DeleteCloud)
+	DeleteCloud__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_total: int): int {
+	var l_prePath: int = p_prePath
+	var l_current: int = p_current
+	var l_total: int = p_total
+	for true {
+		if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) {
+			var l_stringBuffer: int = StringMaker__new_0()
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_prePath)
+			if (jexc != 0) {
+				break
+			}
+			var l_path: int = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+			if (jexc != 0) {
+				break
+			}
+			var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO(l_path)
+			if (jexc != 0) {
+				break
+			}
+			var l_fileBasicArrayList: int = jm_search_2__hOZ(Directory__s_getInstance_0(), l_file, 1)
+			if (jexc != 0) {
+				break
+			}
+			var l_size: int = jm_size_0(l_fileBasicArrayList)
+			if (jexc != 0) {
+				break
+			}
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jr_str("Searched: "))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jm_toFileSystemString_0(l_path))
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jr_str(" BasicArrayList: "))
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, l_size)
+			if (jexc != 0) {
+				break
+			}
+			var l_portion: int = ji((jidiv(l_size, l_total) + 1))
+			var l_start: int = ji((l_portion * l_current))
+			var l_end: int = ji((l_start + l_portion))
+			if jt(jb((l_end > l_size))) {
+				l_end = l_size
+			}
+			jm_append_1__hS(l_stringBuffer, jr_str(" Section: "))
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, l_start)
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, jr_str(" - "))
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, l_end)
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(DeleteCloud__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("initialize()"))
+			if (jexc != 0) {
+				break
+			}
+			var l_nextFile: int = 0
+			{
+				var l_index: int = l_start
+				var jfirst_N70285: bool = true
+				for true {
+					if (!jfirst_N70285) {
+						l_index = ji((l_index + 1))
+					}
+					jfirst_N70285 = false
+					if (!jt(jb((l_index < l_end)))) {
+						break
+					}
+					l_nextFile = jm_get_1__hI(l_fileBasicArrayList, l_index)
+					if (jexc != 0) {
+						break
+					}
+					for true {
+						if jt(jb((jm_indexOf_1__hS(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0))) {
+							jm_delete_0(l_nextFile)
+							if (jexc != 0) {
+								break
+							}
+						}
+						break
+					}
+					if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+						var l_e: int = jexc
+						jexc = 0
+					}
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(DeleteCloud__uget_logUtil(this), jr_str("Deleted Files From Cloud"), this, jr_str("initialize()"))
+			if (jexc != 0) {
+				break
+			}
+		}
+		return 1
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e_d1: int = jexc
+		jexc = 0
+		jm_put_4__hSOSU(DeleteCloud__uget_logUtil(this), jr_str("Unable to copy installer files into cloud"), this, jr_str("initialize()"), l_e_d1)
+		if (jexc != 0) {
+			return 0
+		}
+		return 0
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

@@ -1,0 +1,211 @@
+// jpackage org.allbinary.graphics.j2me.workarea.tools
+// jclass PointsDomUtil extends Object
+// jfield PointsDomUtil LINES POINTONE POINTTWO ROTATEDPOINTONE ROTATEDPOINTTWO LINE
+var PointsDomUtil__sinit: int = 0
+var PointsDomUtil__sv_instance: int = 0
+fn PointsDomUtil__sget_instance(): int {
+	PointsDomUtil__clinit()
+	return PointsDomUtil__sv_instance
+}
+fn PointsDomUtil__sset_instance(v: int): int {
+	PointsDomUtil__clinit()
+	PointsDomUtil__sv_instance = v
+	return v
+}
+fn PointsDomUtil__clinit(): int {
+	if (PointsDomUtil__sinit != 0) {
+		return 0
+	}
+	PointsDomUtil__sinit = 1
+	Object__clinit()
+	PointsDomUtil__sv_instance = PointsDomUtil__new_0()
+	return 0
+}
+fn PointsDomUtil__initFields(this: int): int {
+	PointsDomUtil__uset_LINES(this, jr_str("lines"))
+	if (jexc != 0) {
+		return 0
+	}
+	PointsDomUtil__uset_POINTONE(this, jr_str("pointOne"))
+	if (jexc != 0) {
+		return 0
+	}
+	PointsDomUtil__uset_POINTTWO(this, jr_str("pointTwo"))
+	if (jexc != 0) {
+		return 0
+	}
+	PointsDomUtil__uset_ROTATEDPOINTONE(this, jr_str("rotatedPointOne"))
+	if (jexc != 0) {
+		return 0
+	}
+	PointsDomUtil__uset_ROTATEDPOINTTWO(this, jr_str("rotatedPointTwo"))
+	if (jexc != 0) {
+		return 0
+	}
+	PointsDomUtil__uset_LINE(this, jr_str("line"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn PointsDomUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return PointsDomUtil__initFields(this)
+}
+fn PointsDomUtil__new_0(): int {
+	PointsDomUtil__clinit()
+	var this: int = jnew(jcid_PointsDomUtil, jsize_PointsDomUtil)
+	PointsDomUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn PointsDomUtil__s_getInstance_0(): int {
+	PointsDomUtil__clinit()
+	return PointsDomUtil__sget_instance()
+}
+fn PointsDomUtil__m_toDom_2__pOO(this: int, p_canvasDom: int, p_pointVector: int): int {
+	var l_canvasDom: int = p_canvasDom
+	var l_pointVector: int = p_pointVector
+	var l_tempPointVector: int = jm_doTransforms_3__hOOU(PointsUtil__s_getInstance_0(), l_pointVector, Double__new_1(jm_getAngle_0(l_canvasDom)), jm_createXY_2__hUU(PointFactory__s_getInstance_0(), jm_getWidth_0(jm_getDimension_0(l_canvasDom)), jm_getHeight_0(jm_getDimension_0(l_canvasDom))))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_document: int = WorkAreaJPanel__s_getDocument_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_linesNode: int = jm_createElement_1__hS(l_document, PointsDomUtil__uget_LINES(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size2: int = jm_size_0(l_tempPointVector)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size: int = jm_size_0(l_pointVector)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_firstPoint: int = 0
+	var l_rotatedFirstPoint: int = 0
+	var l_index: int = 0
+	if jt(jb((jt(jb((l_index < l_size))) && jt(jb((l_index < l_size2)))))) {
+		l_rotatedFirstPoint = jm_get_1__hI(l_tempPointVector, l_index)
+		if (jexc != 0) {
+			return 0
+		}
+		l_firstPoint = jm_get_1__hI(l_pointVector, l_index)
+		if (jexc != 0) {
+			return 0
+		}
+		l_index = ji((l_index + 1))
+	}
+	for jt(jb((jt(jb((l_index < l_size))) && jt(jb((l_index < l_size2)))))) {
+		var l_lineNode: int = jm_createElement_1__hS(l_document, PointsDomUtil__uget_LINE(this))
+		if (jexc != 0) {
+			break
+		}
+		var l_rotatedSecondPoint: int = jm_get_1__hI(l_tempPointVector, l_index)
+		if (jexc != 0) {
+			break
+		}
+		var l_secondPoint: int = jm_get_1__hI(l_pointVector, l_index)
+		if (jexc != 0) {
+			break
+		}
+		var l_pointOneNode: int = jm_getPointNode_2__hOS(this, l_firstPoint, PointsDomUtil__uget_POINTONE(this))
+		if (jexc != 0) {
+			break
+		}
+		var l_pointTwoNode: int = jm_getPointNode_2__hOS(this, l_secondPoint, PointsDomUtil__uget_POINTTWO(this))
+		if (jexc != 0) {
+			break
+		}
+		var l_rotatedPointOneNode: int = jm_getPointNode_2__hOS(this, l_rotatedFirstPoint, PointsDomUtil__uget_ROTATEDPOINTONE(this))
+		if (jexc != 0) {
+			break
+		}
+		var l_rotatedPointTwoNode: int = jm_getPointNode_2__hOS(this, l_rotatedSecondPoint, PointsDomUtil__uget_ROTATEDPOINTTWO(this))
+		if (jexc != 0) {
+			break
+		}
+		jm_appendChild_1__hO(l_lineNode, l_pointOneNode)
+		if (jexc != 0) {
+			break
+		}
+		jm_appendChild_1__hO(l_lineNode, l_pointTwoNode)
+		if (jexc != 0) {
+			break
+		}
+		jm_appendChild_1__hO(l_lineNode, l_rotatedPointOneNode)
+		if (jexc != 0) {
+			break
+		}
+		jm_appendChild_1__hO(l_lineNode, l_rotatedPointTwoNode)
+		if (jexc != 0) {
+			break
+		}
+		l_firstPoint = l_secondPoint
+		l_rotatedFirstPoint = l_rotatedSecondPoint
+		jm_appendChild_1__hO(l_linesNode, l_lineNode)
+		if (jexc != 0) {
+			break
+		}
+		l_index = ji((l_index + 1))
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return l_linesNode
+}
+fn PointsDomUtil__m_getPointNode_2__pOS(this: int, p_point: int, p_pointName: int): int {
+	var l_point: int = p_point
+	var l_pointName: int = p_pointName
+	var l_document: int = WorkAreaJPanel__s_getDocument_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_pointNode: int = jm_createElement_1__hS(l_document, l_pointName)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_xNode: int = jm_createElement_1__hS(l_document, jgetf_X(PositionStrings__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_xTextNode: int = jm_createTextNode_1__hS(l_document, jr_strOfLong(jm_getX_0(l_point)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendChild_1__hO(l_xNode, l_xTextNode)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_yNode: int = jm_createElement_1__hS(l_document, jgetf_Y(PositionStrings__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_yTextNode: int = jm_createTextNode_1__hS(l_document, jr_strOfLong(jm_getY_0(l_point)))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendChild_1__hO(l_yNode, l_yTextNode)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendChild_1__hO(l_pointNode, l_xNode)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendChild_1__hO(l_pointNode, l_yNode)
+	if (jexc != 0) {
+		return 0
+	}
+	return l_pointNode
+}
+

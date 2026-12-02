@@ -1,0 +1,62 @@
+// jpackage org.allbinary.logic.io.file.visitor
+// jclass ExcludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor
+var ExcludeFileExtensionsBooleanFileVisitor__sinit: int = 0
+fn ExcludeFileExtensionsBooleanFileVisitor__clinit(): int {
+	if (ExcludeFileExtensionsBooleanFileVisitor__sinit != 0) {
+		return 0
+	}
+	ExcludeFileExtensionsBooleanFileVisitor__sinit = 1
+	BooleanFileVisitor__clinit()
+	return 0
+}
+fn ExcludeFileExtensionsBooleanFileVisitor__initFields(this: int): int {
+	return 0
+}
+fn ExcludeFileExtensionsBooleanFileVisitor__init_1(this: int, p_filterStringBasicArrayList: int): int {
+	var l_filterStringBasicArrayList: int = p_filterStringBasicArrayList
+	BooleanFileVisitor__init_1(this, l_filterStringBasicArrayList)
+	if (jexc != 0) {
+		return 0
+	}
+	ExcludeFileExtensionsBooleanFileVisitor__initFields(this)
+	return 0
+}
+fn ExcludeFileExtensionsBooleanFileVisitor__new_1(p_filterStringBasicArrayList: int): int {
+	ExcludeFileExtensionsBooleanFileVisitor__clinit()
+	var this: int = jnew(jcid_ExcludeFileExtensionsBooleanFileVisitor, jsize_ExcludeFileExtensionsBooleanFileVisitor)
+	ExcludeFileExtensionsBooleanFileVisitor__init_1(this, p_filterStringBasicArrayList)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO(this: int, p_file: int): int {
+	var l_file: int = p_file
+	if jt(jb((jm_size_0(jm_getFilterStringBasicArrayList_0(this)) == 0))) {
+		return 1
+	}
+	return BooleanFileVisitor__m_visit_1__hO(this, l_file)
+}
+fn ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS(this: int, p_file: int, p_fileNameString: int): int {
+	var l_file: int = p_file
+	var l_fileNameString: int = p_fileNameString
+	var l_fileNameAndExtension: int = jm_getPath_0(l_file)
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jm_length_0(l_fileNameAndExtension) > jm_length_0(l_fileNameString)))) {
+		var l_startIndex: int = ji((jm_length_0(l_fileNameAndExtension) - jm_length_0(l_fileNameString)))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_fileName: int = jm_substring_1__hI(l_fileNameAndExtension, l_startIndex)
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jb((jm_compareTo_1__hS(l_fileName, l_fileNameString) == 0))) {
+			return 0
+		}
+	}
+	return 1
+}
+

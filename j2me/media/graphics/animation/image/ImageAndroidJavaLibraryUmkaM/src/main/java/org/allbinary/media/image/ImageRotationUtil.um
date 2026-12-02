@@ -1,0 +1,101 @@
+// jpackage org.allbinary.media.image
+// jclass ImageRotationUtil extends Object
+// jfield ImageRotationUtil matrix anchor
+var ImageRotationUtil__sinit: int = 0
+var ImageRotationUtil__sv_instance: int = 0
+fn ImageRotationUtil__sget_instance(): int {
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sv_instance
+}
+fn ImageRotationUtil__sset_instance(v: int): int {
+	ImageRotationUtil__clinit()
+	ImageRotationUtil__sv_instance = v
+	return v
+}
+fn ImageRotationUtil__clinit(): int {
+	if (ImageRotationUtil__sinit != 0) {
+		return 0
+	}
+	ImageRotationUtil__sinit = 1
+	Object__clinit()
+	ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+	return 0
+}
+fn ImageRotationUtil__initFields(this: int): int {
+	ImageRotationUtil__uset_matrix(this, Matrix__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	ImageRotationUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn ImageRotationUtil__s_getInstance_0(): int {
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sget_instance()
+}
+fn ImageRotationUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	ImageRotationUtil__initFields(this)
+	return 0
+}
+fn ImageRotationUtil__new_0(): int {
+	ImageRotationUtil__clinit()
+	var this: int = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil)
+	ImageRotationUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn ImageRotationUtil__m_createRotatedImage_2__pOI(this: int, p_originalImage: int, p_rotationInDegrees: int): int {
+	var l_originalImage: int = p_originalImage
+	var l_rotationInDegrees: int = p_rotationInDegrees
+	var l_image: int = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_isMutable_0(l_image)) {
+		var l_bitmap: int = jm_getBitmap_0((l_image))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_width: int = jm_getWidth_0(l_bitmap)
+		if (jexc != 0) {
+			return 0
+		}
+		var l_height: int = jm_getHeight_0(l_bitmap)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix(this), jd2f(jl2d(l_rotationInDegrees)), jd2f(jl2d((jishr(l_width, 1)))), jd2f(jl2d((jishr(l_height, 1)))))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_canvas: int = jm_getCanvas_0((l_image))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_concat_1__hO(l_canvas, ImageRotationUtil__uget_matrix(this))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageRotationUtil__uget_anchor(this))
+		if (jexc != 0) {
+			return 0
+		}
+		return l_image
+	} else {
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+

@@ -1,0 +1,190 @@
+// jpackage org.allbinary.graphics.form.item.validation
+// jclass NumberTextFieldItemValidator extends ValidatorBase
+// jfield NumberTextFieldItemValidator textFieldItem min max maxChars
+var NumberTextFieldItemValidator__sinit: int = 0
+fn NumberTextFieldItemValidator__clinit(): int {
+	if (NumberTextFieldItemValidator__sinit != 0) {
+		return 0
+	}
+	NumberTextFieldItemValidator__sinit = 1
+	ValidatorBase__clinit()
+	return 0
+}
+fn NumberTextFieldItemValidator__initFields(this: int): int {
+	return 0
+}
+fn NumberTextFieldItemValidator__init_4(this: int, p_textFieldItem: int, p_maxChars: int, p_min: int, p_max: int): int {
+	var l_textFieldItem: int = p_textFieldItem
+	var l_maxChars: int = p_maxChars
+	var l_min: int = p_min
+	var l_max: int = p_max
+	ValidatorBase__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	NumberTextFieldItemValidator__initFields(this)
+	NumberTextFieldItemValidator__uset_textFieldItem(this, l_textFieldItem)
+	NumberTextFieldItemValidator__uset_min(this, l_min)
+	NumberTextFieldItemValidator__uset_max(this, l_max)
+	NumberTextFieldItemValidator__uset_maxChars(this, l_maxChars)
+	return 0
+}
+fn NumberTextFieldItemValidator__new_4(p_textFieldItem: int, p_maxChars: int, p_min: int, p_max: int): int {
+	NumberTextFieldItemValidator__clinit()
+	var this: int = jnew(jcid_NumberTextFieldItemValidator, jsize_NumberTextFieldItemValidator)
+	NumberTextFieldItemValidator__init_4(this, p_textFieldItem, p_maxChars, p_min, p_max)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn NumberTextFieldItemValidator__m_isNumberValid_1__pO(this: int, p_value: int): int {
+	var l_value: int = p_value
+	return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+}
+fn NumberTextFieldItemValidator__m_toNumberVector_1__pO(this: int, p_value: int): int {
+	var l_value: int = p_value
+	return BasicArrayListD__new_0()
+}
+fn NumberTextFieldItemValidator__m_isValid_0(this: int): int {
+	var l_result: int = jgetf_TRUE(BooleanFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	var l_string: int = jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_textLength: int = jm_length_0(l_string)
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jt(jb((l_textLength > 0))) && jt(jb((l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))))) {
+		for true {
+			Integer__s_parseInt_1__hS(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this)))
+			if (jexc != 0) {
+				break
+			}
+			break
+		}
+		if ((jexc != 0) && (jr_catch(jcid_NumberFormatException))) {
+			var l_e: int = jexc
+			jexc = 0
+			l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		if jt(jb((l_textLength < 1))) {
+			l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
+			if (jexc != 0) {
+				return 0
+			}
+		} else if jt(jb((l_textLength > NumberTextFieldItemValidator__uget_maxChars(this)))) {
+			l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0())
+			if (jexc != 0) {
+				return 0
+			}
+		}
+	}
+	return l_result
+}
+fn NumberTextFieldItemValidator__m_toList_0(this: int): int {
+	var l_list: int = BasicArrayListD__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_string: int = jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_textLength: int = jm_length_0(l_string)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_label: int = jm_getLabel_0(NumberTextFieldItemValidator__uget_textFieldItem(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_name: int = jm_substring_2__hII(l_label, 0, ji((jm_length_0(l_label) - 2)))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_smallIntegerSingletonFactory: int = SmallIntegerSingletonFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_stringMaker: int = StringMaker__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jt(jb((l_textLength > 0))) && jt(jb((l_textLength < NumberTextFieldItemValidator__uget_maxChars(this))))))) {
+		for true {
+			var l_number: int = jm_createInstance_1__hI(l_smallIntegerSingletonFactory, Integer__s_parseInt_1__hS(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this))))
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_min(this)))) {
+				jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+				if (jexc != 0) {
+					break
+				}
+				jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is to small"))))
+				if (jexc != 0) {
+					break
+				}
+			} else if jt(jb((jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_max(this)))) {
+				jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+				if (jexc != 0) {
+					break
+				}
+				jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is to large"))))
+				if (jexc != 0) {
+					break
+				}
+			}
+			break
+		}
+		if ((jexc != 0) && (jr_catch(jcid_NumberFormatException))) {
+			var l_e: int = jexc
+			jexc = 0
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc != 0) {
+				return 0
+			}
+			jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is not a number"))))
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		if jt(jb((l_textLength < 1))) {
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc != 0) {
+				return 0
+			}
+			jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is to short"))))
+			if (jexc != 0) {
+				return 0
+			}
+		} else if jt(jb((l_textLength > NumberTextFieldItemValidator__uget_maxChars(this)))) {
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc != 0) {
+				return 0
+			}
+			jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), jr_str(" is to long"))))
+			if (jexc != 0) {
+				return 0
+			}
+		}
+	}
+	return l_list
+}
+

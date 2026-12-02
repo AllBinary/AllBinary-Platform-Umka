@@ -1,0 +1,115 @@
+// jpackage org.allbinary.logic.system.hardware
+// jclass SystemHardwareFactory extends Object
+// jfield SystemHardwareFactory logUtil commonStrings hardwareInterface
+var SystemHardwareFactory__sinit: int = 0
+var SystemHardwareFactory__sv_instance: int = 0
+fn SystemHardwareFactory__sget_instance(): int {
+	SystemHardwareFactory__clinit()
+	return SystemHardwareFactory__sv_instance
+}
+fn SystemHardwareFactory__sset_instance(v: int): int {
+	SystemHardwareFactory__clinit()
+	SystemHardwareFactory__sv_instance = v
+	return v
+}
+fn SystemHardwareFactory__clinit(): int {
+	if (SystemHardwareFactory__sinit != 0) {
+		return 0
+	}
+	SystemHardwareFactory__sinit = 1
+	Object__clinit()
+	SystemHardwareFactory__sv_instance = SystemHardwareFactory__new_0()
+	return 0
+}
+fn SystemHardwareFactory__initFields(this: int): int {
+	SystemHardwareFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	SystemHardwareFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	SystemHardwareFactory__uset_hardwareInterface(this, NoHardware__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn SystemHardwareFactory__s_getInstance_0(): int {
+	SystemHardwareFactory__clinit()
+	return SystemHardwareFactory__sget_instance()
+}
+fn SystemHardwareFactory__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	SystemHardwareFactory__initFields(this)
+	return 0
+}
+fn SystemHardwareFactory__new_0(): int {
+	SystemHardwareFactory__clinit()
+	var this: int = jnew(jcid_SystemHardwareFactory, jsize_SystemHardwareFactory)
+	SystemHardwareFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn SystemHardwareFactory__m_getInstance_1__pO(this: int, p_operatingSystemInterface: int): int {
+	var l_operatingSystemInterface: int = p_operatingSystemInterface
+	for true {
+		if jt(jb((SystemHardwareFactory__uget_hardwareInterface(this) == NoHardware__s_getInstance_0()))) {
+			SystemHardwareFactory__uset_hardwareInterface(this, jm_getInstance_1__hO(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface))
+			if (jexc != 0) {
+				break
+			}
+		}
+		jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil(this), jr_str("Found Hardware"), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)))
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil(this), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return SystemHardwareFactory__uget_hardwareInterface(this)
+}
+fn SystemHardwareFactory__s_static_toString_0(): int {
+	SystemHardwareFactory__clinit()
+	var l_systemHardwareFactory: int = SystemHardwareFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_osBuffer: int = StringMaker__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_osBuffer, jr_str("Hardware Info: \n"))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((jgetf_hardwareInterface(l_systemHardwareFactory) != 0))) {
+		jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)))
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return jm_toString_0(l_osBuffer)
+}
+

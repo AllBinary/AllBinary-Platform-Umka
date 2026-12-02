@@ -1,0 +1,133 @@
+// jpackage org.allbinary.game.identification
+// jclass GroupFactory extends Object
+// jfield GroupFactory logUtil NULL_GROUP_ARRAY list index
+var GroupFactory__sinit: int = 0
+var GroupFactory__sv_instance: int = 0
+fn GroupFactory__sget_instance(): int {
+	GroupFactory__clinit()
+	return GroupFactory__sv_instance
+}
+fn GroupFactory__sset_instance(v: int): int {
+	GroupFactory__clinit()
+	GroupFactory__sv_instance = v
+	return v
+}
+fn GroupFactory__clinit(): int {
+	if (GroupFactory__sinit != 0) {
+		return 0
+	}
+	GroupFactory__sinit = 1
+	Object__clinit()
+	GroupFactory__sv_instance = GroupFactory__new_0()
+	return 0
+}
+fn GroupFactory__initFields(this: int): int {
+	GroupFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	GroupFactory__uset_NULL_GROUP_ARRAY(this, jr_newArray(0))
+	if (jexc != 0) {
+		return 0
+	}
+	GroupFactory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc != 0) {
+		return 0
+	}
+	GroupFactory__uset_index(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GroupFactory__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return GroupFactory__initFields(this)
+}
+fn GroupFactory__new_0(): int {
+	GroupFactory__clinit()
+	var this: int = jnew(jcid_GroupFactory, jsize_GroupFactory)
+	GroupFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn GroupFactory__s_getInstance_0(): int {
+	GroupFactory__clinit()
+	return GroupFactory__sget_instance()
+}
+fn GroupFactory__m_getNextGroup_0(this: int): int {
+	var l_group: int = jr_aget(jgetf_objectArray(GroupFactory__uget_list(this)), GroupFactory__uget_index(this))
+	if (jexc != 0) {
+		return 0
+	}
+	GroupFactory__uset_index(this, ji((GroupFactory__uget_index(this) + 1)))
+	return l_group
+}
+fn GroupFactory__m_getNextGroupByName_1__pS(this: int, p_name: int): int {
+	var l_name: int = p_name
+	var l_group: int = jm_getNextGroup_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setName_1__hS(l_group, l_name)
+	if (jexc != 0) {
+		return 0
+	}
+	return l_group
+}
+fn GroupFactory__m_init_2__pIA(this: int, p_groups: int, p_nameArray: int): int {
+	var l_groups: int = p_groups
+	var l_nameArray: int = p_nameArray
+	var l_stringMaker: int = StringMaker__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_stringUtil: int = StringUtil__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_TEAM: int = jr_str("Team ")
+	jm_clear_0(GroupFactory__uget_list(this))
+	if (jexc != 0) {
+		return 0
+	}
+	GroupFactory__uset_index(this, 0)
+	var l_size: int = jm_size_0(GroupFactory__uget_list(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_name: int = 0
+	for jt(jb((l_size < l_groups))) {
+		l_name = jgetf_EMPTY_STRING(l_stringUtil)
+		if jt(jb((l_size < jr_alen(l_nameArray)))) {
+			l_name = jr_aget(l_nameArray, l_size)
+			if (jexc != 0) {
+				break
+			}
+		} else {
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc != 0) {
+				break
+			}
+			l_name = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, l_TEAM), l_size))
+			if (jexc != 0) {
+				break
+			}
+		}
+		jm_add_1__hO(GroupFactory__uget_list(this), Group__new_2(l_name, jr_i16((ji((l_size + 3))))))
+		if (jexc != 0) {
+			break
+		}
+		l_size = ji((l_size + 1))
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

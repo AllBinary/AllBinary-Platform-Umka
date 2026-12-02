@@ -1,0 +1,131 @@
+// jpackage org.allbinary.game.init
+// jclass GameInitializationUtil extends Object
+// jfield GameInitializationUtil EVENT
+var GameInitializationUtil__sinit: int = 0
+var GameInitializationUtil__sv_instance: int = 0
+fn GameInitializationUtil__sget_instance(): int {
+	GameInitializationUtil__clinit()
+	return GameInitializationUtil__sv_instance
+}
+fn GameInitializationUtil__sset_instance(v: int): int {
+	GameInitializationUtil__clinit()
+	GameInitializationUtil__sv_instance = v
+	return v
+}
+fn GameInitializationUtil__clinit(): int {
+	if (GameInitializationUtil__sinit != 0) {
+		return 0
+	}
+	GameInitializationUtil__sinit = 1
+	Object__clinit()
+	GameInitializationUtil__sv_instance = GameInitializationUtil__new_0()
+	return 0
+}
+fn GameInitializationUtil__initFields(this: int): int {
+	GameInitializationUtil__uset_EVENT(this, GameInitializedEvent__new_1(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn GameInitializationUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return GameInitializationUtil__initFields(this)
+}
+fn GameInitializationUtil__new_0(): int {
+	GameInitializationUtil__clinit()
+	var this: int = jnew(jcid_GameInitializationUtil, jsize_GameInitializationUtil)
+	GameInitializationUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn GameInitializationUtil__m_initDemo_3__pOOO(this: int, p_abeClientInformation: int, p_canvas: int, p_gameInitializationInterfaceFactoryInterface: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_canvas: int = p_canvas
+	var l_gameInitializationInterfaceFactoryInterface: int = p_gameInitializationInterfaceFactoryInterface
+	var l_mainFeatureFactory: int = MainFeatureFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory))) {
+		var l_gameInitializationInterface: int = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
+		if (jexc != 0) {
+			return 0
+		}
+		var l_features: int = Features__s_getInstance_0()
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory))) {
+			jm_initGame_3__hOOO(this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
+			if (jexc != 0) {
+				return 0
+			}
+		} else if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory))) {
+			var l_resourceLoadingLevelFactory: int = ResourceLoadingLevelFactory__s_getInstance_0()
+			if (jexc != 0) {
+				return 0
+			}
+			jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)))
+			if (jexc != 0) {
+				return 0
+			}
+			jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(this), jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory))
+			if (jexc != 0) {
+				return 0
+			}
+		} else {
+			jthrow(Exception__new_1(jr_str("No Loading Feature Available")))
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn GameInitializationUtil__m_initGame_3__pOOO(this: int, p_abeClientInformation: int, p_canvas: int, p_gameInitializationInterfaceFactoryInterface: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_canvas: int = p_canvas
+	var l_gameInitializationInterfaceFactoryInterface: int = p_gameInitializationInterfaceFactoryInterface
+	if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))) {
+		var l_gameInitializationInterface: int = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
+		if (jexc != 0) {
+			return 0
+		}
+		var l_resourceLoadingLevelFactory: int = ResourceLoadingLevelFactory__s_getInstance_0()
+		if (jexc != 0) {
+			return 0
+		}
+		jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(this), jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_remove_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn GameInitializationUtil__s_getInstance_0(): int {
+	GameInitializationUtil__clinit()
+	return GameInitializationUtil__sget_instance()
+}
+

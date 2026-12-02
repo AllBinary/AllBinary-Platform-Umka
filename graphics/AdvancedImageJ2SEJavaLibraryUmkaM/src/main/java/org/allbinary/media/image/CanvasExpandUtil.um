@@ -1,0 +1,104 @@
+// jpackage org.allbinary.media.image
+// jclass CanvasExpandUtil extends Object
+// jfield CanvasExpandUtil logUtil stringUtil
+var CanvasExpandUtil__sinit: int = 0
+var CanvasExpandUtil__sv_instance: int = 0
+fn CanvasExpandUtil__sget_instance(): int {
+	CanvasExpandUtil__clinit()
+	return CanvasExpandUtil__sv_instance
+}
+fn CanvasExpandUtil__sset_instance(v: int): int {
+	CanvasExpandUtil__clinit()
+	CanvasExpandUtil__sv_instance = v
+	return v
+}
+fn CanvasExpandUtil__clinit(): int {
+	if (CanvasExpandUtil__sinit != 0) {
+		return 0
+	}
+	CanvasExpandUtil__sinit = 1
+	Object__clinit()
+	CanvasExpandUtil__sv_instance = CanvasExpandUtil__new_0()
+	return 0
+}
+fn CanvasExpandUtil__initFields(this: int): int {
+	CanvasExpandUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	CanvasExpandUtil__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn CanvasExpandUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return CanvasExpandUtil__initFields(this)
+}
+fn CanvasExpandUtil__new_0(): int {
+	CanvasExpandUtil__clinit()
+	var this: int = jnew(jcid_CanvasExpandUtil, jsize_CanvasExpandUtil)
+	CanvasExpandUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn CanvasExpandUtil__s_getInstance_0(): int {
+	CanvasExpandUtil__clinit()
+	return CanvasExpandUtil__sget_instance()
+}
+fn CanvasExpandUtil__m_process_4__pOIIO(this: int, p_imageProcessorInput: int, p_increaseX: int, p_increaseY: int, p_visitor: int): int {
+	var l_imageProcessorInput: int = p_imageProcessorInput
+	var l_increaseX: int = p_increaseX
+	var l_increaseY: int = p_increaseY
+	var l_visitor: int = p_visitor
+	var l_imageUtil: int = ImageUtil__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_bufferedImageArray: int = jm_getBufferedImageArray_0(l_imageProcessorInput)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_subBufferedImageArray: int = jr_newArray(jr_alen(l_bufferedImageArray))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size: int = jr_alen(l_bufferedImageArray)
+	var l_bufferedImage: int = 0
+	{
+		var l_index: int = 0
+		var jfirst_N69664: bool = true
+		for true {
+			if (!jfirst_N69664) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N69664 = false
+			if (!jt(jb((l_index < l_size)))) {
+				break
+			}
+			l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+			if (jexc != 0) {
+				break
+			}
+			jr_aset(l_subBufferedImageArray, l_index, jm_createBufferedImage_4__hOIIZ(l_imageUtil, l_bufferedImage, ji((jm_getWidth_0(l_bufferedImage) + l_increaseX)), ji((jm_getHeight_0(l_bufferedImage) + l_increaseY)), 0))
+			if (jexc != 0) {
+				break
+			}
+			jm_visit_3__hOSI(l_visitor, jr_aget(l_subBufferedImageArray, l_index), jgetf_EMPTY_STRING(CanvasExpandUtil__uget_stringUtil(this)), l_index)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

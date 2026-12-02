@@ -1,0 +1,143 @@
+// jpackage org.allbinary.game.input.form
+// jclass TechRTSFormInput extends RTSFormInput
+// jfield TechRTSFormInput EVENT noMoneyGameNotificationEvent
+var TechRTSFormInput__sinit: int = 0
+fn TechRTSFormInput__clinit(): int {
+	if (TechRTSFormInput__sinit != 0) {
+		return 0
+	}
+	TechRTSFormInput__sinit = 1
+	RTSFormInput__clinit()
+	return 0
+}
+fn TechRTSFormInput__initFields(this: int): int {
+	TechRTSFormInput__uset_EVENT(this, AllBinaryEventObject__new_1(this))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TechRTSFormInput__init_1(this: int, p_groupInterface: int): int {
+	var l_groupInterface: int = p_groupInterface
+	RTSFormInput__init_1(this, l_groupInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	TechRTSFormInput__initFields(this)
+	var l_basicColorFactory: int = BasicColorFactory__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	TechRTSFormInput__uset_noMoneyGameNotificationEvent(this, GameNotificationEvent__new_5(this, jgetf_NO_MONEY(RTSGameStrings__s_getInstance_0()), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2), jgetf_WHITE(l_basicColorFactory), jgetf_FALSE(BooleanFactory__s_getInstance_0())))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TechRTSFormInput__new_1(p_groupInterface: int): int {
+	TechRTSFormInput__clinit()
+	var this: int = jnew(jcid_TechRTSFormInput, jsize_TechRTSFormInput)
+	TechRTSFormInput__init_1(this, p_groupInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TechRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(this: int, p_allBinaryGameLayerManager: int): int {
+	var l_allBinaryGameLayerManager: int = p_allBinaryGameLayerManager
+	RTSFormInput__m_setAllBinaryGameLayerManager_1__hO(this, l_allBinaryGameLayerManager)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_geographicMapCompositeInterface: int = l_allBinaryGameLayerManager
+	var l_geographicMapInterface: int = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setBasicColorP_1__hU(TechRTSFormInput__uget_noMoneyGameNotificationEvent(this), jm_getForegroundBasicColor_0(l_geographicMapInterface))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TechRTSFormInput__m_processGameSpecific_5__pOOOOI(this: int, p_associatedRtsLayer: int, p_rtsPlayerLayerInterface: int, p_layerManager: int, p_item: int, p_itemIndex: int): int {
+	var l_associatedRtsLayer: int = p_associatedRtsLayer
+	var l_rtsPlayerLayerInterface: int = p_rtsPlayerLayerInterface
+	var l_layerManager: int = p_layerManager
+	var l_item: int = p_item
+	var l_itemIndex: int = p_itemIndex
+	RTSFormInput__m_process_1__hO(this, l_layerManager)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_commonStrings: int = CommonStrings__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_stringMaker: int = StringMaker__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_technologyRTSInterfaceImageItem: int = l_item
+	var l_rtsInterface: int = jm_getRtsInterface_0(l_technologyRTSInterfaceImageItem)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_putF_3__hSOS(TechRTSFormInput__uget_logUtil(this), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringMaker, jr_str("isUpgradeable: ")), jm_isUpgradeable_0(l_rtsInterface))), this, jgetf_PROCESS(l_commonStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_isUpgradeable_0(l_rtsInterface)) {
+		var l_cost: int = jm_getUpgradeCost_0(l_rtsInterface)
+		if (jexc != 0) {
+			return 0
+		}
+		var l_capital: int = jm_getCapital_0(l_rtsPlayerLayerInterface)
+		if (jexc != 0) {
+			return 0
+		}
+		jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_putF_3__hSOS(TechRTSFormInput__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_cost), jr_str("<=")), jm_getTotalMoney_0(l_capital))), this, jgetf_PROCESS(l_commonStrings))
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jb((l_cost <= jm_getTotalMoney_0(l_capital)))) {
+			jm_add_1__hU(l_rtsPlayerLayerInterface, BuildingSound__s_getInstance_0())
+			if (jexc != 0) {
+				return 0
+			}
+			jm_removeMoney_1__hI(l_capital, l_cost)
+			if (jexc != 0) {
+				return 0
+			}
+			jm_upgrade_0(l_rtsInterface)
+			if (jexc != 0) {
+				return 0
+			}
+			jm_update_0(l_technologyRTSInterfaceImageItem)
+			if (jexc != 0) {
+				return 0
+			}
+			jm_fireEvent_1__hO(TechEventHandler__s_getInstance_0(), TechRTSFormInput__uget_EVENT(this))
+			if (jexc != 0) {
+				return 0
+			}
+		} else {
+			jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0())
+			if (jexc != 0) {
+				return 0
+			}
+			if jt(jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface))) {
+				jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), TechRTSFormInput__uget_noMoneyGameNotificationEvent(this))
+				if (jexc != 0) {
+					return 0
+				}
+			}
+		}
+	}
+	return 0
+}
+

@@ -1,0 +1,237 @@
+// jpackage org.allbinary.game.score.remote
+// jclass RemoteHighScores extends HighScores
+// jfield RemoteHighScores logUtil enumerationUtil abeClientInformation softwareInformation ascending ASCENDING
+var RemoteHighScores__sinit: int = 0
+var RemoteHighScores__sv_hashTable: int = 0
+fn RemoteHighScores__sget_hashTable(): int {
+	RemoteHighScores__clinit()
+	return RemoteHighScores__sv_hashTable
+}
+fn RemoteHighScores__sset_hashTable(v: int): int {
+	RemoteHighScores__clinit()
+	RemoteHighScores__sv_hashTable = v
+	return v
+}
+fn RemoteHighScores__clinit(): int {
+	if (RemoteHighScores__sinit != 0) {
+		return 0
+	}
+	RemoteHighScores__sinit = 1
+	HighScores__clinit()
+	RemoteHighScores__sv_hashTable = jm_createHashtable_0(StdUtil__s_getInstance_0())
+	return 0
+}
+fn RemoteHighScores__initFields(this: int): int {
+	RemoteHighScores__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	RemoteHighScores__uset_enumerationUtil(this, EnumerationUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	RemoteHighScores__uset_ASCENDING(this, jr_str("ASCENDING"))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn RemoteHighScores__init_7(this: int, p_abeClientInformation: int, p_softwareInformation: int, p_gameInfo: int, p_heading: int, p_columnTwoHeading: int, p_ascending: int, p_preload: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_softwareInformation: int = p_softwareInformation
+	var l_gameInfo: int = p_gameInfo
+	var l_heading: int = p_heading
+	var l_columnTwoHeading: int = p_columnTwoHeading
+	var l_ascending: int = p_ascending
+	var l_preload: int = p_preload
+	HighScores__init_3(this, jm_toString_0(l_gameInfo), l_heading, l_columnTwoHeading)
+	if (jexc != 0) {
+		return 0
+	}
+	RemoteHighScores__initFields(this)
+	RemoteHighScores__uset_abeClientInformation(this, l_abeClientInformation)
+	RemoteHighScores__uset_softwareInformation(this, l_softwareInformation)
+	jm_setAscending_1__hO(this, l_ascending)
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(l_preload) {
+		jm_process_3__hOOO(RemoteHighScoresProcessorFactory__s_getInstance_0(), this, RemoteHighScores__uget_abeClientInformation(this), l_gameInfo)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn RemoteHighScores__new_7(p_abeClientInformation: int, p_softwareInformation: int, p_gameInfo: int, p_heading: int, p_columnTwoHeading: int, p_ascending: int, p_preload: int): int {
+	RemoteHighScores__clinit()
+	var this: int = jnew(jcid_RemoteHighScores, jsize_RemoteHighScores)
+	RemoteHighScores__init_7(this, p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn RemoteHighScores__s_getInstance_6__pOOOSSO(p_abeClientInformation: int, p_softwareInformation: int, p_gameInfo: int, p_heading: int, p_columnTwoHeading: int, p_isAscending: int): int {
+	RemoteHighScores__clinit()
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_softwareInformation: int = p_softwareInformation
+	var l_gameInfo: int = p_gameInfo
+	var l_heading: int = p_heading
+	var l_columnTwoHeading: int = p_columnTwoHeading
+	var l_isAscending: int = p_isAscending
+	return RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ(l_abeClientInformation, l_softwareInformation, l_gameInfo, l_heading, l_columnTwoHeading, l_isAscending, 1)
+}
+fn RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ(p_abeClientInformation: int, p_softwareInformation: int, p_gameInfo: int, p_heading: int, p_columnTwoHeading: int, p_isAscending: int, p_preload: int): int {
+	RemoteHighScores__clinit()
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_softwareInformation: int = p_softwareInformation
+	var l_gameInfo: int = p_gameInfo
+	var l_heading: int = p_heading
+	var l_columnTwoHeading: int = p_columnTwoHeading
+	var l_isAscending: int = p_isAscending
+	var l_preload: int = p_preload
+	var l_logUtil: int = LogUtil__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	for true {
+		var l_highScores: int = jm_get_1__hO(RemoteHighScores__sget_hashTable(), l_gameInfo)
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((l_highScores == 0))) {
+			l_highScores = RemoteHighScores__new_7(l_abeClientInformation, l_softwareInformation, l_gameInfo, l_heading, l_columnTwoHeading, l_isAscending, l_preload)
+			if (jexc != 0) {
+				break
+			}
+			jm_put_2__hOO(RemoteHighScores__sget_hashTable(), l_gameInfo, l_highScores)
+			if (jexc != 0) {
+				break
+			}
+		}
+		return l_highScores
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		var l_commonStrings: int = CommonStrings__s_getInstance_0()
+		if (jexc != 0) {
+			return 0
+		}
+		jm_put_4__hSUSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), RemoteErrorHighScoresSingletonFactory__s_getInstance_0(), jgetf_GET_INSTANCE(l_commonStrings), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+		return RemoteErrorHighScoresSingletonFactory__s_getInstance_0()
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn RemoteHighScores__m_addHighScore_1__pO(this: int, p_newHighScore: int): int {
+	var l_newHighScore: int = p_newHighScore
+	jm_process_3__hOOO(RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0(), this, RemoteHighScores__uget_abeClientInformation(this), l_newHighScore)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn RemoteHighScores__m_update_1__pO(this: int, p_hashtable: int): int {
+	var l_hashtable: int = p_hashtable
+	jm_clear_0(jm_getList_0(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_vector: int = jm_get_1__hO(l_hashtable, jgetf_HIGH_SCORES(RemoteHighScoresData__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jb((l_vector != 0))) {
+		var l_size: int = jm_size_0(l_vector)
+		if (jexc != 0) {
+			return 0
+		}
+		{
+			var l_index: int = 0
+			var jfirst_N72817: bool = true
+			for true {
+				if (!jfirst_N72817) {
+					l_index = ji((l_index + 1))
+				}
+				jfirst_N72817 = false
+				if (!jt(jb((l_index < l_size)))) {
+					break
+				}
+				var l_highScoreVector: int = jm_get_1__hI(l_vector, l_index)
+				if (jexc != 0) {
+					break
+				}
+				var l_displayName: int = jm_get_1__hI(l_highScoreVector, 0)
+				if (jexc != 0) {
+					break
+				}
+				var l_score: int = jm_get_1__hI(l_highScoreVector, 1)
+				if (jexc != 0) {
+					break
+				}
+				var l_longScore: int = Long__s_parseLong_1__hS(l_score)
+				if (jexc != 0) {
+					break
+				}
+				var l_highScore: int = HighScore__new_4((-1), l_displayName, 0, l_longScore)
+				if (jexc != 0) {
+					break
+				}
+				jm_add_1__hO(jm_getList_0(this), l_highScore)
+				if (jexc != 0) {
+					break
+				}
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		var l_NEXT_ELEMENT: int = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jr_str("Element: ")))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_commonStrings: int = CommonStrings__s_getInstance_0()
+		if (jexc != 0) {
+			return 0
+		}
+		var l_enumeration: int = jm_elements_0(l_hashtable)
+		if (jexc != 0) {
+			return 0
+		}
+		var l_nextElement: int = 0
+		for jt(jm_hasMoreElements_1__hO(RemoteHighScores__uget_enumerationUtil(this), l_enumeration)) {
+			l_nextElement = jm_nextElement_1__hO(RemoteHighScores__uget_enumerationUtil(this), l_enumeration)
+			if (jexc != 0) {
+				break
+			}
+			jm_putF_3__hSOS(RemoteHighScores__uget_logUtil(this), jr_concat(l_NEXT_ELEMENT, jr_strOf(l_nextElement)), this, jgetf_PROCESS(l_commonStrings))
+			if (jexc != 0) {
+				break
+			}
+		}
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+fn RemoteHighScores__m_setAscending_1__pO(this: int, p_ascending: int): int {
+	var l_ascending: int = p_ascending
+	RemoteHighScores__uset_ascending(this, l_ascending)
+	return 0
+}
+fn RemoteHighScores__m_getAscending_0(this: int): int {
+	return RemoteHighScores__uget_ascending(this)
+}
+fn RemoteHighScores__m_getSoftwareInformation_0(this: int): int {
+	return RemoteHighScores__uget_softwareInformation(this)
+}
+

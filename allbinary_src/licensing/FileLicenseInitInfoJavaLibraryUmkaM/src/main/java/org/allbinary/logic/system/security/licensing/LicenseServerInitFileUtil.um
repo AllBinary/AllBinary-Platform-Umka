@@ -1,0 +1,160 @@
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass LicenseServerInitFileUtil extends Object
+// jfield LicenseServerInitFileUtil logUtil commonStrings NULL_OUTPUT_STREAM
+var LicenseServerInitFileUtil__sinit: int = 0
+fn LicenseServerInitFileUtil__clinit(): int {
+	if (LicenseServerInitFileUtil__sinit != 0) {
+		return 0
+	}
+	LicenseServerInitFileUtil__sinit = 1
+	Object__clinit()
+	return 0
+}
+fn LicenseServerInitFileUtil__initFields(this: int): int {
+	LicenseServerInitFileUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	LicenseServerInitFileUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	LicenseServerInitFileUtil__uset_NULL_OUTPUT_STREAM(this, SimpleFileUtil__s_nullOutputStream_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn LicenseServerInitFileUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return LicenseServerInitFileUtil__initFields(this)
+}
+fn LicenseServerInitFileUtil__new_0(): int {
+	LicenseServerInitFileUtil__clinit()
+	var this: int = jnew(jcid_LicenseServerInitFileUtil, jsize_LicenseServerInitFileUtil)
+	LicenseServerInitFileUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn LicenseServerInitFileUtil__m_init_0(this: int): int {
+	for true {
+		var l_filePath: int = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+		if (jexc != 0) {
+			break
+		}
+		jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+		if (jexc != 0) {
+			break
+		}
+		if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath)) {
+			jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_str("Using Existing License File"), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
+			if (jexc != 0) {
+				break
+			}
+		} else {
+			jm_write_0(this)
+			if (jexc != 0) {
+				break
+			}
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn LicenseServerInitFileUtil__m_write_0(this: int): int {
+	var l_fileOutputStream: int = LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM(this)
+	for true {
+		var l_resourceUtil: int = ResourceUtil__s_getInstance_0()
+		if (jexc != 0) {
+			break
+		}
+		var l_filePath: int = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+		if (jexc != 0) {
+			break
+		}
+		var l_inputStream: int = jm_getResourceAsStream_1__hS(l_resourceUtil, l_filePath)
+		if (jexc != 0) {
+			break
+		}
+		jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_str("Writing Default License File"), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
+		if (jexc != 0) {
+			break
+		}
+		var l_fileStreamFactory: int = FileStreamFactory__s_getInstance_0()
+		if (jexc != 0) {
+			break
+		}
+		l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
+		if (jexc != 0) {
+			break
+		}
+		var l_b: int = 0
+		var l_index: int = 0
+		for jt(1) {
+			l_b = jm_read_0(l_inputStream)
+			if (jexc != 0) {
+				break
+			}
+			if jt(jb((l_b == (-1)))) {
+				break
+			}
+			jm_write_1__hI(l_fileOutputStream, l_b)
+			if (jexc != 0) {
+				break
+			}
+			l_index = ji((l_index + 1))
+		}
+		if (jexc != 0) {
+			break
+		}
+		jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_concat(jr_str("Wrote Bytes: "), jr_strOfLong(l_index)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
+		if (jexc != 0) {
+			break
+		}
+		jm_flush_0(l_fileOutputStream)
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)), l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	{
+		var jsave_N71670: int = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream)
+		if (jexc != 0) {
+			return 0
+		}
+		if (jexc == 0) {
+			jexc = jsave_N71670
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

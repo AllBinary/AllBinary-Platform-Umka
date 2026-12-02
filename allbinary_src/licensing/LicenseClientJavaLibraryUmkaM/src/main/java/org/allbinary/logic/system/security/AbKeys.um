@@ -1,0 +1,89 @@
+// jpackage org.allbinary.logic.system.security
+// jclass AbKeys extends Object
+// jfield AbKeys logUtil
+var AbKeys__sinit: int = 0
+var AbKeys__sv_instance: int = 0
+fn AbKeys__sget_instance(): int {
+	AbKeys__clinit()
+	return AbKeys__sv_instance
+}
+fn AbKeys__sset_instance(v: int): int {
+	AbKeys__clinit()
+	AbKeys__sv_instance = v
+	return v
+}
+fn AbKeys__clinit(): int {
+	if (AbKeys__sinit != 0) {
+		return 0
+	}
+	AbKeys__sinit = 1
+	Object__clinit()
+	AbKeys__sv_instance = AbKeys__new_0()
+	return 0
+}
+fn AbKeys__initFields(this: int): int {
+	AbKeys__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn AbKeys__s_getInstance_0(): int {
+	AbKeys__clinit()
+	return AbKeys__sget_instance()
+}
+fn AbKeys__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	AbKeys__initFields(this)
+	return 0
+}
+fn AbKeys__new_0(): int {
+	AbKeys__clinit()
+	var this: int = jnew(jcid_AbKeys, jsize_AbKeys)
+	AbKeys__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn AbKeys__m_getKey_2__pOS(this: int, p_abeClientInformation: int, p_keyName: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_keyName: int = p_keyName
+	for true {
+		jm_putF_3__hSOS(AbKeys__uget_logUtil(this), jr_concat(jr_str("Getting Key: "), l_keyName), this, jr_str("getKey"))
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((jt(jb((jt(jb((jt(jb((jm_compareTo_1__hS(l_keyName, jr_str("DirectX 8")) == 0))) || jt(jb((jm_compareTo_1__hS(l_keyName, jr_str("DirectX")) == 0)))))) || jt(jb((jm_compareTo_1__hS(l_keyName, jr_str("Low Level")) == 0)))))) || jt(jb((jm_compareTo_1__hS(l_keyName, jr_str("System Drivers")) == 0)))))) {
+			return jr_str("Temp For Input Library")
+		}
+		return jm_getKey_1__hS(jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName)
+	}
+	if ((jexc != 0) && (jr_catch(jcid_LicensingException))) {
+		var l_e: int = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	} else if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e_d1: int = jexc
+		jexc = 0
+		jm_put_4__hSOSU(AbKeys__uget_logUtil(this), jr_str("Licensing Failure"), this, jr_str("getKey()"), l_e_d1)
+		if (jexc != 0) {
+			return 0
+		}
+		jthrow(LicensingException__new_1(jr_str("Unknown License Failure")))
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

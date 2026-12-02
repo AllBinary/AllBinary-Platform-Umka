@@ -1,0 +1,125 @@
+// jpackage org.allbinary.logic.visual.transform.generator
+// jclass TransformGeneratorUtil extends Object
+// jfield TransformGeneratorUtil logUtil
+var TransformGeneratorUtil__sinit: int = 0
+var TransformGeneratorUtil__sv_instance: int = 0
+fn TransformGeneratorUtil__sget_instance(): int {
+	TransformGeneratorUtil__clinit()
+	return TransformGeneratorUtil__sv_instance
+}
+fn TransformGeneratorUtil__sset_instance(v: int): int {
+	TransformGeneratorUtil__clinit()
+	TransformGeneratorUtil__sv_instance = v
+	return v
+}
+fn TransformGeneratorUtil__clinit(): int {
+	if (TransformGeneratorUtil__sinit != 0) {
+		return 0
+	}
+	TransformGeneratorUtil__sinit = 1
+	Object__clinit()
+	TransformGeneratorUtil__sv_instance = TransformGeneratorUtil__new_0()
+	return 0
+}
+fn TransformGeneratorUtil__initFields(this: int): int {
+	TransformGeneratorUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TransformGeneratorUtil__s_getInstance_0(): int {
+	TransformGeneratorUtil__clinit()
+	return TransformGeneratorUtil__sget_instance()
+}
+fn TransformGeneratorUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	TransformGeneratorUtil__initFields(this)
+	return 0
+}
+fn TransformGeneratorUtil__new_0(): int {
+	TransformGeneratorUtil__clinit()
+	var this: int = jnew(jcid_TransformGeneratorUtil, jsize_TransformGeneratorUtil)
+	TransformGeneratorUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn TransformGeneratorUtil__m_generate_3__pOOO(this: int, p_abeClientInformation: int, p_transformInfoInterface: int, p_ownerTransformInfoInterface: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_transformInfoInterface: int = p_transformInfoInterface
+	var l_ownerTransformInfoInterface: int = p_ownerTransformInfoInterface
+	for true {
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+			jm_putF_3__hSOS(TransformGeneratorUtil__uget_logUtil(this), jr_concat(jr_str("Generating View: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("generate()"))
+			if (jexc != 0) {
+				break
+			}
+		}
+		var l_componentInterface: int = jm_getInstance_3__hOSO(TransformFactory__s_getInstance_0(), l_abeClientInformation, jm_getName_0(l_transformInfoInterface), l_ownerTransformInfoInterface)
+		if (jexc != 0) {
+			break
+		}
+		var l_result: int = jm_view_0(l_componentInterface)
+		if (jexc != 0) {
+			break
+		}
+		var l_httpTransformInfoInterface: int = jm_getTransformInfoInterface_0(l_componentInterface)
+		if (jexc != 0) {
+			break
+		}
+		var l_inputOutputTypeData: int = InputOutputTypeData__s_getInstance_0()
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((jm_indexOf_1__hS(l_result, jr_str("<HTML>")) >= 0))) {
+			jm_put_2__hSS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(l_inputOutputTypeData), jgetf_DEFAULT(l_inputOutputTypeData))
+			if (jexc != 0) {
+				break
+			}
+		} else {
+			jm_put_2__hSS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(l_inputOutputTypeData), jgetf_DEFAULT_FRAGMENT(l_inputOutputTypeData))
+			if (jexc != 0) {
+				break
+			}
+		}
+		jm_process_1__hS(StoreFileGenerator__new_1(jm_getTransformInfoInterface_0(l_componentInterface)), l_result)
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+			jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil(this), jr_str("Failed to generate a view"), this, jr_str("generate()"), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		jthrow(l_e)
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn TransformGeneratorUtil__m_generate_3__pOOO(this: int, p_abeClientInformation: int, p_transformInfoDomNode: int, p_ownerTransformInfoInterface: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_transformInfoDomNode: int = p_transformInfoDomNode
+	var l_ownerTransformInfoInterface: int = p_ownerTransformInfoInterface
+	jm_generate_3__hOUO(this, l_abeClientInformation, jm_getTransformInfoInterface_0(l_transformInfoDomNode), l_ownerTransformInfoInterface)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

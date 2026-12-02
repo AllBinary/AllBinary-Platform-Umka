@@ -1,0 +1,147 @@
+// jpackage org.allbinary.input.automation.configuration
+// jclass InputAutomationConfigurationFactory extends Object
+// jfield InputAutomationConfigurationFactory logUtil inputAutomationConfiguration
+var InputAutomationConfigurationFactory__sinit: int = 0
+var InputAutomationConfigurationFactory__sv_instance: int = 0
+fn InputAutomationConfigurationFactory__sget_instance(): int {
+	InputAutomationConfigurationFactory__clinit()
+	return InputAutomationConfigurationFactory__sv_instance
+}
+fn InputAutomationConfigurationFactory__sset_instance(v: int): int {
+	InputAutomationConfigurationFactory__clinit()
+	InputAutomationConfigurationFactory__sv_instance = v
+	return v
+}
+fn InputAutomationConfigurationFactory__clinit(): int {
+	if (InputAutomationConfigurationFactory__sinit != 0) {
+		return 0
+	}
+	InputAutomationConfigurationFactory__sinit = 1
+	Object__clinit()
+	InputAutomationConfigurationFactory__sv_instance = InputAutomationConfigurationFactory__new_0()
+	return 0
+}
+fn InputAutomationConfigurationFactory__initFields(this: int): int {
+	InputAutomationConfigurationFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	InputAutomationConfigurationFactory__uset_inputAutomationConfiguration(this, 0)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn InputAutomationConfigurationFactory__s_getInstance_0(): int {
+	InputAutomationConfigurationFactory__clinit()
+	return InputAutomationConfigurationFactory__sget_instance()
+}
+fn InputAutomationConfigurationFactory__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	InputAutomationConfigurationFactory__initFields(this)
+	return 0
+}
+fn InputAutomationConfigurationFactory__new_0(): int {
+	InputAutomationConfigurationFactory__clinit()
+	var this: int = jnew(jcid_InputAutomationConfigurationFactory, jsize_InputAutomationConfigurationFactory)
+	InputAutomationConfigurationFactory__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn InputAutomationConfigurationFactory__m_init_1__pO(this: int, p_abeClientInformation: int): int {
+	var l_abeClientInformation: int = p_abeClientInformation
+	var l_logUtil: int = LogUtil__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_commonStrings: int = CommonStrings__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_INPUT_AUTOMATION_CONFIGURATION: int = jr_str("InputAutomationConfiguration")
+	var l_file: int = InputAutomationConfiguration__s_getFile_0()
+	if (jexc != 0) {
+		return 0
+	}
+	if jt(jm_isFile_0(l_file)) {
+		jm_putF_3__hSSS(l_logUtil, jr_str("LoadingConfiguration"), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_jaxbContext: int = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_unmarshaller: int = jm_createUnmarshaller_0(l_jaxbContext)
+		if (jexc != 0) {
+			return 0
+		}
+		var l_root: int = jm_unmarshal_2__hOU(l_unmarshaller, StreamSource__new_1(FileInputStream__new_1(l_file)), jr_str("InputAutomationConfiguration"))
+		if (jexc != 0) {
+			return 0
+		}
+		InputAutomationConfigurationFactory__uset_inputAutomationConfiguration(this, jm_getValue_0(l_root))
+		if (jexc != 0) {
+			return 0
+		}
+		var l_inputAutomationModuleConfigurationList: int = jm_getInputAutomationModuleConfigurationList_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration(this))
+		if (jexc != 0) {
+			return 0
+		}
+		jm_putF_3__hSSS(l_logUtil, jr_concat(jr_concat(jr_concat(jr_str("isInstalled: "), jr_strOfBool(jm_isInstalled_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration(this)))), jr_str(" inputAutomationModuleConfigurationList: ")), jr_strOf(l_inputAutomationModuleConfigurationList)), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings))
+		if (jexc != 0) {
+			return 0
+		}
+		if jt(jb((l_inputAutomationModuleConfigurationList != 0))) {
+			var l_size: int = jm_size_0(l_inputAutomationModuleConfigurationList)
+			if (jexc != 0) {
+				return 0
+			}
+			var l_inputAutomationModuleConfiguration: int = 0
+			{
+				var l_index: int = 0
+				var jfirst_N78304: bool = true
+				for true {
+					if (!jfirst_N78304) {
+						l_index = ji((l_index + 1))
+					}
+					jfirst_N78304 = false
+					if (!jt(jb((l_index < l_size)))) {
+						break
+					}
+					l_inputAutomationModuleConfiguration = jm_get_1__hI(l_inputAutomationModuleConfigurationList, l_index)
+					if (jexc != 0) {
+						break
+					}
+					jm_init_1__hO(l_inputAutomationModuleConfiguration, l_abeClientInformation)
+					if (jexc != 0) {
+						break
+					}
+				}
+			}
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		jm_putF_3__hSSS(l_logUtil, jr_str("LoadedConfiguration"), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings))
+		if (jexc != 0) {
+			return 0
+		}
+	} else {
+		jm_putF_3__hSSS(l_logUtil, jr_str("New Configuration"), l_INPUT_AUTOMATION_CONFIGURATION, jgetf_INIT(l_commonStrings))
+		if (jexc != 0) {
+			return 0
+		}
+		InputAutomationConfigurationFactory__uset_inputAutomationConfiguration(this, InputAutomationConfiguration__new_0())
+		if (jexc != 0) {
+			return 0
+		}
+	}
+	return 0
+}
+

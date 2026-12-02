@@ -1,0 +1,134 @@
+// jpackage org.allbinary.data.generator
+// jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
+// jfield UniqueIdGenerator logUtil idGeneratorEntity name
+var UniqueIdGenerator__sinit: int = 0
+var UniqueIdGenerator__sv_EXT: int = 0
+fn UniqueIdGenerator__sget_EXT(): int {
+	UniqueIdGenerator__clinit()
+	return UniqueIdGenerator__sv_EXT
+}
+fn UniqueIdGenerator__sset_EXT(v: int): int {
+	UniqueIdGenerator__clinit()
+	UniqueIdGenerator__sv_EXT = v
+	return v
+}
+fn UniqueIdGenerator__clinit(): int {
+	if (UniqueIdGenerator__sinit != 0) {
+		return 0
+	}
+	UniqueIdGenerator__sinit = 1
+	Object__clinit()
+	UniqueIdGenerator__sv_EXT = jr_str(".unq")
+	return 0
+}
+fn UniqueIdGenerator__initFields(this: int): int {
+	UniqueIdGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UniqueIdGenerator__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	UniqueIdGenerator__initFields(this)
+	UniqueIdGenerator__uset_idGeneratorEntity(this, IdGeneratorEntityFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UniqueIdGenerator__new_0(): int {
+	UniqueIdGenerator__clinit()
+	var this: int = jnew(jcid_UniqueIdGenerator, jsize_UniqueIdGenerator)
+	UniqueIdGenerator__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn UniqueIdGenerator__m_initialize_1__pI(this: int, p_value: int): int {
+	var l_value: int = p_value
+	for true {
+		var l_vector: int = BasicArrayListD__new_0()
+		if (jexc != 0) {
+			break
+		}
+		jm_add_1__hS(l_vector, UniqueIdGenerator__uget_name(this))
+		if (jexc != 0) {
+			break
+		}
+		jm_add_1__hS(l_vector, jm_toString_0(Long__s_valueOf_1__hI(l_value)))
+		if (jexc != 0) {
+			break
+		}
+		jm_insert_1__hO(UniqueIdGenerator__uget_idGeneratorEntity(this), l_vector)
+		if (jexc != 0) {
+			break
+		}
+		break
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+			var l_commonStrings: int = CommonStrings__s_getInstance_0()
+			if (jexc != 0) {
+				return 0
+			}
+			jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("initialize"), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn UniqueIdGenerator__m_setFile_2__pSS(this: int, p_filePathName: int, p_name: int): int {
+	var l_filePathName: int = p_filePathName
+	var l_name: int = p_name
+	UniqueIdGenerator__uset_name(this, l_name)
+	return 0
+}
+fn UniqueIdGenerator__m_getNext_0(this: int): int {
+	for true {
+		var l_idLong: int = jm_get_1__hS(UniqueIdGenerator__uget_idGeneratorEntity(this), UniqueIdGenerator__uget_name(this))
+		if (jexc != 0) {
+			break
+		}
+		var l_newValue: int = Long__s_valueOf_1__hL(jladd(jm_longValue_0(l_idLong), 1))
+		if (jexc != 0) {
+			break
+		}
+		jm_update_2__hSO(UniqueIdGenerator__uget_idGeneratorEntity(this), UniqueIdGenerator__uget_name(this), l_newValue)
+		if (jexc != 0) {
+			break
+		}
+		return jm_toString_0(l_idLong)
+	}
+	if ((jexc != 0) && (jr_catch(jcid_Exception))) {
+		var l_e: int = jexc
+		jexc = 0
+		if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+			var l_commonStrings: int = CommonStrings__s_getInstance_0()
+			if (jexc != 0) {
+				return 0
+			}
+			jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getNext"), l_e)
+			if (jexc != 0) {
+				return 0
+			}
+		}
+		return jr_str("Error")
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

@@ -1,0 +1,78 @@
+// jpackage org.allbinary.thread
+// jclass SecondaryThreadPool extends ThreadPool
+var SecondaryThreadPool__sinit: int = 0
+var SecondaryThreadPool__sv_instance: int = 0
+fn SecondaryThreadPool__sget_instance(): int {
+	SecondaryThreadPool__clinit()
+	return SecondaryThreadPool__sv_instance
+}
+fn SecondaryThreadPool__sset_instance(v: int): int {
+	SecondaryThreadPool__clinit()
+	SecondaryThreadPool__sv_instance = v
+	return v
+}
+fn SecondaryThreadPool__clinit(): int {
+	if (SecondaryThreadPool__sinit != 0) {
+		return 0
+	}
+	SecondaryThreadPool__sinit = 1
+	ThreadPool__clinit()
+	SecondaryThreadPool__sv_instance = SecondaryThreadPool__new_3(jr_str("Secondary"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+	return 0
+}
+fn SecondaryThreadPool__initFields(this: int): int {
+	return 0
+}
+fn SecondaryThreadPool__s_getInstance_0(): int {
+	SecondaryThreadPool__clinit()
+	return SecondaryThreadPool__sget_instance()
+}
+fn SecondaryThreadPool__init_3(this: int, p_poolName: int, p_numThreads: int, p_priority: int): int {
+	var l_poolName: int = p_poolName
+	var l_numThreads: int = p_numThreads
+	var l_priority: int = p_priority
+	ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
+	if (jexc != 0) {
+		return 0
+	}
+	SecondaryThreadPool__initFields(this)
+	return 0
+}
+fn SecondaryThreadPool__new_3(p_poolName: int, p_numThreads: int, p_priority: int): int {
+	SecondaryThreadPool__clinit()
+	var this: int = jnew(jcid_SecondaryThreadPool, jsize_SecondaryThreadPool)
+	SecondaryThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn SecondaryThreadPool__m_runTask_1__pO(this: int, p_task: int): int {
+	var l_task: int = p_task
+	jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	ThreadPool__m_runTask_1__hO(this, l_task)
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn SecondaryThreadPool__m_startTask_1__pO(this: int, p_task: int): int {
+	var l_task: int = p_task
+	jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn SecondaryThreadPool__m_completedTask_1__pO(this: int, p_task: int): int {
+	var l_task: int = p_task
+	jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+

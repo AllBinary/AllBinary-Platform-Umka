@@ -1,0 +1,189 @@
+// jpackage org.allbinary.game.score
+// jclass HighScoresPaintable extends Paintable implements ColorChangeListener UpdateMyFontInterface
+// jfield HighScoresPaintable displayInfoSingleton myFontProcessor basicColor highScores anchor charHeight
+var HighScoresPaintable__sinit: int = 0
+fn HighScoresPaintable__clinit(): int {
+	if (HighScoresPaintable__sinit != 0) {
+		return 0
+	}
+	HighScoresPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+}
+fn HighScoresPaintable__initFields(this: int): int {
+	HighScoresPaintable__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__uset_basicColor(this, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__uset_highScores(this, NullHighScoresSingletonFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoresPaintable__init_0(this: int): int {
+	Paintable__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__initFields(this)
+	return 0
+}
+fn HighScoresPaintable__new_0(): int {
+	HighScoresPaintable__clinit()
+	var this: int = jnew(jcid_HighScoresPaintable, jsize_HighScoresPaintable)
+	HighScoresPaintable__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn HighScoresPaintable__m_updateMeasurement_1__pO(this: int, p_graphics: int): int {
+	var l_graphics: int = p_graphics
+	var l_font: int = jm_getFont_0(l_graphics)
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__uset_charHeight(this, jm_getHeight_0(l_font))
+	if (jexc != 0) {
+		return 0
+	}
+	HighScoresPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoresPaintable__m_onEvent_1__pO(this: int, p_eventObject: int): int {
+	var l_eventObject: int = p_eventObject
+	var l_colorChangeEvent: int = l_eventObject
+	HighScoresPaintable__uset_basicColor(this, jm_getBasicColorP_0(l_colorChangeEvent))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoresPaintable__m_paint_1__pO(this: int, p_graphics: int): int {
+	var l_graphics: int = p_graphics
+	jm_process_1__hO(HighScoresPaintable__uget_myFontProcessor(this), l_graphics)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_width: int = jm_getLastWidth_0(HighScoresPaintable__uget_displayInfoSingleton(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_height: int = jm_getLastHeight_0(HighScoresPaintable__uget_displayInfoSingleton(this))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getBasicColorP_0(this)))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_heading: int = jm_getHeading_0(HighScoresPaintable__uget_highScores(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_topScoresWidth: int = (jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_heading), 1))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_charHeight: int = HighScoresPaintable__uget_charHeight(this)
+	jm_drawString_4__hSIII(l_graphics, l_heading, ji(((jishr(l_width, 1)) - l_topScoresWidth)), l_charHeight, HighScoresPaintable__uget_anchor(this))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_drawString_4__hSIII(l_graphics, jm_getColumnOneHeading_0(HighScoresPaintable__uget_highScores(this)), 10, ji((l_charHeight * 3)), HighScoresPaintable__uget_anchor(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_columnTwoHeading: int = jm_getColumnTwoHeading_0(HighScoresPaintable__uget_highScores(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_columnTwoHeadingWidth: int = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_columnTwoHeading)
+	if (jexc != 0) {
+		return 0
+	}
+	jm_drawString_4__hSIII(l_graphics, l_columnTwoHeading, ji((ji((l_width - 10)) - l_columnTwoHeadingWidth)), ji((l_charHeight * 3)), HighScoresPaintable__uget_anchor(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_index: int = 4
+	var l_largestSecondColumnWidth: int = l_columnTwoHeadingWidth
+	var l_list: int = jm_getList_0(HighScoresPaintable__uget_highScores(this))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_size: int = jm_size_0(l_list)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_vectorIndex: int = 0
+	var l_highScore: int = 0
+	for jt(jb((jt(jb((l_vectorIndex < l_size))) && jt(jb((ji((l_charHeight * l_index)) < ji((l_height - (ji((l_charHeight * 2))))))))))) {
+		l_highScore = jr_aget(jgetf_objectArray(l_list), l_vectorIndex)
+		if (jexc != 0) {
+			break
+		}
+		var l_nextScoreWidth: int = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), jm_getScoreString_0(l_highScore))
+		if (jexc != 0) {
+			break
+		}
+		if jt(jb((l_nextScoreWidth > l_largestSecondColumnWidth))) {
+			l_largestSecondColumnWidth = l_nextScoreWidth
+		}
+		l_vectorIndex = ji((l_vectorIndex + 1))
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	l_vectorIndex = 0
+	for jt(jb((jt(jb((l_vectorIndex < l_size))) && jt(jb((ji((l_charHeight * l_index)) < ji((l_height - (ji((l_charHeight * 2))))))))))) {
+		l_highScore = jr_aget(jgetf_objectArray(l_list), l_vectorIndex)
+		if (jexc != 0) {
+			break
+		}
+		jm_drawString_4__hSIII(l_graphics, jm_getName_0(l_highScore), 10, ji((l_charHeight * l_index)), HighScoresPaintable__uget_anchor(this))
+		if (jexc != 0) {
+			break
+		}
+		jm_drawString_4__hSIII(l_graphics, jm_getScoreString_0(l_highScore), ji((ji((l_width - 10)) - l_largestSecondColumnWidth)), ji((l_charHeight * l_index)), HighScoresPaintable__uget_anchor(this))
+		if (jexc != 0) {
+			break
+		}
+		l_index = ji((l_index + 1))
+		l_vectorIndex = ji((l_vectorIndex + 1))
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn HighScoresPaintable__m_setBasicColorP_1__pO(this: int, p_basicColor: int): int {
+	var l_basicColor: int = p_basicColor
+	HighScoresPaintable__uset_basicColor(this, l_basicColor)
+	return 0
+}
+fn HighScoresPaintable__m_getBasicColorP_0(this: int): int {
+	return HighScoresPaintable__uget_basicColor(this)
+}
+fn HighScoresPaintable__m_setHighScores_1__pO(this: int, p_highScores: int): int {
+	var l_highScores: int = p_highScores
+	HighScoresPaintable__uset_highScores(this, l_highScores)
+	return 0
+}
+

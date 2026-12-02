@@ -1,0 +1,220 @@
+// jpackage org.allbinary.util
+// jclass BasicArrayListUtil extends Object
+// jfield BasicArrayListUtil NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
+var BasicArrayListUtil__sinit: int = 0
+var BasicArrayListUtil__sv_instance: int = 0
+fn BasicArrayListUtil__sget_instance(): int {
+	BasicArrayListUtil__clinit()
+	return BasicArrayListUtil__sv_instance
+}
+fn BasicArrayListUtil__sset_instance(v: int): int {
+	BasicArrayListUtil__clinit()
+	BasicArrayListUtil__sv_instance = v
+	return v
+}
+fn BasicArrayListUtil__clinit(): int {
+	if (BasicArrayListUtil__sinit != 0) {
+		return 0
+	}
+	BasicArrayListUtil__sinit = 1
+	Object__clinit()
+	BasicArrayListUtil__sv_instance = BasicArrayListUtil__new_0()
+	return 0
+}
+fn BasicArrayListUtil__initFields(this: int): int {
+	BasicArrayListUtil__uset_NULL_ARRAY_OF_ARRAY(this, jr_newArray2(0, 0))
+	if (jexc != 0) {
+		return 0
+	}
+	BasicArrayListUtil__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0())
+	if (jexc != 0) {
+		return 0
+	}
+	BasicArrayListUtil__uset_immutableInstance(this, ImmutableBasicArrayList__new_2(jr_str("Immutable"), 0))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn BasicArrayListUtil__init_0(this: int): int {
+	Object__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return BasicArrayListUtil__initFields(this)
+}
+fn BasicArrayListUtil__new_0(): int {
+	BasicArrayListUtil__clinit()
+	var this: int = jnew(jcid_BasicArrayListUtil, jsize_BasicArrayListUtil)
+	BasicArrayListUtil__init_0(this)
+	if (jexc != 0) {
+		return 0
+	}
+	return this
+}
+fn BasicArrayListUtil__s_getInstance_0(): int {
+	BasicArrayListUtil__clinit()
+	return BasicArrayListUtil__sget_instance()
+}
+fn BasicArrayListUtil__m_getRandom_1__pO(this: int, p_list: int): int {
+	var l_list: int = p_list
+	var l_i_random: int = jm_getRandomIndex_1__hO(this, l_list)
+	if (jexc != 0) {
+		return 0
+	}
+	return jr_aget(jgetf_objectArray(l_list), l_i_random)
+}
+fn BasicArrayListUtil__m_getRandomIndex_1__pO(this: int, p_list: int): int {
+	var l_list: int = p_list
+	return jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory(this), jm_size_0(l_list))
+}
+fn BasicArrayListUtil__m_reverse_1__pO(this: int, p_list: int): int {
+	var l_list: int = p_list
+	var l_lastMinusOneIndex: int = ji((jm_size_0(l_list) - 2))
+	if (jexc != 0) {
+		return 0
+	}
+	var l_temp: int = 0
+	var l_size: int = jidiv(l_lastMinusOneIndex, 2)
+	var l_secondSwapIndex: int = 0
+	{
+		var l_index: int = 0
+		var jfirst_N68128: bool = true
+		for true {
+			if (!jfirst_N68128) {
+				l_index = ji((l_index + 1))
+			}
+			jfirst_N68128 = false
+			if (!jt(jb((l_index <= l_size)))) {
+				break
+			}
+			l_secondSwapIndex = ji((l_lastMinusOneIndex - l_index))
+			l_temp = jm_removeAt_1__hI(l_list, l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_addAt_2__hIU(l_list, l_index, jm_removeAt_1__hI(l_list, l_secondSwapIndex))
+			if (jexc != 0) {
+				break
+			}
+			jm_addAt_2__hIO(l_list, ji((l_secondSwapIndex + 1)), l_temp)
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+fn BasicArrayListUtil__m_log_1__pO(this: int, p_list: int): int {
+	var l_list: int = p_list
+	var l_S_LABEL: int = jr_str(" s: ")
+	var l_size: int = jm_size_0(l_list)
+	if (jexc != 0) {
+		return 0
+	}
+	var l_stringBuffer: int = StringMaker__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_appendint_1__hI(l_stringBuffer, l_size)
+	if (jexc != 0) {
+		return 0
+	}
+	{
+		var l_index: int = ji((l_size - 1))
+		var jfirst_N68654: bool = true
+		for true {
+			if (!jfirst_N68654) {
+				l_index = ji((l_index - 1))
+			}
+			jfirst_N68654 = false
+			if (!jt(jb((l_index >= 0)))) {
+				break
+			}
+			var l_usedList: int = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc != 0) {
+				break
+			}
+			jm_append_1__hS(l_stringBuffer, l_S_LABEL)
+			if (jexc != 0) {
+				break
+			}
+			jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_usedList))
+			if (jexc != 0) {
+				break
+			}
+		}
+	}
+	if (jexc != 0) {
+		return 0
+	}
+	return jm_toString_0(l_stringBuffer)
+}
+fn BasicArrayListUtil__m_getImmutableInstance_0(this: int): int {
+	return BasicArrayListUtil__uget_immutableInstance(this)
+}
+fn BasicArrayListUtil__s_main_1__pA(p_args: int): int {
+	BasicArrayListUtil__clinit()
+	var l_args: int = p_args
+	var l_commonPhoneStrings: int = CommonPhoneStrings__s_getInstance_0()
+	if (jexc != 0) {
+		return 0
+	}
+	var l_list: int = BasicArrayListD__new_0()
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_ONE(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_TWO(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_THREE(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_FOUR(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_FIVE(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_SIX(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_SEVEN(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_EIGHT(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_add_1__hS(l_list, jgetf_NINE(l_commonPhoneStrings))
+	if (jexc != 0) {
+		return 0
+	}
+	jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0(), l_list)
+	if (jexc != 0) {
+		return 0
+	}
+	jr_println(jm_toString_0(l_list))
+	if (jexc != 0) {
+		return 0
+	}
+	return 0
+}
+
