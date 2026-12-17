@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
 
-# Checks and runs the Umka files the Umka converter generated. The Umka files are the Goose converter's output translated
-# to Umka, so a project is one program like Goose, V and Jule: the hand written runtime, the Umka sources of the
-# dependencies (META-INF/umka/src of their jars) and this project are copied to one tree and UmkaProgramGenerator writes
-# jprogram.um (one module: class ids, globals, prototypes, the runtime, every file, method dispatchers, field accessors,
-# and a main that runs the static initializer of every class; classes of dependencies Maven does not add are reported).
-# umka -check (compile only: Umka type checks every function of the module, called or not) checks it: an undefined name,
-# a type or argument count error or a syntax error fails the project. When the flags have run, umka then runs the
-# program (an uncaught exception in a static initializer or an Umka run time error fails the project).
+# Checks and runs the Umka files the Umka converter (converter/umka, its own XSL) generated; the runtime class files in
+# workumka J2SEForUmkaLibraryUmkaM are hand owned Umka source. A project is one program: the runtime, the Umka sources of
+# the dependencies (META-INF/umka/src of their jars) and this project are copied to one tree and UmkaProgramGenerator writes
+# jprogram.um (one module: class ids, globals, prototypes, the runtime, every file, method dispatchers, field accessors and a
+# main that runs the static initializer of every class). umka -check type checks every function of the module, called or not:
+# an undefined name, a type or argument count error or a syntax error fails the project, and so does a class or member the
+# program does not have (reported by the generator).
+# Run check (Umka integration s1, 2026-12-17; always runs, the flags no longer turn it off): umka runs jprogram.um with a
+# random key as its argument, under a timeout. The run must exit 0 and its last two non-empty stdout lines (CR stripped)
+# must be exactly "Umka static initializers key: <key>" and "Umka static initializers run: N (K left an exception)", N the
+# number of static initializers the generator wrote ("Umka static initializers: N") and K the number of
+# "Umka static initializer <Class> left exception " lines (a Java throwable an initializer left, reported and reset).
+# An Umka run time error, a crash, an exit inside an initializer, a timeout or a missing or wrong line fails the project:
+# "Umka build failures: <reason>". Success prints "Umka run checked: <artifactId> key line ok, K left an exception".
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
-# UMKA_EXE in the environment overrides the compiler (umka.exe can move); UMKA_RUN=0 skips the run.
+# UMKA_EXE in the environment overrides the compiler (umka.exe can move); UMKA_RUN_TIMEOUT the run timeout (default 600 s).
 
 set -uo pipefail
 
@@ -23,7 +29,6 @@ object_dir="$(cygpath -u "$3")"
 dependency_dir="$(cygpath -u "$4")"
 runtime_dir="$(cygpath -u "$5")"
 compiler="$(cygpath -u "${UMKA_EXE:-$6}")"
-read -r -a native_flags <<< "$7"
 artifact="$8"
 fail_on_error="${9:-true}"
 generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/umka/UmkaProgramGenerator.java"
@@ -32,6 +37,15 @@ if [ ! -d "$source_dir" ]; then
     echo "No Umka sources: $source_dir"
     exit 0
 fi
+
+failed() {
+    echo "Umka build failures: $1"
+    echo "Umka build failed: $artifact" >&2
+    if [ "$fail_on_error" = "true" ]; then
+        exit 1
+    fi
+    exit 0
+}
 
 rm -rf "$output_dir" "$object_dir"
 tree="$object_dir/tree"
@@ -45,7 +59,7 @@ if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$tree/"
 fi
 # A file more dependency modules have: the one of a module that is not a No*/Null*/None* stub, else the one with more
-# functions (a superset satisfies code written against the smaller one), as for Goose and V
+# functions (a superset satisfies code written against the smaller one)
 if [ -d "$dependency_dir/modules" ]; then
     perl -e '
         use strict;
@@ -103,40 +117,46 @@ short_tree="$(mktemp -d /tmp/umkaXXXXXX)"
 trap 'rm -rf "$short_tree"' EXIT
 cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
-generated="$(java "$generator" . jprogram.um -clinits)" || { echo "$generated"; exit 1; }
+generated="$(java "$generator" . jprogram.um -clinits)" || { echo "$generated"; failed "UmkaProgramGenerator failed"; }
+generated="${generated//$'\r'/}"
 echo "$generated" | grep -v 'same name interface'
 # The classes the program has, so an optional dependency adder adds only classes no file defines
-grep -h -o -E "^// j(class|interface) [A-Za-z0-9_]+" -r --include='*.um' . | sed 's/^.* //' | sort -u > "$object_dir/defined.txt"
+grep -h -o -E "^// j(class|interface) [A-Za-z0-9_]+" -r --include='*.um' . | while read -r a b c; do echo "$c"; done | sort -u > "$object_dir/defined.txt"
 cp jprogram.um "$object_dir/"
+expected="$(echo "$generated" | grep -E '^Umka static initializers: [0-9]+$' | tail -1)"
+expected="${expected##* }"
+[ -n "$expected" ] || failed "no 'Umka static initializers: N' line from the generator"
 
 # umka -check: parse and type check of the whole module (every function). Any error fails the project.
 output="$("$compiler" -check jprogram.um 2>&1)"
 status=$?
 echo "$output" | head -50
-errors=0
 if [ "$status" != "0" ] || echo "$output" | grep -q -E '^Error '; then
-    errors=1
+    failed "umka -check exit $status"
 fi
-# A class no file of the program defines (an optional dependency of a dependency or a Java library class the runtime
-# does not have) or a member the program does not have was stubbed: the project fails, so the dependency is added or the
-# converter is fixed
+# A class no file of the program defines or a member the program does not have was stubbed: the project fails, so the
+# dependency is added or the converter is fixed
 stubbed="$(echo "$generated" | grep -c -E '^Umka (missing class|unresolved):')"
-errors=$((errors + stubbed))
-run_status=0
-if [ "$errors" = "0" ] && [[ " ${native_flags[*]:-} " == *" run "* ]] && [ "${UMKA_RUN:-1}" != "0" ]; then
-    # The program sets up the runtime and runs the static initializer of every class
-    run="$(timeout 300 "$compiler" jprogram.um 2>&1)"
-    run_status=$?
-    echo "$run" | tail -8
-    [ "$run_status" != "0" ] && echo "Umka run failed: exit $run_status"
-fi
-if [ "$errors" = "0" ] && [ "$run_status" = "0" ]; then
-    echo "Umka compiled: $artifact"
-    exit 0
-fi
-echo "Umka errors: $errors (umka -check exit $status, run exit $run_status)"
-echo "Umka build failed: $artifact" >&2
-if [ "$fail_on_error" = "true" ]; then
-    exit 1
-fi
+[ "$stubbed" = "0" ] || failed "$stubbed missing classes or unresolved members"
+
+# The run: every static initializer, with the key
+key="$(od -An -tx1 -N12 /dev/urandom | tr -d ' \n')"
+[ "${#key}" = "24" ] || failed "no random key"
+timeout -k 10 "${UMKA_RUN_TIMEOUT:-600}" "$compiler" jprogram.um "$key" > run.out 2> run.err
+run_status=$?
+tr -d '\r' < run.out > run.txt
+lines="$(grep -c -E '^Umka static initializer [A-Za-z0-9_]+ left exception ' run.txt)"
+# Every reset line (K of the count line = the reset lines in the build log), then the program's last lines (the key and
+# count lines are the last two)
+grep -E '^Umka static initializer [A-Za-z0-9_]+ left exception ' run.txt
+grep -v -E '^Umka static initializer [A-Za-z0-9_]+ left exception ' run.txt | tail -6
+head -c 2000 run.err
+[ "$run_status" = "0" ] || failed "run exit $run_status (124 = timeout)"
+last="$(grep -v -E '^[[:space:]]*$' run.txt | tail -2)"
+keyline="$(echo "$last" | head -1)"
+countline="$(echo "$last" | tail -1)"
+[ "$keyline" = "Umka static initializers key: $key" ] || failed "the line before the count line is not this build's key line"
+[ "$countline" = "Umka static initializers run: $expected ($lines left an exception)" ] || failed "count line '$countline' is not 'Umka static initializers run: $expected ($lines left an exception)'"
+echo "Umka run checked: $artifact key line ok, $lines left an exception"
+echo "Umka compiled: $artifact"
 exit 0
