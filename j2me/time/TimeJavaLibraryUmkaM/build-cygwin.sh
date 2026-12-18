@@ -4,9 +4,9 @@
 # workumka J2SEForUmkaLibraryUmkaM are hand owned Umka source. A project is one program: the runtime, the Umka sources of
 # the dependencies (META-INF/umka/src of their jars) and this project are copied to one tree and UmkaProgramGenerator writes
 # jprogram.um (one module: class ids, globals, prototypes, the runtime, every file, method dispatchers, field accessors and a
-# main that runs the static initializer of every class). umka -check type checks every function of the module, called or not:
-# an undefined name, a type or argument count error or a syntax error fails the project, and so does a class or member the
-# program does not have (reported by the generator).
+# main that runs the static initializer of every class). umka compiles (type checks) every function of the module, called or
+# not, before the run: an undefined name, a type or argument count error or a syntax error fails the project, and so does a
+# class or member the program does not have (reported by the generator).
 # Run check (Umka integration s1, 2026-12-17; always runs, the flags no longer turn it off): umka runs jprogram.um with a
 # random key as its argument, under a timeout. The run must exit 0 and its last two non-empty stdout lines (CR stripped)
 # must be exactly "Umka static initializers key: <key>" and "Umka static initializers run: N (K left an exception)", N the
@@ -16,7 +16,7 @@
 # "Umka build failures: <reason>". Success prints "Umka run checked: <artifactId> key line ok, K left an exception".
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
-# UMKA_EXE in the environment overrides the compiler (umka.exe can move); UMKA_RUN_TIMEOUT the run timeout (default 600 s).
+# UMKA_EXE in the environment overrides the compiler (umka.exe can move); UMKA_RUN_TIMEOUT the compile + run timeout (default 3000 s).
 
 set -uo pipefail
 
@@ -127,24 +127,24 @@ expected="$(echo "$generated" | grep -E '^Umka static initializers: [0-9]+$' | t
 expected="${expected##* }"
 [ -n "$expected" ] || failed "no 'Umka static initializers: N' line from the generator"
 
-# umka -check: parse and type check of the whole module (every function). Any error fails the project.
-output="$("$compiler" -check jprogram.um 2>&1)"
-status=$?
-echo "$output" | head -50
-if [ "$status" != "0" ] || echo "$output" | grep -q -E '^Error '; then
-    failed "umka -check exit $status"
-fi
 # A class no file of the program defines or a member the program does not have was stubbed: the project fails, so the
 # dependency is added or the converter is fixed
 stubbed="$(echo "$generated" | grep -c -E '^Umka (missing class|unresolved):')"
 [ "$stubbed" = "0" ] || failed "$stubbed missing classes or unresolved members"
 
-# The run: every static initializer, with the key
+# The run: umka compiles the whole module first (parse and type check of every function, called or not, as umka -check
+# does; any Error line or a non-zero exit fails the project), then runs every static initializer with the key.
+# Umka integration s2 (2026-12-17): one compile instead of umka -check plus the run's own compile (the SWT module compiles
+# for 18-36 min), so the run timeout covers the compile too (default 3000 s).
 key="$(od -An -tx1 -N12 /dev/urandom | tr -d ' \n')"
 [ "${#key}" = "24" ] || failed "no random key"
-timeout -k 10 "${UMKA_RUN_TIMEOUT:-600}" "$compiler" jprogram.um "$key" > run.out 2> run.err
+timeout -k 10 "${UMKA_RUN_TIMEOUT:-3000}" "$compiler" jprogram.um "$key" > run.out 2> run.err
 run_status=$?
 tr -d '\r' < run.out > run.txt
+if grep -q -E '^Error ' run.txt run.err; then
+    grep -h -E '^Error ' run.txt run.err | head -20
+    failed "umka compile error (exit $run_status)"
+fi
 lines="$(grep -c -E '^Umka static initializer [A-Za-z0-9_]+ left exception ' run.txt)"
 # Every reset line (K of the count line = the reset lines in the build log), then the program's last lines (the key and
 # count lines are the last two)
