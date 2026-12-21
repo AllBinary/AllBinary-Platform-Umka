@@ -44,9 +44,12 @@ fn ImageFileFilter__new_0(): int {
 }
 fn ImageFileFilter__m_accept_1__pO__xFile(this: int, p_f: int): int {
     var l_f: int = p_f
-        if jt(jm_isDirectory_0(l_f)) {
+        if jt(jm_isDirectory_0(l_f)) && jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_s: int = jm_getName_0(l_f)
         if (jexc != 0) {
     return 0
@@ -55,15 +58,21 @@ fn ImageFileFilter__m_accept_1__pO__xFile(this: int, p_f: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_i > 0)) && jt(jb(l_i < ji(jm_length_0(l_s) - 1))))) {
+        if jt(jb(jt(jb(l_i > 0)) && jt(jb(l_i < ji(jm_length_0(l_s) - 1))))) && jexc == 0 {
             var l_ext: int = jm_toLowerCase_0(jm_substring_1__hI(l_s, ji(l_i + 1)))
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jm_equals_1__hS(l_ext, jr_str("jpg"))) || jt(jm_equals_1__hS(l_ext, jr_str("jpeg"))))) {
+            if jt(jb(jt(jm_equals_1__hS(l_ext, jr_str("jpg"))) || jt(jm_equals_1__hS(l_ext, jr_str("jpeg"))))) && jexc == 0 {
                 return 1
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn ImageFileFilter__m_getDescription_0(this: int): int {

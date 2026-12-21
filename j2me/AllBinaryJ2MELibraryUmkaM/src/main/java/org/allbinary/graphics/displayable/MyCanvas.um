@@ -63,6 +63,9 @@ fn MyCanvas__init_2(this: int, p_name: int, p_childNameList: int): int {
         return 0
     }
     MyCanvas__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_putF_3__hSOS(MyCanvas__uget_logUtil(this), jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
     return 0
@@ -124,7 +127,7 @@ fn MyCanvas__m_isCommand_1__pO__xCommand(this: int, p_command: int): int {
 }
 fn MyCanvas__m_addCommand_1__pO__xCommand(this: int, p_command: int): int {
     var l_command: int = p_command
-        if jt(jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command))) {
+        if jt(jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command))) && jexc == 0 {
             jm_push_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command)
             if (jexc != 0) {
     return 0
@@ -134,6 +137,9 @@ fn MyCanvas__m_addCommand_1__pO__xCommand(this: int, p_command: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MyCanvas__m_removeCommand_1__pO__xCommand(this: int, p_command: int): int {
@@ -155,12 +161,12 @@ fn MyCanvas__m_removeAllCommands_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N80708: bool = true
+            var jfirst_N80724: bool = true
             for true {
-                if (!jfirst_N80708) {
+                if (!jfirst_N80724) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80708 = false
+                jfirst_N80724 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }

@@ -37,6 +37,9 @@ fn GenericBodyValidation__init_0(this: int): int {
         return 0
     }
     GenericBodyValidation__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         GenericBodyValidation__uset_body(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
     return 0
@@ -59,19 +62,22 @@ fn GenericBodyValidation__init_1(this: int, p_document: int): int {
         return 0
     }
     GenericBodyValidation__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         var l_nodeList: int = jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(BodyData__s_getInstance_0()))
         if (jexc != 0) {
     return 0
     }
         {
             var l_index: int = 0
-            var jfirst_N71252: bool = true
+            var jfirst_N71256: bool = true
             for true {
-                if (!jfirst_N71252) {
+                if (!jfirst_N71256) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71252 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N71256 = false
+                if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
             var l_aBodyNode: int = jm_item_1__hI(l_nodeList, l_index)
@@ -109,6 +115,9 @@ fn GenericBodyValidation__init_b_1(this: int, p_hashMap: int): int {
         return 0
     }
     GenericBodyValidation__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_getFormData_1__hO__xHashMap(this, l_hashMap)
         if (jexc != 0) {
     return 0
@@ -133,42 +142,70 @@ fn GenericBodyValidation__m_getFormData_1__pO__xHashMap(this: int, p_hashMap: in
     return 0
 }
 fn GenericBodyValidation__m_isValid_0(this: int): int {
+        var jret_N71793: int = 0
         for true {
-            var l_isValid: int = 1
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            var l_isValid: int = Boolean__s_valueOf_1__hZ(1)
+            if (jexc != 0) {
+    break
+    }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil(this), jgetf_START(GenericBodyValidation__uget_commonStrings(this)), this, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0(), GenericBodyValidation__uget_body(this), jgetf_MIN(BodyData__s_getInstance_0()), AbSqlData__sget_MAXBLOB()))) {
-                l_isValid = 0
+            if (jexc != 0) {
+    break
+    }
+            if jt(jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0(), GenericBodyValidation__uget_body(this), jgetf_MIN(BodyData__s_getInstance_0()), AbSqlData__sget_MAXBLOB()))) && jexc == 0 {
+                l_isValid = jr_keep(Boolean__s_valueOf_1__hZ(0), l_isValid)
+                if (jexc != 0) {
+    break
+    }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil(this), jr_concat(jr_str("BodyValidation: "), jr_strOf(l_isValid)), this, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
             }
-            return l_isValid
+            if (jexc != 0) {
+    break
+    }
+            jret_N71793 = l_isValid
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 0
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(0)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71793
+    }
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn GenericBodyValidation__m_validationInfo_0(this: int): int {
+        var jret_N72458: int = 0
         for true {
             var l_stringBuffer: int = StringMaker__new_0()
             if (jexc != 0) {
@@ -192,19 +229,30 @@ fn GenericBodyValidation__m_validationInfo_0(this: int): int {
     break
     }
             }
-            return jm_toString_0(l_stringBuffer)
+            jret_N72458 = jm_toString_0(l_stringBuffer)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_str("Error Validating Form")
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72458
+    }
         if (jexc != 0) {
     return 0
     }

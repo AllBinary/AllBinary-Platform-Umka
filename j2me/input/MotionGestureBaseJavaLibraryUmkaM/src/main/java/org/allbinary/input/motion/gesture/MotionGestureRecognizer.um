@@ -58,6 +58,9 @@ fn MotionGestureRecognizer__init_1(this: int, p_id: int): int {
         return 0
     }
     MotionGestureRecognizer__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         MotionGestureRecognizer__uset_motionEventCircularPool(this, MotionEventCircularPool__s_createPool_1__hI(l_id))
         if (jexc != 0) {
     return 0
@@ -69,15 +72,15 @@ fn MotionGestureRecognizer__init_1(this: int, p_id: int): int {
         var l_movedMotionGesturesHandler: int = l_motionGesturesHandler
         var l_scrolledMotionGesturesHandler: int = l_motionGesturesHandler
         for true {
-            l_motionGesturesHandler = BasicMotionGesturesHandler__s_getInstance_0()
+            l_motionGesturesHandler = jr_keep(BasicMotionGesturesHandler__s_getInstance_0(), l_motionGesturesHandler)
             if (jexc != 0) {
     break
     }
-            l_movedMotionGesturesHandler = MovedMotionGesturesHandler__s_getInstance_0()
+            l_movedMotionGesturesHandler = jr_keep(MovedMotionGesturesHandler__s_getInstance_0(), l_movedMotionGesturesHandler)
             if (jexc != 0) {
     break
     }
-            l_scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler__s_getInstance_0()
+            l_scrolledMotionGesturesHandler = jr_keep(ScrolledMotionGesturesHandler__s_getInstance_0(), l_scrolledMotionGesturesHandler)
             if (jexc != 0) {
     break
     }
@@ -179,15 +182,18 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this)))) < l_minimumMotionGesture)) && jt(jb(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this)))) < l_minimumMotionGesture)))) {
+        if jt(jb(jt(jb(jf(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))))) < jf(jd2f(jl2d(l_minimumMotionGesture))))) && jt(jb(jf(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this))))) < jf(jd2f(jl2d(l_minimumMotionGesture))))))) && jexc == 0 {
             MotionGestureRecognizer__uset_intermediate(this, l_current)
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_gradient: int = jm_getGradient_0(MotionGestureRecognizer__uget_line(this))
         if (jexc != 0) {
     return 0
     }
-        var l_absGradient: int = jl2d(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(l_gradient)))
+        var l_absGradient: int = jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this), jd2f(l_gradient))
         if (jexc != 0) {
     return 0
     }
@@ -200,9 +206,12 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
     return 0
     }
         var l_newMotionGesture: int = jgetf_NO_MOTION(l_touchMotionGestureFactory)
+        if (jexc != 0) {
+    return 0
+    }
         var l_diagonalToleranceHigher: int = jd(12.0)
         var l_diagonalToleranceLower: int = jd(12.0)
-        if jt(jm_isDiagonalMotionGestureAllowed_0(l_conf)) {
+        if jt(jm_isDiagonalMotionGestureAllowed_0(l_conf)) && jexc == 0 {
             l_diagonalToleranceHigher = jl2d((ji(90 - jm_getDiagonalTolerance_0(l_conf))))
             if (jexc != 0) {
     return 0
@@ -212,35 +221,80 @@ fn MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int
     return 0
     }
         }
-        if jt(jb(jf(l_absGradient) > jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceHigher))))) {
-            if jt(jb(jf(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jf(l_absGradient) > jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceHigher))))) && jexc == 0 {
+            if jt(jb(jf(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) && jexc == 0 {
                 l_newMotionGesture = jgetf_UP(l_touchMotionGestureFactory)
-            } else {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
                 l_newMotionGesture = jgetf_DOWN(l_touchMotionGestureFactory)
+                if (jexc != 0) {
+    return 0
+    }
             }
-        } else {
-            if jt(jb(jf(l_absGradient) < jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceLower))))) {
-                if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
+            if jt(jb(jf(l_absGradient) < jf(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceLower))))) && jexc == 0 {
+                if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) && jexc == 0 {
                     l_newMotionGesture = jgetf_LEFT(l_touchMotionGestureFactory)
-                } else {
+                    if (jexc != 0) {
+    return 0
+    }
+                } else if jexc == 0 {
                     l_newMotionGesture = jgetf_RIGHT(l_touchMotionGestureFactory)
+                    if (jexc != 0) {
+    return 0
+    }
                 }
-            } else {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
                 if jt(jb(jf(l_gradient) > jf(jd(0.0)))) {
-                    if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+                    if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) && jexc == 0 {
                         l_newMotionGesture = jgetf_DIAGONAL_UP_LEFT(l_touchMotionGestureFactory)
-                    } else {
+                        if (jexc != 0) {
+    return 0
+    }
+                    } else if jexc == 0 {
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_RIGHT(l_touchMotionGestureFactory)
+                        if (jexc != 0) {
+    return 0
+    }
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                 } else {
-                    if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) {
+                    if jt(jb(jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this))) > jf(jd(0.0)))) && jexc == 0 {
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_LEFT(l_touchMotionGestureFactory)
-                    } else {
+                        if (jexc != 0) {
+    return 0
+    }
+                    } else if jexc == 0 {
                         l_newMotionGesture = jgetf_DIAGONAL_UP_RIGHT(l_touchMotionGestureFactory)
+                        if (jexc != 0) {
+    return 0
+    }
                     }
+                    if (jexc != 0) {
+    return 0
+    }
                 }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         MotionGestureRecognizer__uset_previous(this, l_current)
         MotionGestureRecognizer__uset_intermediate(this, l_current)
         var l_event: int = jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool(this), l_newMotionGesture)
@@ -292,10 +346,19 @@ fn MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_in
     return 0
     }
         var l_newMotionGesture: int = jgetf_NO_MOTION(l_touchMotionGestureFactory)
+        if (jexc != 0) {
+    return 0
+    }
         if jt(jb(l_button > 0)) {
             l_newMotionGesture = jgetf_SCROLL_UP(l_touchMotionGestureFactory)
+            if (jexc != 0) {
+    return 0
+    }
         } else if jt(jb(l_button < 0)) {
             l_newMotionGesture = jgetf_SCROLL_DOWN(l_touchMotionGestureFactory)
+            if (jexc != 0) {
+    return 0
+    }
         }
         var l_event: int = jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool(this), l_newMotionGesture)
         if (jexc != 0) {

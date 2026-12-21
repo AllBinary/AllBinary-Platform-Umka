@@ -22,6 +22,9 @@ fn OpenGLBitmap__init_1(this: int, p_bitmap: int): int {
         return 0
     }
     OpenGLBitmap__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         OpenGLBitmap__uset_image(this, l_bitmap)
     return 0
 }
@@ -38,13 +41,16 @@ fn OpenGLBitmap__m_getImage_0(this: int): int {
         return OpenGLBitmap__uget_image(this)
 }
 fn OpenGLBitmap__m_getDepth_0(this: int): int {
-        if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) {
+        if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) && jexc == 0 {
             var l_mutableImage: int = OpenGLBitmap__uget_image(this)
             return jm_getDepth_0(l_mutableImage)
-        } else {
+        } else if jexc == 0 {
             var l_immutableImage: int = OpenGLBitmap__uget_image(this)
             return jm_getDepth_0(l_immutableImage)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: int, p_pixels: int, p_offset: int, p_stride: int, p_x: int, p_y: int, p_width: int, p_height: int): int {
@@ -55,19 +61,22 @@ fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: in
     var l_y: int = p_y
     var l_width: int = p_width
     var l_height: int = p_height
-        if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) {
+        if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) && jexc == 0 {
             var l_mutableImage: int = OpenGLBitmap__uget_image(this)
             jm_getRGB_7__hAIIIIII(l_mutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             var l_immutableImage: int = OpenGLBitmap__uget_image(this)
             jm_getRGB_7__hAIIIIII(l_immutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: int, p_pixels: int, p_offset: int, p_stride: int, p_x: int, p_y: int, p_width: int, p_height: int): int {

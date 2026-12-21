@@ -114,6 +114,9 @@ fn Email__init_7(this: int, p_from: int, p_to: int, p_subject: int, p_server: in
         return 0
     }
     Email__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Email__uset_isDebug(this, 0)
         jm_init_7__hSSSSSSS(this, l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase)
         if (jexc != 0) {
@@ -144,6 +147,9 @@ fn Email__init_8(this: int, p_from: int, p_to: int, p_subject: int, p_server: in
         return 0
     }
     Email__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Email__uset_isDebug(this, l_isDebug)
         jm_init_7__hSSSSSSS(this, l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase)
         if (jexc != 0) {
@@ -185,7 +191,7 @@ fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, 
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment))) {
+            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment))) && jexc == 0 {
                 var l_internetHeaders: int = InternetHeaders__new_0()
                 if (jexc != 0) {
     break
@@ -194,17 +200,23 @@ fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, 
                 if (jexc != 0) {
     break
     }
-                if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_contentBase))) {
+                if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_contentBase))) && jexc == 0 {
                     jm_addHeader_2__hSS(l_internetHeaders, jr_str("Content-Base"), l_contentBase)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jr_aset(l_mimeBodyParts, 1, MimeBodyPart__new_2(l_internetHeaders, jm_getBytes_0(l_htmlAttachment)))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_init_8__hSOAAAASA(this, l_server, 0, jr_arrayOf([]int{InternetAddress__new_1(l_from)}), jr_arrayOf([]int{InternetAddress__new_1(l_to)}), 0, 0, l_subject, l_mimeBodyParts)
             if (jexc != 0) {
     break
@@ -214,7 +226,7 @@ fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, 
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 var l_commonStrings: int = CommonStrings__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -224,6 +236,9 @@ fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, 
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -256,29 +271,38 @@ fn Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAd
             if (jexc != 0) {
     break
     }
-            if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_hostName)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_hostName)) && jexc == 0 {
+                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(Email__uget_logUtil(this), jr_str("Unable to get HostName so using fake"), this, jr_str("init()"))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_put_2__hSS(Email__uget_properties(this), Email__sget_SMTP_LOCAL_HOST(), jr_str("FakeHostName"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(Email__uget_logUtil(this), jr_str("Continuing on Exception: Unable to get HostName"), this, jr_str("init()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_put_2__hSS(Email__uget_properties(this), Email__sget_SMTP_LOCAL_HOST(), jr_str("FakeHostName"))
             if (jexc != 0) {
     return 0
@@ -345,13 +369,13 @@ fn Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAd
     }
         {
             var l_i: int = 0
-            var jfirst_N76150: bool = true
+            var jfirst_N76215: bool = true
             for true {
-                if (!jfirst_N76150) {
+                if (!jfirst_N76215) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N76150 = false
-                if (!jt(jb(l_i < jr_alen(l_mimeBodyParts)))) {
+                jfirst_N76215 = false
+                if (!jt(jb(l_i < jr_alen(l_mimeBodyParts))) || jexc != 0) {
                     break
                 }
             jm_addBodyPart_1__hO(l_mimeMultipart, jr_aget(l_mimeBodyParts, l_i))
@@ -374,7 +398,7 @@ fn Email__m_getMimeMessage_0(this: int): int {
 }
 fn Email__m_getDebugInfo_0(this: int): int {
         if jt(Email__uget_isDebug(this)) {
-            return jr_concat(jr_str("More Logging Before This To Standard Out: "), jr_strOf(jr_newString1(jm_toString_0(Email__uget_bs(this)))))
+            return jr_concat(jr_str("More Logging Before This To Standard Out: "), jr_newString1(jm_toString_0(Email__uget_bs(this))))
         } else {
             return jr_str("Debugging Is Off")
         }
@@ -384,12 +408,13 @@ fn Email__m_log_0(this: int): int {
         return jr_concat(jr_str("\nHashMap: "), jm_toString_0(jm_toHashMap_0(this)))
 }
 fn Email__m_toHashMap_0(this: int): int {
+        var jret_N76824: int = 0
         for true {
             var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSO__xString_String(l_hashMap, EmailData__sget_SERVER(), jm_get_1__hS(Email__uget_properties(this), Email__sget_SMTP_HOST()))
+            jm_put_2__hSS(l_hashMap, EmailData__sget_SERVER(), jm_get_1__hS(Email__uget_properties(this), Email__sget_SMTP_HOST()))
             if (jexc != 0) {
     break
     }
@@ -400,13 +425,13 @@ fn Email__m_toHashMap_0(this: int): int {
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N76968: bool = true
+                    var jfirst_N77052: bool = true
                     for true {
-                        if (!jfirst_N76968) {
+                        if (!jfirst_N77052) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N76968 = false
-                        if (!jt(jb(l_index < jr_alen(l_addresses)))) {
+                        jfirst_N77052 = false
+                        if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_FROM(), jm_toString_0(jr_aget(l_addresses, l_index)))
@@ -419,20 +444,20 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            l_addresses = jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_TO(Message__sget_RecipientType()))
+            l_addresses = jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_TO(Message__sget_RecipientType())), l_addresses)
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77207: bool = true
+                    var jfirst_N77304: bool = true
                     for true {
-                        if (!jfirst_N77207) {
+                        if (!jfirst_N77304) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77207 = false
-                        if (!jt(jb(l_index < jr_alen(l_addresses)))) {
+                        jfirst_N77304 = false
+                        if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_TO(), jm_toString_0(jr_aget(l_addresses, l_index)))
@@ -445,20 +470,20 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            l_addresses = jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_CC(Message__sget_RecipientType()))
+            l_addresses = jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_CC(Message__sget_RecipientType())), l_addresses)
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77446: bool = true
+                    var jfirst_N77556: bool = true
                     for true {
-                        if (!jfirst_N77446) {
+                        if (!jfirst_N77556) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77446 = false
-                        if (!jt(jb(l_index < jr_alen(l_addresses)))) {
+                        jfirst_N77556 = false
+                        if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_CC(), jm_toString_0(jr_aget(l_addresses, l_index)))
@@ -471,20 +496,20 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            l_addresses = jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_BCC(Message__sget_RecipientType()))
+            l_addresses = jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_BCC(Message__sget_RecipientType())), l_addresses)
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77685: bool = true
+                    var jfirst_N77808: bool = true
                     for true {
-                        if (!jfirst_N77685) {
+                        if (!jfirst_N77808) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77685 = false
-                        if (!jt(jb(l_index < jr_alen(l_addresses)))) {
+                        jfirst_N77808 = false
+                        if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_BCC(), jm_toString_0(jr_aget(l_addresses, l_index)))
@@ -508,13 +533,13 @@ fn Email__m_toHashMap_0(this: int): int {
             if jt(jb(l_mimeMultipart != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77974: bool = true
+                    var jfirst_N78108: bool = true
                     for true {
-                        if (!jfirst_N77974) {
+                        if (!jfirst_N78108) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77974 = false
-                        if (!jt(jb(l_index < jm_getCount_0(l_mimeMultipart)))) {
+                        jfirst_N78108 = false
+                        if (!jt(jb(l_index < jm_getCount_0(l_mimeMultipart))) || jexc != 0) {
                             break
                         }
                     var l_content: int = jm_getContent_0(jm_getBodyPart_1__hI(l_mimeMultipart, l_index))
@@ -531,22 +556,33 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            return l_hashMap
+            jret_N76824 = l_hashMap
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(Email__uget_logUtil(this), jgetf_EXCEPTION(Email__uget_commonStrings(this)), this, jr_str("toHashMap()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N76824
+    }
         if (jexc != 0) {
     return 0
     }

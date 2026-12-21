@@ -45,6 +45,9 @@ fn CryptService__init_0(this: int): int {
         return 0
     }
     CryptService__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_init_2__hUS(Globals__s_getInstance_0(), jm_getClassLoader_0(jr_classNameOf(this)), jr_str("./"))
         if (jexc != 0) {
     return 0
@@ -68,6 +71,7 @@ fn CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterfa
     var l_abeClientInformation: int = p_abeClientInformation
     var l_name: int = p_name
     var l_inputStream: int = p_inputStream
+        var jret_N70498: int = 0
         for true {
             var l_key: int = jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_name)
             if (jexc != 0) {
@@ -77,7 +81,11 @@ fn CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterfa
             if (jexc != 0) {
     break
     }
-            return ByteArrayInputStream__new_1(l_decrypted)
+            jret_N70498 = ByteArrayInputStream__new_1(l_decrypted)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             var l_e: int = jexc
@@ -94,6 +102,10 @@ fn CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterfa
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70498
+    }
         if (jexc != 0) {
     return 0
     }
@@ -116,14 +128,20 @@ fn CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exce
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_abeLicenseInterface != AbeNoLicense__s_getInstance_0())) {
-                    if jt(jm_isValid_0(l_abeLicenseInterface)) {
+                if jt(jb(l_abeLicenseInterface != AbeNoLicense__s_getInstance_0())) && jexc == 0 {
+                    if jt(jm_isValid_0(l_abeLicenseInterface)) && jexc == 0 {
                         jm_setText_1__hS(l_basicTextJDialog, jr_str("Subscription Invalid"))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_LicensingException))) {

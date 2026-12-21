@@ -38,12 +38,18 @@ fn CategoryLoader__init_1(this: int, p_categoryFactoryInterface: int): int {
     return 0
     }
         CategoryLoader__initFields(this)
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             jm_putF_3__hSOS(CategoryLoader__uget_logUtil(this), jgetf_START(CategoryLoader__uget_commonStrings(this)), this, jr_str("CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CategoryLoader__new_1(p_categoryFactoryInterface: int): int {
@@ -57,30 +63,40 @@ fn CategoryLoader__new_1(p_categoryFactoryInterface: int): int {
 }
 fn CategoryLoader__m_getDoc_1__pO__xCategoryInterface(this: int, p_categoryInterface: int): int {
     var l_categoryInterface: int = p_categoryInterface
+        var jret_N73118: int = 0
         for true {
-            if jt(jb(jm_getPath_1__hU(jm_getProperties_0(l_categoryInterface), jm_getHierarchy_0(l_categoryInterface)) != 0)) {
-                if jt(jb(jm_getLevel_0(jm_getHierarchy_0(l_categoryInterface)) == 1)) {
+            if jt(jb(jm_getPath_1__hU(jm_getProperties_0(l_categoryInterface), jm_getHierarchy_0(l_categoryInterface)) != 0)) && jexc == 0 {
+                if jt(jb(jm_getLevel_0(jm_getHierarchy_0(l_categoryInterface)) == 1)) && jexc == 0 {
                     var l_rootAbFile: int = AbFile__s_createAbFileFromAbPath_1__hU(jm_getRootFilePath_0(l_categoryInterface))
                     if (jexc != 0) {
     break
     }
-                    if jt(jnot(jm_isDirectory_0(l_rootAbFile))) {
+                    if jt(jnot(jm_isDirectory_0(l_rootAbFile))) && jexc == 0 {
                         jm_mkdirs_0(l_rootAbFile)
                         if (jexc != 0) {
     break
     }
-                        if jt(jnot(jm_isDirectory_0(l_rootAbFile))) {
+                        if jt(jnot(jm_isDirectory_0(l_rootAbFile))) && jexc == 0 {
                             jthrow(Exception__new_1(jr_str("Could Not Create Directory")))
                             if (jexc != 0) {
     break
     }
                         }
+                        if (jexc != 0) {
+    break
+    }
                         jm_save_1__hO__xCategoryInterface(this, l_categoryInterface)
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
                 var l_fileAbPath: int = jm_getFilePath_0(l_categoryInterface)
                 if (jexc != 0) {
     break
@@ -89,23 +105,30 @@ fn CategoryLoader__m_getDoc_1__pO__xCategoryInterface(this: int, p_categoryInter
                 if (jexc != 0) {
     break
     }
-                var l_document: int = DomDocumentHelper__s_create_1__hU(jm_get_1__hO__xAbPath(l_cryptFileReader, l_fileAbPath))
+                var l_document: int = DomDocumentHelper__s_create_1__hS(jm_get_1__hO__xAbPath(l_cryptFileReader, l_fileAbPath))
                 if (jexc != 0) {
     break
     }
-                return l_document
-            } else {
+                jret_N73118 = l_document
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("Null Category")))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 for true {
                     jm_log_0(l_categoryInterface)
                     if (jexc != 0) {
@@ -129,8 +152,15 @@ fn CategoryLoader__m_getDoc_1__pO__xCategoryInterface(this: int, p_categoryInter
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N73118
+    }
         if (jexc != 0) {
     return 0
     }
@@ -138,6 +168,7 @@ fn CategoryLoader__m_getDoc_1__pO__xCategoryInterface(this: int, p_categoryInter
 }
 fn CategoryLoader__m_get_1__pO__xCategoryInterface(this: int, p_categoryInterface: int): int {
     var l_categoryInterface: int = p_categoryInterface
+        var jret_N74020: int = 0
         for true {
             var l_document: int = jm_getDoc_1__hO__xCategoryInterface(this, l_categoryInterface)
             if (jexc != 0) {
@@ -147,19 +178,30 @@ fn CategoryLoader__m_get_1__pO__xCategoryInterface(this: int, p_categoryInterfac
             if (jexc != 0) {
     break
     }
-            return jm_addProperties_2__hOU(this, l_categoryInterface, jm_getChildNodes_0(l_categoryNode))
+            jret_N74020 = jm_addProperties_2__hOU(this, l_categoryInterface, jm_getChildNodes_0(l_categoryNode))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)), this, jgetf_GET(CategoryLoader__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N74020
+    }
         if (jexc != 0) {
     return 0
     }
@@ -167,6 +209,7 @@ fn CategoryLoader__m_get_1__pO__xCategoryInterface(this: int, p_categoryInterfac
 }
 fn CategoryLoader__m_get_1__pO__xDocument(this: int, p_document: int): int {
     var l_document: int = p_document
+        var jret_N74445: int = 0
         for true {
             var l_categoryNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_document))
             if (jexc != 0) {
@@ -176,19 +219,30 @@ fn CategoryLoader__m_get_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            return jm_addProperties_2__hOU(this, l_loadedCategoryInterface, jm_getChildNodes_0(l_categoryNode))
+            jret_N74445 = jm_addProperties_2__hOU(this, l_loadedCategoryInterface, jm_getChildNodes_0(l_categoryNode))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)), this, jgetf_GET(CategoryLoader__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N74445
+    }
         if (jexc != 0) {
     return 0
     }
@@ -196,24 +250,36 @@ fn CategoryLoader__m_get_1__pO__xDocument(this: int, p_document: int): int {
 }
 fn CategoryLoader__m_getAll_1__pO__xCategoryInterface(this: int, p_categoryInterface: int): int {
     var l_categoryInterface: int = p_categoryInterface
+        var jret_N74878: int = 0
         for true {
             var l_document: int = jm_getDoc_1__hO__xCategoryInterface(this, l_categoryInterface)
             if (jexc != 0) {
     break
     }
-            return jm_getAll_1__hO__xDocument(this, l_document)
+            jret_N74878 = jm_getAll_1__hO__xDocument(this, l_document)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)), this, jgetf_GET(CategoryLoader__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N74878
+    }
         if (jexc != 0) {
     return 0
     }
@@ -221,6 +287,7 @@ fn CategoryLoader__m_getAll_1__pO__xCategoryInterface(this: int, p_categoryInter
 }
 fn CategoryLoader__m_getAll_1__pO__xDocument(this: int, p_document: int): int {
     var l_document: int = p_document
+        var jret_N75200: int = 0
         for true {
             var l_categoryNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_document))
             if (jexc != 0) {
@@ -230,19 +297,30 @@ fn CategoryLoader__m_getAll_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            return jm_addProperties_2__hOU(this, l_loadedCategoryInterface, jm_getChildNodes_0(l_categoryNode))
+            jret_N75200 = jm_addProperties_2__hOU(this, l_loadedCategoryInterface, jm_getChildNodes_0(l_categoryNode))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)), this, jgetf_GET(CategoryLoader__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N75200
+    }
         if (jexc != 0) {
     return 0
     }
@@ -251,24 +329,25 @@ fn CategoryLoader__m_getAll_1__pO__xDocument(this: int, p_document: int): int {
 fn CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList(this: int, p_parentCategoryInterface: int, p_categoryNodeList: int): int {
     var l_parentCategoryInterface: int = p_parentCategoryInterface
     var l_categoryNodeList: int = p_categoryNodeList
+        var jret_N75633: int = 0
         for true {
             if jt(jb(l_categoryNodeList != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N75635: bool = true
+                    var jfirst_N75666: bool = true
                     for true {
-                        if (!jfirst_N75635) {
+                        if (!jfirst_N75666) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N75635 = false
-                        if (!jt(jb(l_index < jm_getLength_0(l_categoryNodeList)))) {
+                        jfirst_N75666 = false
+                        if (!jt(jb(l_index < jm_getLength_0(l_categoryNodeList))) || jexc != 0) {
                             break
                         }
                     var l_categoryNode: int = jm_item_1__hI(l_categoryNodeList, l_index)
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jt(jb(l_categoryNode != 0)) && jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_categoryNode), jgetf_NAME(CategoryData__s_getInstance_0())) == 0)))) {
+                    if jt(jb(jt(jb(l_categoryNode != 0)) && jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_categoryNode), jgetf_NAME(CategoryData__s_getInstance_0())) == 0)))) && jexc == 0 {
                         var l_categoryInterface: int = jm_getInstance_3__hUOO(CategoryLoader__uget_categoryFactoryInterface(this), jm_getRoot_0(jm_getHierarchy_0(l_parentCategoryInterface)), l_parentCategoryInterface, l_categoryNode)
                         if (jexc != 0) {
     break
@@ -278,25 +357,39 @@ fn CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList(this: int, p_par
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
             }
-            return l_parentCategoryInterface
+            jret_N75633 = l_parentCategoryInterface
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)), this, jgetf_GET(CategoryLoader__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N75633
+    }
         if (jexc != 0) {
     return 0
     }
@@ -305,24 +398,25 @@ fn CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList(this: int, p_par
 fn CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList(this: int, p_loadedCategoryInterface: int, p_categoryNodeList: int): int {
     var l_loadedCategoryInterface: int = p_loadedCategoryInterface
     var l_categoryNodeList: int = p_categoryNodeList
+        var jret_N76303: int = 0
         for true {
             if jt(jb(l_categoryNodeList != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N76291: bool = true
+                    var jfirst_N76336: bool = true
                     for true {
-                        if (!jfirst_N76291) {
+                        if (!jfirst_N76336) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N76291 = false
-                        if (!jt(jb(l_index < jm_getLength_0(l_categoryNodeList)))) {
+                        jfirst_N76336 = false
+                        if (!jt(jb(l_index < jm_getLength_0(l_categoryNodeList))) || jexc != 0) {
                             break
                         }
                     var l_categoryNode: int = jm_item_1__hI(l_categoryNodeList, l_index)
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jt(jb(l_categoryNode != 0)) && jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_categoryNode), jgetf_NAME(CategoryData__s_getInstance_0())) == 0)))) {
+                    if jt(jb(jt(jb(l_categoryNode != 0)) && jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_categoryNode), jgetf_NAME(CategoryData__s_getInstance_0())) == 0)))) && jexc == 0 {
                         var l_categoryPropertiesInterface: int = CategoryProperties__new_1(l_categoryNode)
                         if (jexc != 0) {
     break
@@ -332,25 +426,39 @@ fn CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList(this: int
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
             }
-            return l_loadedCategoryInterface
+            jret_N76303 = l_loadedCategoryInterface
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)), this, jgetf_GET(CategoryLoader__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N76303
+    }
         if (jexc != 0) {
     return 0
     }

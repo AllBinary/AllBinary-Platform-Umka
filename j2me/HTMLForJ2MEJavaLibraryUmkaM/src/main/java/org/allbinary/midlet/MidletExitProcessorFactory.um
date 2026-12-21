@@ -59,11 +59,14 @@ fn MidletExitProcessorFactory__s_getInstance_0(): int {
 }
 fn MidletExitProcessorFactory__m_getExitInstance_1__pO__xMIDlet(this: int, p_midlet: int): int {
     var l_midlet: int = p_midlet
-        if jt(jb(jt(AppletUtil__s_isAppletLoader_1__hO__xMIDlet(l_midlet)) || jt(J2MEUtil__s_isJ2ME_0()))) {
+        if jt(jb(jt(AppletUtil__s_isAppletLoader_1__hO__xMIDlet(l_midlet)) || jt(J2MEUtil__s_isJ2ME_0()))) && jexc == 0 {
             return Processor__s_getInstance_0()
-        } else {
+        } else if jexc == 0 {
             return MidletExitProcessor__new_1(l_midlet)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

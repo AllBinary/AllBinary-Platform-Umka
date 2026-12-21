@@ -41,6 +41,9 @@ fn OrderHistoryEntity__init_0(this: int): int {
     return 0
     }
         OrderHistoryEntity__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_setTableName_1__hS(this, OrderHistoryEntity__uget_tableName(this))
         if (jexc != 0) {
     return 0
@@ -197,7 +200,7 @@ fn OrderHistoryEntity__m_insert_2__pSO__xString_Order(this: int, p_userName: int
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hU(l_vector, jm_getExpiration_0(l_paymentInterface))
+                jm_add_1__hS(l_vector, jm_getExpiration_0(l_paymentInterface))
                 if (jexc != 0) {
     break
     }
@@ -205,7 +208,7 @@ fn OrderHistoryEntity__m_insert_2__pSO__xString_Order(this: int, p_userName: int
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hU(l_vector, jm_encrypt_1__hS(SuperCrypt__new_1(l_random), jm_getNumber_0(l_paymentInterface)))
+                jm_add_1__hS(l_vector, jm_encrypt_1__hS(SuperCrypt__new_1(l_random), jm_getNumber_0(l_paymentInterface)))
                 if (jexc != 0) {
     break
     }
@@ -381,23 +384,29 @@ fn OrderHistoryEntity__m_insert_2__pSO__xString_Order(this: int, p_userName: int
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOU(OrderHistoryEntity__uget_logUtil(this), jgetf_SUCCESS(OrderHistoryEntity__uget_commonStrings(this)), this, OrderHistoryEntity__uget_INSERT(this))
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(OrderHistoryEntity__uget_logUtil(this), jgetf_SUCCESS(OrderHistoryEntity__uget_commonStrings(this)), this, OrderHistoryEntity__uget_INSERT(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hSOUU(OrderHistoryEntity__uget_logUtil(this), jr_concat(jr_str("Command Failed: "), jr_strOf(l_vector)), this, OrderHistoryEntity__uget_INSERT(this), l_e)
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(OrderHistoryEntity__uget_logUtil(this), jr_concat(jr_str("Command Failed: "), jr_strOf(l_vector)), this, OrderHistoryEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -411,23 +420,29 @@ fn OrderHistoryEntity__m_insert_1__pO__xBasicArrayList(this: int, p_values: int)
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOU(OrderHistoryEntity__uget_logUtil(this), jgetf_SUCCESS(OrderHistoryEntity__uget_commonStrings(this)), this, OrderHistoryEntity__uget_INSERT(this))
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(OrderHistoryEntity__uget_logUtil(this), jgetf_SUCCESS(OrderHistoryEntity__uget_commonStrings(this)), this, OrderHistoryEntity__uget_INSERT(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hSOUU(OrderHistoryEntity__uget_logUtil(this), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this)), this, OrderHistoryEntity__uget_INSERT(this), l_e)
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(OrderHistoryEntity__uget_logUtil(this), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this)), this, OrderHistoryEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -454,17 +469,20 @@ fn OrderHistoryEntity__m_setStatus_2__pSS(this: int, p_orderId: int, p_status: i
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0)) {
+            if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0)) && jexc == 0 {
                 jm_put_2__hSS(l_updateHashMap, OrderHistoryData__sget_CANCELDATE(), l_time)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0)) {
+            } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0)) && jexc == 0 {
                 jm_put_2__hSS(l_updateHashMap, OrderHistoryData__sget_SHIPPEDDATE(), l_time)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this, OrderData__sget_ID(), l_orderId, l_updateHashMap)
             if (jexc != 0) {
     break
@@ -474,12 +492,15 @@ fn OrderHistoryEntity__m_setStatus_2__pSS(this: int, p_orderId: int, p_status: i
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryEntity__uget_logUtil(this), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this)), this, jr_str("setStatus"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -519,12 +540,15 @@ fn OrderHistoryEntity__m_setPaymentMethod_2__pSS(this: int, p_orderId: int, p_pa
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryEntity__uget_logUtil(this), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this)), this, jr_str("setPaymentMethod"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -555,12 +579,12 @@ fn OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface(this: int, p
     }
         {
             var l_i: int = 0
-            var jfirst_N86374: bool = true
+            var jfirst_N86552: bool = true
             for true {
-                if (!jfirst_N86374) {
+                if (!jfirst_N86552) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N86374 = false
+                jfirst_N86552 = false
                 if (!jt(jb(l_i < l_size))) {
                     break
                 }
@@ -607,12 +631,12 @@ fn OrderHistoryEntity__m_getOrders_1__pS(this: int, p_userName: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N86916: bool = true
+            var jfirst_N87104: bool = true
             for true {
-                if (!jfirst_N86916) {
+                if (!jfirst_N87104) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N86916 = false
+                jfirst_N87104 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -661,12 +685,12 @@ fn OrderHistoryEntity__m_getOrders_3__pSSS(this: int, p_status: int, p_fromDate:
     }
         {
             var l_index: int = 0
-            var jfirst_N87486: bool = true
+            var jfirst_N87687: bool = true
             for true {
-                if (!jfirst_N87486) {
+                if (!jfirst_N87687) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N87486 = false
+                jfirst_N87687 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -706,12 +730,12 @@ fn OrderHistoryEntity__m_getOrders_2__pSS(this: int, p_fromDate: int, p_toDate: 
     }
         {
             var l_index: int = 0
-            var jfirst_N87984: bool = true
+            var jfirst_N88196: bool = true
             for true {
-                if (!jfirst_N87984) {
+                if (!jfirst_N88196) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N87984 = false
+                jfirst_N88196 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -1020,7 +1044,7 @@ fn OrderHistoryEntity__m_createTableStatement_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hU(l_stringBuffer, OrderHistoryData__sget_TAX())
+        jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_TAX())
         if (jexc != 0) {
     return 0
     }
@@ -1091,7 +1115,7 @@ fn OrderHistoryEntity__m_createTableStatement_0(this: int): int {
         return jm_toString_0(l_stringBuffer)
 }
 fn OrderHistoryEntity__m_createTable_0(this: int): int {
-        return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
 }
 fn OrderHistoryEntity__m_dropTable_0(this: int): int {
         return AbSqlBean__m_dropTable_0(this)

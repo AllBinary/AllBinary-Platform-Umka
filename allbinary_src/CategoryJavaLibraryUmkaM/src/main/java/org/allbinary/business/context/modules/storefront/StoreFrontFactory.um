@@ -32,6 +32,9 @@ fn StoreFrontFactory__init_0(this: int): int {
         return 0
     }
     StoreFrontFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn StoreFrontFactory__new_0(): int {
@@ -50,12 +53,17 @@ fn StoreFrontFactory__s_getInstance_1__pS(p_storeName: int): int {
         if (jexc != 0) {
     return 0
     }
+        var jret_N72615: int = 0
         for true {
             var l_storeFronts: int = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            return jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName)
+            jret_N72615 = jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -64,14 +72,21 @@ fn StoreFrontFactory__s_getInstance_1__pS(p_storeName: int): int {
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("StoreFrontFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72615
+    }
         if (jexc != 0) {
     return 0
     }

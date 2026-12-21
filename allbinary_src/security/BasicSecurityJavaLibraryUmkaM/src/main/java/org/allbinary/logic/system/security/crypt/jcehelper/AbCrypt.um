@@ -42,6 +42,9 @@ fn AbCrypt__init_1(this: int, p_algorithm: int): int {
         return 0
     }
     AbCrypt__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         AbCrypt__uset_algorithm(this, l_algorithm)
     return 0
 }
@@ -120,8 +123,13 @@ fn AbCrypt__m_init_1__pS(this: int, p_keyAsString: int): int {
 }
 fn AbCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
     var l_array: int = p_array
+        var jret_N68218: int = 0
         for true {
-            return jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
+            jret_N68218 = jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -132,6 +140,10 @@ fn AbCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
     }
             return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68218
+    }
         if (jexc != 0) {
     return 0
     }
@@ -139,8 +151,13 @@ fn AbCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
 }
 fn AbCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
     var l_array: int = p_array
+        var jret_N68445: int = 0
         for true {
-            return jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
+            jret_N68445 = jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -151,6 +168,10 @@ fn AbCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
     }
             return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68445
+    }
         if (jexc != 0) {
     return 0
     }

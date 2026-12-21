@@ -38,12 +38,15 @@ fn BasicCrypt__init_1(this: int, p_keyAsString: int): int {
         return 0
     }
     BasicCrypt__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         var l_key: int = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
         if (jexc != 0) {
     return 0
     }
         for true {
-            l_key = jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString)
+            l_key = jr_keep(jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString), l_key)
             if (jexc != 0) {
     break
     }
@@ -78,8 +81,13 @@ fn BasicCrypt__new_1(p_keyAsString: int): int {
 }
 fn BasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
     var l_array: int = p_array
+        var jret_N67314: int = 0
         for true {
-            return jm_mutilate_1__hA(this, l_array)
+            jret_N67314 = jm_mutilate_1__hA(this, l_array)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -90,6 +98,10 @@ fn BasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
     }
             return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67314
+    }
         if (jexc != 0) {
     return 0
     }
@@ -97,8 +109,13 @@ fn BasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
 }
 fn BasicCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
     var l_array: int = p_array
+        var jret_N67533: int = 0
         for true {
-            return jm_mutilate_1__hA(this, l_array)
+            jret_N67533 = jm_mutilate_1__hA(this, l_array)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -109,6 +126,10 @@ fn BasicCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
     }
             return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67533
+    }
         if (jexc != 0) {
     return 0
     }
@@ -119,13 +140,13 @@ fn BasicCrypt__m_mutilate_1__pA__xbyteA(this: int, p_array: int): int {
         var l_value: int = 0
         {
             var l_index: int = 0
-            var jfirst_N67760: bool = true
+            var jfirst_N67775: bool = true
             for true {
-                if (!jfirst_N67760) {
+                if (!jfirst_N67775) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67760 = false
-                if (!jt(jb(l_index < jr_alen(BasicCrypt__uget_key(this))))) {
+                jfirst_N67775 = false
+                if (!jt(jb(l_index < jr_alen(BasicCrypt__uget_key(this)))) || jexc != 0) {
                     break
                 }
             l_value = jr_aget(BasicCrypt__uget_key(this), l_index)

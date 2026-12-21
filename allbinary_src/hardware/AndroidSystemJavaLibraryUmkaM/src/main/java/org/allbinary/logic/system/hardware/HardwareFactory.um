@@ -56,6 +56,9 @@ fn HardwareFactory__init_0(this: int): int {
         return 0
     }
     HardwareFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn HardwareFactory__new_0(): int {
@@ -69,16 +72,28 @@ fn HardwareFactory__new_0(): int {
 }
 fn HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: int, p_os: int): int {
     var l_os: int = p_os
+        var jret_N68698: int = 0
         for true {
             var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0)) {
-                return AndroidHardware__new_0()
-            } else if jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) {
-                return AndroidHardware__new_0()
+            if jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0)) && jexc == 0 {
+                jret_N68698 = AndroidHardware__new_0()
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 && jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) && jexc == 0 {
+                jret_N68698 = AndroidHardware__new_0()
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
+            if (jexc != 0) {
+    break
+    }
             jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0(l_os))))
             if (jexc != 0) {
     break
@@ -98,6 +113,10 @@ fn HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: int, p_os
     }
             return NoHardware__new_0()
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68698
+    }
         if (jexc != 0) {
     return 0
     }

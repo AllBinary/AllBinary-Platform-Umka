@@ -41,6 +41,9 @@ fn VectorBaseRotationAnimation__init_4(this: int, p_angleInfo: int, p_currentPoi
     return 0
     }
         VectorBaseRotationAnimation__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_setPoints_1__hA(this, l_currentPoints)
         if (jexc != 0) {
     return 0
@@ -116,21 +119,24 @@ fn VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, 
     break
     }
             var l_size: int = jr_alen(l_currentPointsFrame)
+            if (jexc != 0) {
+    break
+    }
             var l_index: int = ji(l_size - 2)
             for jt(jb(jr_predec(&l_index) >= 0)) {
-                l_nextPoint = jr_aget(l_currentPointsFrame, l_index)
+                l_nextPoint = jr_keep(jr_aget(l_currentPointsFrame, l_index), l_nextPoint)
                 if (jexc != 0) {
     break
     }
-                l_point = jr_aget(l_currentPointsFrame, ji(l_index + 1))
+                l_point = jr_keep(jr_aget(l_currentPointsFrame, ji(l_index + 1)), l_point)
                 if (jexc != 0) {
     break
     }
-                l_nextPointX = jr_aget(l_nextPoint, 0)
+                l_nextPointX = jr_keep(jr_aget(l_nextPoint, 0), l_nextPointX)
                 if (jexc != 0) {
     break
     }
-                l_nextPointY = jr_aget(l_nextPoint, 1)
+                l_nextPointY = jr_keep(jr_aget(l_nextPoint, 1), l_nextPointY)
                 if (jexc != 0) {
     break
     }

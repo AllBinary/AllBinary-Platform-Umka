@@ -52,6 +52,9 @@ fn PaymentTransactionInterfaceFactory__init_0(this: int): int {
         return 0
     }
     PaymentTransactionInterfaceFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn PaymentTransactionInterfaceFactory__new_0(): int {
@@ -65,6 +68,7 @@ fn PaymentTransactionInterfaceFactory__new_0(): int {
 }
 fn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory(this: int, p_orderReview: int): int {
     var l_orderReview: int = p_orderReview
+        var jret_N70726: int = 0
         for true {
             var l_gatewayName: int = jm_getPaymentMethod_0(l_orderReview)
             if (jexc != 0) {
@@ -83,7 +87,11 @@ fn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory(this: 
                 if (jexc != 0) {
     break
     }
-                return l_paymentTransactionInterface
+                jret_N70726 = l_paymentTransactionInterface
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
             jthrow(Exception__new_1(jr_concat(jr_concat(jr_str("Failed to create PaymentTransactionInterface: "), jr_str("GatewayName is: ")), l_gatewayName)))
             if (jexc != 0) {
@@ -94,7 +102,7 @@ fn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory(this: 
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 var l_commonStrings: int = CommonStrings__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -104,11 +112,18 @@ fn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory(this: 
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70726
+    }
         if (jexc != 0) {
     return 0
     }

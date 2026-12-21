@@ -45,6 +45,9 @@ fn BaseResourceAnimationInterfaceFactoryInterfaceFactory__init_4(this: int, p_na
         return 0
     }
     BaseResourceAnimationInterfaceFactoryInterfaceFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         BaseResourceAnimationInterfaceFactoryInterfaceFactory__uset_hashtable(this, l_hashtable)
         BaseResourceAnimationInterfaceFactoryInterfaceFactory__uset_rectangleHashtable(this, l_rectangleHashtable)
         BaseResourceAnimationInterfaceFactoryInterfaceFactory__uset_rectangleArrayOfArraysHashtable(this, l_rectangleArrayHashtable)
@@ -87,12 +90,15 @@ fn BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pO
 fn BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface(this: int, p_resource: int, p_animationInterfaceFactoryInterface: int): int {
     var l_resource: int = p_resource
     var l_animationInterfaceFactoryInterface: int = p_animationInterfaceFactoryInterface
-        if jt(jm_containsKey_1__hO__xAny(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(this), l_resource)) {
+        if jt(jm_containsKey_1__hO__xAny(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(this), l_resource)) && jexc == 0 {
             jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Resource Already Created: ")), l_resource))))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_put_2__hSO__xString_BasicAnimationInterfaceFactoryInterface(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable(this), l_resource, l_animationInterfaceFactoryInterface)
         if (jexc != 0) {
     return 0
@@ -162,11 +168,14 @@ fn BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_level == jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))) {
+        if jt(jb(l_level == jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_toString_0(this: int): int {

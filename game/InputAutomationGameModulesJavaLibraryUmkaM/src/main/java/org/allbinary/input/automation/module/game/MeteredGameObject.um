@@ -57,6 +57,9 @@ fn MeteredGameObject__init_4(this: int, p_bufferedImage: int, p_minX: int, p_max
         return 0
     }
     MeteredGameObject__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setRatios_1__hA__xDoubleA(this, jr_newArray(jr_alen(l_bufferedImage)))
         if (jexc != 0) {
     return 0
@@ -73,26 +76,26 @@ fn MeteredGameObject__init_4(this: int, p_bufferedImage: int, p_minX: int, p_max
         if (jexc != 0) {
     return 0
     }
-        jm_setSize_1__hU(this, jlsub(l_maxX, l_minX))
+        jm_setSize_1__hO(this, Integer__s_valueOf_1__hI(ji(jm_intValue_0(l_maxX) - jm_intValue_0(l_minX))))
         if (jexc != 0) {
     return 0
     }
         {
             var l_index: int = 0
-            var jfirst_N67251: bool = true
+            var jfirst_N67279: bool = true
             for true {
-                if (!jfirst_N67251) {
+                if (!jfirst_N67279) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67251 = false
-                if (!jt(jb(l_index < jr_alen(l_bufferedImage)))) {
+                jfirst_N67279 = false
+                if (!jt(jb(l_index < jr_alen(l_bufferedImage))) || jexc != 0) {
                     break
                 }
             var l_nominator: int = GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jr_aget(l_bufferedImage, l_index), jm_getMinX_0(this), jm_getMaxX_0(this), jm_getY_0(this))
             if (jexc != 0) {
     break
     }
-            jr_aset(jm_getRatios_0(this), l_index, Double__new_1(jd(jr_ddiv(jf(l_nominator), jf(jm_getSize_0(this))))))
+            jr_aset(jm_getRatios_0(this), l_index, Double__new_1(jd(jr_ddiv(jf(l_nominator), jf(jl2d(jm_intValue_0(jm_getSize_0(this))))))))
             if (jexc != 0) {
     break
     }
@@ -101,28 +104,34 @@ fn MeteredGameObject__init_4(this: int, p_bufferedImage: int, p_minX: int, p_max
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(std::atof("0.93"))))) {
+        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(std::atof("0.93"))))) && jexc == 0 {
             jm_setGood_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setGood_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), 0))))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), 0))))) && jexc == 0 {
             jm_setDropping_1__hZ(this, 1)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setDropping_1__hZ(this, 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MeteredGameObject__new_4(p_bufferedImage: int, p_minX: int, p_maxX: int, p_y: int): int {
@@ -172,25 +181,28 @@ fn MeteredGameObject__m_toString_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N68308: bool = true
+            var jfirst_N68380: bool = true
             for true {
-                if (!jfirst_N68308) {
+                if (!jfirst_N68380) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68308 = false
-                if (!jt(jb(l_index < jr_alen(jm_getRatios_0(this))))) {
+                jfirst_N68380 = false
+                if (!jt(jb(l_index < jr_alen(jm_getRatios_0(this)))) || jexc != 0) {
                     break
                 }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(jm_getRatios_0(this), l_index)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index < ji(jr_alen(jm_getRatios_0(this)) - 1))) {
+            if jt(jb(l_index < ji(jr_alen(jm_getRatios_0(this)) - 1))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

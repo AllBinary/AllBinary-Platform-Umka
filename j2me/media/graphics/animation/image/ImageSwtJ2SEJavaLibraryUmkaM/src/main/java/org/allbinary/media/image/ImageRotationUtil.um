@@ -56,6 +56,9 @@ fn ImageRotationUtil__init_0(this: int): int {
         return 0
     }
     ImageRotationUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn ImageRotationUtil__new_0(): int {
@@ -72,28 +75,37 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: int, p_origi
     var l_image: int = p_image
     var l_totalAngle: int = p_totalAngle
         var l_originalImage2: int = l_originalImage
-        if jt(jm_isFeature_1__hU(ImageRotationUtil__uget_features(this), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) {
-            if jt(jb(jm_getType_0(l_image) >= OpenGLESImage__sget_TYPE())) {
+        if jt(jm_isFeature_1__hU(ImageRotationUtil__uget_features(this), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jb(jm_getType_0(l_image) >= OpenGLESImage__sget_TYPE())) && jexc == 0 {
                 var l_openGLESImage: int = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image)
                 if (jexc != 0) {
     return 0
     }
                 jsetf_angle(jgetf_openGLESImageProperties(l_openGLESImage), l_totalAngle)
+                if (jexc != 0) {
+    return 0
+    }
                 return 0
-            } else {
+            } else if jexc == 0 {
                 PreLogUtil__s_put_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("OpenGL but image is: "), jr_strOf(l_image)), jr_str(" type: ")), jr_strOfLong(jm_getType_0(l_image))), this, jr_str("rotateImage"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_originalSwtImage: int = (jm_getImage_0(l_originalImage2))
         if (jexc != 0) {
     return 0
     }
         var l_gc: int = 0
         var l_copySwtImage: int = 0
-        if jt(jm_isMutable_0(l_image)) {
+        if jt(jm_isMutable_0(l_image)) && jexc == 0 {
             var l_swtImage: int = l_image
             l_copySwtImage = jm_getImage_0(l_swtImage)
             if (jexc != 0) {
@@ -107,12 +119,15 @@ fn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: int, p_origi
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("No rotation for: "), jm_toString_0(l_image)), this, jr_str("rotateImage"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: int, p_originalImage: int, p_rotationInDegrees: int): int {

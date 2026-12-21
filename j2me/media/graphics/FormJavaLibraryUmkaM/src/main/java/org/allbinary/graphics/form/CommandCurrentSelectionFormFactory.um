@@ -52,7 +52,7 @@ fn CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: int, 
     var l_moveForSmallScreen: int = p_moveForSmallScreen
     var l_backgroundBasicColor: int = p_backgroundBasicColor
     var l_foregroundBasicColor: int = p_foregroundBasicColor
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0()))) {
+        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0()))) && jexc == 0 {
             var l_scrollSelectionForm: int = CommandCurrentSelectionForm__new_6(l_title, l_items, l_border, l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor)
             if (jexc != 0) {
     return 0
@@ -62,9 +62,12 @@ fn CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: int, 
     return 0
     }
             return l_scrollSelectionForm
-        } else {
+        } else if jexc == 0 {
             return ScrollSelectionFormNoneFactory__s_getInstance_0()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

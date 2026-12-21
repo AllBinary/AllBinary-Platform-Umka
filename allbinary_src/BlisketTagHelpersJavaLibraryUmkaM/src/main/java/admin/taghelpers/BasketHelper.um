@@ -43,6 +43,9 @@ fn BasketHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
         return 0
     }
     BasketHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         BasketHelper__uset_propertiesHashMap(this, l_hashMap)
         BasketHelper__uset_pageContext(this, l_pageContext)
         var l_storeName: int = jm_get_1__hS(BasketHelper__uget_propertiesHashMap(this), jgetf_NAME(StoreFrontData__s_getInstance_0()))
@@ -71,29 +74,48 @@ fn BasketHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn BasketHelper__m_isBasketEmpty_0(this: int): int {
+        var jret_N71095: int = 0
         for true {
             var l_basket: int = jm_getBasket_0(jm_getOrder_0(BasketHelper__uget_weblisketSession(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0)) {
-                return 1
-            } else {
-                return 0
+            if jt(jb(jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0)) && jexc == 0 {
+                jret_N71095 = Boolean__s_valueOf_1__hZ(1)
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 {
+                jret_N71095 = Boolean__s_valueOf_1__hZ(0)
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasketHelper__uget_logUtil(this), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(this)), this, jr_str("isBasketEmpty()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
-            return 1
+            if (jexc != 0) {
+    return 0
+    }
+            return Boolean__s_valueOf_1__hZ(1)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71095
+    }
         if (jexc != 0) {
     return 0
     }

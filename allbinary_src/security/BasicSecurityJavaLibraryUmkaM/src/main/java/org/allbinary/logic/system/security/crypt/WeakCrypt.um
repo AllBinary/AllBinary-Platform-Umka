@@ -64,8 +64,11 @@ fn WeakCrypt__init_1(this: int, p_key: int): int {
         return 0
     }
     WeakCrypt__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         for true {
-            jm_init_1__hU(WeakCrypt__uget_abCrypt(this), jr_aget(WeakCrypt__sget_keys(), l_key))
+            jm_init_1__hS(WeakCrypt__uget_abCrypt(this), jr_aget(WeakCrypt__sget_keys(), l_key))
             if (jexc != 0) {
     break
     }
@@ -99,12 +102,17 @@ fn WeakCrypt__new_1(p_key: int): int {
 }
 fn WeakCrypt__m_encrypt_1__pS(this: int, p_value: int): int {
     var l_value: int = p_value
+        var jret_N67596: int = 0
         for true {
             var l_crypted: int = jm_encrypt_1__hU(WeakCrypt__uget_abCrypt(this), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil(this), l_value))
             if (jexc != 0) {
     break
     }
-            return DatabaseEncoder__s_encode_1__hA(l_crypted)
+            jret_N67596 = DatabaseEncoder__s_encode_1__hA(l_crypted)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -115,6 +123,10 @@ fn WeakCrypt__m_encrypt_1__pS(this: int, p_value: int): int {
     }
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67596
+    }
         if (jexc != 0) {
     return 0
     }
@@ -122,12 +134,17 @@ fn WeakCrypt__m_encrypt_1__pS(this: int, p_value: int): int {
 }
 fn WeakCrypt__m_decrypt_1__pS(this: int, p_value: int): int {
     var l_value: int = p_value
+        var jret_N67894: int = 0
         for true {
             var l_decrypted: int = jm_decrypt_1__hU(WeakCrypt__uget_abCrypt(this), DatabaseEncoder__s_decode_1__hS(l_value))
             if (jexc != 0) {
     break
     }
-            return jr_newString1(l_decrypted)
+            jret_N67894 = jr_newString1(l_decrypted)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -138,6 +155,10 @@ fn WeakCrypt__m_decrypt_1__pS(this: int, p_value: int): int {
     }
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67894
+    }
         if (jexc != 0) {
     return 0
     }

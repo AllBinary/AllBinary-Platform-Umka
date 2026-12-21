@@ -76,12 +76,17 @@ fn AbPath__initFields(this: int): int {
 }
 fn AbPath__s_createAbPath_0(): int {
     AbPath__clinit()
+        var jret_N67001: int = 0
         for true {
             var l_EMPTY_STRING: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            return AbPath__new_2(l_EMPTY_STRING, l_EMPTY_STRING)
+            jret_N67001 = AbPath__new_2(l_EMPTY_STRING, l_EMPTY_STRING)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_ex: int = jexc
@@ -91,6 +96,10 @@ fn AbPath__s_createAbPath_0(): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67001
+    }
         if (jexc != 0) {
     return 0
     }
@@ -104,29 +113,38 @@ fn AbPath__init_2(this: int, p_aPath: int, p_name: int): int {
         return 0
     }
     AbPath__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
         if (jexc != 0) {
     return 0
     }
-        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aPath))) {
+        if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aPath))) && jexc == 0 {
             AbPath__uset_schema(this, jm_getSchema_1__hS(this, l_aPath))
             if (jexc != 0) {
     return 0
     }
             AbPath__uset_nameP(this, l_name)
-            AbPath__uset_path(this, jm_adjustEnd_1__hS(AbPath__uget_abPathUtil(this), jm_adjust_1__hO(AbPath__uget_abPathUtil(this), jm_getPathFromPath_1__hS(this, l_aPath))))
+            AbPath__uset_path(this, jm_adjustEnd_1__hS(AbPath__uget_abPathUtil(this), jm_adjust_1__hS(AbPath__uget_abPathUtil(this), jm_getPathFromPath_1__hS(this, l_aPath))))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_init_0(this)
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_name))) {
+            if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_name))) && jexc == 0 {
                 AbPath__uset_nameP(this, l_name)
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbPath__new_2(p_aPath: int, p_name: int): int {
@@ -170,19 +188,19 @@ fn AbPath__m_getPathFromPath_1__pS(this: int, p_aPath: int): int {
     return 0
     }
         var l_tempPath: int = l_aPath
-        if jt(jnot(jm_hasSchema_0(this))) {
+        if jt(jnot(jm_hasSchema_0(this))) && jexc == 0 {
             l_tempPath = jm_adjustStart_1__hS(AbPath__uget_abPathUtil(this), l_tempPath)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             var l_beginIndex: int = jm_indexOf_1__hS(l_tempPath, jgetf_COLON(AbPath__uget_commonSeps(this)))
             if (jexc != 0) {
     return 0
     }
             if jt(jb(l_beginIndex >= 0)) {
                 l_beginIndex = ji(l_beginIndex + 1)
-                for jt(jb(jt(jb(jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(AbPath__uget_abPathData(this)))) || jt(jb(jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(l_filePathData))))) {
+                for jt(jb(jt(jb(jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(AbPath__uget_abPathData(this)))) || jt(jb(jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(l_filePathData))))) && jexc == 0 {
                     l_beginIndex = ji(l_beginIndex + 1)
                     AbPath__uset_numberOfSeps(this, ji(AbPath__uget_numberOfSeps(this) + 1))
                     if jt(jb(AbPath__uget_numberOfSeps(this) > 2)) {
@@ -201,6 +219,9 @@ fn AbPath__m_getPathFromPath_1__pS(this: int, p_aPath: int): int {
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_tempPath
 }
 fn AbPath__m_setName_1__pS(this: int, p_name: int): int {
@@ -216,7 +237,7 @@ fn AbPath__m_toString_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_hasSchema_0(this)) {
+        if jt(jm_hasSchema_0(this)) && jexc == 0 {
             jm_append_1__hS(l_stringBuffer, AbPath__uget_schema(this))
             if (jexc != 0) {
     return 0
@@ -226,7 +247,10 @@ fn AbPath__m_toString_0(this: int): int {
     return 0
     }
         }
-        jm_append_1(l_stringBuffer, jr_strOf(jm_getPath_0(this)))
+        if (jexc != 0) {
+    return 0
+    }
+        jm_append_1__hS(l_stringBuffer, jm_getPath_0(this))
         if (jexc != 0) {
     return 0
     }
@@ -237,7 +261,7 @@ fn AbPath__m_toString_0(this: int): int {
         return jm_toString_0(l_stringBuffer)
 }
 fn AbPath__m_toFileSystemString_0(this: int): int {
-        if jt(jm_hasSchema_0(this)) {
+        if jt(jm_hasSchema_0(this)) && jexc == 0 {
             var l_filePathData: int = FilePathData__s_getInstance_0()
             if (jexc != 0) {
     return 0
@@ -258,7 +282,7 @@ fn AbPath__m_toFileSystemString_0(this: int): int {
             if (jexc != 0) {
     return 0
     }
-            jm_append_1__hS(l_stringBuffer, FilePathUtil__s_adjust_1__hO(jm_getPath_0(this)))
+            jm_append_1__hS(l_stringBuffer, FilePathUtil__s_adjust_1__hS(jm_getPath_0(this)))
             if (jexc != 0) {
     return 0
     }
@@ -267,9 +291,12 @@ fn AbPath__m_toFileSystemString_0(this: int): int {
     return 0
     }
             return jm_toString_0(l_stringBuffer)
-        } else {
-            return jr_concat(FilePathUtil__s_adjust_1__hO(jm_getPath_0(this)), AbPath__uget_nameP(this))
+        } else if jexc == 0 {
+            return jr_concat(FilePathUtil__s_adjust_1__hS(jm_getPath_0(this)), AbPath__uget_nameP(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbPath__m_getPath_0(this: int): int {

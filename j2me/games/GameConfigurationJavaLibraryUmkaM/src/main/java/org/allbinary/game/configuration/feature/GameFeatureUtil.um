@@ -113,13 +113,13 @@ fn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup(this: int, p_choiceGroup: i
     }
         {
             var l_index: int = 0
-            var jfirst_N75258: bool = true
+            var jfirst_N75265: bool = true
             for true {
-                if (!jfirst_N75258) {
+                if (!jfirst_N75265) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75258 = false
-                if (!jt(jb(l_index < jr_alen(l_selectedArray_return)))) {
+                jfirst_N75265 = false
+                if (!jt(jb(l_index < jr_alen(l_selectedArray_return))) || jexc != 0) {
                     break
                 }
             var l_isSelected: int = jr_aget(l_selectedArray_return, l_index)
@@ -158,7 +158,7 @@ fn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup(this: int, p_choiceGroup: i
             if (jexc != 0) {
     break
     }
-            if jt(jm_isDefault_1__hO__xFeature(l_features, l_gameFeature)) {
+            if jt(jm_isDefault_1__hO__xFeature(l_features, l_gameFeature)) && jexc == 0 {
                 jm_add_1__hO__xFeature(l_features, l_gameFeature)
                 if (jexc != 0) {
     break
@@ -167,7 +167,7 @@ fn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup(this: int, p_choiceGroup: i
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_remove_1__hO__xFeature(l_features, l_gameFeature)
                 if (jexc != 0) {
     break
@@ -177,6 +177,9 @@ fn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup(this: int, p_choiceGroup: i
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -219,13 +222,13 @@ fn GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup(this: int, p_choiceGrou
     }
         {
             var l_index: int = 0
-            var jfirst_N76360: bool = true
+            var jfirst_N76396: bool = true
             for true {
-                if (!jfirst_N76360) {
+                if (!jfirst_N76396) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76360 = false
-                if (!jt(jb(l_index < jr_alen(l_selectedArray_return)))) {
+                jfirst_N76396 = false
+                if (!jt(jb(l_index < jr_alen(l_selectedArray_return))) || jexc != 0) {
                     break
                 }
             var l_isSelected: int = jr_aget(l_selectedArray_return, l_index)
@@ -264,17 +267,20 @@ fn GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup(this: int, p_choiceGrou
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jnot(l_isSelected)) && jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)))) {
+            if jt(jb(jt(jnot(l_isSelected)) && jt(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature)))) && jexc == 0 {
                 jm_remove_1__hO__xFeature(l_features, l_gameFeature)
                 if (jexc != 0) {
     break
     }
-            } else if jt(jb(jt(l_isSelected) && jt(jnot(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature))))) {
+            } else if jexc == 0 && jt(jb(jt(l_isSelected) && jt(jnot(jm_isFeature_1__hO__xFeature(l_features, l_gameFeature))))) && jexc == 0 {
                 jm_add_1__hO__xFeature(l_features, l_gameFeature)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -313,13 +319,13 @@ fn GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup(this: in
     }
         {
             var l_index: int = 0
-            var jfirst_N77416: bool = true
+            var jfirst_N77486: bool = true
             for true {
-                if (!jfirst_N77416) {
+                if (!jfirst_N77486) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77416 = false
-                if (!jt(jb(l_index < jr_alen(l_selectedArray_return)))) {
+                jfirst_N77486 = false
+                if (!jt(jb(l_index < jr_alen(l_selectedArray_return))) || jexc != 0) {
                     break
                 }
             var l_isSelected: int = jr_aget(l_selectedArray_return, l_index)
@@ -374,14 +380,17 @@ fn GameFeatureUtil__m_isExclusive_1__pS(this: int, p_itemLabel: int): int {
     return 0
     }
         var l_name: int = 0
-        for jt(jm_hasMoreElements_1__hO__xEnumeration(GameFeatureUtil__uget_enumerationUtil(this), l_enumeration)) {
+        for jt(jm_hasMoreElements_1__hO__xEnumeration(GameFeatureUtil__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
             l_name = jm_nextElement_1__hO__xEnumeration(GameFeatureUtil__uget_enumerationUtil(this), l_enumeration)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(GameFeatureUtil__uget_tsUtil(this), l_itemLabel, l_name) == 0)) {
+            if jt(jb(jm_compareTo_2__hSS(GameFeatureUtil__uget_tsUtil(this), l_itemLabel, l_name) == 0)) && jexc == 0 {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0
@@ -409,14 +418,17 @@ fn GameFeatureUtil__m_updateExclusive_1__pS(this: int, p_selectedChoiceLabel: in
         var l_basicArrayList: int = 0
         var l_anyType: int = 0
         var l_size: int = jr_alen(l_objectArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N78641: bool = true
+            var jfirst_N78746: bool = true
             for true {
-                if (!jfirst_N78641) {
+                if (!jfirst_N78746) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N78641 = false
+                jfirst_N78746 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -442,7 +454,7 @@ fn GameFeatureUtil__m_updateExclusive_1__pS(this: int, p_selectedChoiceLabel: in
 fn GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList(this: int, p_gameFeature: int, p_list: int): int {
     var l_gameFeature: int = p_gameFeature
     var l_list: int = p_list
-        if jt(jm_contains_1__hO__xFeature(l_list, l_gameFeature)) {
+        if jt(jm_contains_1__hO__xFeature(l_list, l_gameFeature)) && jexc == 0 {
             var l_features: int = Features__s_getInstance_0()
             if (jexc != 0) {
     return 0
@@ -457,12 +469,12 @@ fn GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList(this: 
     }
             {
                 var l_index: int = 0
-                var jfirst_N79084: bool = true
+                var jfirst_N79199: bool = true
                 for true {
-                    if (!jfirst_N79084) {
+                    if (!jfirst_N79199) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N79084 = false
+                    jfirst_N79199 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
@@ -483,6 +495,9 @@ fn GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList(this: 
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

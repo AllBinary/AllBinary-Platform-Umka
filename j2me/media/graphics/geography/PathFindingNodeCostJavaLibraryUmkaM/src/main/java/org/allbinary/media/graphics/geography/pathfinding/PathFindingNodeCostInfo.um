@@ -39,6 +39,9 @@ fn PathFindingNodeCostInfo__init_2(this: int, p_costFromStart: int, p_costToGoal
         return 0
     }
     PathFindingNodeCostInfo__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PathFindingNodeCostInfo__uset_costFromStartP(this, l_costFromStart)
         PathFindingNodeCostInfo__uset_costToEndP(this, l_costToGoal)
         jm_setCalculatedTotalCost_0(this)
@@ -68,12 +71,15 @@ fn PathFindingNodeCostInfo__m_setTotalCost_1__pL(this: int, p_totalCost: int): i
 }
 fn PathFindingNodeCostInfo__m_setCalculatedTotalCost_0(this: int): int {
         PathFindingNodeCostInfo__uset_totalCostP(this, jladd(PathFindingNodeCostInfo__uget_costFromStartP(this), PathFindingNodeCostInfo__uget_costToEndP(this)))
-        if jt(jb(PathFindingNodeCostInfo__uget_totalCostP(this) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(this)))) {
+        if jt(jb(PathFindingNodeCostInfo__uget_totalCostP(this) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(this)))) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("Max Cost Exceeded")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PathFindingNodeCostInfo__m_setCostFromStart_1__pL(this: int, p_cost: int): int {
@@ -88,11 +94,14 @@ fn PathFindingNodeCostInfo__m_addCostFromStart_1__pL(this: int, p_cost: int): in
 }
 fn PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo(this: int, p_pathFindingNodeCostInfo: int): int {
     var l_pathFindingNodeCostInfo: int = p_pathFindingNodeCostInfo
-        if jt(jb(PathFindingNodeCostInfo__uget_totalCostP(this) < jgetf_totalCostP(l_pathFindingNodeCostInfo))) {
+        if jt(jb(PathFindingNodeCostInfo__uget_totalCostP(this) < jgetf_totalCostP(l_pathFindingNodeCostInfo))) && jexc == 0 {
             return (-1)
-        } else if jt(jb(PathFindingNodeCostInfo__uget_totalCostP(this) > jgetf_totalCostP(l_pathFindingNodeCostInfo))) {
+        } else if jexc == 0 && jt(jb(PathFindingNodeCostInfo__uget_totalCostP(this) > jgetf_totalCostP(l_pathFindingNodeCostInfo))) && jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn PathFindingNodeCostInfo__m_toString_0(this: int): int {

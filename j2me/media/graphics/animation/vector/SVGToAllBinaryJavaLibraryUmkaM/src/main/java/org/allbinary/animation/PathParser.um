@@ -49,7 +49,7 @@ fn PathParser__s_tokenize_1__pS(p_d: int): int {
                     l_i = ji(l_i + 1)
                 }
                 jfirst_N67749 = false
-                if (!jt(jb(l_i < jm_length_0(l_d)))) {
+                if (!jt(jb(l_i < jm_length_0(l_d))) || jexc != 0) {
                     break
                 }
             var l_c: int = jm_charAt_1__hI(l_d, l_i)
@@ -57,7 +57,7 @@ fn PathParser__s_tokenize_1__pS(p_d: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_c == 32)) || jt(jb(l_c == 44)))) || jt(jb(l_c == 9)))) || jt(jb(l_c == 10)))) || jt(jb(l_c == 13)))) {
-                if jt(jb(jm_length_0(l_sb) > 0)) {
+                if jt(jb(jm_length_0(l_sb) > 0)) && jexc == 0 {
                     jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
                     if (jexc != 0) {
     break
@@ -67,8 +67,11 @@ fn PathParser__s_tokenize_1__pS(p_d: int): int {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             } else if jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(jt(jb(l_c == 77)) || jt(jb(l_c == 109)))) || jt(jb(l_c == 76)))) || jt(jb(l_c == 108)))) || jt(jb(l_c == 86)))) || jt(jb(l_c == 118)))) || jt(jb(l_c == 67)))) || jt(jb(l_c == 99)))) || jt(jb(l_c == 90)))) || jt(jb(l_c == 122)))) {
-                if jt(jb(jm_length_0(l_sb) > 0)) {
+                if jt(jb(jm_length_0(l_sb) > 0)) && jexc == 0 {
                     jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
                     if (jexc != 0) {
     break
@@ -78,6 +81,9 @@ fn PathParser__s_tokenize_1__pS(p_d: int): int {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_add_1__hS(l_tokens, jr_strOfChar(l_c))
                 if (jexc != 0) {
     break
@@ -93,12 +99,15 @@ fn PathParser__s_tokenize_1__pS(p_d: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_length_0(l_sb) > 0)) {
+        if jt(jb(jm_length_0(l_sb) > 0)) && jexc == 0 {
             jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
         if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_res: int = jr_newArray(jm_size_0(l_tokens))
         if (jexc != 0) {
     return 0
@@ -132,7 +141,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: int, p_outX: int, p_outY: int, p_maxPoi
         var l_startX: int = 0
         var l_startY: int = 0
         var l_idx: int = 0
-        for jt(jb(l_idx < jr_alen(l_tokens))) {
+        for jt(jb(l_idx < jr_alen(l_tokens))) && jexc == 0 {
             var l_tok: int = jr_aget(l_tokens, jr_postinc(&l_idx))
             if (jexc != 0) {
     break
@@ -273,7 +282,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: int, p_outX: int, p_outY: int, p_maxPoi
     break
     }
             }
-            for jt(jb(jt(jb(l_idx < jr_alen(l_tokens))) && jt(jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx)))))) {
+            for jt(jb(jt(jb(l_idx < jr_alen(l_tokens))) && jt(jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx)))))) && jexc == 0 {
                 if jt(jb(jt(jb(jt(jb(jt(jb(l_cmd == 77)) || jt(jb(l_cmd == 109)))) || jt(jb(l_cmd == 76)))) || jt(jb(l_cmd == 108)))) {
                     var l_x: int = jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx))))
                     if (jexc != 0) {

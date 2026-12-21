@@ -141,7 +141,7 @@ fn GLUtil__m_makeFloatBuffer4_4__pDDDD(this: int, p_p_a: int, p_p_b: int, p_p_c:
 }
 fn GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer(this: int, p_byteBuffer: int): int {
     var l_byteBuffer: int = p_byteBuffer
-        var l_b: int = ByteBuffer__s_allocateDirect_1__hU(ji(jm_limit_0(l_byteBuffer) * GLUtil__uget_BYTES_PER_FLOAT(this)))
+        var l_b: int = ByteBuffer__s_allocateDirect_1__hI(ji(jm_limit_0(l_byteBuffer) * GLUtil__uget_BYTES_PER_FLOAT(this)))
         if (jexc != 0) {
     return 0
     }
@@ -155,8 +155,8 @@ fn GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer(this: int, p_byteBuffer: int): i
     }
         var l_unsigned: int = 0
         var l_v: int = 0
-        for jt(jm_hasRemaining_0(l_byteBuffer)) {
-            l_unsigned = ((ji(jm_get_0(l_byteBuffer))) & 0xFF)
+        for jt(jm_hasRemaining_0(l_byteBuffer)) && jexc == 0 {
+            l_unsigned = ((jm_get_0(l_byteBuffer)) & 0xFF)
             if (jexc != 0) {
     break
     }
@@ -199,13 +199,13 @@ fn GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float(this: int, p_uvs: int
     }
         {
             var l_i: int = 0
-            var jfirst_N67646: bool = true
+            var jfirst_N67682: bool = true
             for true {
-                if (!jfirst_N67646) {
+                if (!jfirst_N67682) {
                     l_i = ji(l_i + 2)
                 }
-                jfirst_N67646 = false
-                if (!jt(jb(l_i < jr_alen(l_uvs)))) {
+                jfirst_N67682 = false
+                if (!jt(jb(l_i < jr_alen(l_uvs))) || jexc != 0) {
                     break
                 }
             var l_u: int = jr_aget(l_uvs, l_i)

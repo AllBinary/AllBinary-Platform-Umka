@@ -52,6 +52,9 @@ fn AcceptableResponseGenerator__init_0(this: int): int {
         return 0
     }
     AcceptableResponseGenerator__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn AcceptableResponseGenerator__new_0(): int {
@@ -69,6 +72,7 @@ fn AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest(this: int, p_ht
         if (jexc != 0) {
     return 0
     }
+        var jret_N68404: int = 0
         for true {
             var l_acceptableResponseUtil: int = AcceptableResponseUtil__s_getInstance_0()
             if (jexc != 0) {
@@ -82,12 +86,15 @@ fn AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest(this: int, p_ht
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AcceptableResponseGenerator__uget_logUtil(this), jr_concat(jr_str("Request Type: "), l_acceptable), this, jgetf_GET(l_commonStrings))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             if jt(jb(l_acceptable != 0)) {
                 var l_size: int = jm_size_0(l_acceptableResponseUtil)
                 if (jexc != 0) {
@@ -95,49 +102,66 @@ fn AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest(this: int, p_ht
     }
                 {
                     var l_index: int = 0
-                    var jfirst_N68742: bool = true
+                    var jfirst_N68750: bool = true
                     for true {
-                        if (!jfirst_N68742) {
+                        if (!jfirst_N68750) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N68742 = false
+                        jfirst_N68750 = false
                         if (!jt(jb(l_index < l_size))) {
                             break
                         }
-                    if jt(jb(jm_compareTo_1__hU(l_acceptable, jm_get_1__hI(l_acceptableResponseUtil, l_index)) == 0)) {
-                        l_result = jm_getTagName_1__hI(l_acceptableResponseUtil, l_index)
+                    if jt(jb(jm_compareTo_1__hS(l_acceptable, jm_get_1__hI(l_acceptableResponseUtil, l_index)) == 0)) && jexc == 0 {
+                        l_result = jr_keep(jm_getTagName_1__hI(l_acceptableResponseUtil, l_index), l_result)
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     break
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AcceptableResponseGenerator__uget_logUtil(this), jr_concat(jr_str("Response Type: "), l_result), this, jgetf_GET(l_commonStrings))
                 if (jexc != 0) {
     break
     }
             }
-            return l_result
+            if (jexc != 0) {
+    break
+    }
+            jret_N68404 = l_result
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AcceptableResponseGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET(l_commonStrings), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68404
+    }
         if (jexc != 0) {
     return 0
     }

@@ -67,6 +67,9 @@ fn TouchButtonsPaintableComposite__init_2(this: int, p_inputMappingInterface: in
         return 0
     }
     TouchButtonsPaintableComposite__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         TouchButtonsPaintableComposite__uset_inputMappingInterface(this, l_inputMappingInterface)
         jm_addListenerInterface_1__hO(CompleteMotionGestureInputEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
@@ -97,6 +100,7 @@ fn TouchButtonsPaintableComposite__m_onEvent_1__pO__xAllBinaryEventObject(this: 
 }
 fn TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent(this: int, p_completeMotionGestureInputEvent: int): int {
     var l_completeMotionGestureInputEvent: int = p_completeMotionGestureInputEvent
+        var jret_N70174: int = 0
         for true {
             jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(this), jgetf_START(TouchButtonsPaintableComposite__uget_commonStrings(this)), this, jr_str("onCompleteMotionGestureInputEvent"))
             if (jexc != 0) {
@@ -115,27 +119,42 @@ fn TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xC
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory))) {
+            if jt(jb(l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory))) && jexc == 0 {
                 jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(this), TouchButtonsPaintableComposite__uget_RELEASE(this), this, TouchButtonsPaintableComposite__uget_METHOD_NAME(this))
                 if (jexc != 0) {
     break
     }
                 TouchButtonsPaintableComposite__uset_released(this, 1)
-                return 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
-            if jt(jb(jt(jb(l_motionGestureInput == jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()))) && jt(jnot(jm_isTimeTNT_0(TouchButtonsPaintableComposite__uget_timeHelper(this)))))) {
+            if (jexc != 0) {
+    break
+    }
+            if jt(jb(jt(jb(l_motionGestureInput == jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()))) && jt(jnot(jm_isTimeTNT_0(TouchButtonsPaintableComposite__uget_timeHelper(this)))))) && jexc == 0 {
                 jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(this), TouchButtonsPaintableComposite__uget_FAST_REPEAT(this), this, TouchButtonsPaintableComposite__uget_METHOD_NAME(this))
                 if (jexc != 0) {
     break
     }
-                return 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
+            if (jexc != 0) {
+    break
+    }
             if jt(jnot(TouchButtonsPaintableComposite__uget_released(this))) {
                 jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(this), TouchButtonsPaintableComposite__uget_IGNORE(this), this, TouchButtonsPaintableComposite__uget_METHOD_NAME(this))
                 if (jexc != 0) {
     break
     }
-                return 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
             TouchButtonsPaintableComposite__uset_released(this, 0)
             jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("GameKey: ")), jm_toString_1__hO__xGameKey(StringUtil__s_getInstance_0(), l_gameKey)), jr_str(" MotionGestureInput: ")), jm_toString_1__hO__xMotionGestureInput(StringUtil__s_getInstance_0(), l_motionGestureInput))), this, TouchButtonsPaintableComposite__uget_METHOD_NAME(this))
@@ -156,6 +175,10 @@ fn TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xC
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70174
+    }
         if (jexc != 0) {
     return 0
     }

@@ -64,6 +64,9 @@ fn VectorExplosionGenerator__init_0(this: int): int {
         return 0
     }
     VectorExplosionGenerator__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn VectorExplosionGenerator__new_0(): int {
@@ -90,12 +93,12 @@ fn VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExp
     }
         {
             var l_index: int = 0
-            var jfirst_N67412: bool = true
+            var jfirst_N67415: bool = true
             for true {
-                if (!jfirst_N67412) {
+                if (!jfirst_N67415) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67412 = false
+                jfirst_N67415 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -141,6 +144,7 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
     var l_howMuch: int = p_howMuch
     var l_type: int = p_type
     var l_startFrame: int = p_startFrame
+        var jret_N68219: int = 0
         for true {
             var l_pointsBasicArrayList: int = BasicArrayListS__new_1(l_howMuch)
             if (jexc != 0) {
@@ -154,11 +158,11 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
             var l_tempBasicArrayList: int = 0
             var l_pointBasicArrayList: int = 0
             for jt(jb(l_frameIndex < l_howMuch)) {
-                l_tempBasicArrayList = jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex)
+                l_tempBasicArrayList = jr_keep(jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex), l_tempBasicArrayList)
                 if (jexc != 0) {
     break
     }
-                l_pointBasicArrayList = jm_createListFromPoints_4__hOAIO(this, l_tempBasicArrayList, l_points, l_howMuch, l_type)
+                l_pointBasicArrayList = jr_keep(jm_createListFromPoints_4__hOAIO(this, l_tempBasicArrayList, l_points, l_howMuch, l_type), l_pointBasicArrayList)
                 if (jexc != 0) {
     break
     }
@@ -177,7 +181,11 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
     break
     }
             }
-            return l_pointsBasicArrayList
+            jret_N68219 = l_pointsBasicArrayList
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -187,6 +195,10 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68219
+    }
         if (jexc != 0) {
     return 0
     }
@@ -203,20 +215,23 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
     return 0
     }
         var l_sectionBasicArrayList: int = 0
-        for jt(jb(l_index < jr_alen(l_points))) {
+        for jt(jb(l_index < jr_alen(l_points))) && jexc == 0 {
             l_sectionBasicArrayList = BasicArrayListD__new_0()
             if (jexc != 0) {
     break
     }
-            for jt(jb(jr_aget(jr_aget(l_points, l_index), 0) != 1000)) {
+            for jt(jb(jr_aget(jr_aget(l_points, l_index), 0) != 1000)) && jexc == 0 {
                 jm_add_1__hU(l_sectionBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index))
                 if (jexc != 0) {
     break
     }
                 l_index = ji(l_index + 1)
-                if jt(jb(l_index >= jr_alen(l_points))) {
+                if jt(jb(l_index >= jr_alen(l_points))) && jexc == 0 {
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             if (jexc != 0) {
     break
@@ -237,12 +252,12 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
     }
             {
                 var l_index2: int = 0
-                var jfirst_N69374: bool = true
+                var jfirst_N69437: bool = true
                 for true {
-                    if (!jfirst_N69374) {
+                    if (!jfirst_N69437) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N69374 = false
+                    jfirst_N69437 = false
                     if (!jt(jb(l_index2 < l_size))) {
                         break
                     }
@@ -255,15 +270,18 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_index >= jr_alen(l_points))) {
+            if jt(jb(l_index >= jr_alen(l_points))) && jexc == 0 {
                 break
-            } else if jt(jb(jr_aget(jr_aget(l_points, l_index), 0) == 1000)) {
+            } else if jexc == 0 && jt(jb(jr_aget(jr_aget(l_points, l_index), 0) == 1000)) && jexc == 0 {
                 jm_add_1__hU(l_pointBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index))
                 if (jexc != 0) {
     break
     }
                 l_index = ji(l_index + 1)
             }
+            if (jexc != 0) {
+    break
+    }
         }
         if (jexc != 0) {
     return 0
@@ -272,12 +290,15 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
 }
 fn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA(this: int, p_points: int): int {
     var l_points: int = p_points
-        if jt(jb(jr_alen(l_points) == 0)) {
+        if jt(jb(jr_alen(l_points) == 0)) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Points Provided")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_firstPointBasicArrayList: int = BasicArrayListS__new_1(jr_alen(l_points))
         if (jexc != 0) {
     return 0
@@ -288,16 +309,16 @@ fn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA(this: in
     }
         {
             var l_index: int = 0
-            var jfirst_N70022: bool = true
+            var jfirst_N70116: bool = true
             for true {
-                if (!jfirst_N70022) {
+                if (!jfirst_N70116) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70022 = false
-                if (!jt(jb(l_index < jr_alen(l_points)))) {
+                jfirst_N70116 = false
+                if (!jt(jb(l_index < jr_alen(l_points))) || jexc != 0) {
                     break
                 }
-            jm_add_1__hU(l_firstPointBasicArrayList, jm_createXY_2__hUU(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
+            jm_add_1__hU(l_firstPointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
             if (jexc != 0) {
     break
     }

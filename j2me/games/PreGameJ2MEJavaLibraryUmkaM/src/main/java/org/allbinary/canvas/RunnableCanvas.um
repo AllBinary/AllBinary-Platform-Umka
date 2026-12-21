@@ -116,6 +116,9 @@ fn RunnableCanvas__init_3(this: int, p_commandListener: int, p_childNameList: in
     return 0
     }
         RunnableCanvas__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("RunnableCanvas delay: ")), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this)))), this, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
     return 0
@@ -155,11 +158,14 @@ fn RunnableCanvas__m_initCommands_1__pO__xCommandListener(this: int, p_cmdListen
     return 0
 }
 fn RunnableCanvas__m_isMainCanvas_0(this: int): int {
-        if jt(jb(jm_getCustomCommandListener_0(this) != 0)) {
+        if jt(jb(jm_getCustomCommandListener_0(this) != 0)) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RunnableCanvas__m_setThread_1__pO__xThread(this: int, p_thread: int): int {
@@ -227,6 +233,9 @@ fn RunnableCanvas__m_getLoopTimeHelperP_0(this: int): int {
 fn RunnableCanvas__m_setWait_1__pI(this: int, p_wait: int): int {
     var l_wait: int = p_wait
         jsetf_delay(RunnableCanvas__uget_loopTimeHelper(this), l_wait)
+        if (jexc != 0) {
+    return 0
+    }
         RunnableCanvas__uset_pauseWait(this, jlmul(l_wait, 3))
         jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("setWait - delay: ")), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this)))), this, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this)))
         if (jexc != 0) {
@@ -323,12 +332,12 @@ fn RunnableCanvas__m_processLoopSleep_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isPaused_0(this)) {
+        if jt(jm_isPaused_0(this)) && jexc == 0 {
             var l_stringMaker: int = StringMaker__new_0()
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jm_isRunning_0(this)) && jt(jnot(jm_isSingleThread_0(this))))) {
+            if jt(jb(jt(jm_isRunning_0(this)) && jt(jnot(jm_isSingleThread_0(this))))) && jexc == 0 {
                 jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                 if (jexc != 0) {
     return 0
@@ -341,12 +350,12 @@ fn RunnableCanvas__m_processLoopSleep_0(this: int): int {
                 if (jexc != 0) {
     return 0
     }
-                for jt(jb(jt(jb(jt(jm_isPaused_0(this)) && jt(jm_isRunning_0(this)))) && jt(jnot(jm_isSingleThread_0(this))))) {
+                for jt(jb(jt(jb(jt(jm_isPaused_0(this)) && jt(jm_isRunning_0(this)))) && jt(jnot(jm_isSingleThread_0(this))))) && jexc == 0 {
                     jm_processSleep_0(this)
                     if (jexc != 0) {
     break
     }
-                    if jt(jnot(jm_isPausable_0(this))) {
+                    if jt(jnot(jm_isPausable_0(this))) && jexc == 0 {
                         jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                         if (jexc != 0) {
     break
@@ -357,17 +366,29 @@ fn RunnableCanvas__m_processLoopSleep_0(this: int): int {
     }
                         return 0
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_elapsedTime: int = jm_getElapsedTNT_0(RunnableCanvas__uget_loopTimeHelper(this))
         if (jexc != 0) {
     return 0
     }
         var l_wait: int = jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this))
+        if (jexc != 0) {
+    return 0
+    }
         if jt(jb(l_elapsedTime > l_wait)) {
             l_elapsedTime = l_wait
         } else {

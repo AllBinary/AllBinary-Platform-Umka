@@ -43,6 +43,9 @@ fn StaticPagesRequestHelper__init_2(this: int, p_propertiesHashMap: int, p_pageC
     return 0
     }
         StaticPagesRequestHelper__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         StaticPagesRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
     return 0
@@ -79,12 +82,15 @@ fn StaticPagesRequestHelper__m_getFormData_0(this: int): int {
 }
 fn StaticPagesRequestHelper__m_email_0(this: int): int {
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil(this), jr_str("Generated Static Pages Notification Email"), this, jr_str("email"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName(this))
             if (jexc != 0) {
     break
@@ -128,12 +134,15 @@ fn StaticPagesRequestHelper__m_email_0(this: int): int {
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil(this), jgetf_FAILURE(StaticPagesRequestHelper__uget_commonStrings(this)), this, jr_str("email"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -141,6 +150,7 @@ fn StaticPagesRequestHelper__m_email_0(this: int): int {
     return 0
 }
 fn StaticPagesRequestHelper__m_generateStaticPages_0(this: int): int {
+        var jret_N75162: int = 0
         for true {
             var l_contentType: int = jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0(), StaticPagesRequestHelper__uget_request(this))
             if (jexc != 0) {
@@ -158,32 +168,47 @@ fn StaticPagesRequestHelper__m_generateStaticPages_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil(this), l_success, this, jr_str("generateStaticPages()"))
                 if (jexc != 0) {
     break
     }
             }
-            return l_success
+            if (jexc != 0) {
+    break
+    }
+            jret_N75162 = l_success
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed to generate staticpages table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hUOSU(StaticPagesRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(this)), this, jr_str("generateStaticPages()"), l_e)
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(this)), this, jr_str("generateStaticPages()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N75162
+    }
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn StaticPagesRequestHelper__m_makePublic_0(this: int): int {
+        var jret_N75782: int = 0
         for true {
             var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName(this))
             if (jexc != 0) {
@@ -202,26 +227,40 @@ fn StaticPagesRequestHelper__m_makePublic_0(this: int): int {
     break
     }
             var l_success: int = jr_str("Made Public")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil(this), l_success, this, jr_str("makePublic()"))
                 if (jexc != 0) {
     break
     }
             }
-            return l_success
+            if (jexc != 0) {
+    break
+    }
+            jret_N75782 = l_success
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed to makePublic")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hUOSU(StaticPagesRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(this)), this, jr_str("makePublic()"), l_e)
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(this)), this, jr_str("makePublic()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N75782
+    }
         if (jexc != 0) {
     return 0
     }

@@ -52,6 +52,9 @@ fn ImageAnalysis__init_0(this: int): int {
         return 0
     }
     ImageAnalysis__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn ImageAnalysis__new_0(): int {
@@ -80,13 +83,13 @@ fn ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface(this: in
     }
         {
             var l_index: int = 0
-            var jfirst_N69377: bool = true
+            var jfirst_N69384: bool = true
             for true {
-                if (!jfirst_N69377) {
+                if (!jfirst_N69384) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69377 = false
-                if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                jfirst_N69384 = false
+                if (!jt(jb(l_index < jr_alen(l_bufferedImageArray))) || jexc != 0) {
                     break
                 }
             jr_aset(l_imageAnalysisResultsArray, l_index, ImageAnalysis__s_process_2__hOO(jr_aget(l_bufferedImageArray, l_index), l_colorRangeInterface))
@@ -113,27 +116,27 @@ fn ImageAnalysis__s_process_2__pOO(p_bufferedImage: int, p_colorRangeInterface: 
         var l_blueTotal: int = 0
         {
             var l_indexY: int = 0
-            var jfirst_N69755: bool = true
+            var jfirst_N69773: bool = true
             for true {
-                if (!jfirst_N69755) {
+                if (!jfirst_N69773) {
                     l_indexY = ji(l_indexY + 1)
                 }
-                jfirst_N69755 = false
-                if (!jt(jb(l_indexY < jm_getHeight_0(l_bufferedImage)))) {
+                jfirst_N69773 = false
+                if (!jt(jb(l_indexY < jm_getHeight_0(l_bufferedImage))) || jexc != 0) {
                     break
                 }
             {
                 var l_indexX: int = 0
-                var jfirst_N69763: bool = true
+                var jfirst_N69781: bool = true
                 for true {
-                    if (!jfirst_N69763) {
+                    if (!jfirst_N69781) {
                         l_indexX = ji(l_indexX + 1)
                     }
-                    jfirst_N69763 = false
-                    if (!jt(jb(l_indexX < jm_getWidth_0(l_bufferedImage)))) {
+                    jfirst_N69781 = false
+                    if (!jt(jb(l_indexX < jm_getWidth_0(l_bufferedImage))) || jexc != 0) {
                         break
                     }
-                var l_keyInteger: int = Integer__s_valueOf_1__hU(jm_getRGB_2__hII(l_bufferedImage, l_indexX, l_indexY))
+                var l_keyInteger: int = Integer__s_valueOf_1__hI(jm_getRGB_2__hII(l_bufferedImage, l_indexX, l_indexY))
                 if (jexc != 0) {
     break
     }
@@ -202,13 +205,16 @@ fn ImageAnalysis__s_processColorRangeResults_3__pOOO(p_imageAnalysisResults: int
     var l_imageAnalysisResults: int = p_imageAnalysisResults
     var l_colorRangeInterface: int = p_colorRangeInterface
     var l_color: int = p_color
-        if jt(jm_isInRange_1__hO__xColor(l_colorRangeInterface, l_color)) {
+        if jt(jm_isInRange_1__hO__xColor(l_colorRangeInterface, l_color)) && jexc == 0 {
             jm_addMatchingPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_addTotalPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
         if (jexc != 0) {
     return 0
@@ -220,42 +226,60 @@ fn ImageAnalysis__s_processImageColorResults_3__pOOO(p_imageColorResults: int, p
     var l_imageColorResults: int = p_imageColorResults
     var l_colorRangeInterface: int = p_colorRangeInterface
     var l_color: int = p_color
-        if jt(jb(jm_getRed_0(l_color) < jm_getMinRed_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if jt(jb(jm_getRed_0(l_color) < jm_getMinRed_0(jm_getColorRange_0(l_imageColorResults)))) && jexc == 0 {
             jm_setMinRed_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getRed_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getGreen_0(l_color) < jm_getMinGreen_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jm_getGreen_0(l_color) < jm_getMinGreen_0(jm_getColorRange_0(l_imageColorResults)))) && jexc == 0 {
             jm_setMinGreen_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getGreen_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getBlue_0(l_color) < jm_getMinBlue_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jm_getBlue_0(l_color) < jm_getMinBlue_0(jm_getColorRange_0(l_imageColorResults)))) && jexc == 0 {
             jm_setMinBlue_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getBlue_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getRed_0(l_color) > jm_getMaxRed_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jm_getRed_0(l_color) > jm_getMaxRed_0(jm_getColorRange_0(l_imageColorResults)))) && jexc == 0 {
             jm_setMaxRed_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getRed_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getGreen_0(l_color) > jm_getMaxGreen_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jm_getGreen_0(l_color) > jm_getMaxGreen_0(jm_getColorRange_0(l_imageColorResults)))) && jexc == 0 {
             jm_setMaxGreen_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getGreen_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
-        if jt(jb(jm_getBlue_0(l_color) > jm_getMaxBlue_0(jm_getColorRange_0(l_imageColorResults)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jm_getBlue_0(l_color) > jm_getMaxBlue_0(jm_getColorRange_0(l_imageColorResults)))) && jexc == 0 {
             jm_setMaxBlue_1__hI(jm_getColorRange_0(l_imageColorResults), jm_getBlue_0(l_color))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

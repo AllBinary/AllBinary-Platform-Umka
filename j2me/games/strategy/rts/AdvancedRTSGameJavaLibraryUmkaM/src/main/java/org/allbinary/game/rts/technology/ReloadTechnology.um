@@ -34,6 +34,9 @@ fn ReloadTechnology__init_1(this: int, p_maxLevel: int): int {
         return 0
     }
     ReloadTechnology__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         ReloadTechnology__uset_maxLevel(this, l_maxLevel)
     return 0
 }
@@ -74,11 +77,14 @@ fn ReloadTechnology__m_getUpgradeCost_0(this: int): int {
         return ji((ji(jm_getLevel_0(this) * jm_getLevel_0(this))) * 1000)
 }
 fn ReloadTechnology__m_isUpgradeable_0(this: int): int {
-        if jt(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) {
+        if jt(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ReloadTechnology__m_upgrade_0(this: int): int {

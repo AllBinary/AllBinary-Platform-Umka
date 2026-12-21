@@ -47,6 +47,9 @@ fn HardwareFactory__init_0(this: int): int {
         return 0
     }
     HardwareFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn HardwareFactory__new_0(): int {
@@ -61,16 +64,28 @@ fn HardwareFactory__new_0(): int {
 fn HardwareFactory__s_getInstance_1__pO(p_os: int): int {
     HardwareFactory__clinit()
     var l_os: int = p_os
+        var jret_N68198: int = 0
         for true {
             var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0)) {
-                return LinuxHardware__new_0()
-            } else if jt(jb(jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0)) {
-                return WindowsHardware__new_0()
+            if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0)) && jexc == 0 {
+                jret_N68198 = LinuxHardware__new_0()
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 && jt(jb(jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0)) && jexc == 0 {
+                jret_N68198 = WindowsHardware__new_0()
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
+            if (jexc != 0) {
+    break
+    }
             jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0(l_os))))
             if (jexc != 0) {
     break
@@ -85,6 +100,10 @@ fn HardwareFactory__s_getInstance_1__pO(p_os: int): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68198
+    }
         if (jexc != 0) {
     return 0
     }

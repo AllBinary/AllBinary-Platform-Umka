@@ -59,6 +59,9 @@ fn InitializeCloud__init_0(this: int): int {
         return 0
     }
     InitializeCloud__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn InitializeCloud__new_0(): int {
@@ -76,8 +79,9 @@ fn InitializeCloud__m_initialize_5__pSZZII(this: int, p_cloud: int, p_overwriteN
     var l_overwriteAll: int = p_overwriteAll
     var l_current: int = p_current
     var l_total: int = p_total
+        var jret_N70313: int = 0
         for true {
-            if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) {
+            if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) && jexc == 0 {
                 var l_stringBuffer: int = StringMaker__new_0()
                 if (jexc != 0) {
     break
@@ -143,6 +147,9 @@ fn InitializeCloud__m_initialize_5__pSZZII(this: int, p_cloud: int, p_overwriteN
     break
     }
                 var l_portion: int = ji(jidiv(l_size, l_total) + 1)
+                if (jexc != 0) {
+    break
+    }
                 var l_start: int = ji(l_portion * l_current)
                 var l_end: int = ji(l_start + l_portion)
                 if jt(jb(l_end > l_size)) {
@@ -171,26 +178,29 @@ fn InitializeCloud__m_initialize_5__pSZZII(this: int, p_cloud: int, p_overwriteN
                 var l_nextFile: int = 0
                 {
                     var l_index: int = l_start
-                    var jfirst_N71550: bool = true
+                    var jfirst_N71583: bool = true
                     for true {
-                        if (!jfirst_N71550) {
+                        if (!jfirst_N71583) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N71550 = false
+                        jfirst_N71583 = false
                         if (!jt(jb(l_index < l_end))) {
                             break
                         }
-                    l_nextFile = jm_get_1__hI(l_fileBasicArrayList, l_index)
+                    l_nextFile = jr_keep(jm_get_1__hI(l_fileBasicArrayList, l_index), l_nextFile)
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_isDirectory_0(l_nextFile)) {
-                    } else {
+                    if jt(jm_isDirectory_0(l_nextFile)) && jexc == 0 {
+                    } else if jexc == 0 {
                         jm_copyToCloud_6__hOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean(FileUtil__s_getInstance_0(), l_nextFile, l_path, l_realPath, l_cloud, l_overwriteNewer, l_overwriteAll)
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
@@ -201,7 +211,14 @@ fn InitializeCloud__m_initialize_5__pSZZII(this: int, p_cloud: int, p_overwriteN
     break
     }
             }
-            return 1
+            if (jexc != 0) {
+    break
+    }
+            jret_N70313 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -212,6 +229,10 @@ fn InitializeCloud__m_initialize_5__pSZZII(this: int, p_cloud: int, p_overwriteN
     }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70313
+    }
         if (jexc != 0) {
     return 0
     }

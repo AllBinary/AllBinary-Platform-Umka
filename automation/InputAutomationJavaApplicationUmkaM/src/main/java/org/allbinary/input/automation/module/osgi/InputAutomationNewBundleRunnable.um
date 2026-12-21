@@ -86,6 +86,9 @@ fn InputAutomationNewBundleRunnable__init_1(this: int, p_inputAutomationBundleAc
         return 0
     }
     InputAutomationNewBundleRunnable__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         InputAutomationNewBundleRunnable__uset_inputAutomationBundleActivator(this, l_inputAutomationBundleActivator)
         InputAutomationNewBundleRunnable__uset_fileBasicArrayList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
@@ -130,12 +133,12 @@ fn InputAutomationNewBundleRunnable__m_updateModules_0(this: int): int {
         var l_bundle: int = 0
         {
             var l_index: int = 0
-            var jfirst_N73647: bool = true
+            var jfirst_N73653: bool = true
             for true {
-                if (!jfirst_N73647) {
+                if (!jfirst_N73653) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73647 = false
+                jfirst_N73653 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -180,12 +183,12 @@ fn InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0(this: int)
         var l_file: int = 0
         {
             var l_index: int = 0
-            var jfirst_N74175: bool = true
+            var jfirst_N74192: bool = true
             for true {
-                if (!jfirst_N74175) {
+                if (!jfirst_N74192) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74175 = false
+                jfirst_N74192 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -193,7 +196,7 @@ fn InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0(this: int)
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isDirectory_0(l_file))) {
+            if jt(jnot(jm_isDirectory_0(l_file))) && jexc == 0 {
                 var l_fileInputStream: int = FileInputStream__new_1(l_file)
                 if (jexc != 0) {
     break
@@ -220,6 +223,9 @@ fn InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0(this: int)
                     }
                 }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -236,12 +242,15 @@ fn InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0(this: in
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_startsWith_1__hS(l_baseJarPath, InputAutomationNewBundleRunnable__sget_FILE())) {
+        if jt(jm_startsWith_1__hS(l_baseJarPath, InputAutomationNewBundleRunnable__sget_FILE())) && jexc == 0 {
             l_baseJarPath = jm_substring_1__hI(l_baseJarPath, jm_length_0(InputAutomationNewBundleRunnable__sget_FILE()))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_jarFileFilter: int = BasicFileFilterUtil__s_getInstance_1__hS(jr_str(".jar"))
         if (jexc != 0) {
     return 0
@@ -285,13 +294,13 @@ fn InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArrayList
     }
             {
                 var l_index: int = 0
-                var jfirst_N75623: bool = true
+                var jfirst_N75686: bool = true
                 for true {
-                    if (!jfirst_N75623) {
+                    if (!jfirst_N75686) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N75623 = false
-                    if (!jt(jb(l_index < jr_alen(l_bundleArray)))) {
+                    jfirst_N75686 = false
+                    if (!jt(jb(l_index < jr_alen(l_bundleArray))) || jexc != 0) {
                         break
                     }
                 var l_bundle: int = jr_aget(l_bundleArray, l_index)
@@ -327,12 +336,12 @@ fn InputAutomationNewBundleRunnable__m_isInstalled_1__pS(this: int, p_symbolicNa
         var l_nextSymbolicName: int = 0
         {
             var l_index: int = 0
-            var jfirst_N76035: bool = true
+            var jfirst_N76112: bool = true
             for true {
-                if (!jfirst_N76035) {
+                if (!jfirst_N76112) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76035 = false
+                jfirst_N76112 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -340,9 +349,12 @@ fn InputAutomationNewBundleRunnable__m_isInstalled_1__pS(this: int, p_symbolicNa
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(l_nextSymbolicName, l_symbolicName) == 0)) {
+            if jt(jb(jm_compareTo_1__hS(l_nextSymbolicName, l_symbolicName) == 0)) && jexc == 0 {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -376,14 +388,17 @@ fn InputAutomationNewBundleRunnable__m_findNewModules_0(this: int): int {
     return 0
     }
         var l_size: int = jr_alen(l_symbolicNameArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N76608: bool = true
+            var jfirst_N76703: bool = true
             for true {
-                if (!jfirst_N76608) {
+                if (!jfirst_N76703) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76608 = false
+                jfirst_N76703 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -391,12 +406,15 @@ fn InputAutomationNewBundleRunnable__m_findNewModules_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isInstalled_1__hS(this, l_symbolicName))) {
+            if jt(jnot(jm_isInstalled_1__hS(this, l_symbolicName))) && jexc == 0 {
                 jm_add_1__hU(l_vector, jm_get_1__hS(l_hashMap, l_symbolicName))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -430,7 +448,7 @@ fn InputAutomationNewBundleRunnable__m_run_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            for jt(jm_isRunning_0(this)) {
+            for jt(jm_isRunning_0(this)) && jexc == 0 {
                 jm_setStartTimeTNT_0(l_timeHelper)
                 if (jexc != 0) {
     break

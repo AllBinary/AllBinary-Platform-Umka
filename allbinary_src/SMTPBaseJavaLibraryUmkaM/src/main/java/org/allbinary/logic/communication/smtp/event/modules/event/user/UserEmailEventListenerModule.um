@@ -38,6 +38,9 @@ fn UserEmailEventListenerModule__init_1(this: int, p_userInterface: int): int {
         return 0
     }
     UserEmailEventListenerModule__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         UserEmailEventListenerModule__uset_userInterface(this, l_userInterface)
     return 0
 }
@@ -68,12 +71,15 @@ fn UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent(this: i
 }
 fn UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent(this: int, p_emailEvent: int): int {
     var l_emailEvent: int = p_emailEvent
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             jm_putF_3__hSOS(UserEmailEventListenerModule__uget_logUtil(this), jr_concat(jr_str("Add Email To Que For Sending: "), jm_toString_0(l_emailEvent)), this, jr_str("onEmailSendRequest"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_to: int = jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface(this))
         if (jexc != 0) {
     return 0

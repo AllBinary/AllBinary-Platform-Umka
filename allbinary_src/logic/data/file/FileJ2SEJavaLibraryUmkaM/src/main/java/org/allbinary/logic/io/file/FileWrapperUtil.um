@@ -45,6 +45,7 @@ fn FileWrapperUtil__new_0(): int {
 fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
     FileWrapperUtil__clinit()
     var l_files: int = p_files
+        var jret_N67237: int = 0
         for true {
             var l_abFileArray: int = jr_newArray(jr_alen(l_files))
             if (jexc != 0) {
@@ -52,12 +53,12 @@ fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
     }
             {
                 var l_index: int = ji(jr_alen(l_files) - 1)
-                var jfirst_N67319: bool = true
-                for true {
-                    if (!jfirst_N67319) {
+                var jfirst_N67322: bool = true
+                for jexc == 0 {
+                    if (!jfirst_N67322) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N67319 = false
+                    jfirst_N67322 = false
                     if (!jt(jb(l_index >= 0))) {
                         break
                     }
@@ -70,7 +71,11 @@ fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
             if (jexc != 0) {
     break
     }
-            return l_abFileArray
+            jret_N67237 = l_abFileArray
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -81,6 +86,10 @@ fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
     }
             return jr_newArray(0)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67237
+    }
         if (jexc != 0) {
     return 0
     }
@@ -89,8 +98,13 @@ fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
 fn FileWrapperUtil__s_wrapFile_1__pO(p_file: int): int {
     FileWrapperUtil__clinit()
     var l_file: int = p_file
+        var jret_N67686: int = 0
         for true {
-            return AbFile__new_1(l_file)
+            jret_N67686 = AbFile__new_1(l_file)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -101,6 +115,10 @@ fn FileWrapperUtil__s_wrapFile_1__pO(p_file: int): int {
     }
             return AbFile__sget_NULL_FILE()
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67686
+    }
         if (jexc != 0) {
     return 0
     }

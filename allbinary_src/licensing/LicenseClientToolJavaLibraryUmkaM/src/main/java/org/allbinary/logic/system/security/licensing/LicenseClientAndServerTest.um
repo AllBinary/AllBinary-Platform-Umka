@@ -42,19 +42,22 @@ fn LicenseClientAndServerTest__init_1(this: int, p_options: int): int {
         return 0
     }
     LicenseClientAndServerTest__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jr_concat(PrintLicenseInitInfo__sget_PATH(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
         if (jexc != 0) {
     return 0
     }
         {
             var l_index: int = 1
-            var jfirst_N69568: bool = true
+            var jfirst_N69571: bool = true
             for true {
-                if (!jfirst_N69568) {
+                if (!jfirst_N69571) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69568 = false
-                if (!jt(jb(l_index < jr_alen(l_options)))) {
+                jfirst_N69571 = false
+                if (!jt(jb(l_index < jr_alen(l_options))) || jexc != 0) {
                     break
                 }
             jm_add_1__hS(LicenseClientAndServerTest__uget_vector(this), jr_aget(l_options, l_index))
@@ -66,7 +69,7 @@ fn LicenseClientAndServerTest__init_1(this: int, p_options: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jr_alen(l_options) < 2)) {
+        if jt(jb(jr_alen(l_options) < 2)) && jexc == 0 {
             var l_file: int = File__new_1(jr_concat(PrintLicenseInitInfo__sget_PATH(), jr_str("testlicenseservers.txt")))
             if (jexc != 0) {
     return 0
@@ -79,8 +82,8 @@ fn LicenseClientAndServerTest__init_1(this: int, p_options: int): int {
             if (jexc != 0) {
     return 0
     }
-            for jt(jm_ready_0(l_lineNumberReader)) {
-                jm_add_1__hU(LicenseClientAndServerTest__uget_vector(this), jm_readLine_0(l_lineNumberReader))
+            for jt(jm_ready_0(l_lineNumberReader)) && jexc == 0 {
+                jm_add_1__hS(LicenseClientAndServerTest__uget_vector(this), jm_readLine_0(l_lineNumberReader))
                 if (jexc != 0) {
     break
     }
@@ -89,6 +92,9 @@ fn LicenseClientAndServerTest__init_1(this: int, p_options: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn LicenseClientAndServerTest__new_1(p_options: int): int {
@@ -120,12 +126,12 @@ fn LicenseClientAndServerTest__m_test_0(this: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N70317: bool = true
+                var jfirst_N70339: bool = true
                 for true {
-                    if (!jfirst_N70317) {
+                    if (!jfirst_N70339) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70317 = false
+                    jfirst_N70339 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }

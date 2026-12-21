@@ -34,6 +34,9 @@ fn DeleteValidationView__init_1(this: int, p_transformInfoInterface: int): int {
     return 0
     }
         DeleteValidationView__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         var l_httpTransformInfoInterface: int = jm_getTransformInfoInterface_0(this)
         if (jexc != 0) {
     return 0
@@ -54,9 +57,12 @@ fn DeleteValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn DeleteValidationView__m_isValid_0(this: int): int {
-        if jt(jb(jm_getUserName_0(jm_getWeblisketSession_0(this)) != 0)) {
-            return 0
+        if jt(jb(jm_getUserName_0(jm_getWeblisketSession_0(this)) != 0)) && jexc == 0 {
+            return Boolean__s_valueOf_1__hZ(0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_billingAddressesEntity: int = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)))
         if (jexc != 0) {
     return 0
@@ -66,7 +72,7 @@ fn DeleteValidationView__m_isValid_0(this: int): int {
     return 0
     }
         if jt(jb(DeleteValidationView__uget_streetAddress(this) == 0)) {
-            return 0
+            return Boolean__s_valueOf_1__hZ(0)
         }
         return jm_isValid_0(DeleteValidationView__uget_streetAddress(this))
 }

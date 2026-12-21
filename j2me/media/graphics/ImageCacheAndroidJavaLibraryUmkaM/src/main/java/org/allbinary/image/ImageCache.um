@@ -56,6 +56,9 @@ fn ImageCache__init_0(this: int): int {
         return 0
     }
     ImageCache__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn ImageCache__new_0(): int {
@@ -78,21 +81,30 @@ fn ImageCache__m_getIndex_1__pO__xAny(this: int, p_key: int): int {
     return 0
     }
         var l_resourceStringArray: int = jgetf_resourceStringArray(l_gdResources)
+        if (jexc != 0) {
+    return 0
+    }
         var l_size: int = jr_alen(l_resourceStringArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N75549: bool = true
+            var jfirst_N75593: bool = true
             for true {
-                if (!jfirst_N75549) {
+                if (!jfirst_N75593) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75549 = false
+                jfirst_N75593 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            if jt(jb(jr_aget(l_resourceStringArray, l_index) == l_key)) {
+            if jt(jb(jr_aget(l_resourceStringArray, l_index) == l_key)) && jexc == 0 {
                 return l_index
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -121,7 +133,7 @@ fn ImageCache__m_get_3__pSII(this: int, p_caller: int, p_width: int, p_height: i
     return 0
     }
         if jt(jb(l_image == NullImage__sget_NULL_IMAGE())) {
-            ImageCache__uset_volume(this, jladd(ImageCache__uget_volume(this), ji(l_width * l_height)))
+            ImageCache__uset_volume(this, ji(ImageCache__uget_volume(this) + ji(l_width * l_height)))
             if jt(jb(ImageCache__uget_volume(this) > 32000)) {
                 jm_gc_0(ImageCache__uget_tsUtil(this))
                 if (jexc != 0) {
@@ -158,7 +170,7 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: int, p_key: int): int {
         if (jexc != 0) {
     return 0
     }
-        var l_resourceId: int = jm_getResourceId_1__hO__xString(l_resourceUtil, l_key)
+        var l_resourceId: int = jm_getResourceId_1__hS(l_resourceUtil, l_key)
         if (jexc != 0) {
     return 0
     }
@@ -167,7 +179,7 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: int, p_key: int): int {
     return 0
     }
         if jt(jb(l_image == NullImage__sget_NULL_IMAGE())) {
-            var l_inputStream: int = jm_getResourceAsStream_1__hO__xString(l_resourceUtil, l_key)
+            var l_inputStream: int = jm_getResourceAsStream_1__hS(l_resourceUtil, l_key)
             if (jexc != 0) {
     return 0
     }
@@ -176,7 +188,7 @@ fn ImageCache__m_getWithKey_1__pO__xAny(this: int, p_key: int): int {
                 if (jexc != 0) {
     break
     }
-                l_image = jm_createImageFromInputStream_2__hOO__xAny_InputStream(this, l_key, l_inputStream)
+                l_image = jr_keep(jm_createImageFromInputStream_2__hOO__xAny_InputStream(this, l_key, l_inputStream), l_image)
                 if (jexc != 0) {
     break
     }

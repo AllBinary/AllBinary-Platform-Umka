@@ -82,6 +82,9 @@ fn Health__init_1(this: int, p_maxHealth: int): int {
         return 0
     }
     Health__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setMaxHealth_1__hI(this, l_maxHealth)
         if (jexc != 0) {
     return 0
@@ -107,17 +110,20 @@ fn Health__m_heal_1__pI(this: int, p_ahealth: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_newHealth > jm_getMaxHealth_0(this))) {
+        if jt(jb(l_newHealth > jm_getMaxHealth_0(this))) && jexc == 0 {
             jm_setHealth_1__hI(this, jm_getMaxHealth_0(this))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setHealth_1__hI(this, l_newHealth)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_healMax_0(this: int): int {
@@ -128,11 +134,14 @@ fn Health__m_healMax_0(this: int): int {
     return 0
 }
 fn Health__m_isDamaged_0(this: int): int {
-        if jt(jb(jm_getHealth_0(this) != jm_getMaxHealth_0(this))) {
+        if jt(jb(jm_getHealth_0(this) != jm_getMaxHealth_0(this))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_damage_1__pI(this: int, p_ahealth: int): int {
@@ -175,11 +184,14 @@ fn Health__m_damage_1__pI(this: int, p_ahealth: int): int {
     return 0
 }
 fn Health__m_isAlive_0(this: int): int {
-        if jt(jb(jm_getHealth_0(this) <= 0)) {
+        if jt(jb(jm_getHealth_0(this) <= 0)) && jexc == 0 {
             return 0
-        } else {
+        } else if jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Health__m_getMaxHealth_0(this: int): int {
@@ -192,16 +204,19 @@ fn Health__m_setMaxHealth_1__pI(this: int, p_maxHealth: int): int {
 }
 fn Health__m_setHealth_1__pI(this: int, p_health: int): int {
     var l_health: int = p_health
-        if jt(jb(l_health > jm_getMaxHealth_0(this))) {
+        if jt(jb(l_health > jm_getMaxHealth_0(this))) && jexc == 0 {
             Health__uset_health(this, jm_getMaxHealth_0(this))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_health < 0)) {
+        } else if jexc == 0 && jt(jb(l_health < 0)) {
             Health__uset_health(this, 0)
-        } else {
+        } else if jexc == 0 {
             Health__uset_health(this, l_health)
         }
+        if (jexc != 0) {
+    return 0
+    }
         if jt(jb(Health__uget_healthListenerInterface(this) != 0)) {
             jm_onHealthChange_0(Health__uget_healthListenerInterface(this))
             if (jexc != 0) {

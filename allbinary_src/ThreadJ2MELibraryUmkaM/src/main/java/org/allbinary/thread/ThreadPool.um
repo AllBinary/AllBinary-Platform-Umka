@@ -86,6 +86,9 @@ fn ThreadPool__init_3(this: int, p_poolName: int, p_numThreads: int, p_priority:
         return 0
     }
     ThreadPool__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         ThreadPool__uset_poolName(this, l_poolName)
         ThreadPool__uset_priority(this, l_priority)
         ThreadPool__uset_numThreads(this, l_numThreads)
@@ -110,12 +113,12 @@ fn ThreadPool__m_init_0(this: int): int {
             var l_pooledThread: int = 0
             {
                 var l_i: int = 0
-                var jfirst_N70721: bool = true
+                var jfirst_N70735: bool = true
                 for true {
-                    if (!jfirst_N70721) {
+                    if (!jfirst_N70735) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N70721 = false
+                    jfirst_N70735 = false
                     if (!jt(jb(l_i < ThreadPool__uget_numThreads(this)))) {
                         break
                     }
@@ -162,14 +165,17 @@ fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: int, p_task:
     }
                 var l_runnable: int = 0
                 var l_lowerPriorityRunnable: int = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this))
+                if (jexc != 0) {
+    return 0
+    }
                 {
                     var l_index: int = 0
-                    var jfirst_N71167: bool = true
+                    var jfirst_N71191: bool = true
                     for true {
-                        if (!jfirst_N71167) {
+                        if (!jfirst_N71191) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N71167 = false
+                        jfirst_N71191 = false
                         if (!jt(jb(l_index < l_size))) {
                             break
                         }
@@ -177,21 +183,24 @@ fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: int, p_task:
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task))) {
+                    if jt(jb(jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task))) && jexc == 0 {
                         l_lowerPriorityRunnable = l_runnable
                         break
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) {
+                if jt(jb(l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) && jexc == 0 {
                     jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_task)
                     if (jexc != 0) {
     return 0
     }
-                } else {
+                } else if jexc == 0 {
                     var l_index: int = jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_lowerPriorityRunnable)
                     if (jexc != 0) {
     return 0
@@ -201,6 +210,9 @@ fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: int, p_task:
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
                 jm_notify_0(this)
                 if (jexc != 0) {
     return 0
@@ -233,7 +245,7 @@ fn ThreadPool__m_runTask_1__pO__xRunnable(this: int, p_task: int): int {
 }
 fn ThreadPool__m_getTask_0(this: int): int {
         {
-            for jt(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) == 0)) {
+            for jt(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) == 0)) && jexc == 0 {
                 if jt(jnot(ThreadPool__uget_isAlive(this))) {
                     return ThreadPool__uget_NULL_RUNNABLE(this)
                 }
@@ -294,9 +306,12 @@ fn ThreadPool__m_isBusy_0(this: int): int {
         if jt(jnot(ThreadPool__uget_isAlive(this))) {
             return 0
         }
-        if jt(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) > 0)) {
+        if jt(jb(jm_size_0(ThreadPool__uget_taskQueue(this)) > 0)) && jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         if jt(ThreadPool__uget_runningTask(this)) {
             return 1
         }

@@ -41,6 +41,9 @@ fn StaticPathGenerator__init_0(this: int): int {
         return 0
     }
     StaticPathGenerator__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PreLogUtil__s_put_3__hSOS(jr_str("Using Static Path Finding"), this, jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0()))
         if (jexc != 0) {
     return 0
@@ -76,12 +79,12 @@ fn StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMap
         var l_geographicMapCellPosition: int = 0
         {
             var l_index: int = 0
-            var jfirst_N71604: bool = true
+            var jfirst_N71606: bool = true
             for true {
-                if (!jfirst_N71604) {
+                if (!jfirst_N71606) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71604 = false
+                jfirst_N71606 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -113,6 +116,7 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
         if (jexc != 0) {
     return 0
     }
+        var jret_N72002: int = 0
         for true {
             var l_pathCacheFactory: int = PathCacheFactory__s_getInstance_0()
             if (jexc != 0) {
@@ -126,8 +130,8 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_list == jm_getImmutableInstance_0(StaticPathGenerator__uget_basicArrayListUtil(this)))) {
-                l_list = BasicArrayListD__new_0()
+            if jt(jb(l_list == jm_getImmutableInstance_0(StaticPathGenerator__uget_basicArrayListUtil(this)))) && jexc == 0 {
+                l_list = jr_keep(BasicArrayListD__new_0(), l_list)
                 if (jexc != 0) {
     break
     }
@@ -154,16 +158,16 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
                 var l_pathList: int = 0
                 {
                     var l_index: int = 0
-                    var jfirst_N72558: bool = true
+                    var jfirst_N72575: bool = true
                     for true {
-                        if (!jfirst_N72558) {
+                        if (!jfirst_N72575) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N72558 = false
+                        jfirst_N72575 = false
                         if (!jt(jb(l_index < l_size))) {
                             break
                         }
-                    l_pathList = jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__hOO__xBasicGeographicMapCellPositionFactory_BasicArrayList(this, l_geographicMapCellPositionFactory, jm_get_1__hI(l_basicList, l_index))
+                    l_pathList = jr_keep(jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__hOO__xBasicGeographicMapCellPositionFactory_BasicArrayList(this, l_geographicMapCellPositionFactory, jm_get_1__hI(l_basicList, l_index)), l_pathList)
                     if (jexc != 0) {
     break
     }
@@ -185,11 +189,18 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             jm_putF_3__hSOS(StaticPathGenerator__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Using Cached Path(s): ")), jm_toString_1__hO__xBasicArrayList(StringUtil__s_getInstance_0(), l_list))), this, jgetf_GET_INSTANCE(l_commonStrings))
             if (jexc != 0) {
     break
     }
-            return l_list
+            jret_N72002 = l_list
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -200,6 +211,10 @@ fn StaticPathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMap
     }
             return BasicArrayListD__new_0()
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72002
+    }
         if (jexc != 0) {
     return 0
     }

@@ -55,6 +55,9 @@ fn PathAnimation__init_2(this: int, p_pathFindingLayer: int, p_linePathAnimation
         return 0
     }
     PathAnimation__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PathAnimation__uset_pathFindingLayer(this, l_pathFindingLayer)
         PathAnimation__uset_linePathAnimation(this, l_linePathAnimation)
     return 0
@@ -114,12 +117,12 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
                     var l_start: int = ji(l_size - 2)
                     {
                         var l_index: int = 0
-                        var jfirst_N76938: bool = true
+                        var jfirst_N76951: bool = true
                         for true {
-                            if (!jfirst_N76938) {
+                            if (!jfirst_N76951) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N76938 = false
+                            jfirst_N76951 = false
                             if (!jt(jb(l_index < ji(l_size - 1)))) {
                                 break
                             }
@@ -132,7 +135,7 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
                             if (jexc != 0) {
     break
     }
-                        } else if jt(jm_isVisited_1__hO__xGeographicMapCellPosition(l_geographicMapCellHistory, l_geographicMapCellPosition)) {
+                        } else if jt(jm_isVisited_1__hO__xGeographicMapCellPosition(l_geographicMapCellHistory, l_geographicMapCellPosition)) && jexc == 0 {
                             jm_setBasicColorP_1__hO(this, PathAnimation__uget_endColor(this))
                             if (jexc != 0) {
     break
@@ -141,7 +144,7 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
                             if (jexc != 0) {
     break
     }
-                        } else {
+                        } else if jexc == 0 {
                             jm_setBasicColorP_1__hO(this, PathAnimation__uget_middleColor(this))
                             if (jexc != 0) {
     break
@@ -151,19 +154,22 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
     break
     }
                         }
-                        l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index)
                         if (jexc != 0) {
     break
     }
-                        l_point = jm_getMidPoint_0(l_geographicMapCellPosition)
+                        l_geographicMapCellPosition = jr_keep(jm_get_1__hI(l_list, l_index), l_geographicMapCellPosition)
                         if (jexc != 0) {
     break
     }
-                        l_geographicMapCellPosition = jm_get_1__hI(l_list, ji(l_index + 1))
+                        l_point = jr_keep(jm_getMidPoint_0(l_geographicMapCellPosition), l_point)
                         if (jexc != 0) {
     break
     }
-                        l_nextPoint = jm_getMidPoint_0(l_geographicMapCellPosition)
+                        l_geographicMapCellPosition = jr_keep(jm_get_1__hI(l_list, ji(l_index + 1)), l_geographicMapCellPosition)
+                        if (jexc != 0) {
+    break
+    }
+                        l_nextPoint = jr_keep(jm_getMidPoint_0(l_geographicMapCellPosition), l_nextPoint)
                         if (jexc != 0) {
     break
     }

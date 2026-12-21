@@ -40,8 +40,13 @@ fn Life__initFields(this: int): int {
 }
 fn Life__s_createLife_0(): int {
     Life__clinit()
+        var jret_N66081: int = 0
         for true {
-            return Life__new_2(jr_i16(0), jr_i16(0))
+            jret_N66081 = Life__new_2(jr_i16(0), jr_i16(0))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -51,6 +56,10 @@ fn Life__s_createLife_0(): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N66081
+    }
         if (jexc != 0) {
     return 0
     }
@@ -64,6 +73,9 @@ fn Life__init_2(this: int, p_lives: int, p_maxlives: int): int {
         return 0
     }
     Life__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Life__uset_maxlives(this, l_maxlives)
         if jt(jb(l_lives > Life__uget_maxlives(this))) {
             jthrow(Exception__new_1(jr_str("To Many Lives")))
@@ -98,16 +110,22 @@ fn Life__m_reset_0(this: int): int {
 }
 fn Life__m_add_1__pI(this: int, p_lives: int): int {
     var l_lives: int = p_lives
-        if jt(jnot(jm_reachedLimit_0(this))) {
-            if jt(jb(ji(Life__uget_lives(this) + l_lives) <= jm_getMaxlives_0(this))) {
+        if jt(jnot(jm_reachedLimit_0(this))) && jexc == 0 {
+            if jt(jb(ji(Life__uget_lives(this) + l_lives) <= jm_getMaxlives_0(this))) && jexc == 0 {
                 Life__uset_lives(this, jr_i16((ji(Life__uget_lives(this) + l_lives))))
-            } else {
+            } else if jexc == 0 {
                 Life__uset_lives(this, jm_getMaxlives_0(this))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Life__m_isAlive_0(this: int): int {
@@ -131,13 +149,16 @@ fn Life__m_reachedLimit_0(this: int): int {
 }
 fn Life__m_deaths_1__pI(this: int, p_lives: int): int {
     var l_lives: int = p_lives
-        if jt(jnot(jm_reachedLimit_0(this))) {
+        if jt(jnot(jm_reachedLimit_0(this))) && jexc == 0 {
             if jt(jb(ji(Life__uget_lives(this) - l_lives) >= 0)) {
                 Life__uset_lives(this, jr_i16((ji(Life__uget_lives(this) - l_lives))))
             } else {
                 Life__uset_lives(this, 0)
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Life__m_getStartLives_0(this: int): int {

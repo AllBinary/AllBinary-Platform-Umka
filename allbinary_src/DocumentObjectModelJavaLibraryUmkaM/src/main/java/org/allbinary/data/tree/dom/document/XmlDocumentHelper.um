@@ -56,6 +56,9 @@ fn XmlDocumentHelper__init_0(this: int): int {
         return 0
     }
     XmlDocumentHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_init_2__hIZ(this, 4, 1)
         if (jexc != 0) {
     return 0
@@ -90,7 +93,7 @@ fn XmlDocumentHelper__m_createTransformer_2__pIZ(this: int, p_indent: int, p_ign
     return 0
     }
         for true {
-            jm_setAttribute_2__hSI(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this), l_indent)
+            jm_setAttribute_2__hSO__xString_String(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this), Integer__s_valueOf_1__hI(l_indent))
             if (jexc != 0) {
     break
     }
@@ -107,11 +110,11 @@ fn XmlDocumentHelper__m_createTransformer_2__pIZ(this: int, p_indent: int, p_ign
         if (jexc != 0) {
     return 0
     }
-        jm_setOutputProperty_2__hUS(l_transformer, OutputKeys__sget_ENCODING(), jgetf_UTF_8(CharacterSetData__s_getInstance_0()))
+        jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_ENCODING(), jgetf_UTF_8(CharacterSetData__s_getInstance_0()))
         if (jexc != 0) {
     return 0
     }
-        jm_setOutputProperty_2__hUU(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), ((jt(l_ignoreDeclaration)) ? jgetf_YES(l_booleanFactory) : jgetf_NO(l_booleanFactory)))
+        jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), ((jt(l_ignoreDeclaration)) ? jgetf_YES(l_booleanFactory) : jgetf_NO(l_booleanFactory)))
         if (jexc != 0) {
     return 0
     }
@@ -158,6 +161,7 @@ fn XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer(this: 
 fn XmlDocumentHelper__s_toString_1__pO(p_document: int): int {
     XmlDocumentHelper__clinit()
     var l_document: int = p_document
+        var jret_N71763: int = 0
         for true {
             var l_domSource: int = DOMSource__new_1(l_document)
             if (jexc != 0) {
@@ -183,7 +187,11 @@ fn XmlDocumentHelper__s_toString_1__pO(p_document: int): int {
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(l_byteArrayOutputStream)
+            jret_N71763 = jm_toString_0(l_byteArrayOutputStream)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -193,6 +201,10 @@ fn XmlDocumentHelper__s_toString_1__pO(p_document: int): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71763
+    }
         if (jexc != 0) {
     return 0
     }

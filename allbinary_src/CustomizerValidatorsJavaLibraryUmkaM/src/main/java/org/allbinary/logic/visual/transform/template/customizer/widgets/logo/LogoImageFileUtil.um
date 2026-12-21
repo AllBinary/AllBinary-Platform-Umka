@@ -39,6 +39,9 @@ fn LogoImageFileUtil__init_2(this: int, p_imageAbPath: int, p_imageFile: int): i
         return 0
     }
     LogoImageFileUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         LogoImageFileUtil__uset_fileName(this, l_imageFile)
         LogoImageFileUtil__uset_imageFileAbPath(this, l_imageAbPath)
     return 0
@@ -60,12 +63,15 @@ fn LogoImageFileUtil__m_saveFiles_1__pO__xFileItem(this: int, p_fileItem: int): 
     return 0
     }
         }
-        if jt(jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(this), LogoImageFileUtil__uget_imageFileAbPath(this)))) {
+        if jt(jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(this), LogoImageFileUtil__uget_imageFileAbPath(this)))) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("Unable to save file to non creatable directory")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_originalImageFile: int = AbFile__s_createAbFile_1__hS(jr_concat(jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath(this)), LogoImageFileUtil__uget_fileName(this)))
         if (jexc != 0) {
     return 0

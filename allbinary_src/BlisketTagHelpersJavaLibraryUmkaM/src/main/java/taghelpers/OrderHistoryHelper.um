@@ -39,6 +39,9 @@ fn OrderHistoryHelper__init_2(this: int, p_propertiesHashMap: int, p_pageContext
         return 0
     }
     OrderHistoryHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         OrderHistoryHelper__uset_propertiesHashMap(this, l_propertiesHashMap)
         OrderHistoryHelper__uset_pageContext(this, l_pageContext)
         OrderHistoryHelper__uset_request(this, jm_getRequest_0(l_pageContext))
@@ -92,6 +95,7 @@ fn OrderHistoryHelper__m_getFormData_0(this: int): int {
     return 0
 }
 fn OrderHistoryHelper__m_setOrderStatus_0(this: int): int {
+        var jret_N74646: int = 0
         for true {
             var l_success: int = jr_concat(jr_str("Status successfully set to: "), OrderHistoryHelper__uget_status(this))
             var l_orderReviewInterface: int = OrderHistoryFactory__s_getInstance_1__hS(OrderHistoryHelper__uget_id(this))
@@ -102,15 +106,31 @@ fn OrderHistoryHelper__m_setOrderStatus_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0)) {
-                return jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Cancelled<br/>"))
-            } else if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0)) {
-                return jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Shipped. You can't cancel a shipped order.<br/>"))
-            } else if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PREPROCESSING()) == 0)) {
-                return jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>"))
-            } else if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PARTIALLYSHIPPED()) == 0)) {
-                return jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"))
-            } else if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PROCESSING()) == 0)) {
+            if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0)) && jexc == 0 {
+                jret_N74646 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Cancelled<br/>"))
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0)) && jexc == 0 {
+                jret_N74646 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Already Shipped. You can't cancel a shipped order.<br/>"))
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PREPROCESSING()) == 0)) && jexc == 0 {
+                jret_N74646 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>"))
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PARTIALLYSHIPPED()) == 0)) && jexc == 0 {
+                jret_N74646 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"))
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PROCESSING()) == 0)) && jexc == 0 {
                 var l_orderHistoryEntityInterface: int = OrderHistoryEntityFactory__s_getInstance_0()
                 if (jexc != 0) {
     break
@@ -119,28 +139,49 @@ fn OrderHistoryHelper__m_setOrderStatus_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                return jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>"))
+                jret_N74646 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id(this)), jr_str(" has been cancelled.<br/>"))
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if (jexc != 0) {
+    break
+    }
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil(this), l_success, this, jr_str("setOrderStatus()"))
                 if (jexc != 0) {
     break
     }
             }
-            return jr_str("Error Setting Order Status")
+            if (jexc != 0) {
+    break
+    }
+            jret_N74646 = jr_str("Error Setting Order Status")
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed to set order status")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings(this)), this, jr_str("setOrderStatus()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br/>"))
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N74646
+    }
         if (jexc != 0) {
     return 0
     }

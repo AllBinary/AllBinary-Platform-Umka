@@ -72,6 +72,9 @@ fn AbeClassLoader__init_2(this: int, p_parent: int, p_key: int): int {
     return 0
     }
         AbeClassLoader__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         AbeClassLoader__uset_key(this, l_key)
         AbeClassLoader__sset_PATH(jr_concat(URLGLOBALS__s_getWebappPath_0(), jr_str("WEB-INF/classes/")))
         if (jexc != 0) {
@@ -104,6 +107,7 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
         if (jexc != 0) {
     return 0
     }
+        var jret_N71146: int = 0
         for true {
             var l_myClass: int = jm_findLoadedClass1_1__hS(this, l_name)
             if (jexc != 0) {
@@ -117,7 +121,11 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
     break
     }
                     if jt(jb(l_normalClass != 0)) {
-                        return l_normalClass
+                        jret_N71146 = l_normalClass
+                        if (jexc == 0) {
+    jexc = -1
+    }
+                        break
                     }
                     break
                 }
@@ -156,7 +164,7 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
     break
     }
                 }
-                l_myClass = AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes))
+                l_myClass = jr_keep(AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes)), l_myClass)
                 if (jexc != 0) {
     break
     }
@@ -180,12 +188,16 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
             if (jexc != 0) {
     break
     }
-            return l_myClass
+            jret_N71146 = l_myClass
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_logAll_0(l_logBuffer)
                 if (jexc != 0) {
     return 0
@@ -195,8 +207,15 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71146
+    }
         if (jexc != 0) {
     return 0
     }
@@ -209,12 +228,13 @@ fn AbeClassLoader__m_loadClassBytesFromFile_1__pS(this: int, p_name: int): int {
         if (jexc != 0) {
     return 0
     }
+        var jret_N72656: int = 0
         for true {
-            l_cname = jr_concat(jr_concat(AbeClassLoader__sget_PATH(), String__m_replaceChar_2(l_name, 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0()))), AbeClassLoader__uget_ENCRYPTED_EXTENSION(this))
+            l_cname = jr_keep(jr_concat(jr_concat(AbeClassLoader__sget_PATH(), String__m_replaceChar_2(l_name, 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0()))), AbeClassLoader__uget_ENCRYPTED_EXTENSION(this)), l_cname)
             if (jexc != 0) {
     break
     }
-            l_in = FileInputStream__new_1(l_cname)
+            l_in = jr_keep(FileInputStream__new_1(l_cname), l_in)
             if (jexc != 0) {
     break
     }
@@ -222,17 +242,24 @@ fn AbeClassLoader__m_loadClassBytesFromFile_1__pS(this: int, p_name: int): int {
             if (jexc != 0) {
     break
     }
-            return l_decrypted
+            jret_N72656 = l_decrypted
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failure loading Encrypted: "), l_name), jr_str(" File: ")), l_cname), jr_str("AbeClassLoader"), jr_str("loadClassBytes"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jm_close_1__hO__xFileInputStream(StreamUtil__s_getInstance_0(), l_in)
             if (jexc != 0) {
     return 0
@@ -241,23 +268,33 @@ fn AbeClassLoader__m_loadClassBytesFromFile_1__pS(this: int, p_name: int): int {
             var l_e: int = jexc
             jexc = 0
             var l_loadedWith: int = jr_str("loadClassBytes")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failed to Loaded Class: "), l_name), jr_str(" File: ")), l_cname), jr_str("\nwith: ")), l_loadedWith), this, jr_str("loadClassBytes"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else if (jexc != 0 && (jr_catch(jcid_NoClassDefFoundError))) {
             var l_e: int = jexc
             jexc = 0
             var l_loadedWith: int = jr_str("loadClassBytes")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str(" File: ")), l_cname), jr_str("\nwith: ")), l_loadedWith), this, jr_str("loadClassBytes"))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72656
+    }
         if (jexc != 0) {
     return 0
     }
@@ -267,6 +304,7 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     var l_name: int = p_name
     var l_resolve: int = p_resolve
         var l_loadedWith: int = jr_str("findLoadedClass1")
+        var jret_N73696: int = 0
         for true {
             var l_myClass: int = jm_findLoadedClass1_1__hS(this, l_name)
             if (jexc != 0) {
@@ -280,37 +318,50 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
                     if jt(jb(l_normalClass != 0)) {
-                        return l_normalClass
+                        jret_N73696 = l_normalClass
+                        if (jexc == 0) {
+    jexc = -1
+    }
+                        break
                     }
                     break
                 }
                 if (jexc != 0 && (jr_catch(jcid_ClassNotFoundException))) {
                     var l_e: int = jexc
                     jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                         jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
                     var l_e: int = jexc
                     jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                         jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 } else if (jexc != 0 && (jr_catch(jcid_NoClassDefFoundError))) {
                     var l_e: int = jexc
                     jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                         jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
                 if (jexc != 0) {
     break
@@ -326,7 +377,7 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
                 }
-                l_myClass = AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes))
+                l_myClass = jr_keep(AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes)), l_myClass)
                 if (jexc != 0) {
     break
     }
@@ -341,30 +392,44 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
             } else {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             AbeClassLoader__u_resolveClass_1__hO__xClass(this, l_myClass)
             if (jexc != 0) {
     break
     }
-            return l_myClass
+            jret_N73696 = l_myClass
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_str("Failure loading: "), l_name), jr_str("AbeClassLoader"), AbeClassLoader__uget_LOAD_CLASS(this), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N73696
+    }
         if (jexc != 0) {
     return 0
     }

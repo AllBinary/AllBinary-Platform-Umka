@@ -52,6 +52,9 @@ fn ScrollMapPlayerGameInput__init_3(this: int, p_geographicMapInterface: int, p_
     return 0
     }
         ScrollMapPlayerGameInput__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_initInputProcessors_0(this)
         if (jexc != 0) {
     return 0
@@ -118,7 +121,7 @@ fn ScrollMapPlayerGameInput__m_scrollMiddleX_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getWidth_0(l_terrainTiledLayer) < jm_getLastWidth_0(l_displayInfo))) {
+        if jt(jb(jm_getWidth_0(l_terrainTiledLayer) < jm_getLastWidth_0(l_displayInfo))) && jexc == 0 {
             var l_diffX: int = (jishr((ji(jm_getLastWidth_0(l_displayInfo) - jm_getWidth_0(l_terrainTiledLayer))), 1))
             if (jexc != 0) {
     return 0
@@ -127,7 +130,7 @@ fn ScrollMapPlayerGameInput__m_scrollMiddleX_0(this: int): int {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             var l_diffX: int = (jishr((ji(jm_getWidth_0(l_terrainTiledLayer) - jm_getLastWidth_0(l_displayInfo))), 1))
             if (jexc != 0) {
     return 0
@@ -137,6 +140,9 @@ fn ScrollMapPlayerGameInput__m_scrollMiddleX_0(this: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_scrollY_1__pI(this: int, p_anchor: int): int {
@@ -193,12 +199,15 @@ fn ScrollMapPlayerGameInput__m_up_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_keepOnMapMinY_1__hI(this, l_y)) {
+        if jt(jm_keepOnMapMinY_1__hI(this, l_y)) && jexc == 0 {
             jm_move_2__hII(this, 0, (-10))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_down_0(this: int): int {
@@ -206,12 +215,15 @@ fn ScrollMapPlayerGameInput__m_down_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_keepOnMapMaxY_1__hI(this, l_y)) {
+        if jt(jm_keepOnMapMaxY_1__hI(this, l_y)) && jexc == 0 {
             jm_move_2__hII(this, 0, 10)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_right_0(this: int): int {
@@ -219,12 +231,15 @@ fn ScrollMapPlayerGameInput__m_right_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_keepOnMapMinX_1__hI(this, l_x)) {
+        if jt(jm_keepOnMapMinX_1__hI(this, l_x)) && jexc == 0 {
             jm_move_2__hII(this, 10, 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_left_0(this: int): int {
@@ -232,12 +247,15 @@ fn ScrollMapPlayerGameInput__m_left_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_keepOnMapMaxX_1__hI(this, l_x)) {
+        if jt(jm_keepOnMapMaxX_1__hI(this, l_x)) && jexc == 0 {
             jm_move_2__hII(this, (-10), 0)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_initInputProcessors_0(this: int): int {
@@ -281,12 +299,12 @@ fn ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager(this: 
             var l_key: int = 0
             {
                 var l_index: int = 0
-                var jfirst_N82018: bool = true
+                var jfirst_N82110: bool = true
                 for true {
-                    if (!jfirst_N82018) {
+                    if (!jfirst_N82110) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82018 = false
+                    jfirst_N82110 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
@@ -294,7 +312,7 @@ fn ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager(this: 
                 if (jexc != 0) {
     break
     }
-                l_key = jm_getKey_0(l_gameKeyEvent)
+                l_key = jr_keep(jm_getKey_0(l_gameKeyEvent), l_key)
                 if (jexc != 0) {
     break
     }
@@ -342,11 +360,14 @@ fn ScrollMapPlayerGameInput__m_getSpecialHeight_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getHeight_0(l_terrainTiledLayer) > jm_getLastHeight_0(l_displayInfo))) {
+        if jt(jb(jm_getHeight_0(l_terrainTiledLayer) > jm_getLastHeight_0(l_displayInfo))) && jexc == 0 {
             return ji(jm_getHeight_0(l_terrainTiledLayer) - jm_getLastHeight_0(l_displayInfo))
-        } else {
+        } else if jexc == 0 {
             return ji(ji(jm_getLastHeight_0(l_displayInfo) - jm_getHeight_0(l_terrainTiledLayer)) + jm_getCellHeight_0(l_terrainTiledLayer))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_getSpecialWidth_0(this: int): int {
@@ -358,11 +379,14 @@ fn ScrollMapPlayerGameInput__m_getSpecialWidth_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getWidth_0(l_terrainTiledLayer) > jm_getLastWidth_0(l_displayInfo))) {
+        if jt(jb(jm_getWidth_0(l_terrainTiledLayer) > jm_getLastWidth_0(l_displayInfo))) && jexc == 0 {
             return ji(jm_getWidth_0(l_terrainTiledLayer) - jm_getLastWidth_0(l_displayInfo))
-        } else {
+        } else if jexc == 0 {
             return ji(ji(jm_getLastWidth_0(l_displayInfo) - jm_getWidth_0(l_terrainTiledLayer)) + jm_getCellWidth_0(l_terrainTiledLayer))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ScrollMapPlayerGameInput__m_keepOnMapMaxY_1__pI(this: int, p_newY: int): int {

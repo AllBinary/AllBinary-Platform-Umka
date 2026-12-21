@@ -70,21 +70,22 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: int, p_fileItem: int): 
     }
         var l_inputStream: int = 0
         var l_outputStream: int = 0
+        var jret_N70245: int = 0
         for true {
-            l_inputStream = jm_openStream_0(l_fileItem)
+            l_inputStream = jr_keep(jm_openStream_0(l_fileItem), l_inputStream)
             if (jexc != 0) {
     break
     }
-            l_outputStream = ByteArrayOutputStream__new_0()
+            l_outputStream = jr_keep(ByteArrayOutputStream__new_0(), l_outputStream)
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFormField_0(l_fileItem)) {
+            if jt(jm_isFormField_0(l_fileItem)) && jexc == 0 {
                 jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this), jr_concat(jr_str("FileItemStream FieldName: "), jr_strOf(jm_getFieldName_0(l_fileItem))), this, jr_str("write()"))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 var l_stringBuffer: int = StringMaker__new_0()
                 if (jexc != 0) {
     break
@@ -110,14 +111,21 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: int, p_fileItem: int): 
     break
     }
             }
-            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384))
             if (jexc != 0) {
     break
     }
-            return jm_toByteArray_0(l_outputStream)
+            l_outputStream = jr_keep(jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384)), l_outputStream)
+            if (jexc != 0) {
+    break
+    }
+            jret_N70245 = jm_toByteArray_0(l_outputStream)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         {
-            var jsave_N70239: int = jexc
+            var jsave_N70245: int = jexc
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(l_streamUtil, l_outputStream)
             if (jexc != 0) {
@@ -128,9 +136,13 @@ fn FileItemUtil__m_getBytes_1__pO__xFileItemStream(this: int, p_fileItem: int): 
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N70239
+    jexc = jsave_N70245
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70245
+    }
         if (jexc != 0) {
     return 0
     }

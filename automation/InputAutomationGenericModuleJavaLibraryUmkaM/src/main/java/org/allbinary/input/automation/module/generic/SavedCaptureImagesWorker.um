@@ -52,6 +52,9 @@ fn SavedCaptureImagesWorker__init_1(this: int, p_savedCaptureGenericProfileDataW
         return 0
     }
     SavedCaptureImagesWorker__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         SavedCaptureImagesWorker__uset_savedCaptureGenericProfileDataWorkerType(this, l_savedCaptureGenericProfileDataWorkerType)
         SavedCaptureImagesWorker__uset_screenScavangerRobot(this, ScreenScavangerRobot__new_0())
         if (jexc != 0) {
@@ -98,7 +101,7 @@ fn SavedCaptureImagesWorker__m_run_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            for jt(jm_isRunning_0(this)) {
+            for jt(jm_isRunning_0(this)) && jexc == 0 {
                 jm_setStartTimeTNT_0(l_timeHelper)
                 if (jexc != 0) {
     break
@@ -135,7 +138,7 @@ fn SavedCaptureImagesWorker__m_run_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_isFile_0(l_file)) {
+                if jt(jm_isFile_0(l_file)) && jexc == 0 {
                     var l_bufferedImage: int = ImageIO__s_read_1__hO__xFile(l_file)
                     if (jexc != 0) {
     break
@@ -153,12 +156,15 @@ fn SavedCaptureImagesWorker__m_run_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jr_concat(jr_str("Could Not Load File: "), l_filePath), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)))
                 if (jexc != 0) {
     break

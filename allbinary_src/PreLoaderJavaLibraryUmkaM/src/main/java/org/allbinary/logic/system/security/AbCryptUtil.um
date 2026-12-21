@@ -52,6 +52,9 @@ fn AbCryptUtil__init_0(this: int): int {
         return 0
     }
     AbCryptUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn AbCryptUtil__new_0(): int {
@@ -67,8 +70,9 @@ fn AbCryptUtil__m_decrypt_2__pOS__xInputStream_String(this: int, p_inputStream: 
     var l_inputStream: int = p_inputStream
     var l_key: int = p_key
         var l_outputStream: int = 0
+        var jret_N68465: int = 0
         for true {
-            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(AbCryptUtil__uget_streamUtil(this), l_inputStream, ByteArrayOutputStream__new_0(), jr_newArray(16384))
+            l_outputStream = jr_keep(jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(AbCryptUtil__uget_streamUtil(this), l_inputStream, ByteArrayOutputStream__new_0(), jr_newArray(16384)), l_outputStream)
             if (jexc != 0) {
     break
     }
@@ -80,7 +84,11 @@ fn AbCryptUtil__m_decrypt_2__pOS__xInputStream_String(this: int, p_inputStream: 
             if (jexc != 0) {
     break
     }
-            return jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream))
+            jret_N68465 = jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         {
             var jsave_N68465: int = jexc
@@ -97,6 +105,10 @@ fn AbCryptUtil__m_decrypt_2__pOS__xInputStream_String(this: int, p_inputStream: 
     jexc = jsave_N68465
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68465
+    }
         if (jexc != 0) {
     return 0
     }

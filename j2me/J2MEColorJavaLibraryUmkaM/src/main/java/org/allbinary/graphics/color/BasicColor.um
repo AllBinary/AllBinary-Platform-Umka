@@ -36,21 +36,30 @@ fn BasicColor__init_3(this: int, p_alphaValue: int, p_value: int, p_name: int): 
         return 0
     }
     BasicColor__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         BasicColor__uset_name(this, l_name)
         var l_tempValue: int = 0
         var l_basicColorUtil: int = BasicColorUtil__s_getInstance_0()
         if (jexc != 0) {
     return 0
     }
-        if jt(jgetf_isAlpha(l_basicColorUtil)) {
-            if jt(jgetf_ffOpaque(l_basicColorUtil)) {
+        if jt(jgetf_isAlpha(l_basicColorUtil)) && jexc == 0 {
+            if jt(jgetf_ffOpaque(l_basicColorUtil)) && jexc == 0 {
                 l_tempValue = (l_alphaValue | l_value)
-            } else {
+            } else if jexc == 0 {
                 l_tempValue = (0x00000000 | l_value)
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             l_tempValue = l_value
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_alphaInt: int = (((jishr(l_tempValue, 24)) & 255))
         BasicColor__uset_alpha(this, jr_i16(l_alphaInt))
         BasicColor__uset_alphaComponent(this, jd2f(jd(jr_ddiv(jf((jd2f(jl2d(l_alphaInt)))), jf(jd(255.0))))))

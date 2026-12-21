@@ -34,6 +34,9 @@ fn ImageComparator__init_1(this: int, p_imageComparatorConstraintsInterface: int
         return 0
     }
     ImageComparator__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         ImageComparator__uset_imageComparatorConstraintsInterface(this, l_imageComparatorConstraintsInterface)
     return 0
 }
@@ -90,18 +93,30 @@ fn ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint(this: int, p
             if (jexc != 0) {
     return 0
     }
-            if jt(jb(jt(jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface(this), 0, l_point, l_color)) || jt(jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface(this), 1, l_point, l_color2)))) {
-                if jt(jb(jr_iabs(ji(l_rgb1 - l_rgb2)) <= jm_getTolerance_0(l_imageComparisonInfo))) {
+            if jt(jb(jt(jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface(this), 0, l_point, l_color)) || jt(jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface(this), 1, l_point, l_color2)))) && jexc == 0 {
+                if jt(jb(jr_iabs(ji(l_rgb1 - l_rgb2)) <= jm_getTolerance_0(l_imageComparisonInfo))) && jexc == 0 {
                     jsetf_pixelsThatMatch(l_imageComparisonInfo, ji(jgetf_pixelsThatMatch(l_imageComparisonInfo) + 1))
-                } else {
+                    if (jexc != 0) {
+    return 0
+    }
+                } else if jexc == 0 {
                     jm_add_1__hU(l_imageComparisonInfo, PixelDeltaFactory__s_getInstance_4__hIIII(jm_getX_0(l_point), jm_getY_0(l_point), l_rgb1, l_rgb2))
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else {
             jsetf_pixelsIgnored(l_imageComparisonInfo, ji(jgetf_pixelsIgnored(l_imageComparisonInfo) + 1))
+            if (jexc != 0) {
+    return 0
+    }
         }
     return 0
 }
@@ -132,33 +147,36 @@ fn ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long
     }
         {
             var l_indexY: int = 0
-            var jfirst_N70214: bool = true
+            var jfirst_N70251: bool = true
             for true {
-                if (!jfirst_N70214) {
+                if (!jfirst_N70251) {
                     l_indexY = ji(l_indexY + 1)
                 }
-                jfirst_N70214 = false
-                if (!jt(jb(l_indexY < jgetf_imageHeight(l_imageComparisonInfo)))) {
+                jfirst_N70251 = false
+                if (!jt(jb(l_indexY < jgetf_imageHeight(l_imageComparisonInfo))) || jexc != 0) {
                     break
                 }
             {
                 var l_indexX: int = 0
-                var jfirst_N70222: bool = true
+                var jfirst_N70259: bool = true
                 for true {
-                    if (!jfirst_N70222) {
+                    if (!jfirst_N70259) {
                         l_indexX = ji(l_indexX + 1)
                     }
-                    jfirst_N70222 = false
-                    if (!jt(jb(l_indexX < jgetf_imageWidth(l_imageComparisonInfo)))) {
+                    jfirst_N70259 = false
+                    if (!jt(jb(l_indexX < jgetf_imageWidth(l_imageComparisonInfo))) || jexc != 0) {
                         break
                     }
                 jm_process_2__hOU(this, l_imageComparisonInfo, jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_indexX, l_indexY))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_size_0(jm_getNonMatchingPixelVector_0(l_imageComparisonInfo)) > jm_getMaxNonMatchingPixelDeltas_0(ImageComparator__uget_imageComparatorConstraintsInterface(this)))) {
+                if jt(jb(jm_size_0(jm_getNonMatchingPixelVector_0(l_imageComparisonInfo)) > jm_getMaxNonMatchingPixelDeltas_0(ImageComparator__uget_imageComparatorConstraintsInterface(this)))) && jexc == 0 {
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {

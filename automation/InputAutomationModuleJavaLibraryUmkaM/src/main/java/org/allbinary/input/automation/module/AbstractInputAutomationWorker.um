@@ -42,6 +42,9 @@ fn AbstractInputAutomationWorker__init_1(this: int, p_inputAutomationActionInter
         return 0
     }
     AbstractInputAutomationWorker__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn AbstractInputAutomationWorker__new_1(p_inputAutomationActionInterface: int): int {
@@ -66,13 +69,16 @@ fn AbstractInputAutomationWorker__m_setRunning_1__pZ(this: int, p_running: int):
     return 0
 }
 fn AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0(this: int): int {
-        if jt(jb(jt(jb(AbstractInputAutomationWorker__uget_captureThread(this) != 0)) && jt((jb(jt(jb(jt(jb(jt(jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this))) || jt(jm_isRunning_0(jm_getCaptureWorker_0(this))))) || jt(jm_isRunning_0(jm_getMotionRectanglesWorker_0(this))))) || jt(jm_isRunning_0(jm_getImageComparisonWorker_0(this)))))))) {
+        if jt(jb(jt(jb(AbstractInputAutomationWorker__uget_captureThread(this) != 0)) && jt((jb(jt(jb(jt(jb(jt(jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this))) || jt(jm_isRunning_0(jm_getCaptureWorker_0(this))))) || jt(jm_isRunning_0(jm_getMotionRectanglesWorker_0(this))))) || jt(jm_isRunning_0(jm_getImageComparisonWorker_0(this)))))))) && jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn AbstractInputAutomationWorker__m_startDataWorkers_0(this: int): int {
-        if jt(jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this))) {
+        if jt(jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this))) && jexc == 0 {
             AbstractInputAutomationWorker__uset_captureThread(this, Thread__new_1(jm_getCaptureWorker_0(this)))
             if (jexc != 0) {
     return 0
@@ -86,10 +92,13 @@ fn AbstractInputAutomationWorker__m_startDataWorkers_0(this: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbstractInputAutomationWorker__m_waitForDataWorkers_0(this: int): int {
-        for jt(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this)) {
+        for jt(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this)) && jexc == 0 {
             jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this), jr_str("Waiting"), this, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)))
             if (jexc != 0) {
     break
@@ -132,7 +141,7 @@ fn AbstractInputAutomationWorker__m_run_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            for jt(jm_isRunning_0(this)) {
+            for jt(jm_isRunning_0(this)) && jexc == 0 {
                 jm_setStartTimeTNT_0(l_timeHelper)
                 if (jexc != 0) {
     break

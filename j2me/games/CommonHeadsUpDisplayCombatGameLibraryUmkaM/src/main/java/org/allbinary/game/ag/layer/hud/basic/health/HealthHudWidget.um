@@ -57,6 +57,9 @@ fn HealthHudWidget__init_4(this: int, p_animationInterface: int, p_healthInterfa
     return 0
     }
         HealthHudWidget__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         HealthHudWidget__uset_animationInterface(this, l_animationInterface)
         HealthHudWidget__uset_healthInterface(this, l_healthInterface)
         jm_addListener_1__hO(HealthHudWidget__uget_healthInterface(this), this)
@@ -99,13 +102,13 @@ fn HealthHudWidget__m_update_0(this: int): int {
         if jt(jb(HealthHudWidget__uget_xArray(this) != 0)) {
             {
                 var l_index: int = 0
-                var jfirst_N70183: bool = true
+                var jfirst_N70202: bool = true
                 for true {
-                    if (!jfirst_N70183) {
+                    if (!jfirst_N70202) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70183 = false
-                    if (!jt(jb(l_index < jr_alen(HealthHudWidget__uget_xArray(this))))) {
+                    jfirst_N70202 = false
+                    if (!jt(jb(l_index < jr_alen(HealthHudWidget__uget_xArray(this)))) || jexc != 0) {
                         break
                     }
                 jr_aset(HealthHudWidget__uget_xArray(this), l_index, ji(jm_getX_0(this) + (ji(l_index * 16))))
@@ -138,16 +141,22 @@ fn HealthHudWidget__m_onHealthChange_0(this: int): int {
     return 0
     }
         HealthHudWidget__uset_timeDelayHelper(this, NoTimeDelayHelper__sget_SINGLETON())
-        if jt(jb(jt(jb(HealthHudWidget__uget_max(this) <= 1)) && jt(jm_isAlive_0(HealthHudWidget__uget_healthInterface(this))))) {
+        if jt(jb(jt(jb(HealthHudWidget__uget_max(this) <= 1)) && jt(jm_isAlive_0(HealthHudWidget__uget_healthInterface(this))))) && jexc == 0 {
             HealthHudWidget__uset_max(this, 1)
-            if jt(jb(ji(HealthHudWidget__uget_healthScale(this) - jm_getHealth_0(HealthHudWidget__uget_healthInterface(this))) > jidiv((ji(HealthHudWidget__uget_healthScale(this) * 2)), 3))) {
+            if jt(jb(ji(HealthHudWidget__uget_healthScale(this) - jm_getHealth_0(HealthHudWidget__uget_healthInterface(this))) > jidiv((ji(HealthHudWidget__uget_healthScale(this) * 2)), 3))) && jexc == 0 {
                 HealthHudWidget__uset_timeDelayHelper(this, HealthHudWidget__uget_slowBeatTimeDelayHelper(this))
-            } else if jt(jb(ji(HealthHudWidget__uget_healthScale(this) - jm_getHealth_0(HealthHudWidget__uget_healthInterface(this))) > jidiv(HealthHudWidget__uget_healthScale(this), 3))) {
+            } else if jexc == 0 && jt(jb(ji(HealthHudWidget__uget_healthScale(this) - jm_getHealth_0(HealthHudWidget__uget_healthInterface(this))) > jidiv(HealthHudWidget__uget_healthScale(this), 3))) && jexc == 0 {
                 HealthHudWidget__uset_timeDelayHelper(this, HealthHudWidget__uget_mediumBeatTimeDelayHelper(this))
-            } else {
+            } else if jexc == 0 {
                 HealthHudWidget__uset_timeDelayHelper(this, HealthHudWidget__uget_fastBeatTimeDelayHelper(this))
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn HealthHudWidget__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
@@ -158,21 +167,24 @@ fn HealthHudWidget__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N71174: bool = true
+            var jfirst_N71235: bool = true
             for true {
-                if (!jfirst_N71174) {
+                if (!jfirst_N71235) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71174 = false
+                jfirst_N71235 = false
                 if (!jt(jb(l_index < HealthHudWidget__uget_max(this)))) {
                     break
                 }
-            if jt(jm_isTime_1__hL(HealthHudWidget__uget_timeDelayHelper(this), jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper(this)))) {
+            if jt(jm_isTime_1__hL(HealthHudWidget__uget_timeDelayHelper(this), jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper(this)))) && jexc == 0 {
                 jm_paintXY_3__hOII__xGraphics_int_int(HealthHudWidget__uget_animationInterface(this), l_graphics, jr_aget(HealthHudWidget__uget_xArray(this), l_index), jm_getY_0(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

@@ -38,6 +38,9 @@ fn HideVirtualKeyboardRunnable__init_1(this: int, p_activity: int): int {
         return 0
     }
     HideVirtualKeyboardRunnable__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         HideVirtualKeyboardRunnable__uset_activity(this, l_activity)
     return 0
 }
@@ -55,6 +58,7 @@ fn HideVirtualKeyboardRunnable__m_run_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
+        var jret_N69192: int = 0
         for true {
             var l_inputMethodManager: int = jm_getSystemService_1__hU(HideVirtualKeyboardRunnable__uget_activity(this), Context__sget_INPUT_METHOD_SERVICE())
             if (jexc != 0) {
@@ -71,13 +75,19 @@ fn HideVirtualKeyboardRunnable__m_run_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getWindowToken_0(l_view) == 0)) {
+            if jt(jb(jm_getWindowToken_0(l_view) == 0)) && jexc == 0 {
                 jm_putF_3__hSOS(HideVirtualKeyboardRunnable__uget_logUtil(this), jr_str("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window"), this, jgetf_RUN(l_commonStrings))
                 if (jexc != 0) {
     break
     }
-                return 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
+            if (jexc != 0) {
+    break
+    }
             var l_token: int = jm_getWindowToken_0(l_view)
             if (jexc != 0) {
     break
@@ -96,6 +106,10 @@ fn HideVirtualKeyboardRunnable__m_run_0(this: int): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69192
+    }
         if (jexc != 0) {
     return 0
     }

@@ -48,6 +48,9 @@ fn PickupLayer__init_7(this: int, p_name: int, p_remoteInfo: int, p_total: int, 
     return 0
     }
         PickupLayer__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_setCollidableInferface_1__hU(this, jm_createBehavior_0(CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0()))
         if (jexc != 0) {
     return 0
@@ -152,12 +155,15 @@ fn PickupLayer__m_isDestroyed_0(this: int): int {
 fn PickupLayer__m_setDestroyed_1__pZ(this: int, p_destroyed: int): int {
     var l_destroyed: int = p_destroyed
         PickupLayer__uset_destroyed(this, l_destroyed)
-        if jt(jm_isDestroyed_0(this)) {
+        if jt(jm_isDestroyed_0(this)) && jexc == 0 {
             jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PickupLayer__m_damage_2__pII(this: int, p_damage: int, p_damageType: int): int {

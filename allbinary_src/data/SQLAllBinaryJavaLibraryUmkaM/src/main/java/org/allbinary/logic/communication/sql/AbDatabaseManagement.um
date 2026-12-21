@@ -106,6 +106,9 @@ fn AbDatabaseManagement__init_1(this: int, p_databaseConnectionInfoInterface: in
     return 0
     }
         AbDatabaseManagement__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbDatabaseManagement__new_1(p_databaseConnectionInfoInterface: int): int {
@@ -124,6 +127,9 @@ fn AbDatabaseManagement__init_b_1(this: int, p_connectionInfo: int): int {
     return 0
     }
         AbDatabaseManagement__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AbDatabaseManagement__new_b_1(p_connectionInfo: int): int {
@@ -136,12 +142,17 @@ fn AbDatabaseManagement__new_b_1(p_connectionInfo: int): int {
     return this
 }
 fn AbDatabaseManagement__m_getHostName_0(this: int): int {
+        var jret_N71333: int = 0
         for true {
             var l_addr: int = InetAddress__s_getLocalHost_0()
             if (jexc != 0) {
     break
     }
-            return jm_getHostName_0(l_addr)
+            jret_N71333 = jm_getHostName_0(l_addr)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -152,6 +163,10 @@ fn AbDatabaseManagement__m_getHostName_0(this: int): int {
     }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71333
+    }
         if (jexc != 0) {
     return 0
     }
@@ -224,6 +239,7 @@ fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: int, p_db: int, p_userName: i
     var l_db: int = p_db
     var l_userName: int = p_userName
     var l_password: int = p_password
+        var jret_N72151: int = 0
         for true {
             jm_addDbUser_4__hSSSS(this, AbDatabaseManagement__uget_AT_LOCALHOST(this), l_db, l_userName, l_password)
             if (jexc != 0) {
@@ -239,7 +255,11 @@ fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: int, p_db: int, p_userName: i
     break
     }
             }
-            return 1
+            jret_N72151 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -250,6 +270,10 @@ fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: int, p_db: int, p_userName: i
     }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72151
+    }
         if (jexc != 0) {
     return 0
     }
@@ -257,8 +281,12 @@ fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: int, p_db: int, p_userName: i
 }
 fn AbDatabaseManagement__m_addDb_1__pS(this: int, p_db: int): int {
     var l_db: int = p_db
+        var jret_N72546: int = 0
         for true {
             var l_sqlStatement: int = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings(this)), l_db)
+            if (jexc != 0) {
+    break
+    }
             jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this), l_sqlStatement)
             if (jexc != 0) {
     break
@@ -271,7 +299,11 @@ fn AbDatabaseManagement__m_addDb_1__pS(this: int, p_db: int): int {
             if (jexc != 0) {
     break
     }
-            return 1
+            jret_N72546 = Boolean__s_valueOf_1__hZ(1)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -280,8 +312,12 @@ fn AbDatabaseManagement__m_addDb_1__pS(this: int, p_db: int): int {
             if (jexc != 0) {
     return 0
     }
-            return 0
+            return Boolean__s_valueOf_1__hZ(0)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72546
+    }
         if (jexc != 0) {
     return 0
     }

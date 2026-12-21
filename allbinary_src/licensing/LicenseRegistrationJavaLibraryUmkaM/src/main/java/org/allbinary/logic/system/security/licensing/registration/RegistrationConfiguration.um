@@ -60,18 +60,24 @@ fn RegistrationConfiguration__init_0(this: int): int {
         return 0
     }
     RegistrationConfiguration__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         for true {
-            if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), RegistrationConfiguration__uget_FILE(this))) {
+            if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), RegistrationConfiguration__uget_FILE(this))) && jexc == 0 {
                 jm_read_0(this)
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_write_0(this)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -142,11 +148,11 @@ fn RegistrationConfiguration__m_write_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream)
+            l_dataOutputStream = jr_keep(AbDataOutputStream__new_1(l_fileOutputStream), l_dataOutputStream)
             if (jexc != 0) {
     break
     }
-            jm_writeUTF_1__hO(l_dataOutputStream, jm_getRegistrationCode_0(this))
+            jm_writeUTF_1__hS(l_dataOutputStream, jm_getRegistrationCode_0(this))
             if (jexc != 0) {
     break
     }
@@ -157,14 +163,14 @@ fn RegistrationConfiguration__m_write_0(this: int): int {
             break
         }
         {
-            var jsave_N71595: int = jexc
+            var jsave_N71604: int = jexc
             jexc = 0
             jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N71595
+    jexc = jsave_N71604
     }
         }
         if (jexc != 0) {
@@ -173,7 +179,7 @@ fn RegistrationConfiguration__m_write_0(this: int): int {
     return 0
 }
 fn RegistrationConfiguration__m_toString_0(this: int): int {
-        return jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0(), jr_str("Registration Code: ")), jr_strOf(jm_getRegistrationCode_0(this))))
+        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Registration Code: ")), jm_getRegistrationCode_0(this)))
 }
 fn RegistrationConfiguration__m_setRegistrationCode_1__pS(this: int, p_registrationCode: int): int {
     var l_registrationCode: int = p_registrationCode

@@ -33,6 +33,9 @@ fn UserTag__init_0(this: int): int {
         return 0
     }
     UserTag__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setTagHelperFactory_1__hO__xUserHelperFactory(this, UserHelperFactory__new_0())
         if (jexc != 0) {
     return 0
@@ -71,11 +74,23 @@ fn UserTag__m_setEnable_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn UserTag__m_doStartTag_0(this: int): int {
+        var jret_N67549: int = 0
         for true {
-            if jt(jm_isEnabled_0(this)) {
-                return TableTag__m_doStartTag_0(this)
+            if jt(jm_isEnabled_0(this)) && jexc == 0 {
+                jret_N67549 = TableTag__m_doStartTag_0(this)
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
-            return UserTag__uget_SKIP_BODY(this)
+            if (jexc != 0) {
+    break
+    }
+            jret_N67549 = UserTag__uget_SKIP_BODY(this)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -86,6 +101,10 @@ fn UserTag__m_doStartTag_0(this: int): int {
     }
             return UserTag__uget_SKIP_BODY(this)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N67549
+    }
         if (jexc != 0) {
     return 0
     }

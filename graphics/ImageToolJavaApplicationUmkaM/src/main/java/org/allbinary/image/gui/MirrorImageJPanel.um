@@ -46,6 +46,9 @@ fn MirrorImageJPanel__init_1(this: int, p_imageProcessorInput: int): int {
     return 0
     }
         MirrorImageJPanel__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(MirrorImageJPanel__uget_logUtil(this), jr_str("Starting"), this, jgetf_CONSTRUCTOR(MirrorImageJPanel__uget_commonStrings(this)))
         if (jexc != 0) {
     return 0
@@ -287,16 +290,16 @@ fn MirrorImageJPanel_1__m_run_0(this: int): int {
     }
                     {
                         var l_index: int = 0
-                        var jfirst_N71588: bool = true
+                        var jfirst_N71590: bool = true
                         for true {
-                            if (!jfirst_N71588) {
+                            if (!jfirst_N71590) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N71588 = false
-                            if (!jt(jb(l_index < jr_alen(l_bufferedImageArray)))) {
+                            jfirst_N71590 = false
+                            if (!jt(jb(l_index < jr_alen(l_bufferedImageArray))) || jexc != 0) {
                                 break
                             }
-                        MirrorImageJPanel_1__uset_result(this, jm_getImage_3__hOUU(MirrorImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_isSelected_0(MirrorImageJPanel_1__uget_verticleJCheckBox(this)), jm_isSelected_0(MirrorImageJPanel_1__uget_horizontalJCheckBox(this))))
+                        jsetf_result(MirrorImageJPanel_1__uget_jouter(this), jm_getImage_3__hOZZ(MirrorImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_isSelected_0(jgetf_verticleJCheckBox(MirrorImageJPanel_1__uget_jouter(this))), jm_isSelected_0(jgetf_horizontalJCheckBox(MirrorImageJPanel_1__uget_jouter(this)))))
                         if (jexc != 0) {
     break
     }
@@ -304,8 +307,8 @@ fn MirrorImageJPanel_1__m_run_0(this: int): int {
                         if (jexc != 0) {
     break
     }
-                        if jt(jm_isSelected_0(MirrorImageJPanel_1__uget_writeOverOriginalJRadioButton(this))) {
-                        } else if jt(jm_isSelected_0(MirrorImageJPanel_1__uget_renameJRadioButton(this))) {
+                        if jt(jm_isSelected_0(jgetf_writeOverOriginalJRadioButton(MirrorImageJPanel_1__uget_jouter(this)))) && jexc == 0 {
+                        } else if jexc == 0 && jt(jm_isSelected_0(jgetf_renameJRadioButton(MirrorImageJPanel_1__uget_jouter(this)))) && jexc == 0 {
                             var l_filePath: int = jm_getAbsolutePath_0(l_file)
                             if (jexc != 0) {
     break
@@ -314,7 +317,7 @@ fn MirrorImageJPanel_1__m_run_0(this: int): int {
                             if (jexc != 0) {
     break
     }
-                            l_filePath = jr_concat(jr_concat(jm_substring_2__hII(l_filePath, 0, l_extensionIndex), jr_str("_mirror")), jgetf_PNG_EXTENSION(MirrorImageJPanel_1__uget_imageStrings(this)))
+                            l_filePath = jr_keep(jr_concat(jr_concat(jm_substring_2__hII(l_filePath, 0, l_extensionIndex), jr_str("_mirror")), jgetf_PNG_EXTENSION(MirrorImageJPanel_1__uget_imageStrings(this))), l_filePath)
                             if (jexc != 0) {
     break
     }
@@ -322,12 +325,15 @@ fn MirrorImageJPanel_1__m_run_0(this: int): int {
                             if (jexc != 0) {
     break
     }
-                            l_file = File__new_1(l_filePath)
+                            l_file = jr_keep(File__new_1(l_filePath), l_file)
                             if (jexc != 0) {
     break
     }
                         }
-                        var l_isWritten: int = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(MirrorImageJPanel_1__uget_result(this), jgetf_PNG(MirrorImageJPanel_1__uget_imageStrings(this)), l_file)
+                        if (jexc != 0) {
+    break
+    }
+                        var l_isWritten: int = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(jgetf_result(MirrorImageJPanel_1__uget_jouter(this)), jgetf_PNG(MirrorImageJPanel_1__uget_imageStrings(this)), l_file)
                         if (jexc != 0) {
     break
     }
@@ -384,8 +390,8 @@ fn MirrorImageJPanel_2__new_1(p_jouter: int): int {
 }
 fn MirrorImageJPanel_2__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
     var l_graphics: int = p_graphics
-                if jt(jb(MirrorImageJPanel_2__uget_result(this) != 0)) {
-                    jm_drawImage_6__hUIIUUN(l_graphics, MirrorImageJPanel_2__uget_result(this), 0, 0, jm_getWidth_1__hN(MirrorImageJPanel_2__uget_result(this), 0), jm_getHeight_1__hN(MirrorImageJPanel_2__uget_result(this), 0), 0)
+                if jt(jb(jgetf_result(MirrorImageJPanel_2__uget_jouter(this)) != 0)) {
+                    jm_drawImage_6__hUIIIIN(l_graphics, jgetf_result(MirrorImageJPanel_2__uget_jouter(this)), 0, 0, jm_getWidth_1__hN(jgetf_result(MirrorImageJPanel_2__uget_jouter(this)), 0), jm_getHeight_1__hN(jgetf_result(MirrorImageJPanel_2__uget_jouter(this)), 0), 0)
                     if (jexc != 0) {
     return 0
     }

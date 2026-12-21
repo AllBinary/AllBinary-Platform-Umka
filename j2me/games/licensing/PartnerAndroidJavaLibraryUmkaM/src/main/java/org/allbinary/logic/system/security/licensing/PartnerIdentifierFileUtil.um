@@ -67,6 +67,7 @@ fn PartnerIdentifierFileUtil__s_getInstance_0(): int {
         return PartnerIdentifierFileUtil__sget_instance()
 }
 fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
+        var jret_N71267: int = 0
         for true {
             var l_resourceUtil: int = ResourceUtil__s_getInstance_0()
             if (jexc != 0) {
@@ -93,7 +94,7 @@ fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
     break
     }
             if jt(jb(l_size > 0)) {
-                l_partnerString = jr_newString3(l_chars, 0, l_size)
+                l_partnerString = jr_keep(jr_newString3(l_chars, 0, l_size), l_partnerString)
                 if (jexc != 0) {
     break
     }
@@ -102,7 +103,11 @@ fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            return l_partnerString
+            jret_N71267 = l_partnerString
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -117,6 +122,10 @@ fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
     }
             return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71267
+    }
         if (jexc != 0) {
     return 0
     }

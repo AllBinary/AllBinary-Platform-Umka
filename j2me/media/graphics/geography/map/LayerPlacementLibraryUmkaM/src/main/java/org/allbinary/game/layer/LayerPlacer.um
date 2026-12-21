@@ -39,6 +39,9 @@ fn LayerPlacer__init_2(this: int, p_layerInterfaceVisitor: int, p_dimension: int
         return 0
     }
     LayerPlacer__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         LayerPlacer__uset_layerInterfaceVisitor(this, l_layerInterfaceVisitor)
         LayerPlacer__uset_dimension(this, l_dimension)
     return 0
@@ -61,12 +64,12 @@ fn LayerPlacer__m_processList_1__pO__xBasicArrayList(this: int, p_list: int): in
         var l_layerPlacementInterface: int = 0
         {
             var l_index: int = 0
-            var jfirst_N70066: bool = true
+            var jfirst_N70073: bool = true
             for true {
-                if (!jfirst_N70066) {
+                if (!jfirst_N70073) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70066 = false
+                jfirst_N70073 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -109,7 +112,7 @@ fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: int, p_layerPlac
         var l_y: int = 0
         var l_z: int = 0
         var l_layerInterface: int = 0
-        for jt(jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)) {
+        for jt(jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
             l_point = jm_nextElement_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)
             if (jexc != 0) {
     break
@@ -154,7 +157,7 @@ fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: int, p_layerPla
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0()))) {
+        if jt(jb(l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0()))) && jexc == 0 {
             var l_width: int = jm_getWidth_0(l_layerPlacementInterface)
             if (jexc != 0) {
     return 0
@@ -172,7 +175,7 @@ fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: int, p_layerPla
     return 0
     }
             return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
-        } else if jt(jb(l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0()))) {
+        } else if jexc == 0 && jt(jb(l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0()))) && jexc == 0 {
             var l_width: int = jm_getWidth_0(l_layerPlacementInterface)
             if (jexc != 0) {
     return 0
@@ -187,12 +190,15 @@ fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: int, p_layerPla
     }
             var l_y: int = ji(0 - l_height)
             return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
-        } else {
+        } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("PlacementType Not Recognized")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

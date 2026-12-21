@@ -40,6 +40,9 @@ fn PacePatrolAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int,
     return 0
     }
         PacePatrolAI__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0(), this)
         if (jexc != 0) {
     return 0
@@ -73,9 +76,9 @@ fn PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinar
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_direction == jgetf_LEFT(l_directionFactory))) {
+        if jt(jb(l_direction == jgetf_LEFT(l_directionFactory))) && jexc == 0 {
             if jt(jb(jt(jb(PacePatrolAI__uget_lastKeyDirection(this) != PacePatrolAI__uget_keyDirection(this))) || jt(jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this))))) {
-                BasePatrolAI__m_processKeyAI_1__hU(this, Canvas__sget_LEFT())
+                BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_LEFT())
                 if (jexc != 0) {
     return 0
     }
@@ -87,9 +90,9 @@ fn PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinar
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_direction == jgetf_RIGHT(l_directionFactory))) {
+        } else if jexc == 0 && jt(jb(l_direction == jgetf_RIGHT(l_directionFactory))) && jexc == 0 {
             if jt(jb(jt(jb(PacePatrolAI__uget_lastKeyDirection(this) != PacePatrolAI__uget_keyDirection(this))) || jt(jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this))))) {
-                BasePatrolAI__m_processKeyAI_1__hU(this, Canvas__sget_RIGHT())
+                BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_RIGHT())
                 if (jexc != 0) {
     return 0
     }
@@ -101,12 +104,15 @@ fn PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinar
             if (jexc != 0) {
     return 0
     }
-        } else {
-            BasePatrolAI__m_processKeyAI_1__hU(this, PacePatrolAI__uget_keyDirection(this))
+        } else if jexc == 0 {
+            BasePatrolAI__m_processKeyAI_1__hI(this, PacePatrolAI__uget_keyDirection(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: int): int {
@@ -119,6 +125,9 @@ fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: int): int {
     return 0
     }
         var l_direction: int = jgetf_NOT_BORDERED_WITH(l_directionFactory)
+        if (jexc != 0) {
+    return 0
+    }
         var l_lastTrackingEvent: int = 0
         var l_lastTrackingLayerInterface: int = 0
         var l_directionCompositeInterface: int = 0
@@ -128,12 +137,12 @@ fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N79412: bool = true
+            var jfirst_N79454: bool = true
             for true {
-                if (!jfirst_N79412) {
+                if (!jfirst_N79454) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N79412 = false
+                jfirst_N79454 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -170,17 +179,29 @@ fn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this: int): int {
     break
     }
             if jt(jb(l_absYDistance <= 100)) {
-                if jt(jb(l_absXDistance < jidiv(PacePatrolAI__u_getFiringDistance_0(this), 2))) {
+                if jt(jb(l_absXDistance < jidiv(PacePatrolAI__u_getFiringDistance_0(this), 2))) && jexc == 0 {
                     l_directionCompositeInterface = jm_getOwnerLayerInterface_0(this)
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jt(jb(l_xDistance < 0)) && jt(jb(jm_getDirection_0(l_directionCompositeInterface) == jgetf_RIGHT(l_directionFactory))))) {
+                    if jt(jb(jt(jb(l_xDistance < 0)) && jt(jb(jm_getDirection_0(l_directionCompositeInterface) == jgetf_RIGHT(l_directionFactory))))) && jexc == 0 {
                         l_direction = jgetf_RIGHT(l_directionFactory)
-                    } else if jt(jb(jt(jb(l_xDistance > 0)) && jt(jb(jm_getDirection_0(l_directionCompositeInterface) == jgetf_LEFT(l_directionFactory))))) {
+                        if (jexc != 0) {
+    break
+    }
+                    } else if jexc == 0 && jt(jb(jt(jb(l_xDistance > 0)) && jt(jb(jm_getDirection_0(l_directionCompositeInterface) == jgetf_LEFT(l_directionFactory))))) && jexc == 0 {
                         l_direction = jgetf_LEFT(l_directionFactory)
+                        if (jexc != 0) {
+    break
+    }
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             }
         }

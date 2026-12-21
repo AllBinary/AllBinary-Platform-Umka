@@ -52,6 +52,9 @@ fn AbKeys__init_0(this: int): int {
         return 0
     }
     AbKeys__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn AbKeys__new_0(): int {
@@ -66,15 +69,27 @@ fn AbKeys__new_0(): int {
 fn AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String(this: int, p_abeClientInformation: int, p_keyName: int): int {
     var l_abeClientInformation: int = p_abeClientInformation
     var l_keyName: int = p_keyName
+        var jret_N68330: int = 0
         for true {
             jm_putF_3__hSOS(AbKeys__uget_logUtil(this), jr_concat(jr_str("Getting Key: "), l_keyName), this, jr_str("getKey"))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX 8")) == 0)) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("Low Level")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("System Drivers")) == 0)))) {
-                return jr_str("Temp For Input Library")
+            if jt(jb(jt(jb(jt(jb(jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX 8")) == 0)) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("Low Level")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("System Drivers")) == 0)))) && jexc == 0 {
+                jret_N68330 = jr_str("Temp For Input Library")
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
-            return jm_getKey_1__hS(jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName)
+            if (jexc != 0) {
+    break
+    }
+            jret_N68330 = jm_getKey_1__hS(jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             var l_e: int = jexc
@@ -95,6 +110,10 @@ fn AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String(this: int, p_a
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68330
+    }
         if (jexc != 0) {
     return 0
     }

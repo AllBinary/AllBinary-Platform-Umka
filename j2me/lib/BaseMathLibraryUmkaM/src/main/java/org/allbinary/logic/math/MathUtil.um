@@ -66,15 +66,24 @@ fn MathUtil__m_sqrt_1__pI(this: int, p_value: int): int {
         }
         var l_accumulated: int = jishr(l_value, 1)
         var l_result: int = jishr((ji(l_accumulated + (jidiv(l_value, l_accumulated)))), 1)
-        var jfirst_N66096: bool = true
+        if (jexc != 0) {
+    return 0
+    }
+        var jfirst_N66118: bool = true
         for true {
-            if (!jfirst_N66096 && !jt(jb(l_accumulated > l_result))) {
+            if (!jfirst_N66118 && (!jt(jb(l_accumulated > l_result)))) {
                 break
             }
-            jfirst_N66096 = false
+            jfirst_N66118 = false
             l_accumulated = l_result
             l_result = jishr((ji(l_accumulated + (jidiv(l_value, l_accumulated)))), 1)
+            if (jexc != 0) {
+    break
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_accumulated
 }
 fn MathUtil__m_sqrtd_1__pI(this: int, p_x: int): int {
@@ -88,12 +97,12 @@ fn MathUtil__m_sqrtd_1__pI(this: int, p_x: int): int {
         var l_result: int = jl2d(l_x)
         {
             var l_index: int = 0
-            var jfirst_N66452: bool = true
+            var jfirst_N66500: bool = true
             for true {
-                if (!jfirst_N66452) {
+                if (!jfirst_N66500) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66452 = false
+                jfirst_N66500 = false
                 if (!jt(jb(l_index < MathUtil__uget_ACCURACY(this)))) {
                     break
                 }

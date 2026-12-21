@@ -38,6 +38,9 @@ fn XmlRpcRemoteLogClient__init_1(this: int, p_clientInfo: int): int {
     return 0
     }
         XmlRpcRemoteLogClient__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn XmlRpcRemoteLogClient__new_1(p_clientInfo: int): int {
@@ -51,6 +54,7 @@ fn XmlRpcRemoteLogClient__new_1(p_clientInfo: int): int {
 }
 fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
     var l_anyType: int = p_anyType
+        var jret_N70240: int = 0
         for true {
             var l_param: int = BasicArrayListD__new_0()
             if (jexc != 0) {
@@ -64,7 +68,7 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             if (jexc != 0) {
     break
     }
-            l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), jr_str("logservssl.php"))
+            l_serverUrl = jr_keep(jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), jr_str("logservssl.php")), l_serverUrl)
             if (jexc != 0) {
     break
     }
@@ -85,7 +89,7 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             if (jexc != 0) {
     break
     }
-            var l_result: int = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this))
+            var l_result: int = jm_executeWithCrypt_3__hSOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this))
             if (jexc != 0) {
     break
     }
@@ -93,7 +97,11 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             if (jexc != 0) {
     break
     }
-            return l_result
+            jret_N70240 = l_result
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
             var l_e: int = jexc
@@ -102,14 +110,17 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this)))) {
+            if jt(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this)))) && jexc == 0 {
                 return jm_tryAnother_1__hO__xAny(this, l_anyType)
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
             var l_e: int = jexc
             jexc = 0
@@ -119,6 +130,10 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             jexc = 0
             return jm_tryAnother_1__hO__xAny(this, l_anyType)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70240
+    }
         if (jexc != 0) {
     return 0
     }

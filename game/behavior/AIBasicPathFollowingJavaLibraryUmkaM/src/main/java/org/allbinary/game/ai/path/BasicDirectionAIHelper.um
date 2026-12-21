@@ -35,6 +35,9 @@ fn BasicDirectionAIHelper__init_2(this: int, p_name: int, p_angleInfo: int): int
         return 0
     }
     BasicDirectionAIHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         BasicDirectionAIHelper__uset_name(this, l_name)
         BasicDirectionAIHelper__uset_angleInfo(this, l_angleInfo)
     return 0
@@ -84,11 +87,14 @@ fn BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger(this: int, p_frame:
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this)) != l_angle)) {
+        if jt(jb(jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this)) != l_angle)) && jexc == 0 {
             return jm_turnAI_1__hI(this, jm_intValue_0(l_frame))
-        } else {
+        } else if jexc == 0 {
             return Canvas__sget_UP()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection(this: int, p_geographicMapDirectionData: int): int {
@@ -102,27 +108,30 @@ fn BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection(this
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory))) {
+        if jt(jb(l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory))) && jexc == 0 {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_DOWN_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_geographicMapDirectionData == jgetf_UP(l_directionFactory))) {
+        } else if jexc == 0 && jt(jb(l_geographicMapDirectionData == jgetf_UP(l_directionFactory))) && jexc == 0 {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_UP_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory))) {
+        } else if jexc == 0 && jt(jb(l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory))) && jexc == 0 {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_LEFT_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory))) {
+        } else if jexc == 0 && jt(jb(l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory))) && jexc == 0 {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_RIGHT_FRAME(l_angleIncrementInfo))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_keyDirection
 }
 fn BasicDirectionAIHelper__m_getAngleInfoP_0(this: int): int {

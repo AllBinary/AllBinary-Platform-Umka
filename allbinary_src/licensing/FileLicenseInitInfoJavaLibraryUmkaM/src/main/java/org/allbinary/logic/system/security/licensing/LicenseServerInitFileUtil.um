@@ -65,17 +65,20 @@ fn LicenseServerInitFileUtil__m_init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath)) {
+            if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath)) && jexc == 0 {
                 jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_str("Using Existing License File"), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_write_0(this)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -114,14 +117,14 @@ fn LicenseServerInitFileUtil__m_write_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
+            l_fileOutputStream = jr_keep(jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath), l_fileOutputStream)
             if (jexc != 0) {
     break
     }
             var l_b: int = 0
             var l_index: int = 0
             for jt(1) {
-                l_b = jm_read_0(l_inputStream)
+                l_b = jr_keep(jm_read_0(l_inputStream), l_b)
                 if (jexc != 0) {
     break
     }
@@ -150,20 +153,23 @@ fn LicenseServerInitFileUtil__m_write_0(this: int): int {
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
+            for true {
             jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
+            break
+            }
         }
         {
-            var jsave_N72461: int = jexc
+            var jsave_N72468: int = jexc
             jexc = 0
             jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0(), l_fileOutputStream)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N72461
+    jexc = jsave_N72468
     }
         }
         if (jexc != 0) {

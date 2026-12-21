@@ -69,6 +69,9 @@ fn AdjustedCircleAnimation__init_3(this: int, p_width: int, p_height: int, p_bas
     return 0
     }
         AdjustedCircleAnimation__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AdjustedCircleAnimation__new_3(p_width: int, p_height: int, p_basicColor: int): int {
@@ -89,14 +92,17 @@ fn AdjustedCircleAnimation__m_initXY_2__pII(this: int, p_xAdjustment: int, p_yAd
 }
 fn AdjustedCircleAnimation__m_init_1__pI(this: int, p_innerWidth: int): int {
     var l_innerWidth: int = p_innerWidth
-        if jt(AndroidUtil__s_isAndroid_0()) {
+        if jt(AndroidUtil__s_isAndroid_0()) && jexc == 0 {
             var l_widthPortion: int = (jidiv((ji((jidiv(l_innerWidth, 3)) * 10)), 7))
             AdjustedCircleAnimation__uset_xAdjustment(this, ji(0 - (ji((jishr(AdjustedCircleAnimation__uget_width(this), 1)) - l_widthPortion))))
             AdjustedCircleAnimation__uset_yAdjustment(this, AdjustedCircleAnimation__uget_xAdjustment(this))
-        } else {
+        } else if jexc == 0 {
             AdjustedCircleAnimation__uset_xAdjustment(this, ji(0 - (ji((jishr(AdjustedCircleAnimation__uget_width(this), 1)) - l_innerWidth))))
             AdjustedCircleAnimation__uset_yAdjustment(this, AdjustedCircleAnimation__uget_xAdjustment(this))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: int, p_x: int, p_y: int): int {
@@ -107,7 +113,7 @@ fn AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_gr
         if (jexc != 0) {
     return 0
     }
-        jm_drawArc_6__hIIUUIU(l_graphics, ji(l_x + AdjustedCircleAnimation__uget_xAdjustment(this)), ji(l_y + AdjustedCircleAnimation__uget_yAdjustment(this)), AdjustedCircleAnimation__uget_width(this), AdjustedCircleAnimation__uget_height(this), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE(this))
+        jm_drawArc_6__hIIIIII(l_graphics, ji(l_x + AdjustedCircleAnimation__uget_xAdjustment(this)), ji(l_y + AdjustedCircleAnimation__uget_yAdjustment(this)), AdjustedCircleAnimation__uget_width(this), AdjustedCircleAnimation__uget_height(this), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE(this))
         if (jexc != 0) {
     return 0
     }

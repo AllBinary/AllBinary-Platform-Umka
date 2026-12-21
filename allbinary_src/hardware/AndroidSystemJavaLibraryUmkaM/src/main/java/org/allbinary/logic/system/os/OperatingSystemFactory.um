@@ -60,6 +60,9 @@ fn OperatingSystemFactory__init_0(this: int): int {
         return 0
     }
     OperatingSystemFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn OperatingSystemFactory__new_0(): int {
@@ -87,7 +90,7 @@ fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
     }
             if jt(jnot(OperatingSystemFactory__uget_hasDetected(this))) {
                 OperatingSystemFactory__uset_hasDetected(this, 1)
-                if jt(jb(jm_indexOf_1__hS(l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) >= 0)) {
+                if jt(jb(jm_indexOf_1__hS(l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) >= 0)) && jexc == 0 {
                     jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), jr_str("Found a Android OS"), this, jgetf_GET_INSTANCE(l_commonStrings))
                     if (jexc != 0) {
     break
@@ -100,7 +103,7 @@ fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_indexOf_1__hS(l_osName, jgetf_HARMONY(OperatingSystems__s_getInstance_0())) >= 0)) {
+                } else if jexc == 0 && jt(jb(jm_indexOf_1__hS(l_osName, jgetf_HARMONY(OperatingSystems__s_getInstance_0())) >= 0)) && jexc == 0 {
                     jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), jr_str("Found a Harmony OS"), this, jgetf_GET_INSTANCE(l_commonStrings))
                     if (jexc != 0) {
     break
@@ -113,12 +116,15 @@ fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("OS Not Supported: ")), l_osName))))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             break
         }

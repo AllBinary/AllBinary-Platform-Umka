@@ -71,6 +71,9 @@ fn GenericProfiles__init_1(this: int, p_fileName: int): int {
         return 0
     }
     GenericProfiles__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         GenericProfiles__uset_fileName(this, l_fileName)
         GenericProfiles__uset_profilesDefaultListModelHelper(this, DefaultListModelHelper__new_0())
         if (jexc != 0) {
@@ -80,7 +83,7 @@ fn GenericProfiles__init_1(this: int, p_fileName: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFile_0(File__new_1(l_fileName))) {
+        if jt(jm_isFile_0(File__new_1(l_fileName))) && jexc == 0 {
             var l_bytes: int = jr_newArray(100000)
             if (jexc != 0) {
     return 0
@@ -128,12 +131,15 @@ fn GenericProfiles__init_1(this: int, p_fileName: int): int {
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this), jr_concat(jr_str("No Generic Profile: "), l_fileName), this, jr_str("Contructor"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
     return 0
@@ -157,20 +163,20 @@ fn GenericProfiles__m_initProfiles_1__pO__xNode(this: int, p_node: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N73060: bool = true
+            var jfirst_N73091: bool = true
             for true {
-                if (!jfirst_N73060) {
+                if (!jfirst_N73091) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73060 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N73091 = false
+                if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
             var l_profileNameNode: int = jm_item_1__hI(l_nodeList, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_profileNameNode), GenericProfileData__sget_NAME()) == 0)) {
+            if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_profileNameNode), GenericProfileData__sget_NAME()) == 0)) && jexc == 0 {
                 var l_genericProfile: int = GenericProfile__new_1(l_profileNameNode)
                 if (jexc != 0) {
     break
@@ -184,6 +190,9 @@ fn GenericProfiles__m_initProfiles_1__pO__xNode(this: int, p_node: int): int {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -267,18 +276,21 @@ fn GenericProfiles__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): in
     return 0
     }
         var l_size: int = jr_alen(l_nameArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N74364: bool = true
+            var jfirst_N74420: bool = true
             for true {
-                if (!jfirst_N74364) {
+                if (!jfirst_N74420) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74364 = false
+                jfirst_N74420 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_genericProfile: int = jm_get_1__hO__xString(GenericProfiles__uget_hashMap(this), jr_aget(l_nameArray, l_index))
+            var l_genericProfile: int = jm_get_1__hS(GenericProfiles__uget_hashMap(this), jr_aget(l_nameArray, l_index))
             if (jexc != 0) {
     break
     }

@@ -43,6 +43,9 @@ fn OrderHistoryRequestHelper__init_2(this: int, p_hashMap: int, p_pageContext: i
         return 0
     }
     OrderHistoryRequestHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         OrderHistoryRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
     return 0
@@ -78,39 +81,60 @@ fn OrderHistoryRequestHelper__m_getFormData_0(this: int): int {
     return 0
 }
 fn OrderHistoryRequestHelper__m_setOrderStatus_0(this: int): int {
+        var jret_N73857: int = 0
         for true {
-            if jt(jb(jm_compareTo_1__hS(OrderHistoryRequestHelper__uget_groupId(this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0())) != 0)) {
-                if jt(jm_isEverythingShipped_1__hS(OrderItemsEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this))) {
+            if jt(jb(jm_compareTo_1__hS(OrderHistoryRequestHelper__uget_groupId(this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0())) != 0)) && jexc == 0 {
+                if jt(jm_isEverythingShipped_1__hS(OrderItemsEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this))) && jexc == 0 {
                     OrderHistoryRequestHelper__uset_status(this, OrderHistoryData__sget_SHIPPED())
-                } else {
+                } else if jexc == 0 {
                     OrderHistoryRequestHelper__uset_status(this, OrderHistoryData__sget_PARTIALLYSHIPPED())
                 }
+                if (jexc != 0) {
+    break
+    }
             }
+            if (jexc != 0) {
+    break
+    }
             var l_success: int = jr_concat(jr_str("Status successfully set to: "), OrderHistoryRequestHelper__uget_status(this))
             jm_setStatus_2__hSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this), OrderHistoryRequestHelper__uget_status(this))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(this), jr_str("Success"), this, jr_str("setOrderStatus()"))
                 if (jexc != 0) {
     break
     }
             }
-            return l_success
+            if (jexc != 0) {
+    break
+    }
+            jret_N73857 = l_success
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed to set order status")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(this)), this, jr_str("setOrderStatus()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N73857
+    }
         if (jexc != 0) {
     return 0
     }
@@ -118,6 +142,7 @@ fn OrderHistoryRequestHelper__m_setOrderStatus_0(this: int): int {
 }
 fn OrderHistoryRequestHelper__m_setOrderStatus_1__pS(this: int, p_newStatus: int): int {
     var l_newStatus: int = p_newStatus
+        var jret_N74524: int = 0
         for true {
             if jt(jb(l_newStatus == 0)) {
                 l_newStatus = OrderHistoryRequestHelper__uget_status(this)
@@ -135,26 +160,40 @@ fn OrderHistoryRequestHelper__m_setOrderStatus_1__pS(this: int, p_newStatus: int
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(this), jr_str("Success"), this, jr_str("setOrderStatus()"))
                 if (jexc != 0) {
     break
     }
             }
-            return l_success
+            if (jexc != 0) {
+    break
+    }
+            jret_N74524 = l_success
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed to view order table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(this)), this, jr_str("setOrderStatus(newStatus)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N74524
+    }
         if (jexc != 0) {
     return 0
     }

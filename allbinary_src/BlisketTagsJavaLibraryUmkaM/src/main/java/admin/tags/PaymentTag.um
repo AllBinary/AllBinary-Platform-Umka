@@ -37,6 +37,9 @@ fn PaymentTag__init_0(this: int): int {
         return 0
     }
     PaymentTag__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setTagHelperFactory_1__hO__xPaymentHelperFactory(this, PaymentHelperFactory__new_0())
         if (jexc != 0) {
     return 0
@@ -62,6 +65,7 @@ fn PaymentTag__m_setStoreName_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn PaymentTag__m_select_0(this: int): int {
+        var jret_N71319: int = 0
         for true {
             var l_anyType: int = jm_getInstance_2__hUU(PaymentHelperFactory__new_0(), jm_getPropertiesHashMap_0(this), PaymentTag__uget_pageContext(this))
             if (jexc != 0) {
@@ -79,7 +83,11 @@ fn PaymentTag__m_select_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            return l_result
+            jret_N71319 = l_result
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             var l_e: int = jexc
@@ -92,22 +100,30 @@ fn PaymentTag__m_select_0(this: int): int {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed to select Payment")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentTag__uget_logUtil(this), jgetf_EXCEPTION(PaymentTag__uget_commonStrings(this)), this, jr_str("selectPayment()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71319
+    }
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn PaymentTag__m_doStartTag_0(this: int): int {
+        var jret_N71858: int = 0
         for true {
-            if jt(jm_isEnabled_0(this)) {
+            if jt(jm_isEnabled_0(this)) && jexc == 0 {
                 PaymentTag__uset_propertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
@@ -116,25 +132,49 @@ fn PaymentTag__m_doStartTag_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_getCommand_0(this) != 0)) {
-                    if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), PaymentData__sget_SELECT()) == 0)) {
+                if jt(jb(jm_getCommand_0(this) != 0)) && jexc == 0 {
+                    if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), PaymentData__sget_SELECT()) == 0)) && jexc == 0 {
                         var l_output: int = jm_select_0(this)
                         if (jexc != 0) {
     break
     }
-                        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()))) {
+                        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                             jm_print_1__hS(jm_getOut_0(PaymentTag__uget_pageContext(this)), jr_concat(l_output, jr_str("<br />")))
                             if (jexc != 0) {
     break
     }
                         }
-                        return PaymentTag__uget_EVAL_BODY_INCLUDE(this)
-                    } else {
-                        return TableTag__m_doStartTag_0(this)
+                        if (jexc != 0) {
+    break
+    }
+                        jret_N71858 = PaymentTag__uget_EVAL_BODY_INCLUDE(this)
+                        if (jexc == 0) {
+    jexc = -1
+    }
+                        break
+                    } else if jexc == 0 {
+                        jret_N71858 = TableTag__m_doStartTag_0(this)
+                        if (jexc == 0) {
+    jexc = -1
+    }
+                        break
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            return PaymentTag__uget_SKIP_BODY(this)
+            if (jexc != 0) {
+    break
+    }
+            jret_N71858 = PaymentTag__uget_SKIP_BODY(this)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             var l_e: int = jexc
@@ -153,6 +193,10 @@ fn PaymentTag__m_doStartTag_0(this: int): int {
     }
             return PaymentTag__uget_SKIP_BODY(this)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71858
+    }
         if (jexc != 0) {
     return 0
     }

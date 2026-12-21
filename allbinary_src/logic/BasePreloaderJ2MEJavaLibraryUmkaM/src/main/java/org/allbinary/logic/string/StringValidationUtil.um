@@ -56,6 +56,9 @@ fn StringValidationUtil__init_0(this: int): int {
         return 0
     }
     StringValidationUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn StringValidationUtil__new_0(): int {
@@ -69,9 +72,12 @@ fn StringValidationUtil__new_0(): int {
 }
 fn StringValidationUtil__m_containsSpaces_1__pS(this: int, p_value: int): int {
     var l_value: int = p_value
-        if jt(jb(String__m_indexOfChar_1(l_value, 32) >= 0)) {
+        if jt(jb(String__m_indexOfChar_1(l_value, 32) >= 0)) && jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn StringValidationUtil__m_isNumber_1__pS(this: int, p_value: int): int {
@@ -79,22 +85,25 @@ fn StringValidationUtil__m_isNumber_1__pS(this: int, p_value: int): int {
         var l_numberOfDecimalPoints: int = 0
         {
             var l_index: int = 0
-            var jfirst_N66526: bool = true
+            var jfirst_N66529: bool = true
             for true {
-                if (!jfirst_N66526) {
+                if (!jfirst_N66529) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66526 = false
-                if (!jt(jb(l_index < jm_length_0(l_value)))) {
+                jfirst_N66529 = false
+                if (!jt(jb(l_index < jm_length_0(l_value))) || jexc != 0) {
                     break
                 }
             var l_digit: int = jm_charAt_1__hI(l_value, l_index)
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jnot(jm_isNumberFromChar_1__hC(this, l_digit))) && jt(jb(l_digit != 46)))) {
+            if jt(jb(jt(jnot(jm_isNumberFromChar_1__hC(this, l_digit))) && jt(jb(l_digit != 46)))) && jexc == 0 {
                 return 0
             }
+            if (jexc != 0) {
+    break
+    }
             if jt(jb(l_digit == 46)) {
                 l_numberOfDecimalPoints = ji(l_numberOfDecimalPoints + 1)
                 if jt(jb(l_numberOfDecimalPoints > 1)) {
@@ -119,55 +128,82 @@ fn StringValidationUtil__m_isValidRequired_3__pSII(this: int, p_value: int, p_mi
     var l_value: int = p_value
     var l_min: int = p_min
     var l_max: int = p_max
-        if jt(jb(jt(jb(jm_length_0(l_value) < l_min)) || jt(jb(jm_length_0(l_value) > l_max)))) {
+        if jt(jb(jt(jb(jm_length_0(l_value) < l_min)) || jt(jb(jm_length_0(l_value) > l_max)))) && jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 1
 }
 fn StringValidationUtil__m_isValidRequiredNumber_3__pSII(this: int, p_value: int, p_min: int, p_max: int): int {
     var l_value: int = p_value
     var l_min: int = p_min
     var l_max: int = p_max
-        if jt(jb(jt(jb(jt(jm_isEmpty_1__hS(this, l_value)) || jt(jb(jm_length_0(l_value) < l_min)))) || jt(jb(jm_length_0(l_value) > l_max)))) {
+        if jt(jb(jt(jb(jt(jm_isEmpty_1__hS(this, l_value)) || jt(jb(jm_length_0(l_value) < l_min)))) || jt(jb(jm_length_0(l_value) > l_max)))) && jexc == 0 {
             return 0
         }
-        if jt(jnot(jm_isNumber_1__hS(this, l_value))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jnot(jm_isNumber_1__hS(this, l_value))) && jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 1
 }
 fn StringValidationUtil__m_isValidNotRequired_3__pSII(this: int, p_value: int, p_min: int, p_max: int): int {
     var l_value: int = p_value
     var l_min: int = p_min
     var l_max: int = p_max
-        if jt(jb(jm_length_0(l_value) > 0)) {
-            if jt(jb(jt(jb(jm_length_0(l_value) < l_min)) || jt(jb(jm_length_0(l_value) > l_max)))) {
+        if jt(jb(jm_length_0(l_value) > 0)) && jexc == 0 {
+            if jt(jb(jt(jb(jm_length_0(l_value) < l_min)) || jt(jb(jm_length_0(l_value) > l_max)))) && jexc == 0 {
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 1
 }
 fn StringValidationUtil__m_isValidNotRequiredNumber_3__pSII(this: int, p_value: int, p_min: int, p_max: int): int {
     var l_value: int = p_value
     var l_min: int = p_min
     var l_max: int = p_max
-        if jt(jb(jm_length_0(l_value) > 0)) {
-            if jt(jb(jt(jb(jt(jb(jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this), l_value, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this))) == 0)) || jt(jb(jm_length_0(l_value) < l_min)))) || jt(jb(jm_length_0(l_value) > l_max)))) {
+        if jt(jb(jm_length_0(l_value) > 0)) && jexc == 0 {
+            if jt(jb(jt(jb(jt(jb(jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this), l_value, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this))) == 0)) || jt(jb(jm_length_0(l_value) < l_min)))) || jt(jb(jm_length_0(l_value) > l_max)))) && jexc == 0 {
                 return 0
             }
-            if jt(jnot(jm_isNumber_1__hS(this, l_value))) {
+            if (jexc != 0) {
+    return 0
+    }
+            if jt(jnot(jm_isNumber_1__hS(this, l_value))) && jexc == 0 {
                 return 0
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 1
 }
 fn StringValidationUtil__m_isEmpty_1__pS(this: int, p_string: int): int {
     var l_string: int = p_string
-        if jt(jb(jt(jb(jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this), l_string, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this))) != 0)) && jt(jb(jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this), l_string, jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(this))) != 0)))) {
+        if jt(jb(jt(jb(jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this), l_string, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this))) != 0)) && jt(jb(jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this), l_string, jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(this))) != 0)))) && jexc == 0 {
             return 0
-        } else {
+        } else if jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

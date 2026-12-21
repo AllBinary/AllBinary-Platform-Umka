@@ -89,12 +89,15 @@ fn LicenseInitInfoUtil__m_setFilePath_1__pS(this: int, p_filePath: int): int {
 }
 fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: int, p_initData: int): int {
     var l_initData: int = p_initData
-        if jt(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
+        if jt(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) && jexc == 0 {
             LicenseInitInfoUtil__uset_filePath(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         for true {
             var l_tsUtil: int = TsUtil__s_getInstance_0()
             if (jexc != 0) {
@@ -104,7 +107,7 @@ fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: int, p_initData: i
             if (jexc != 0) {
     break
     }
-            var l_licenseIdCrypted: int = jm_getByteArray_1__hU(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0(l_initData)))
+            var l_licenseIdCrypted: int = jm_getByteArray_1__hS(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0(l_initData)))
             if (jexc != 0) {
     break
     }
@@ -123,16 +126,16 @@ fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: int, p_initData: i
             var l_licenseServerCrypted: int = 0
             {
                 var l_index: int = 0
-                var jfirst_N71648: bool = true
+                var jfirst_N71669: bool = true
                 for true {
-                    if (!jfirst_N71648) {
+                    if (!jfirst_N71669) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71648 = false
+                    jfirst_N71669 = false
                     if (!jt(jb(l_index < l_numberOfLicenseServers))) {
                         break
                     }
-                l_licenseServerCrypted = jm_getByteArray_1__hU(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI(l_initData, l_index)))
+                l_licenseServerCrypted = jr_keep(jm_getByteArray_1__hS(l_tsUtil, jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI(l_initData, l_index))), l_licenseServerCrypted)
                 if (jexc != 0) {
     break
     }
@@ -174,12 +177,16 @@ fn LicenseInitInfoUtil__m_read_0(this: int): int {
 fn LicenseInitInfoUtil__m_readAgain_1__pI(this: int, p_initializeCounter: int): int {
     var l_initializeCounter: int = p_initializeCounter
         var l_METHOD_NAME: int = jr_str("readAgain")
-        if jt(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) {
+        if jt(jb(LicenseInitInfoUtil__uget_filePath(this) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))) && jexc == 0 {
             LicenseInitInfoUtil__uset_filePath(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
+        var jret_N72355: int = 0
         for true {
             jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil(this), jr_concat(jr_str("LicenseInitInfo File: "), LicenseInitInfoUtil__uget_INITFILENAME(this)), this, l_METHOD_NAME)
             if (jexc != 0) {
@@ -210,7 +217,7 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: int, p_initializeCounter: int): 
                 if (jexc != 0) {
     break
     }
-                jm_setLicenseId_1__hU(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_licenseIdDecoded))
+                jm_setLicenseId_1__hS(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_licenseIdDecoded))
                 if (jexc != 0) {
     break
     }
@@ -225,24 +232,24 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: int, p_initializeCounter: int): 
                 var l_licenseServerDecoded: int = 0
                 {
                     var l_index: int = 0
-                    var jfirst_N73031: bool = true
+                    var jfirst_N73094: bool = true
                     for true {
-                        if (!jfirst_N73031) {
+                        if (!jfirst_N73094) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N73031 = false
+                        jfirst_N73094 = false
                         if (!jt(jb(l_index < l_numberOfLicenseServers))) {
                             break
                         }
-                    l_decodedByteArray = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))
+                    l_decodedByteArray = jr_keep(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)), l_decodedByteArray)
                     if (jexc != 0) {
     break
     }
-                    l_licenseServerDecoded = jr_newString1(l_decodedByteArray)
+                    l_licenseServerDecoded = jr_keep(jr_newString1(l_decodedByteArray), l_licenseServerDecoded)
                     if (jexc != 0) {
     break
     }
-                    jm_setServer_2__hUI(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_licenseServerDecoded), l_index)
+                    jm_setServer_2__hSI(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_licenseServerDecoded), l_index)
                     if (jexc != 0) {
     break
     }
@@ -255,7 +262,11 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: int, p_initializeCounter: int): 
                 if (jexc != 0) {
     break
     }
-                return l_initInfo
+                jret_N72355 = l_initInfo
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             } else {
                 jthrow(Exception__new_1(jr_concat(jr_str("Could Not Load License InitInfo: "), LicenseInitInfoUtil__uget_INITFILENAME(this))))
                 if (jexc != 0) {
@@ -290,6 +301,10 @@ fn LicenseInitInfoUtil__m_readAgain_1__pI(this: int, p_initializeCounter: int): 
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72355
+    }
         if (jexc != 0) {
     return 0
     }

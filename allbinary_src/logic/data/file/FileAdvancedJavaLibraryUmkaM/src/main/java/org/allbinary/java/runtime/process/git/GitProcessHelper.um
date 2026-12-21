@@ -52,6 +52,9 @@ fn GitProcessHelper__init_0(this: int): int {
         return 0
     }
     GitProcessHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         var l_logUtil: int = LogUtil__s_getInstance_0()
         if (jexc != 0) {
     return 0
@@ -111,28 +114,34 @@ fn GitProcessHelper__m_trackedFiles_3__pSSS(this: int, p_rootAsString: int, p_pa
         var l_relativePath: int = 0
         {
             var l_index: int = 0
-            var jfirst_N78436: bool = true
+            var jfirst_N78453: bool = true
             for true {
-                if (!jfirst_N78436) {
+                if (!jfirst_N78453) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N78436 = false
-                if (!jt(jb(l_index < jr_alen(l_output)))) {
+                jfirst_N78453 = false
+                if (!jt(jb(l_index < jr_alen(l_output))) || jexc != 0) {
                     break
                 }
-            if jt(jb(jr_aget(l_output, l_index) == 0)) {
+            if jt(jb(jr_aget(l_output, l_index) == 0)) && jexc == 0 {
                 l_relativePath = jr_newString1(l_output)
                 if (jexc != 0) {
     break
     }
-                if jt(jm_endsWith_1__hS(l_relativePath, l_suffix)) {
+                if jt(jm_endsWith_1__hS(l_relativePath, l_suffix)) && jexc == 0 {
                     jm_add_1__hS(l_files, l_relativePath)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 l_start = ji(l_index + 1)
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -142,6 +151,7 @@ fn GitProcessHelper__m_trackedFiles_3__pSSS(this: int, p_rootAsString: int, p_pa
 }
 fn GitProcessHelper__m_isTracked_1__pO__xAbFile(this: int, p_file: int): int {
     var l_file: int = p_file
+        var jret_N78937: int = 0
         for true {
             var l_nativeFile: int = AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)
             if (jexc != 0) {
@@ -159,13 +169,21 @@ fn GitProcessHelper__m_isTracked_1__pO__xAbFile(this: int, p_file: int): int {
             if (jexc != 0) {
     break
     }
-            return jb(jm_waitFor_0(l_process) == 0)
+            jret_N78937 = jb(jm_waitFor_0(l_process) == 0)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N78937
+    }
         if (jexc != 0) {
     return 0
     }

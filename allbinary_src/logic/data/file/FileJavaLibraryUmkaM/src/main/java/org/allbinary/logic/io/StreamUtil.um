@@ -52,6 +52,9 @@ fn StreamUtil__init_0(this: int): int {
         return 0
     }
     StreamUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn StreamUtil__new_0(): int {
@@ -92,32 +95,44 @@ fn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(
     var l_outputStream2: int = p_outputStream2
     var l_byteArray: int = p_byteArray
         var l_outputStream: int = l_outputStream2
+        var jret_N69244: int = 0
         for true {
             jm_get_3__hOOA(this, l_inputStream, l_outputStream, l_byteArray)
             if (jexc != 0) {
     break
     }
-            return jm_toByteArray_0(l_outputStream)
+            jret_N69244 = jm_toByteArray_0(l_outputStream)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
+            for true {
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    break
     }
+            break
+            }
         }
         {
-            var jsave_N69233: int = jexc
+            var jsave_N69244: int = jexc
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream)
             if (jexc != 0) {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N69233
+    jexc = jsave_N69244
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69244
+    }
         if (jexc != 0) {
     return 0
     }
@@ -125,6 +140,7 @@ fn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(
 }
 fn StreamUtil__m_close_1__pO__xCloseable(this: int, p_closeable: int): int {
     var l_closeable: int = p_closeable
+        var jret_N69518: int = 0
         for true {
             if jt(jb(l_closeable != 0)) {
                 jm_close_0(l_closeable)
@@ -132,7 +148,11 @@ fn StreamUtil__m_close_1__pO__xCloseable(this: int, p_closeable: int): int {
     break
     }
             }
-            return 1
+            jret_N69518 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -147,6 +167,10 @@ fn StreamUtil__m_close_1__pO__xCloseable(this: int, p_closeable: int): int {
     }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69518
+    }
         if (jexc != 0) {
     return 0
     }

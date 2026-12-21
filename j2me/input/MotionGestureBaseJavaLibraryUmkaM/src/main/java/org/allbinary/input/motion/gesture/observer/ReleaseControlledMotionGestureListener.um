@@ -54,6 +54,9 @@ fn ReleaseControlledMotionGestureListener__init_1(this: int, p_signed: int): int
         return 0
     }
     ReleaseControlledMotionGestureListener__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_putF_3__hSOS(ReleaseControlledMotionGestureListener__uget_logUtil(this), jgetf_START(ReleaseControlledMotionGestureListener__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(ReleaseControlledMotionGestureListener__uget_commonStrings(this)))
         if (jexc != 0) {
     return 0
@@ -161,9 +164,13 @@ fn ReleaseControlledMotionGestureListener__m_onScrolledMotionGestureEvent_1__pO_
 }
 fn ReleaseControlledMotionGestureListener__m_released_1__pO__xMotionGestureEvent(this: int, p_ev: int): int {
     var l_ev: int = p_ev
+        var jret_N69994: int = 0
         for true {
             if jt(jb(ReleaseControlledMotionGestureListener__uget_isMouseGestureOccurring(this) == 0)) {
-                return 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+            break
             }
             ReleaseControlledMotionGestureListener__uset_isMouseGestureOccurring(this, 0)
             jm_onMotionGestureCompleted_1__hO(ReleaseControlledMotionGestureListener__uget_signed(this), ReleaseControlledMotionGestureListener__uget_motionGestureCollection(this))
@@ -184,6 +191,10 @@ fn ReleaseControlledMotionGestureListener__m_released_1__pO__xMotionGestureEvent
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69994
+    }
         if (jexc != 0) {
     return 0
     }
@@ -198,17 +209,17 @@ fn ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotion
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(l_motionGestureInput == jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0()))) {
+        if jt(jb(l_motionGestureInput == jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0()))) && jexc == 0 {
             jm_onPressedMotionGestureEvent_1__hO__xMotionGestureEvent(this, l_ev)
             if (jexc != 0) {
     return 0
     }
-        } else if jt(jb(l_motionGestureInput == jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0()))) {
+        } else if jexc == 0 && jt(jb(l_motionGestureInput == jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0()))) && jexc == 0 {
             jm_released_1__hO__xMotionGestureEvent(this, l_ev)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             if jt(jb(ReleaseControlledMotionGestureListener__uget_currentMotionGesture(this) != l_motionGestureInput)) {
                 ReleaseControlledMotionGestureListener__uset_currentMotionGesture(this, l_motionGestureInput)
                 jm_add_1__hU(ReleaseControlledMotionGestureListener__uget_motionGestureCollection(this), jm_getMotionGesture_0(l_ev))
@@ -217,6 +228,9 @@ fn ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotion
     }
             }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

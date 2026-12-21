@@ -76,8 +76,8 @@ fn SmallIntegerSingletonFactory__m_getMin_0(this: int): int {
     return 0
     }
         if jt(jb(SmallIntegerSingletonFactory__uget_MIN(this) <= l_minAllowed)) {
-            if jt(J2MEUtil__s_isJ2ME_0()) {
-            } else if jt(AndroidUtil__s_isAndroid_0()) {
+            if jt(J2MEUtil__s_isJ2ME_0()) && jexc == 0 {
+            } else if jexc == 0 && jt(AndroidUtil__s_isAndroid_0()) && jexc == 0 {
                 var l_logUtil: int = LogUtil__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -90,7 +90,7 @@ fn SmallIntegerSingletonFactory__m_getMin_0(this: int): int {
                 if (jexc != 0) {
     return 0
     }
-            } else {
+            } else if jexc == 0 {
                 var l_logUtil: int = LogUtil__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -104,6 +104,9 @@ fn SmallIntegerSingletonFactory__m_getMin_0(this: int): int {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if jt(jb(SmallIntegerSingletonFactory__uget_MIN(this) <= l_minAllowed)) {
             var l_logUtil: int = LogUtil__s_getInstance_0()
@@ -118,15 +121,21 @@ fn SmallIntegerSingletonFactory__m_getMin_0(this: int): int {
         return SmallIntegerSingletonFactory__uget_MIN(this)
 }
 fn SmallIntegerSingletonFactory__m_getMinAllowed_0(this: int): int {
-        if jt(J2MEUtil__s_isJ2ME_0()) {
+        if jt(J2MEUtil__s_isJ2ME_0()) && jexc == 0 {
             return 0
-        } else {
-            if jt(AndroidUtil__s_isAndroid_0()) {
+        } else if jexc == 0 {
+            if jt(AndroidUtil__s_isAndroid_0()) && jexc == 0 {
                 return 0x101
-            } else {
+            } else if jexc == 0 {
                 return 23
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SmallIntegerSingletonFactory__m_initWithRange_2__pII(this: int, p_value: int, p_negativeValue: int): int {
@@ -134,12 +143,12 @@ fn SmallIntegerSingletonFactory__m_initWithRange_2__pII(this: int, p_value: int,
     var l_negativeValue: int = p_negativeValue
         {
             var l_index: int = ji(l_value - 1)
-            var jfirst_N68466: bool = true
+            var jfirst_N68490: bool = true
             for true {
-                if (!jfirst_N68466) {
+                if (!jfirst_N68490) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68466 = false
+                jfirst_N68490 = false
                 if (!jt(jb(l_index >= SmallIntegerSingletonFactory__uget_lastMin(this)))) {
                     break
                 }
@@ -154,12 +163,12 @@ fn SmallIntegerSingletonFactory__m_initWithRange_2__pII(this: int, p_value: int,
     }
         {
             var l_index: int = ji(l_negativeValue - 1)
-            var jfirst_N68627: bool = true
+            var jfirst_N68663: bool = true
             for true {
-                if (!jfirst_N68627) {
+                if (!jfirst_N68663) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68627 = false
+                jfirst_N68663 = false
                 if (!jt(jb(l_index >= SmallIntegerSingletonFactory__uget_lastNegativeMin(this)))) {
                     break
                 }
@@ -185,12 +194,12 @@ fn SmallIntegerSingletonFactory__m_init_0(this: int): int {
         if jt(jb(jt(jb(SmallIntegerSingletonFactory__uget_lastMin(this) < SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this))) || jt(jb(SmallIntegerSingletonFactory__uget_lastNegativeMin(this) < SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))))) {
             {
                 var l_index: int = ji(SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this) - 1)
-                var jfirst_N69052: bool = true
+                var jfirst_N69121: bool = true
                 for true {
-                    if (!jfirst_N69052) {
+                    if (!jfirst_N69121) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N69052 = false
+                    jfirst_N69121 = false
                     if (!jt(jb(l_index >= SmallIntegerSingletonFactory__uget_lastMin(this)))) {
                         break
                     }
@@ -205,12 +214,12 @@ fn SmallIntegerSingletonFactory__m_init_0(this: int): int {
     }
             {
                 var l_index: int = ji(SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this) - 1)
-                var jfirst_N69216: bool = true
+                var jfirst_N69297: bool = true
                 for true {
-                    if (!jfirst_N69216) {
+                    if (!jfirst_N69297) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N69216 = false
+                    jfirst_N69297 = false
                     if (!jt(jb(l_index >= SmallIntegerSingletonFactory__uget_lastNegativeMin(this)))) {
                         break
                     }
@@ -235,6 +244,9 @@ fn SmallIntegerSingletonFactory__init_0(this: int): int {
         return 0
     }
     SmallIntegerSingletonFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_initWithRange_2__hII(this, 23, 0)
         if (jexc != 0) {
     return 0
@@ -278,12 +290,15 @@ fn SmallIntegerSingletonFactory__m_createInstance_1__pI(this: int, p_index: int)
 fn SmallIntegerSingletonFactory__m_getString_1__pI(this: int, p_index: int): int {
     var l_index: int = p_index
         var l_i: int = ji(l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))
-        if jt(jb(jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this), l_i) == 0)) {
+        if jt(jb(jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this), l_i) == 0)) && jexc == 0 {
             jr_aset(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this), l_i, jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this), l_i)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this), l_i)
 }
 

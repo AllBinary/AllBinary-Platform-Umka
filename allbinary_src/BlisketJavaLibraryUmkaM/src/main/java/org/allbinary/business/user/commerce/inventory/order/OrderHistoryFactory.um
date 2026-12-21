@@ -37,6 +37,9 @@ fn OrderHistoryFactory__init_0(this: int): int {
         return 0
     }
     OrderHistoryFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn OrderHistoryFactory__new_0(): int {
@@ -55,12 +58,17 @@ fn OrderHistoryFactory__s_getInstance_1__pS(p_id: int): int {
         if (jexc != 0) {
     return 0
     }
+        var jret_N73101: int = 0
         for true {
             var l_orderHistoryEntityInterface: int = OrderHistoryEntity__new_0()
             if (jexc != 0) {
     break
     }
-            return jm_getOrder_1__hS(l_orderHistoryEntityInterface, l_id)
+            jret_N73101 = jm_getOrder_1__hS(l_orderHistoryEntityInterface, l_id)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -69,14 +77,21 @@ fn OrderHistoryFactory__s_getInstance_1__pS(p_id: int): int {
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("OrderHistoryFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N73101
+    }
         if (jexc != 0) {
     return 0
     }

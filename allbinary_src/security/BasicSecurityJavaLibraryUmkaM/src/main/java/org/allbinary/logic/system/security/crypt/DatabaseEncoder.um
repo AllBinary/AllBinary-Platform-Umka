@@ -32,6 +32,9 @@ fn DatabaseEncoder__init_0(this: int): int {
         return 0
     }
     DatabaseEncoder__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn DatabaseEncoder__new_0(): int {
@@ -46,6 +49,7 @@ fn DatabaseEncoder__new_0(): int {
 fn DatabaseEncoder__s_encode_1__pA(p_value: int): int {
     DatabaseEncoder__clinit()
     var l_value: int = p_value
+        var jret_N69035: int = 0
         for true {
             var l_array: int = l_value
             var l_stringBuffer: int = StringMaker__new_0()
@@ -54,31 +58,38 @@ fn DatabaseEncoder__s_encode_1__pA(p_value: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N69125: bool = true
+                var jfirst_N69126: bool = true
                 for true {
-                    if (!jfirst_N69125) {
+                    if (!jfirst_N69126) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69125 = false
-                    if (!jt(jb(l_index < jr_alen(l_array)))) {
+                    jfirst_N69126 = false
+                    if (!jt(jb(l_index < jr_alen(l_array))) || jexc != 0) {
                         break
                     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(Byte__new_1(jr_aget(l_array, l_index))))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(l_index < ji(jr_alen(l_array) - 1))) {
+                if jt(jb(l_index < ji(jr_alen(l_array) - 1))) && jexc == 0 {
                     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(l_stringBuffer)
+            jret_N69035 = jm_toString_0(l_stringBuffer)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -93,6 +104,10 @@ fn DatabaseEncoder__s_encode_1__pA(p_value: int): int {
     }
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69035
+    }
         if (jexc != 0) {
     return 0
     }
@@ -101,6 +116,7 @@ fn DatabaseEncoder__s_encode_1__pA(p_value: int): int {
 fn DatabaseEncoder__s_decode_1__pS(p_value: int): int {
     DatabaseEncoder__clinit()
     var l_value: int = p_value
+        var jret_N69639: int = 0
         for true {
             var l_tokenizer: int = Tokenizer__new_1(jgetf_SPACE(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
@@ -121,16 +137,16 @@ fn DatabaseEncoder__s_decode_1__pS(p_value: int): int {
             var l_byteOfData: int = 0
             {
                 var l_index: int = 0
-                var jfirst_N69908: bool = true
+                var jfirst_N69933: bool = true
                 for true {
-                    if (!jfirst_N69908) {
+                    if (!jfirst_N69933) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69908 = false
+                    jfirst_N69933 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_byteOfData = jr_aget(jgetf_objectArray(l_vector), l_index)
+                l_byteOfData = jr_keep(jr_aget(jgetf_objectArray(l_vector), l_index), l_byteOfData)
                 if (jexc != 0) {
     break
     }
@@ -143,7 +159,11 @@ fn DatabaseEncoder__s_decode_1__pS(p_value: int): int {
             if (jexc != 0) {
     break
     }
-            return l_decode
+            jret_N69639 = l_decode
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -158,6 +178,10 @@ fn DatabaseEncoder__s_decode_1__pS(p_value: int): int {
     }
             return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69639
+    }
         if (jexc != 0) {
     return 0
     }

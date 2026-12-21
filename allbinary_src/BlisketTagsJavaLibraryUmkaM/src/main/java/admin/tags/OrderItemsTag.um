@@ -37,6 +37,9 @@ fn OrderItemsTag__init_0(this: int): int {
         return 0
     }
     OrderItemsTag__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setTagHelperFactory_1__hO__xOrderItemsHelperFactory(this, OrderItemsHelperFactory__new_0())
         if (jexc != 0) {
     return 0
@@ -62,6 +65,7 @@ fn OrderItemsTag__m_setStatus_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn OrderItemsTag__m_setOrderStatus_0(this: int): int {
+        var jret_N70223: int = 0
         for true {
             var l_anyType: int = jm_getInstance_2__hUU(OrderItemsRequestHelperFactory__new_0(), jm_getPropertiesHashMap_0(this), OrderItemsTag__uget_pageContext(this))
             if (jexc != 0) {
@@ -80,7 +84,11 @@ fn OrderItemsTag__m_setOrderStatus_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                return l_result
+                jret_N70223 = l_result
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             } else {
                 var l_helperClass: int = jr_classNameOf(l_anyType)
                 if (jexc != 0) {
@@ -99,7 +107,11 @@ fn OrderItemsTag__m_setOrderStatus_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                return l_result
+                jret_N70223 = l_result
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
             break
         }
@@ -114,38 +126,63 @@ fn OrderItemsTag__m_setOrderStatus_0(this: int): int {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_concat(jr_str("Failed to set Order status to: "), OrderItemsTag__uget_status(this))
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsTag__uget_logUtil(this), jgetf_EXCEPTION(OrderItemsTag__uget_commonStrings(this)), this, jr_str("setOrderStatus()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return l_error
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70223
+    }
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn OrderItemsTag__m_doStartTag_0(this: int): int {
+        var jret_N71123: int = 0
         for true {
-            if jt(jm_isEnabled_0(this)) {
-                if jt(jb(jm_getCommand_0(this) != 0)) {
+            if jt(jm_isEnabled_0(this)) && jexc == 0 {
+                if jt(jb(jm_getCommand_0(this) != 0)) && jexc == 0 {
                     jm_put_2__hSS(jm_getPropertiesHashMap_0(this), OrderHistoryData__sget_STATUS(), OrderItemsTag__uget_status(this))
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), OrderHistoryData__sget_SETSTATUS()) == 0)) {
-                        jm_print_1(jm_getOut_0(OrderItemsTag__uget_pageContext(this)), jr_strOf(jm_setOrderStatus_0(this)))
+                    if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), OrderHistoryData__sget_SETSTATUS()) == 0)) && jexc == 0 {
+                        jm_print_1__hS(jm_getOut_0(OrderItemsTag__uget_pageContext(this)), jm_setOrderStatus_0(this))
                         if (jexc != 0) {
     break
     }
-                    } else {
-                        return TableTag__m_doStartTag_0(this)
+                    } else if jexc == 0 {
+                        jret_N71123 = TableTag__m_doStartTag_0(this)
+                        if (jexc == 0) {
+    jexc = -1
+    }
+                        break
                     }
+                    if (jexc != 0) {
+    break
+    }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            return OrderItemsTag__uget_SKIP_BODY(this)
+            if (jexc != 0) {
+    break
+    }
+            jret_N71123 = OrderItemsTag__uget_SKIP_BODY(this)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
             var l_e: int = jexc
@@ -164,6 +201,10 @@ fn OrderItemsTag__m_doStartTag_0(this: int): int {
     }
             return OrderItemsTag__uget_SKIP_BODY(this)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71123
+    }
         if (jexc != 0) {
     return 0
     }

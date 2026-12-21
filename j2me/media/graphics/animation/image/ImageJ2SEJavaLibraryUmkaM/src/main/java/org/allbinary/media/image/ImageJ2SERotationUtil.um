@@ -60,6 +60,9 @@ fn ImageJ2SERotationUtil__init_0(this: int): int {
         return 0
     }
     ImageJ2SERotationUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn ImageJ2SERotationUtil__new_0(): int {
@@ -79,7 +82,7 @@ fn ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int(this: int, p_buff
 fn ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double(this: int, p_bufferedImage: int, p_radians: int): int {
     var l_bufferedImage: int = p_bufferedImage
     var l_radians: int = p_radians
-        var l_newBufferedImage: int = jm_create_2__hUU(ImageJ2SERotationUtil__uget_imageUtil(this), jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0))
+        var l_newBufferedImage: int = jm_create_2__hII(ImageJ2SERotationUtil__uget_imageUtil(this), jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0))
         if (jexc != 0) {
     return 0
     }
@@ -90,11 +93,11 @@ fn ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedIma
     var l_newBufferedImage: int = p_newBufferedImage
     var l_g: int = p_g
     var l_radians: int = p_radians
-        jm_rotate_3__hDUU(l_g, l_radians, jidiv(jm_getWidth_1__hN(l_newBufferedImage, 0), 2), jidiv(jm_getHeight_1__hN(l_newBufferedImage, 0), 2))
+        jm_rotate_3__hDDD(l_g, l_radians, jl2d(jidiv(jm_getWidth_1__hN(l_newBufferedImage, 0), 2)), jl2d(jidiv(jm_getHeight_1__hN(l_newBufferedImage, 0), 2)))
         if (jexc != 0) {
     return 0
     }
-        jm_drawImage_6__hOIIUUN(l_g, l_bufferedImage, 0, 0, jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0), 0)
+        jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, 0, 0, jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0), 0)
         if (jexc != 0) {
     return 0
     }
@@ -142,14 +145,17 @@ fn ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int(this: int, 
     }
         var l_arc: int = jd(jr_ddiv(jf(jd(jf((ImageJ2SERotationUtil__uget_TWO_PIE(this))) * jf(jl2d(l_totalAngle)))), jf(jd(360.0))))
         var l_size: int = jr_alen(l_bufferedImageArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N72932: bool = true
+            var jfirst_N73011: bool = true
             for true {
-                if (!jfirst_N72932) {
+                if (!jfirst_N73011) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72932 = false
+                jfirst_N73011 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -170,18 +176,27 @@ fn ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA(this: int, 
         var l_columns: int = 9
         var l_rows: int = 0
         var l_size: int = jr_alen(l_bufferedImageArray)
+        if (jexc != 0) {
+    return 0
+    }
         if jt(jb(l_size < l_columns)) {
             l_columns = l_size
         }
         l_rows = (jidiv(l_size, l_columns))
-        if jt(jb(jirem(l_size, l_columns) != 0)) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jirem(l_size, l_columns) != 0)) && jexc == 0 {
             l_rows = ji(l_rows + 1)
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_firstBufferedImage: int = jr_aget(l_bufferedImageArray, 0)
         if (jexc != 0) {
     return 0
     }
-        var l_bufferedImage: int = jm_create_2__hUU(ImageJ2SERotationUtil__uget_imageUtil(this), ji(jm_getWidth_1__hN(l_firstBufferedImage, 0) * l_columns), ji(jm_getHeight_1__hN(l_firstBufferedImage, 0) * l_rows))
+        var l_bufferedImage: int = jm_create_2__hII(ImageJ2SERotationUtil__uget_imageUtil(this), ji(jm_getWidth_1__hN(l_firstBufferedImage, 0) * l_columns), ji(jm_getHeight_1__hN(l_firstBufferedImage, 0) * l_rows))
         if (jexc != 0) {
     return 0
     }
@@ -194,12 +209,12 @@ fn ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA(this: int, 
         var l_nextBufferedImage: int = 0
         {
             var l_index: int = 0
-            var jfirst_N73819: bool = true
+            var jfirst_N73940: bool = true
             for true {
-                if (!jfirst_N73819) {
+                if (!jfirst_N73940) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73819 = false
+                jfirst_N73940 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -211,7 +226,7 @@ fn ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA(this: int, 
             if (jexc != 0) {
     break
     }
-            jm_drawImage_6__hOUUUUN(l_g, l_nextBufferedImage, ji(jm_getWidth_1__hN(l_nextBufferedImage, 0) * l_columnIndex), ji(jm_getHeight_1__hN(l_nextBufferedImage, 0) * l_rowIndex), jm_getWidth_1__hN(l_nextBufferedImage, 0), jm_getHeight_1__hN(l_nextBufferedImage, 0), 0)
+            jm_drawImage_6__hOIIIIN(l_g, l_nextBufferedImage, ji(jm_getWidth_1__hN(l_nextBufferedImage, 0) * l_columnIndex), ji(jm_getHeight_1__hN(l_nextBufferedImage, 0) * l_rowIndex), jm_getWidth_1__hN(l_nextBufferedImage, 0), jm_getHeight_1__hN(l_nextBufferedImage, 0), 0)
             if (jexc != 0) {
     break
     }

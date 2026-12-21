@@ -43,6 +43,9 @@ fn CustomLoaderHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): in
         return 0
     }
     CustomLoaderHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn CustomLoaderHelper__new_2(p_hashMap: int, p_pageContext: int): int {
@@ -60,6 +63,9 @@ fn CustomLoaderHelper__init_0(this: int): int {
         return 0
     }
     CustomLoaderHelper__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn CustomLoaderHelper__new_0(): int {
@@ -72,14 +78,23 @@ fn CustomLoaderHelper__new_0(): int {
     return this
 }
 fn CustomLoaderHelper__m_getWebappPath_0(this: int): int {
+        var jret_N68489: int = 0
         for true {
-            return URLGLOBALS__s_getWebappPath_0()
+            jret_N68489 = URLGLOBALS__s_getWebappPath_0()
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68489
+    }
         if (jexc != 0) {
     return 0
     }
@@ -105,12 +120,15 @@ fn CustomLoaderHelper__m_setWebappPath_1__pS(this: int, p_path: int): int {
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CustomLoaderHelper__uget_logUtil(this), jgetf_EXCEPTION(CustomLoaderHelper__uget_commonStrings(this)), this, jr_str("setWebappPath()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0

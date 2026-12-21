@@ -97,6 +97,9 @@ fn UnitGameResources__init_0(this: int): int {
         return 0
     }
     UnitGameResources__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn UnitGameResources__new_0(): int {
@@ -210,11 +213,14 @@ fn UnitGameResources__m_append_2__pSS(this: int, p_ROOT: int, p_sizeString: int)
     return 0
 }
 fn UnitGameResources__m_getString_0(this: int): int {
-        if jt(AndroidUtil__s_isAndroid_0()) {
+        if jt(AndroidUtil__s_isAndroid_0()) && jexc == 0 {
             return jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0(), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()))
-        } else {
+        } else if jexc == 0 {
             return BasicGameResources__m_getString_0(this)
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

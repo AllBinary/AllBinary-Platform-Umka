@@ -113,12 +113,15 @@ fn SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_i
             return l_stringList
         }
         var l_byteArray: int = jgetf_NULL_BYTE_ARRAY(SimpleFileUtil__uget_nullUtil(this))
+        if (jexc != 0) {
+    return 0
+    }
         for true {
             var l_outputStream2: int = ByteArrayOutputStream__new_1(l_max)
             if (jexc != 0) {
     break
     }
-            l_byteArray = jm_getByteArray_3__hOOA(SimpleFileUtil__uget_streamUtil(this), l_inputStream, l_outputStream2, l_byteArray1)
+            l_byteArray = jr_keep(jm_getByteArray_3__hOOA(SimpleFileUtil__uget_streamUtil(this), l_inputStream, l_outputStream2, l_byteArray1), l_byteArray)
             if (jexc != 0) {
     break
     }
@@ -147,23 +150,29 @@ fn SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_i
             return l_stringList
         }
         var l_size: int = jr_alen(l_byteArray)
+        if (jexc != 0) {
+    return 0
+    }
         var l_index: int = 0
         var l_startIndex: int = 0
         var l_returnLine: int = 0
         for jt(jb(l_index < l_size)) {
             l_startIndex = l_index
-            for jt(jb(jt(jb(l_index < ji(l_size - 1))) && jt(jb(jr_aget(l_byteArray, l_index) != jr_i8(10))))) {
+            for jt(jb(jt(jb(l_index < ji(l_size - 1))) && jt(jb(jr_aget(l_byteArray, l_index) != jr_i8(10))))) && jexc == 0 {
                 l_index = ji(l_index + 1)
             }
             if (jexc != 0) {
     break
     }
             if jt(jb(l_includeReturnLine == 0)) {
-                if jt(jb(jt(jb(l_index > 0)) && jt(jb(jr_aget(l_byteArray, ji(l_index - 1)) == jr_i8(13))))) {
+                if jt(jb(jt(jb(l_index > 0)) && jt(jb(jr_aget(l_byteArray, ji(l_index - 1)) == jr_i8(13))))) && jexc == 0 {
                     l_returnLine = 1
-                } else {
+                } else if jexc == 0 {
                     l_returnLine = 0
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             var l_s: int = jr_newString3(l_byteArray, l_startIndex, (ji(ji(ji(l_index + l_includeReturnLine) - l_returnLine) - l_startIndex)))
             if (jexc != 0) {
@@ -187,14 +196,17 @@ fn SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA(this: int, p
     return 0
     }
         var l_size: int = jr_alen(l_stringArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N73413: bool = true
+            var jfirst_N73480: bool = true
             for true {
-                if (!jfirst_N73413) {
+                if (!jfirst_N73480) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73413 = false
+                jfirst_N73480 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }

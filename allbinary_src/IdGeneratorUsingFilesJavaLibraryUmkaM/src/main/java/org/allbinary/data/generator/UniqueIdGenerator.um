@@ -52,6 +52,9 @@ fn UniqueIdGenerator__init_0(this: int): int {
         return 0
     }
     UniqueIdGenerator__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn UniqueIdGenerator__new_0(): int {
@@ -83,7 +86,7 @@ fn UniqueIdGenerator__m_initialize_1__pI(this: int, p_value: int): int {
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 var l_commonStrings: int = CommonStrings__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -93,6 +96,9 @@ fn UniqueIdGenerator__m_initialize_1__pI(this: int, p_value: int): int {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -111,12 +117,13 @@ fn UniqueIdGenerator__m_setFile_2__pSS(this: int, p_filePathName: int, p_name: i
 fn UniqueIdGenerator__m_getNext_0(this: int): int {
         var l_idData: int = 0
         var l_idOutData: int = 0
+        var jret_N73351: int = 0
         for true {
             var l_idFile: int = AbFileInputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this))
             if (jexc != 0) {
     break
     }
-            l_idData = AbDataInputStream__new_1(l_idFile)
+            l_idData = jr_keep(AbDataInputStream__new_1(l_idFile), l_idData)
             if (jexc != 0) {
     break
     }
@@ -128,7 +135,7 @@ fn UniqueIdGenerator__m_getNext_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            l_idOutData = AbDataOutputStream__new_1(l_idOutFile)
+            l_idOutData = jr_keep(AbDataOutputStream__new_1(l_idOutFile), l_idOutData)
             if (jexc != 0) {
     break
     }
@@ -140,25 +147,39 @@ fn UniqueIdGenerator__m_getNext_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(l_idLong)
+            jret_N73351 = jm_toString_0(l_idLong)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            for true {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 var l_commonStrings: int = CommonStrings__s_getInstance_0()
                 if (jexc != 0) {
-    return 0
+    break
     }
                 jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getNext"), l_e)
                 if (jexc != 0) {
-    return 0
+    break
     }
             }
-            return jr_str("Error")
+            if (jexc != 0) {
+    break
+    }
+            jret_N73351 = jr_str("Error")
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
+            break
+            }
         }
         {
-            var jsave_N73346: int = jexc
+            var jsave_N73351: int = jexc
             jexc = 0
             jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0(), l_idData)
             if (jexc != 0) {
@@ -169,9 +190,13 @@ fn UniqueIdGenerator__m_getNext_0(this: int): int {
     return 0
     }
             if (jexc == 0) {
-    jexc = jsave_N73346
+    jexc = jsave_N73351
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N73351
+    }
         if (jexc != 0) {
     return 0
     }

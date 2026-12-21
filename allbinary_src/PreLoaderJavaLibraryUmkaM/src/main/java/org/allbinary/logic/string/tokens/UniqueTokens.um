@@ -37,6 +37,9 @@ fn UniqueTokens__init_0(this: int): int {
         return 0
     }
     UniqueTokens__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_add_1__hS(UniqueTokens__uget_specialCharacters(this), jr_str("!"))
         if (jexc != 0) {
     return 0
@@ -146,6 +149,7 @@ fn UniqueTokens__new_0(): int {
 }
 fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList(this: int, p_stringVector: int): int {
     var l_stringVector: int = p_stringVector
+        var jret_N69711: int = 0
         for true {
             var l_hashSet: int = HashSet__new_0()
             if (jexc != 0) {
@@ -156,7 +160,7 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
             if (jexc != 0) {
     break
     }
-            for jt(jb(l_index < jm_size_0(l_stringVector))) {
+            for jt(jb(l_index < jm_size_0(l_stringVector))) && jexc == 0 {
                 var l_keywords: int = jm_get_1__hI(l_stringVector, l_index)
                 if (jexc != 0) {
     break
@@ -171,34 +175,37 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
     }
                 {
                     var l_forIndex: int = 0
-                    var jfirst_N69998: bool = true
+                    var jfirst_N70030: bool = true
                     for true {
-                        if (!jfirst_N69998) {
+                        if (!jfirst_N70030) {
                             l_forIndex = ji(l_forIndex + 1)
                         }
-                        jfirst_N69998 = false
-                        if (!jt(jb(l_forIndex < jm_size_0(l_keywordVector)))) {
+                        jfirst_N70030 = false
+                        if (!jt(jb(l_forIndex < jm_size_0(l_keywordVector))) || jexc != 0) {
                             break
                         }
                     var l_cleanString: int = jm_get_1__hI(l_keywordVector, l_forIndex)
                     if (jexc != 0) {
     break
     }
-                    l_cleanString = jm_trim_0(l_cleanString)
+                    l_cleanString = jr_keep(jm_trim_0(l_cleanString), l_cleanString)
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(String__m_indexOfChar_1(l_cleanString, 45) != (-1))) {
-                        l_cleanString = jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE(l_commonSeps)), l_cleanString)
+                    if jt(jb(String__m_indexOfChar_1(l_cleanString, 45) != (-1))) && jexc == 0 {
+                        l_cleanString = jr_keep(jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE(l_commonSeps)), l_cleanString), l_cleanString)
                     if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     jm_add_1__hS(l_hashSet, l_cleanString)
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(String__m_indexOfChar_1(l_cleanString, 32) != (-1))) {
+                    if jt(jb(String__m_indexOfChar_1(l_cleanString, 32) != (-1))) && jexc == 0 {
                         var l_spaceTokenizer: int = Tokenizer__new_1(jgetf_SPACE(l_commonSeps))
                         if (jexc != 0) {
     break
@@ -209,31 +216,37 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
     }
                         {
                             var l_spaceIndex: int = 0
-                            var jfirst_N70417: bool = true
+                            var jfirst_N70472: bool = true
                             for true {
-                                if (!jfirst_N70417) {
+                                if (!jfirst_N70472) {
                                     l_spaceIndex = ji(l_spaceIndex + 1)
                                 }
-                                jfirst_N70417 = false
-                                if (!jt(jb(l_spaceIndex < jm_size_0(l_subKeywordVector)))) {
+                                jfirst_N70472 = false
+                                if (!jt(jb(l_spaceIndex < jm_size_0(l_subKeywordVector))) || jexc != 0) {
                                     break
                                 }
                             var l_subCleanString: int = jm_get_1__hI(l_subKeywordVector, l_spaceIndex)
                             if (jexc != 0) {
     break
     }
-                            if jt(jb(jt(jnot(UniqueTokens__u_isSpecialCharacter_1__hS(this, l_subCleanString))) && jt(jnot(UniqueTokens__u_numberOnly_1__hS(this, l_subCleanString))))) {
+                            if jt(jb(jt(jnot(UniqueTokens__u_isSpecialCharacter_1__hS(this, l_subCleanString))) && jt(jnot(UniqueTokens__u_numberOnly_1__hS(this, l_subCleanString))))) && jexc == 0 {
                                 jm_add_1__hS(l_hashSet, l_subCleanString)
                                 if (jexc != 0) {
     break
     }
                             }
+                            if (jexc != 0) {
+    break
+    }
                             }
                         }
                         if (jexc != 0) {
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     }
                 }
                 if (jexc != 0) {
@@ -244,7 +257,11 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
             if (jexc != 0) {
     break
     }
-            return l_hashSet
+            jret_N69711 = l_hashSet
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -254,6 +271,10 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69711
+    }
         if (jexc != 0) {
     return 0
     }
@@ -261,18 +282,27 @@ fn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayLi
 }
 fn UniqueTokens__m_numberOnly_1__pS(this: int, p_subCleaningString: int): int {
     var l_subCleaningString: int = p_subCleaningString
+        var jret_N70986: int = 0
         for true {
             Integer__s_parseInt_1__hS(l_subCleaningString)
             if (jexc != 0) {
     break
     }
-            return 1
+            jret_N70986 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_NumberFormatException))) {
             var l_e: int = jexc
             jexc = 0
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70986
+    }
         if (jexc != 0) {
     return 0
     }
@@ -282,18 +312,21 @@ fn UniqueTokens__m_isSpecialCharacter_1__pS(this: int, p_subCleaningString: int)
     var l_subCleaningString: int = p_subCleaningString
         {
             var l_index: int = 0
-            var jfirst_N71047: bool = true
+            var jfirst_N71130: bool = true
             for true {
-                if (!jfirst_N71047) {
+                if (!jfirst_N71130) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71047 = false
-                if (!jt(jb(l_index < jm_size_0(UniqueTokens__uget_specialCharacters(this))))) {
+                jfirst_N71130 = false
+                if (!jt(jb(l_index < jm_size_0(UniqueTokens__uget_specialCharacters(this)))) || jexc != 0) {
                     break
                 }
-            if jt(jb(jm_compareTo_1__hO__xString(l_subCleaningString, jm_get_1__hI(UniqueTokens__uget_specialCharacters(this), l_index)) == 0)) {
+            if jt(jb(jm_compareTo_1__hS(l_subCleaningString, jm_get_1__hI(UniqueTokens__uget_specialCharacters(this), l_index)) == 0)) && jexc == 0 {
                 return 1
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

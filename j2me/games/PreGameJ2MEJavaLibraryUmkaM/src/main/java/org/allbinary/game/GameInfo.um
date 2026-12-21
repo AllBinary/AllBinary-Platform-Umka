@@ -80,6 +80,9 @@ fn GameInfo__init_5(this: int, p_gameType: int, p_gameMode: int, p_playerType: i
         return 0
     }
     GameInfo__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         GameInfo__uset_gameType(this, l_gameType)
         GameInfo__uset_gameMode(this, l_gameMode)
         jm_setHighestLevel_1__hI(this, l_highestLevel)
@@ -129,9 +132,12 @@ fn GameInfo__m_setCurrentLevel_1__pI(this: int, p_currentLevel: int): int {
     return 0
 }
 fn GameInfo__m_nextGameLevel_0(this: int): int {
-        if jt(jb(jm_getCurrentLevel_0(this) < jm_getHighestLevel_0(this))) {
+        if jt(jb(jm_getCurrentLevel_0(this) < jm_getHighestLevel_0(this))) && jexc == 0 {
             GameInfo__uset_currentLevel(this, ji(GameInfo__uget_currentLevel(this) + 1))
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(GameInfo__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this)), jm_getCurrentLevel_0(this))), this, GameInfo__uget_NEXT_GAME_LEVEL(this))
         if (jexc != 0) {
     return 0
@@ -139,17 +145,23 @@ fn GameInfo__m_nextGameLevel_0(this: int): int {
     return 0
 }
 fn GameInfo__m_previousGameLevel_0(this: int): int {
-        if jt(jb(jm_getCurrentLevel_0(this) > 1)) {
+        if jt(jb(jm_getCurrentLevel_0(this) > 1)) && jexc == 0 {
             GameInfo__uset_currentLevel(this, ji(GameInfo__uget_currentLevel(this) - 1))
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInfo__m_isLastLevel_0(this: int): int {
-        if jt(jb(jm_getCurrentLevel_0(this) >= jm_getHighestLevel_0(this))) {
+        if jt(jb(jm_getCurrentLevel_0(this) >= jm_getHighestLevel_0(this))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GameInfo__m_toHashtable_0(this: int): int {

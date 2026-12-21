@@ -37,6 +37,9 @@ fn DeleteCloud__init_0(this: int): int {
         return 0
     }
     DeleteCloud__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn DeleteCloud__new_0(): int {
@@ -52,8 +55,9 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
     var l_prePath: int = p_prePath
     var l_current: int = p_current
     var l_total: int = p_total
+        var jret_N69299: int = 0
         for true {
-            if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) {
+            if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) && jexc == 0 {
                 var l_stringBuffer: int = StringMaker__new_0()
                 if (jexc != 0) {
     break
@@ -103,6 +107,9 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
     break
     }
                 var l_portion: int = ji(jidiv(l_size, l_total) + 1)
+                if (jexc != 0) {
+    break
+    }
                 var l_start: int = ji(l_portion * l_current)
                 var l_end: int = ji(l_start + l_portion)
                 if jt(jb(l_end > l_size)) {
@@ -131,26 +138,29 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
                 var l_nextFile: int = 0
                 {
                     var l_index: int = l_start
-                    var jfirst_N70285: bool = true
+                    var jfirst_N70313: bool = true
                     for true {
-                        if (!jfirst_N70285) {
+                        if (!jfirst_N70313) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N70285 = false
+                        jfirst_N70313 = false
                         if (!jt(jb(l_index < l_end))) {
                             break
                         }
-                    l_nextFile = jm_get_1__hI(l_fileBasicArrayList, l_index)
+                    l_nextFile = jr_keep(jm_get_1__hI(l_fileBasicArrayList, l_index), l_nextFile)
                     if (jexc != 0) {
     break
     }
                     for true {
-                        if jt(jb(jm_indexOf_1__hS(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0)) {
+                        if jt(jb(jm_indexOf_1__hS(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0)) && jexc == 0 {
                             jm_delete_0(l_nextFile)
                             if (jexc != 0) {
     break
     }
                         }
+                        if (jexc != 0) {
+    break
+    }
                         break
                     }
                     if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -170,7 +180,14 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
     break
     }
             }
-            return 1
+            if (jexc != 0) {
+    break
+    }
+            jret_N69299 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -181,6 +198,10 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
     }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69299
+    }
         if (jexc != 0) {
     return 0
     }

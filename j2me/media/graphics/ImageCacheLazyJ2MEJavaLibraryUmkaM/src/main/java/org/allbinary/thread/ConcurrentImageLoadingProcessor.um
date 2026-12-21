@@ -38,6 +38,9 @@ fn ConcurrentImageLoadingProcessor__init_1(this: int, p_imageCache: int): int {
         return 0
     }
     ConcurrentImageLoadingProcessor__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         ConcurrentImageLoadingProcessor__uset_runnable(this, ImageCacheRunnable__new_2(this, l_imageCache))
         if (jexc != 0) {
     return 0
@@ -54,12 +57,15 @@ fn ConcurrentImageLoadingProcessor__new_1(p_imageCache: int): int {
     return this
 }
 fn ConcurrentImageLoadingProcessor__m_runTask_0(this: int): int {
-        if jt(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this)))) {
+        if jt(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this)))) && jexc == 0 {
             jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 
@@ -86,6 +92,9 @@ fn ImageCacheRunnable__init_2(this: int, p_jouter: int, p_imageCache: int): int 
         return 0
     }
     ImageCacheRunnable__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
             ImageCacheRunnable__uset_imageCache(this, l_imageCache)
     return 0
 }
@@ -128,12 +137,15 @@ fn ImageCacheRunnable__m_run_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jnot(jgetf_inProgress(l_progressCanvas))) {
+                if jt(jnot(jgetf_inProgress(l_progressCanvas))) && jexc == 0 {
                     jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {

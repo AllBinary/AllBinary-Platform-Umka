@@ -42,6 +42,9 @@ fn CompositeGroup__init_1(this: int, p_groupInterface: int): int {
         return 0
     }
     CompositeGroup__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         CompositeGroup__uset_groupInterface(this, l_groupInterface)
     return 0
 }
@@ -103,11 +106,14 @@ fn CompositeGroup__m_add_1__pO__xGroup(this: int, p_groupInterface: int): int {
 }
 fn CompositeGroup__m_isInGroup_1__pO__xGroup(this: int, p_groupInterface: int): int {
     var l_groupInterface: int = p_groupInterface
-        if jt(jm_contains_1__hO__xGroup(CompositeGroup__uget_list(this), l_groupInterface)) {
+        if jt(jm_contains_1__hO__xGroup(CompositeGroup__uget_list(this), l_groupInterface)) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn CompositeGroup__m_getGroup_0(this: int): int {

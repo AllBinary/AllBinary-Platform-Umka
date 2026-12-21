@@ -68,16 +68,19 @@ fn ThreadUtil__s_getInstance_0(): int {
 }
 fn ThreadUtil__m_isRunning_1__pO__xThread(this: int, p_thread: int): int {
     var l_thread: int = p_thread
-        if jt(jb(jt(jb(l_thread != 0)) && jt(jm_isAlive_0(l_thread)))) {
+        if jt(jb(jt(jb(l_thread != 0)) && jt(jm_isAlive_0(l_thread)))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn ThreadUtil__m_join_1__pO__xThread(this: int, p_thread: int): int {
     var l_thread: int = p_thread
-        if jt(jm_isRunning_1__hO__xThread(ThreadUtil__s_getInstance_0(), l_thread)) {
+        if jt(jm_isRunning_1__hO__xThread(ThreadUtil__s_getInstance_0(), l_thread)) && jexc == 0 {
             jm_putF_3__hSOS(ThreadUtil__uget_logUtil(this), jr_str("Waiting for Thread To Join/End"), this, ThreadUtil__uget_JOIN(this))
             if (jexc != 0) {
     return 0
@@ -87,6 +90,9 @@ fn ThreadUtil__m_join_1__pO__xThread(this: int, p_thread: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

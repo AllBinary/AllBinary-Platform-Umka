@@ -71,6 +71,9 @@ fn WeblisketFinder__init_0(this: int): int {
         return 0
     }
     WeblisketFinder__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn WeblisketFinder__new_0(): int {
@@ -84,12 +87,17 @@ fn WeblisketFinder__new_0(): int {
 }
 fn WeblisketFinder__m_findAll_1__pS(this: int, p_path: int): int {
     var l_path: int = p_path
+        var jret_N70405: int = 0
         for true {
             jm_putF_3__hSOS(WeblisketFinder__uget_logUtil(this), jgetf_START(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"))
             if (jexc != 0) {
     break
     }
-            return jm_search_2__hSU(WeblisketFinder__uget_subDirectory(this), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path))
+            jret_N70405 = jm_search_2__hSU(WeblisketFinder__uget_subDirectory(this), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -98,14 +106,21 @@ fn WeblisketFinder__m_findAll_1__pS(this: int, p_path: int): int {
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70405
+    }
         if (jexc != 0) {
     return 0
     }
@@ -113,6 +128,7 @@ fn WeblisketFinder__m_findAll_1__pS(this: int, p_path: int): int {
 }
 fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: int, p_file: int): int {
     var l_file: int = p_file
+        var jret_N70821: int = 0
         for true {
             var l_filePath: int = jm_getPath_0(l_file)
             if (jexc != 0) {
@@ -123,21 +139,36 @@ fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: int, p_file: int)
     break
     }
             if jt(jb(l_end < 0)) {
-                return 0
+                jret_N70821 = 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
-            return jm_substring_2__hII(l_filePath, 0, l_end)
+            jret_N70821 = jm_substring_2__hII(l_filePath, 0, l_end)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("getInstallationPath"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70821
+    }
         if (jexc != 0) {
     return 0
     }

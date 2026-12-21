@@ -49,19 +49,22 @@ fn SetLicenseInitInfo__init_1(this: int, p_options: int): int {
         return 0
     }
     SetLicenseInitInfo__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jr_concat(PrintLicenseInitInfo__sget_PATH(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
         if (jexc != 0) {
     return 0
     }
         {
             var l_index: int = 1
-            var jfirst_N70439: bool = true
+            var jfirst_N70442: bool = true
             for true {
-                if (!jfirst_N70439) {
+                if (!jfirst_N70442) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70439 = false
-                if (!jt(jb(l_index < jr_alen(l_options)))) {
+                jfirst_N70442 = false
+                if (!jt(jb(l_index < jr_alen(l_options))) || jexc != 0) {
                     break
                 }
             jm_add_1__hS(SetLicenseInitInfo__uget_vector(this), jr_aget(l_options, l_index))
@@ -89,11 +92,14 @@ fn SetLicenseInitInfo__m_getLicenseInitInfo_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jgetf_INITFILENAME(l_licenseInitInfoUtil))) {
+        if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jgetf_INITFILENAME(l_licenseInitInfoUtil))) && jexc == 0 {
             return jm_read_0(l_licenseInitInfoUtil)
-        } else {
+        } else if jexc == 0 {
             return LicenseInitInfo__new_0()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList(this: int, p_licenceServerVector: int): int {
@@ -129,8 +135,8 @@ fn SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList(this: i
             if (jexc != 0) {
     break
     }
-            for jt(jm_ready_0(l_lineNumberReader)) {
-                jm_addServer_1__hU(l_licenseInitInfo, jm_readLine_0(l_lineNumberReader))
+            for jt(jm_ready_0(l_lineNumberReader)) && jexc == 0 {
+                jm_addServer_1__hS(l_licenseInitInfo, jm_readLine_0(l_lineNumberReader))
                 if (jexc != 0) {
     break
     }

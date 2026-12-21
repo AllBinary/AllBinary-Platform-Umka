@@ -52,6 +52,9 @@ fn LinuxOperatingSystemFactory__init_0(this: int): int {
         return 0
     }
     LinuxOperatingSystemFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn LinuxOperatingSystemFactory__new_0(): int {
@@ -64,6 +67,7 @@ fn LinuxOperatingSystemFactory__new_0(): int {
     return this
 }
 fn LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
+        var jret_N69063: int = 0
         for true {
             var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
             if (jexc != 0) {
@@ -74,30 +78,40 @@ fn LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
     break
     }
             var l_operatingSystemInterface: int = 0
-            if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) {
-                l_operatingSystemInterface = LinuxOS__new_0()
+            if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) && jexc == 0 {
+                l_operatingSystemInterface = jr_keep(LinuxOS__new_0(), l_operatingSystemInterface)
                 if (jexc != 0) {
     break
     }
-            } else {
-                if jt(jm_isUnknownSpecificOSAllowed_0(l_operatingSystems)) {
-                    l_operatingSystemInterface = LinuxOS__new_0()
+            } else if jexc == 0 {
+                if jt(jm_isUnknownSpecificOSAllowed_0(l_operatingSystems)) && jexc == 0 {
+                    l_operatingSystemInterface = jr_keep(LinuxOS__new_0(), l_operatingSystemInterface)
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jr_concat(jr_str("Specific Linux OS Not Supported: "), l_osName)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            return l_operatingSystemInterface
+            if (jexc != 0) {
+    break
+    }
+            jret_N69063 = l_operatingSystemInterface
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 var l_commonStrings: int = CommonStrings__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -107,8 +121,15 @@ fn LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69063
+    }
         if (jexc != 0) {
     return 0
     }

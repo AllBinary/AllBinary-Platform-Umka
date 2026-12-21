@@ -42,6 +42,9 @@ fn PaymentGatewayView__init_1(this: int, p_paymentGatewayInterface: int): int {
         return 0
     }
     PaymentGatewayView__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PaymentGatewayView__uset_paymentGatewayInterface(this, l_paymentGatewayInterface)
     return 0
 }
@@ -66,13 +69,17 @@ fn PaymentGatewayView__m_toHashMap_0(this: int): int {
 }
 fn PaymentGatewayView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
     var l_document: int = p_document
+        var jret_N72162: int = 0
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayView__uget_logUtil(this), jgetf_START(PaymentGatewayView__uget_commonStrings(this)), this, jr_str("toXmlNode"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             var l_hashMap: int = jm_toHashMap_0(PaymentGatewayMapping__new_1(PaymentGatewayView__uget_paymentGatewayInterface(this)))
             if (jexc != 0) {
     break
@@ -85,22 +92,33 @@ fn PaymentGatewayView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int):
             if (jexc != 0) {
     break
     }
-            return l_paymentGatewayNode
+            jret_N72162 = l_paymentGatewayNode
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayView__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72162
+    }
         if (jexc != 0) {
     return 0
     }

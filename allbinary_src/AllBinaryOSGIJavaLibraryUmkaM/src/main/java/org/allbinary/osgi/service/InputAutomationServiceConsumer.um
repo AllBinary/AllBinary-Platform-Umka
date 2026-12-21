@@ -48,6 +48,9 @@ fn InputAutomationServiceConsumer__init_3(this: int, p_registryName: int, p_bund
         return 0
     }
     InputAutomationServiceConsumer__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setRegistryName_1__hS(this, l_registryName)
         if (jexc != 0) {
     return 0
@@ -91,12 +94,12 @@ fn InputAutomationServiceConsumer__m_process_0(this: int): int {
         var l_osgiServiceInterface: int = 0
         {
             var l_index: int = 0
-            var jfirst_N68744: bool = true
+            var jfirst_N68753: bool = true
             for true {
-                if (!jfirst_N68744) {
+                if (!jfirst_N68753) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68744 = false
+                jfirst_N68753 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -104,12 +107,15 @@ fn InputAutomationServiceConsumer__m_process_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this), l_osgiServiceInterface))) {
+            if jt(jnot(jm_booleanValue_0(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this), l_osgiServiceInterface)))) && jexc == 0 {
                 jthrow(Exception__new_1(jr_concat(jr_str("Unable to process service: "), jr_strOf(l_osgiServiceInterface))))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -118,7 +124,7 @@ fn InputAutomationServiceConsumer__m_process_0(this: int): int {
     return 0
 }
 fn InputAutomationServiceConsumer__m_getServiceReferences_0(this: int): int {
-        return jm_getServiceReferences_2__hON(jm_getBundleContext_0(this), jm_getRegistryName_0(this), 0)
+        return jm_getServiceReferences_2__hSN(jm_getBundleContext_0(this), jm_getRegistryName_0(this), 0)
 }
 fn InputAutomationServiceConsumer__m_getBundleContext_0(this: int): int {
         return InputAutomationServiceConsumer__uget_bundleContext(this)

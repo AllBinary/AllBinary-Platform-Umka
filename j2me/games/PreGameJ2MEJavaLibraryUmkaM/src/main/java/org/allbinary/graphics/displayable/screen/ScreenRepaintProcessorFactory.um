@@ -47,6 +47,9 @@ fn ScreenRepaintProcessorFactory__init_0(this: int): int {
         return 0
     }
     ScreenRepaintProcessorFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn ScreenRepaintProcessorFactory__new_0(): int {
@@ -60,11 +63,14 @@ fn ScreenRepaintProcessorFactory__new_0(): int {
 }
 fn ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable(this: int, p_displayable: int): int {
     var l_displayable: int = p_displayable
-        if jt(jnot(J2MEUtil__s_isJ2ME_0())) {
+        if jt(jnot(J2MEUtil__s_isJ2ME_0())) && jexc == 0 {
             return ScreenRepaintProcessor__new_1(l_displayable)
-        } else {
+        } else if jexc == 0 {
             return Processor__s_getInstance_0()
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

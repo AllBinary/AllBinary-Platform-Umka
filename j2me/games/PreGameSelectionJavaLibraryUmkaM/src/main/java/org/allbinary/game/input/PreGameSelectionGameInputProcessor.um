@@ -49,6 +49,9 @@ fn PreGameSelectionGameInputProcessor__init_4(this: int, p_gameCanvas: int, p_pr
         return 0
     }
     PreGameSelectionGameInputProcessor__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PreGameSelectionGameInputProcessor__uset_gameCanvas(this, l_gameCanvas)
         PreGameSelectionGameInputProcessor__uset_preGameSelectorPaintable(this, l_preGameSelectorPaintable)
         PreGameSelectionGameInputProcessor__uset_nextGameState(this, l_nextGameState)
@@ -83,12 +86,12 @@ fn PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList(this: in
     }
         {
             var l_index: int = 0
-            var jfirst_N85179: bool = true
+            var jfirst_N85185: bool = true
             for true {
-                if (!jfirst_N85179) {
+                if (!jfirst_N85185) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N85179 = false
+                jfirst_N85185 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -101,7 +104,7 @@ fn PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList(this: in
     break
     }
             if jt(jb(jt(jb(jt(jb(jt(jb(l_key == Canvas__sget_LEFT())) || jt(jb(l_key == Canvas__sget_RIGHT())))) || jt(jb(l_key == Canvas__sget_UP())))) || jt(jb(l_key == Canvas__sget_DOWN())))) {
-                if jt(jm_isTimeTNT_0(PreGameSelectionGameInputProcessor__uget_inputTimeHelper(this))) {
+                if jt(jm_isTimeTNT_0(PreGameSelectionGameInputProcessor__uget_inputTimeHelper(this))) && jexc == 0 {
                     jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
                     if (jexc != 0) {
     break
@@ -112,13 +115,16 @@ fn PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList(this: in
     }
                     break
                 }
+                if (jexc != 0) {
+    break
+    }
             } else if jt(jb(l_key == Canvas__sget_KEY_NUM0())) {
                 var l_selectedIndex: int = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(PreGameSelectionGameInputProcessor__uget_preGameSelectorPaintable(this)))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jt(jb(l_selectedIndex < PreGameSelectionGameInputProcessor__uget_lockedIndex(this))) || jt(jnot(jm_isLocked_0(LockedUtil__s_getInstance_0()))))) {
-                    if jt(jnot(jm_isRunning_0(PreGameSelectionGameInputProcessor__uget_abRunnable(this)))) {
+                if jt(jb(jt(jb(l_selectedIndex < PreGameSelectionGameInputProcessor__uget_lockedIndex(this))) || jt(jnot(jm_isLocked_0(LockedUtil__s_getInstance_0()))))) && jexc == 0 {
+                    if jt(jnot(jm_isRunning_0(PreGameSelectionGameInputProcessor__uget_abRunnable(this)))) && jexc == 0 {
                         jm_setRunning_1__hZ(PreGameSelectionGameInputProcessor__uget_abRunnable(this), 1)
                         if (jexc != 0) {
     break
@@ -128,13 +134,19 @@ fn PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList(this: in
     break
     }
                     }
+                    if (jexc != 0) {
+    break
+    }
                     break
-                } else {
+                } else if jexc == 0 {
                     jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0())
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
             }
         }
@@ -187,6 +199,9 @@ fn PreGameSelectionRunnable__init_2(this: int, p_jouter: int, p_inputProcessor: 
         return 0
     }
     PreGameSelectionRunnable__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
             PreGameSelectionRunnable__uset_inputProcessor(this, l_inputProcessor)
     return 0
 }

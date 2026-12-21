@@ -32,6 +32,9 @@ fn CreateUserFactory__init_0(this: int): int {
         return 0
     }
     CreateUserFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn CreateUserFactory__new_0(): int {
@@ -51,18 +54,21 @@ fn CreateUserFactory__s_getInstance_1__pO(p_hashMap: int): int {
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString))) {
+            if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString))) && jexc == 0 {
                 var l_role: int = UserRoleB__s_getRole_1__hS(l_roleString)
                 if (jexc != 0) {
     return 0
     }
                 return jm_getInstance_1__hO__xHashMap(jm_getUserFactory_0(l_role), l_hashMap)
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("No Role Specified")))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else {
             jthrow(Exception__new_1(jr_str("Null HashMap")))
             if (jexc != 0) {

@@ -45,6 +45,9 @@ fn AbeLicenseClient__init_0(this: int): int {
         return 0
     }
     AbeLicenseClient__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn AbeLicenseClient__new_0(): int {
@@ -58,6 +61,7 @@ fn AbeLicenseClient__new_0(): int {
 }
 fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
     var l_abeClientInformation: int = p_abeClientInformation
+        var jret_N69351: int = 0
         for true {
             jm_putF_3__hSOS(AbeLicenseClient__uget_logUtil(this), jgetf_START(AbeLicenseClient__uget_commonStrings(this)), this, jgetf_GET(AbeLicenseClient__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -85,12 +89,18 @@ fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_ab
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation))) && jt(jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId))))) {
+            if jt(jb(jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation))) && jt(jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId))))) && jexc == 0 {
                 l_isNewLicenseId = 1
             }
-            if jt(jb(jt(jb(jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this))) && jt(jm_isLargerOrDifferentServerList_1__hO__xBasicArrayList(l_abeClientInformation, l_servers)))) {
+            if (jexc != 0) {
+    break
+    }
+            if jt(jb(jt(jb(jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this))) && jt(jm_isLargerOrDifferentServerList_1__hO__xBasicArrayList(l_abeClientInformation, l_servers)))) && jexc == 0 {
                 l_isBetterServerList = 1
             }
+            if (jexc != 0) {
+    break
+    }
             if jt(jb(jt(l_isBetterServerList) || jt(l_isNewLicenseId))) {
                 var l_initInfo: int = jm_read_0(LicenseInitInfoUtil__s_getInstance_0())
                 if (jexc != 0) {
@@ -117,7 +127,11 @@ fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_ab
             if (jexc != 0) {
     break
     }
-            return l_abeLicenseInterface
+            jret_N69351 = l_abeLicenseInterface
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -127,6 +141,10 @@ fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_ab
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69351
+    }
         if (jexc != 0) {
     return 0
     }

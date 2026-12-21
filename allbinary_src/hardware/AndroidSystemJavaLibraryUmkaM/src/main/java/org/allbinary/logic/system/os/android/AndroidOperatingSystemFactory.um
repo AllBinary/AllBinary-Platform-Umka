@@ -56,6 +56,9 @@ fn AndroidOperatingSystemFactory__init_0(this: int): int {
         return 0
     }
     AndroidOperatingSystemFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn AndroidOperatingSystemFactory__new_0(): int {
@@ -68,6 +71,7 @@ fn AndroidOperatingSystemFactory__new_0(): int {
     return this
 }
 fn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
+        var jret_N68447: int = 0
         for true {
             var l_GenericOperatingSystem: int = 0
             var l_systemProperties: int = SystemProperties__s_getInstance_0()
@@ -78,25 +82,35 @@ fn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0)) {
-                l_GenericOperatingSystem = AndroidOS__new_0()
+            if jt(jb(jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0)) && jexc == 0 {
+                l_GenericOperatingSystem = jr_keep(AndroidOS__new_0(), l_GenericOperatingSystem)
                 if (jexc != 0) {
     break
     }
-            } else {
-                if jt(jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0())) {
-                    l_GenericOperatingSystem = AndroidOS__new_0()
+            } else if jexc == 0 {
+                if jt(jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0())) && jexc == 0 {
+                    l_GenericOperatingSystem = jr_keep(AndroidOS__new_0(), l_GenericOperatingSystem)
                     if (jexc != 0) {
     break
     }
-                } else {
+                } else if jexc == 0 {
                     jthrow(Exception__new_1(jr_concat(jr_str("Specific Android OS Not Supported: "), l_osName)))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
             }
-            return l_GenericOperatingSystem
+            if (jexc != 0) {
+    break
+    }
+            jret_N68447 = l_GenericOperatingSystem
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -111,6 +125,10 @@ fn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int
     }
             return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68447
+    }
         if (jexc != 0) {
     return 0
     }

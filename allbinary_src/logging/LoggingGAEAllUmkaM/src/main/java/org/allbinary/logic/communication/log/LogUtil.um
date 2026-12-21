@@ -56,6 +56,9 @@ fn LogUtil__init_0(this: int): int {
         return 0
     }
     LogUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn LogUtil__new_0(): int {
@@ -125,12 +128,15 @@ fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: 
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getName_0(l_clazz) != 0)) {
-                l_className = jm_getName_0(l_clazz)
+            if jt(jb(jm_getName_0(l_clazz) != 0)) && jexc == 0 {
+                l_className = jr_keep(jm_getName_0(l_clazz), l_className)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             var l_message: int = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage)
             if (jexc != 0) {
     break

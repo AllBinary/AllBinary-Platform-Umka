@@ -50,6 +50,9 @@ fn PooledThread__init_1(this: int, p_threadPool: int): int {
     return 0
     }
         PooledThread__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_putF_3__hSOS(PooledThread__uget_logUtil(this), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)))
         if (jexc != 0) {
     return 0
@@ -73,12 +76,18 @@ fn PooledThread__m_run_0(this: int): int {
     }
         for jt(1) {
             var l_task2: int = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this))
+            if (jexc != 0) {
+    break
+    }
             for true {
-                l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this))
+                l_task2 = jr_keep(jm_getTask_0(PooledThread__uget_threadPool(this)), l_task2)
                 if (jexc != 0) {
     break
     }
                 jsetf_runningTask(PooledThread__uget_threadPool(this), 1)
+                if (jexc != 0) {
+    break
+    }
                 jm_startTask_1__hO__xRunnable(PooledThread__uget_threadPool(this), l_task2)
                 if (jexc != 0) {
     break
@@ -101,9 +110,12 @@ fn PooledThread__m_run_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jb(l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))) {
+            if jt(jb(l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))) && jexc == 0 {
                 break
             }
+            if (jexc != 0) {
+    break
+    }
             for true {
                 jm_run_0(l_task2)
                 if (jexc != 0) {
@@ -114,6 +126,9 @@ fn PooledThread__m_run_0(this: int): int {
     break
     }
                 jsetf_runningTask(PooledThread__uget_threadPool(this), 0)
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {

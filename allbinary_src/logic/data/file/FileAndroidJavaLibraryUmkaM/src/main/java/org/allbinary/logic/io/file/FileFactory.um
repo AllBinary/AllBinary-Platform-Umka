@@ -45,6 +45,9 @@ fn FileFactory__init_1(this: int, p_context: int): int {
         return 0
     }
     FileFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         FileFactory__uset_context(this, l_context)
     return 0
 }
@@ -63,18 +66,27 @@ fn FileFactory__s_getInstance_0(): int {
 }
 fn FileFactory__m_isFile_1__pS(this: int, p_path: int): int {
     var l_path: int = p_path
+        var jret_N69541: int = 0
         for true {
             jm_openFileInput_1__hS(FileFactory__uget_context(this), l_path)
             if (jexc != 0) {
     break
     }
-            return 1
+            jret_N69541 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_FileNotFoundException))) {
             var l_e: int = jexc
             jexc = 0
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69541
+    }
         if (jexc != 0) {
     return 0
     }

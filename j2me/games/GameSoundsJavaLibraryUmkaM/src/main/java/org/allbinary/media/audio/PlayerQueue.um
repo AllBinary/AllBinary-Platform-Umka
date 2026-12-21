@@ -53,6 +53,9 @@ fn PlayerQueue__init_1(this: int, p_max: int): int {
         return 0
     }
     PlayerQueue__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PlayerQueue__uset_max(this, l_max)
     return 0
 }
@@ -68,12 +71,15 @@ fn PlayerQueue__new_1(p_max: int): int {
 fn PlayerQueue__m_add_1__pO__xSound(this: int, p_sound: int): int {
     var l_sound: int = p_sound
         for true {
-            if jt(jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list(this), l_sound))) {
+            if jt(jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list(this), l_sound))) && jexc == 0 {
                 jm_add_1__hO__xSound(PlayerQueue__uget_list(this), l_sound)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -94,10 +100,11 @@ fn PlayerQueue__m_process_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
+        var jret_N68053: int = 0
         for true {
             var l_played: int = 0
-            if jt(jb(jm_size_0(PlayerQueue__uget_list(this)) > 0)) {
-                l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(this), 0)
+            if jt(jb(jm_size_0(PlayerQueue__uget_list(this)) > 0)) && jexc == 0 {
+                l_sound = jr_keep(jm_removeAt_1__hI(PlayerQueue__uget_list(this), 0), l_sound)
                 if (jexc != 0) {
     break
     }
@@ -107,7 +114,7 @@ fn PlayerQueue__m_process_0(this: int): int {
     break
     }
                 }
-                for jt(jb(jm_size_0(PlayerQueue__uget_list(this)) > PlayerQueue__uget_max(this))) {
+                for jt(jb(jm_size_0(PlayerQueue__uget_list(this)) > PlayerQueue__uget_max(this))) && jexc == 0 {
                     jm_removeAt_1__hI(PlayerQueue__uget_list(this), 0)
                     if (jexc != 0) {
     break
@@ -118,7 +125,14 @@ fn PlayerQueue__m_process_0(this: int): int {
     }
                 l_played = 1
             }
-            return l_played
+            if (jexc != 0) {
+    break
+    }
+            jret_N68053 = l_played
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -139,6 +153,10 @@ fn PlayerQueue__m_process_0(this: int): int {
     }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N68053
+    }
         if (jexc != 0) {
     return 0
     }

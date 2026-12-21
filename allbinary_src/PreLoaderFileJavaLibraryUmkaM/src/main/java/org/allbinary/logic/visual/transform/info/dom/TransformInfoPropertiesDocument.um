@@ -38,6 +38,9 @@ fn TransformInfoPropertiesDocument__init_1(this: int, p_filePath: int): int {
         return 0
     }
     TransformInfoPropertiesDocument__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         var l_xmlFile: int = AbFile__s_createAbFile_1__hS(l_filePath)
         if (jexc != 0) {
     return 0
@@ -58,6 +61,7 @@ fn TransformInfoPropertiesDocument__new_1(p_filePath: int): int {
     return this
 }
 fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: int): int {
+        var jret_N72624: int = 0
         for true {
             var l_transformInfoPropertiesHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
             if (jexc != 0) {
@@ -75,12 +79,15 @@ fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: i
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(TransformInfoPropertiesDocument__uget_logUtil(this), jr_concat(jr_str("Size: "), jr_strOfLong(jm_size_0(l_transformInfoNodeVector))), this, jr_str("toTransformInfoPropertiesHashMap()"))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             var l_size: int = jm_size_0(l_transformInfoNodeVector)
             if (jexc != 0) {
     break
@@ -89,20 +96,20 @@ fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: i
             var l_transformInfoProperties: int = 0
             {
                 var l_index: int = 0
-                var jfirst_N73143: bool = true
+                var jfirst_N73150: bool = true
                 for true {
-                    if (!jfirst_N73143) {
+                    if (!jfirst_N73150) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N73143 = false
+                    jfirst_N73150 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_node = jm_get_1__hI(l_transformInfoNodeVector, l_index)
+                l_node = jr_keep(jm_get_1__hI(l_transformInfoNodeVector, l_index), l_node)
                 if (jexc != 0) {
     break
     }
-                l_transformInfoProperties = jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0(), l_node)
+                l_transformInfoProperties = jr_keep(jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0(), l_node), l_transformInfoProperties)
                 if (jexc != 0) {
     break
     }
@@ -115,12 +122,16 @@ fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: i
             if (jexc != 0) {
     break
     }
-            return l_transformInfoPropertiesHashMap
+            jret_N72624 = l_transformInfoPropertiesHashMap
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 var l_commonStrings: int = CommonStrings__s_getInstance_0()
                 if (jexc != 0) {
     return 0
@@ -130,8 +141,15 @@ fn TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: i
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72624
+    }
         if (jexc != 0) {
     return 0
     }

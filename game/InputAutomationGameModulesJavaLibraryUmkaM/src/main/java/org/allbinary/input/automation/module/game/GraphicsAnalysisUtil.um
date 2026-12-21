@@ -43,6 +43,9 @@ fn GraphicsAnalysisUtil__init_0(this: int): int {
         return 0
     }
     GraphicsAnalysisUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn GraphicsAnalysisUtil__new_0(): int {
@@ -63,15 +66,15 @@ fn GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage: int, p_min_x: 
         {
             var l_index: int = jm_intValue_0(l_max_x)
             var jfirst_N67176: bool = true
-            for true {
+            for jexc == 0 {
                 if (!jfirst_N67176) {
                     l_index = ji(l_index - 1)
                 }
                 jfirst_N67176 = false
-                if (!jt(jb(l_index > jm_intValue_0(l_min_x)))) {
+                if (!jt(jb(l_index > jm_intValue_0(l_min_x))) || jexc != 0) {
                     break
                 }
-            var l_colorInteger: int = Integer__s_valueOf_1__hU(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y)))
+            var l_colorInteger: int = Integer__s_valueOf_1__hI(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y)))
             if (jexc != 0) {
     break
     }
@@ -87,10 +90,13 @@ fn GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage: int, p_min_x: 
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX())) && jt(jb(jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jt(jb(jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) {
-            } else {
+            if jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX())) && jt(jb(jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jt(jb(jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jexc == 0 {
+            } else if jexc == 0 {
                 return jl2d(ji(l_index - jm_intValue_0(l_min_x)))
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

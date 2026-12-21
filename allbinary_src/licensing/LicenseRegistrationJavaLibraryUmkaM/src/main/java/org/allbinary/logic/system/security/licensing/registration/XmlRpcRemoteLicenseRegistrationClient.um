@@ -42,6 +42,9 @@ fn XmlRpcRemoteLicenseRegistrationClient__init_1(this: int, p_clientInfo: int): 
     return 0
     }
         XmlRpcRemoteLicenseRegistrationClient__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_setServer_1__hI(this, 0)
         if (jexc != 0) {
     return 0
@@ -60,6 +63,7 @@ fn XmlRpcRemoteLicenseRegistrationClient__new_1(p_clientInfo: int): int {
 fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this: int, p_anyType: int, p_cryptInterface: int): int {
     var l_anyType: int = p_anyType
     var l_cryptInterface: int = p_cryptInterface
+        var jret_N70667: int = 0
         for true {
             var l_server: int = jm_getLicenseServer_1__hI(XmlRpcRemoteLicenseRegistrationClient__u_getClientInfo_0(this), jm_getServer_0(this))
             if (jexc != 0) {
@@ -69,7 +73,7 @@ fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this
             if (jexc != 0) {
     break
     }
-            jm_append_1__hU(l_stringBuffer, XmlRpcRemoteLicenseRegistrationClient__uget_TRYING(this))
+            jm_append_1__hS(l_stringBuffer, XmlRpcRemoteLicenseRegistrationClient__uget_TRYING(this))
             if (jexc != 0) {
     break
     }
@@ -77,7 +81,7 @@ fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this
             if (jexc != 0) {
     break
     }
-            jm_append_1__hU(l_stringBuffer, XmlRpcRemoteLicenseRegistrationClient__uget_SEP(this))
+            jm_append_1__hS(l_stringBuffer, XmlRpcRemoteLicenseRegistrationClient__uget_SEP(this))
             if (jexc != 0) {
     break
     }
@@ -101,7 +105,7 @@ fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this
             if (jexc != 0) {
     break
     }
-            l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), XmlRpcRemoteLicenseRegistrationClient__uget_PAGE(this))
+            l_serverUrl = jr_keep(jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), XmlRpcRemoteLicenseRegistrationClient__uget_PAGE(this)), l_serverUrl)
             if (jexc != 0) {
     break
     }
@@ -118,7 +122,7 @@ fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this
     break
     }
             var l_hashtable: int = l_anyType
-            jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcRemoteLicenseRegistrationClient__uget_CLIENT_INFO(this)), jm_toString_0(l_hashtable)), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), jr_concat(XmlRpcRemoteLicenseRegistrationClient__uget_CLIENT_INFO(this), jm_toString_0(l_hashtable)), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -126,36 +130,43 @@ fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this
             if (jexc != 0) {
     break
     }
-            var l_result: int = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface)
+            var l_result: int = jm_executeWithCrypt_3__hSOO__xString_BasicArrayList_CryptInterface(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface)
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcRemoteLicenseRegistrationClient__uget_RESULT(this)), jm_toString_0(l_result)), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), jr_concat(XmlRpcRemoteLicenseRegistrationClient__uget_RESULT(this), jm_toString_0(l_result)), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
             XmlRpcRemoteLicenseRegistrationClient__uset_isOnline(this, 1)
-            return l_result
+            jret_N70667 = l_result
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
             var l_e: int = jexc
             jexc = 0
-            jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), jr_concat(jr_strOf(XmlRpcRemoteLicenseRegistrationClient__uget_TRYING_OTHER_SERVERS(this)), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)))
+            jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), jr_concat(XmlRpcRemoteLicenseRegistrationClient__uget_TRYING_OTHER_SERVERS(this), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)))
             if (jexc != 0) {
     return 0
     }
-            if jt(jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteLicenseRegistrationClient__uget_HOST_NOT_RESOLVED(this)))) {
+            if jt(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteLicenseRegistrationClient__uget_HOST_NOT_RESOLVED(this)))) && jexc == 0 {
                 return jm_tryAnother_1__hO__xAny(this, l_anyType)
-            } else {
+            } else if jexc == 0 {
                 jthrow(Exception__new_1(XmlRpcRemoteLicenseRegistrationClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
             var l_e: int = jexc
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), XmlRpcRemoteLicenseRegistrationClient__uget_SERVER_REPORTED_ERROR(this), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), XmlRpcRemoteLicenseRegistrationClient__uget_SERVER_REPORTED_ERROR(this), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }
@@ -163,12 +174,16 @@ fn XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface(this
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            jm_put_4__hUOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), XmlRpcRemoteLicenseRegistrationClient__uget_UNKNOWN_ERROR(this), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)), l_e)
+            jm_put_4__hSOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil(this), XmlRpcRemoteLicenseRegistrationClient__uget_UNKNOWN_ERROR(this), this, jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     return 0
     }
             return jm_tryAnother_1__hO__xAny(this, l_anyType)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70667
+    }
         if (jexc != 0) {
     return 0
     }

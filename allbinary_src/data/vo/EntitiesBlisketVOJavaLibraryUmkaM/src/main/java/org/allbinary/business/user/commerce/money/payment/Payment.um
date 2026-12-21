@@ -38,6 +38,9 @@ fn Payment__init_1(this: int, p_payment: int): int {
         return 0
     }
     Payment__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Payment__uset_name(this, jm_get_1__hS(l_payment, PaymentData__sget_NAME()))
         if (jexc != 0) {
     return 0
@@ -54,7 +57,7 @@ fn Payment__init_1(this: int, p_payment: int): int {
         if (jexc != 0) {
     return 0
     }
-        Payment__uset_number(this, jm_decrypt_1__hO__xString(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(Payment__uget_encryption(this)))), jm_get_1__hS(l_payment, PaymentData__sget_NUMBER())))
+        Payment__uset_number(this, jm_decrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(Payment__uget_encryption(this)))), jm_get_1__hS(l_payment, PaymentData__sget_NUMBER())))
         if (jexc != 0) {
     return 0
     }
@@ -66,11 +69,14 @@ fn Payment__init_1(this: int, p_payment: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jt(jb(l_def != 0)) && jt(jb(jm_compareTo_1__hS(l_def, jgetf_DEFAULT(EntryData__s_getInstance_0())) == 0)))) {
+        if jt(jb(jt(jb(l_def != 0)) && jt(jb(jm_compareTo_1__hS(l_def, jgetf_DEFAULT(EntryData__s_getInstance_0())) == 0)))) && jexc == 0 {
             Payment__uset_isDefault(this, 1)
-        } else {
+        } else if jexc == 0 {
             Payment__uset_isDefault(this, 0)
         }
+        if (jexc != 0) {
+    return 0
+    }
         Payment__uset_tenderType(this, jm_get_1__hS(l_payment, PaymentData__sget_TENDERTYPE()))
         if (jexc != 0) {
     return 0
@@ -129,6 +135,9 @@ fn Payment__init_b_1(this: int, p_request: int): int {
         return 0
     }
     Payment__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Payment__uset_name(this, jm_getParameter_1__hS(l_request, PaymentData__sget_NAME()))
         if (jexc != 0) {
     return 0
@@ -202,6 +211,9 @@ fn Payment__init_0(this: int): int {
         return 0
     }
     Payment__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn Payment__new_0(): int {
@@ -218,23 +230,41 @@ fn Payment__m_isValid_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        var l_aFalse: int = 0
-        if jt(jb(jt(jb(Payment__uget_name(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_name(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
+        var l_aFalse: int = Boolean__s_valueOf_1__hZ(0)
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jt(jb(Payment__uget_name(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_name(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) && jexc == 0 {
             return l_aFalse
         }
-        if jt(jb(jt(jb(Payment__uget_type(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_type(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jt(jb(Payment__uget_type(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_type(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) && jexc == 0 {
             return l_aFalse
         }
-        if jt(jb(jt(jb(Payment__uget_expiration(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_expiration(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jt(jb(Payment__uget_expiration(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_expiration(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) && jexc == 0 {
             return l_aFalse
         }
-        if jt(jb(jt(jb(Payment__uget_number(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_number(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jt(jb(Payment__uget_number(this) == 0)) || jt(jb(jm_compareTo_1__hS(Payment__uget_number(this), jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) && jexc == 0 {
             return l_aFalse
         }
-        if jt(jb(jm_length_0(Payment__uget_number(this)) > CreditCardType__sget_MAXLEN())) {
+        if (jexc != 0) {
+    return 0
+    }
+        if jt(jb(jm_length_0(Payment__uget_number(this)) > CreditCardType__sget_MAXLEN())) && jexc == 0 {
             return l_aFalse
         }
-        return 1
+        if (jexc != 0) {
+    return 0
+    }
+        return Boolean__s_valueOf_1__hZ(1)
 }
 fn Payment__m_setTenderType_1__pS(this: int, p_value: int): int {
     var l_value: int = p_value
@@ -350,11 +380,14 @@ fn Payment__m_getMagneticInkCheckReader_0(this: int): int {
         return Payment__uget_magneticInkCheckReader(this)
 }
 fn Payment__m_getLastFour_0(this: int): int {
-        if jt(jb(jt(jb(jm_length_0(Payment__uget_number(this)) > PaymentData__sget_MIN())) && jt(jb(jm_length_0(Payment__uget_number(this)) <= PaymentData__sget_MAX())))) {
+        if jt(jb(jt(jb(jm_length_0(Payment__uget_number(this)) > PaymentData__sget_MIN())) && jt(jb(jm_length_0(Payment__uget_number(this)) <= PaymentData__sget_MAX())))) && jexc == 0 {
             return jm_substring_1__hI(Payment__uget_number(this), ji(jm_length_0(Payment__uget_number(this)) - 4))
-        } else {
+        } else if jexc == 0 {
             return jr_str("Invalid #")
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Payment__m_isDefault_0(this: int): int {
@@ -377,7 +410,7 @@ fn Payment__m_toHashMap_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        jm_put_2__hSO(l_hashMap, PaymentData__sget_NUMBER(), jm_getLastFour_0(this))
+        jm_put_2__hSS(l_hashMap, PaymentData__sget_NUMBER(), jm_getLastFour_0(this))
         if (jexc != 0) {
     return 0
     }

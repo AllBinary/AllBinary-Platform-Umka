@@ -38,6 +38,9 @@ fn Money__init_1(this: int, p_money: int): int {
         return 0
     }
     Money__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Money__uset_units(this, Long__new_1(jm_getUnits_0(l_money)))
         if (jexc != 0) {
     return 0
@@ -59,6 +62,9 @@ fn Money__init_0(this: int): int {
         return 0
     }
     Money__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Money__uset_units(this, Long__new_1(0))
         if (jexc != 0) {
     return 0
@@ -81,12 +87,18 @@ fn Money__init_b_1(this: int, p_usDollarStr: int): int {
         return 0
     }
     Money__initFields(this)
-        if jt(jb(jt(jb(l_usDollarStr != 0)) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_usDollarStr)))) {
+    if (jexc != 0) {
+        return 0
+    }
+        if jt(jb(jt(jb(l_usDollarStr != 0)) && jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_usDollarStr)))) && jexc == 0 {
             Money__uset_units(this, Long__new_1(Money__u_convertUsdToUnits_1__hS(this, l_usDollarStr)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Money__new_b_1(p_usDollarStr: int): int {
@@ -105,6 +117,9 @@ fn Money__init_c_1(this: int, p_units: int): int {
         return 0
     }
     Money__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Money__uset_units(this, Long__new_1(l_units))
         if (jexc != 0) {
     return 0
@@ -121,11 +136,14 @@ fn Money__new_c_1(p_units: int): int {
     return this
 }
 fn Money__m_isValid_0(this: int): int {
-        if jt(jb(jt(jb(jt(jb(Money__uget_units(this) != 0)) && jt(jb(jm_longValue_0(Money__uget_units(this)) > 0)))) && jt(jb(jm_longValue_0(Money__uget_units(this)) < Long__sget_MAX_VALUE())))) {
+        if jt(jb(jt(jb(jt(jb(Money__uget_units(this) != 0)) && jt(jb(jm_longValue_0(Money__uget_units(this)) > 0)))) && jt(jb(jm_longValue_0(Money__uget_units(this)) < Long__sget_MAX_VALUE())))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn Money__m_add_1__pO__xMoney(this: int, p_moreMoney: int): int {
@@ -174,7 +192,7 @@ fn Money__m_convertUnitsTo_1__pS(this: int, p_currency: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_compareTo_1__hS(l_currency, Money__uget_DEFAULT_CURRENCY(this)) == 0)) {
+        if jt(jb(jm_compareTo_1__hS(l_currency, Money__uget_DEFAULT_CURRENCY(this)) == 0)) && jexc == 0 {
             var l_dollar: int = jldiv(jm_longValue_0(Money__uget_units(this)), 100)
             if (jexc != 0) {
     return 0
@@ -202,6 +220,9 @@ fn Money__m_convertUnitsTo_1__pS(this: int, p_currency: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_toString_0(l_stringBuffer)
 }
 fn Money__m_convertUsdToUnits_1__pS(this: int, p_usDollarStr: int): int {
@@ -216,7 +237,13 @@ fn Money__m_convertUsdToUnits_1__pS(this: int, p_usDollarStr: int): int {
     return 0
     }
         var l_dollarStr: int = jgetf_EMPTY_STRING(l_stringUtil)
+        if (jexc != 0) {
+    return 0
+    }
         var l_centsStr: int = jgetf_EMPTY_STRING(l_stringUtil)
+        if (jexc != 0) {
+    return 0
+    }
         if jt(jb(l_index < 1)) {
             l_dollarStr = jr_newString1(l_usDollarStr)
             if (jexc != 0) {

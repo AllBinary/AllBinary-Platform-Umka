@@ -33,6 +33,9 @@ fn BasicStoreFront__init_0(this: int): int {
         return 0
     }
     BasicStoreFront__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn BasicStoreFront__new_0(): int {
@@ -51,6 +54,9 @@ fn BasicStoreFront__init_1(this: int, p_storeHashMap: int): int {
         return 0
     }
     BasicStoreFront__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         var l_storeFrontData: int = StoreFrontData__s_getInstance_0()
         if (jexc != 0) {
     return 0
@@ -179,66 +185,78 @@ fn BasicStoreFront__new_1(p_storeHashMap: int): int {
     return this
 }
 fn BasicStoreFront__m_getTestHtmlPath_0(this: int): int {
-        return jladd(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this))
+        return jr_concat(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this))
 }
 fn BasicStoreFront__m_getCurrentHostName_0(this: int): int {
         var l_location: int = 0
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jt(URLGLOBALS__s_isTestingMode_0()) && jexc == 0 {
             l_location = jm_getTestHostName_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHostName_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getCurrentHostNamePath_0(this: int): int {
         var l_location: int = 0
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jt(URLGLOBALS__s_isTestingMode_0()) && jexc == 0 {
             l_location = jm_getTestHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getCurrentHomeHostName_0(this: int): int {
         var l_location: int = 0
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jt(URLGLOBALS__s_isTestingMode_0()) && jexc == 0 {
             l_location = jm_getTestHomeHostName_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHomeHostName_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getCurrentHomeHostNamePath_0(this: int): int {
         var l_location: int = 0
-        if jt(URLGLOBALS__s_isTestingMode_0()) {
+        if jt(URLGLOBALS__s_isTestingMode_0()) && jexc == 0 {
             l_location = jm_getTestHomeHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             l_location = jm_getHomeHostNamePath_0(this)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return l_location
 }
 fn BasicStoreFront__m_getName_0(this: int): int {
@@ -284,6 +302,7 @@ fn BasicStoreFront__m_getInventoryControl_0(this: int): int {
         return BasicStoreFront__uget_inventoryControl(this)
 }
 fn BasicStoreFront__m_getSubStores_0(this: int): int {
+        var jret_N73659: int = 0
         for true {
             var l_tokenizer: int = Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
@@ -293,7 +312,11 @@ fn BasicStoreFront__m_getSubStores_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            return l_subStoreVector
+            jret_N73659 = l_subStoreVector
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -303,6 +326,10 @@ fn BasicStoreFront__m_getSubStores_0(this: int): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N73659
+    }
         if (jexc != 0) {
     return 0
     }

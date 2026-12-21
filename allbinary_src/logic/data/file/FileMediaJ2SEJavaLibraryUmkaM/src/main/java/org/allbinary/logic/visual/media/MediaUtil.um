@@ -40,6 +40,9 @@ fn MediaUtil__init_0(this: int): int {
         return 0
     }
     MediaUtil__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn MediaUtil__new_0(): int {
@@ -58,12 +61,15 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
     var l_mediaData: int = p_mediaData
     var l_newWidth: int = p_newWidth
     var l_newHeight: int = p_newHeight
-        if jt(jb(jt(jb(l_originalImageFile == 0)) || jt(jnot(jm_isFile_0(l_originalImageFile))))) {
+        if jt(jb(jt(jb(l_originalImageFile == 0)) || jt(jnot(jm_isFile_0(l_originalImageFile))))) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("Original Image File Does Not Exist.")))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_bufferedImage: int = ImageIOUtil__s_read_1__hO__xAbFile(l_originalImageFile)
         if (jexc != 0) {
     return 0
@@ -74,7 +80,7 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
     return 0
     }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             var l_hashMap: int = jm_getImageBufferPropertyHashMap_1__hO__xBufferedImage(this, l_bufferedImage)
             if (jexc != 0) {
     return 0
@@ -84,6 +90,9 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_imageFile: int = AbFile__s_createAbFile_1__hS(jr_concat(l_category, l_newImageFileName))
         if (jexc != 0) {
     return 0
@@ -110,7 +119,7 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
     return 0
     }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) {
+        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             var l_commonLabels: int = CommonLabels__s_getInstance_0()
             if (jexc != 0) {
     return 0
@@ -171,7 +180,7 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
             if (jexc != 0) {
     return 0
     }
-            jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_originalImageFile))
+            jm_appendlong_1__hL(l_stringBuffer, jm_length_0(l_originalImageFile))
             if (jexc != 0) {
     return 0
     }
@@ -179,7 +188,7 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
             if (jexc != 0) {
     return 0
     }
-            jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_imageFile))
+            jm_appendlong_1__hL(l_stringBuffer, jm_length_0(l_imageFile))
             if (jexc != 0) {
     return 0
     }
@@ -188,6 +197,9 @@ fn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_in
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn MediaUtil__s_getImageBufferPropertyHashMap_1__pO(p_bufferedImage: int): int {
@@ -204,13 +216,13 @@ fn MediaUtil__s_getImageBufferPropertyHashMap_1__pO(p_bufferedImage: int): int {
         if jt(jb(l_propertyStringArray != 0)) {
             {
                 var l_index: int = 0
-                var jfirst_N73765: bool = true
+                var jfirst_N73798: bool = true
                 for true {
-                    if (!jfirst_N73765) {
+                    if (!jfirst_N73798) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N73765 = false
-                    if (!jt(jb(l_index < jr_alen(l_propertyStringArray)))) {
+                    jfirst_N73798 = false
+                    if (!jt(jb(l_index < jr_alen(l_propertyStringArray))) || jexc != 0) {
                         break
                     }
                 var l_propertyObject: int = jm_getProperty_1__hS(l_bufferedImage, jr_aget(l_propertyStringArray, l_index))

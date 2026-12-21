@@ -42,6 +42,9 @@ fn BasicUriResolver__init_1(this: int, p_extension: int): int {
         return 0
     }
     BasicUriResolver__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         BasicUriResolver__uset_extension(this, l_extension)
     return 0
 }
@@ -60,6 +63,7 @@ fn BasicUriResolver__m_getExtension_0(this: int): int {
 fn BasicUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int {
     var l_href: int = p_href
     var l_base: int = p_base
+        var jret_N69716: int = 0
         for true {
             var l_stringBuffer: int = StringMaker__new_0()
             if (jexc != 0) {
@@ -81,7 +85,7 @@ fn BasicUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int 
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                 if (jexc != 0) {
     break
@@ -135,7 +139,14 @@ fn BasicUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int 
     break
     }
             }
-            return StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_abPath))
+            if (jexc != 0) {
+    break
+    }
+            jret_N69716 = StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_abPath))
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_TransformerException))) {
             var l_e: int = jexc
@@ -152,12 +163,17 @@ fn BasicUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int 
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69716
+    }
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn BasicUriResolver__m_toString_0(this: int): int {
+        var jret_N70868: int = 0
         for true {
             var l_stringBuffer: int = StringMaker__new_0()
             if (jexc != 0) {
@@ -175,13 +191,21 @@ fn BasicUriResolver__m_toString_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            return jm_toString_0(l_stringBuffer)
+            jret_N70868 = jm_toString_0(l_stringBuffer)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             return jr_str("BasicUriResolver - Does not work without webapp path should be changed")
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N70868
+    }
         if (jexc != 0) {
     return 0
     }

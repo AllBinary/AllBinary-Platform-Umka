@@ -51,6 +51,9 @@ fn ImageToolJFrame__init_0(this: int): int {
         return 0
     }
     ImageToolJFrame__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_initComponents_0(this)
         if (jexc != 0) {
     return 0
@@ -283,7 +286,7 @@ fn ImageToolJFrame__m_initComponents_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        ImageToolJFrame__u_setDefaultCloseOperation_1__hU(this, WindowConstants__sget_EXIT_ON_CLOSE())
+        ImageToolJFrame__u_setDefaultCloseOperation_1__hI(this, WindowConstants__sget_EXIT_ON_CLOSE())
         if (jexc != 0) {
     return 0
     }
@@ -590,25 +593,28 @@ fn ImageToolJFrame__m_onFiles_1__pA__xFileA(this: int, p_files: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N82111: bool = true
+                var jfirst_N82157: bool = true
                 for true {
-                    if (!jfirst_N82111) {
+                    if (!jfirst_N82157) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82111 = false
-                    if (!jt(jb(l_index < jr_alen(l_files)))) {
+                    jfirst_N82157 = false
+                    if (!jt(jb(l_index < jr_alen(l_files))) || jexc != 0) {
                         break
                     }
                 jr_aset(l_bufferedImageArray, l_index, ImageIO__s_read_1__hO(jr_aget(l_files, l_index)))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jr_aget(l_bufferedImageArray, l_index) == 0)) {
-                    jthrow(Exception__new_1(jr_concat(jr_str("Unable to read file: "), jr_strOf(jm_getPath_0(jr_aget(l_files, l_index))))))
+                if jt(jb(jr_aget(l_bufferedImageArray, l_index) == 0)) && jexc == 0 {
+                    jthrow(Exception__new_1(jr_concat(jr_str("Unable to read file: "), jm_getPath_0(jr_aget(l_files, l_index)))))
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
@@ -1550,7 +1556,7 @@ fn ImageToolJFrame_15__m_extractIndexNumberIfAnyFromFileName_1__pS(this: int, p_
                         if (jexc != 0) {
     break
     }
-                        l_i = Integer__s_parseInt_1__hS(l_number)
+                        l_i = jr_keep(Integer__s_parseInt_1__hS(l_number), l_i)
                         if (jexc != 0) {
     break
     }

@@ -175,6 +175,9 @@ fn RTSLayer__init_16(this: int, p_remoteInfo: int, p_groupInterface: int, p_root
     return 0
     }
         RTSLayer__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_initInputProcessors_0(this)
         if (jexc != 0) {
     return 0
@@ -182,7 +185,7 @@ fn RTSLayer__init_16(this: int, p_remoteInfo: int, p_groupInterface: int, p_root
         RTSLayer__uset_rootName(this, l_rootName)
         RTSLayer__uset_healthInterface(this, l_healthInterface)
         RTSLayer__uset_rtsFormInput(this, l_rtsFormInput)
-        jm_setPosition_3__hIIU(this, l_x, l_y, RTSLayer__uget_z(this))
+        jm_setPosition_3__hIII(this, l_x, l_y, RTSLayer__uget_z(this))
         if (jexc != 0) {
     return 0
     }
@@ -333,17 +336,20 @@ fn RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager(this: int, p_allBi
 fn RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
     var l_allBinaryLayerManager: int = p_allBinaryLayerManager
         for true {
-            if jt(jm_isCompleted_0(this)) {
+            if jt(jm_isCompleted_0(this)) && jexc == 0 {
                 jm_processBuiltTick_1__hO__xAllBinaryLayerManager(this, l_allBinaryLayerManager)
                 if (jexc != 0) {
     break
     }
-            } else {
+            } else if jexc == 0 {
                 jm_build_0(this)
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
@@ -429,7 +435,7 @@ fn RTSLayer__m_isCompleted_0(this: int): int {
     return 0
 }
 fn RTSLayer__m_build_0(this: int): int {
-        if jt(jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper(this))) {
+        if jt(jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper(this))) && jexc == 0 {
             RTSLayer__uset_animationInterface(this, RTSLayer__uget_buildAnimationInterface(this))
             jm_nextFrame_0(RTSLayer__uget_verticleBuildAnimationInterface(this))
             if (jexc != 0) {
@@ -437,7 +443,13 @@ fn RTSLayer__m_build_0(this: int): int {
     }
             RTSLayer__uset_hackVerticleBuild(this, ji(RTSLayer__uget_hackVerticleBuild(this) + 1))
         }
+        if (jexc != 0) {
+    return 0
+    }
         RTSLayer__uset_percentCompleteP(this, jidiv(ji(100 * RTSLayer__uget_hackVerticleBuild(this)), RTSLayer__uget_BUILD_VALUE(this)))
+        if (jexc != 0) {
+    return 0
+    }
         jm_updateInfo_0(jm_getHudPaintable_0(this))
         if (jexc != 0) {
     return 0
@@ -457,19 +469,25 @@ fn RTSLayer__m_getUpgradeCost_0(this: int): int {
         return jm_getUpgradeCost_1__hO(RTSLayer__uget_rtsLayerUtil(this), this)
 }
 fn RTSLayer__m_isUpgradeable_0(this: int): int {
-        if jt(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) {
+        if jt(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RTSLayer__m_isDowngradeable_0(this: int): int {
-        if jt(jb(jm_getLevel_0(this) > 1)) {
+        if jt(jb(jm_getLevel_0(this) > 1)) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RTSLayer__m_getLevel_0(this: int): int {
@@ -546,7 +564,7 @@ fn RTSLayer__m_isDestroyed_0(this: int): int {
 fn RTSLayer__m_setDestroyed_1__pZ(this: int, p_destroyed: int): int {
     var l_destroyed: int = p_destroyed
         RTSLayer__uset_destroyed(this, l_destroyed)
-        if jt(jm_isDestroyed_0(this)) {
+        if jt(jm_isDestroyed_0(this)) && jexc == 0 {
             jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), this)
             if (jexc != 0) {
     return 0
@@ -556,6 +574,9 @@ fn RTSLayer__m_setDestroyed_1__pZ(this: int, p_destroyed: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn RTSLayer__m_getEndGeographicMapCellPositionList_0(this: int): int {
@@ -694,9 +715,12 @@ fn RTSLayer__s_getMaxStaticType_0(): int {
 fn RTSLayer__s_isRTSLayer_1__pO(p_layerInterface: int): int {
     RTSLayer__clinit()
     var l_layerInterface: int = p_layerInterface
-        if jt(jb(jt(jb(jm_getType_0(l_layerInterface) >= RTSLayer__s_getMinStaticType_0())) && jt(jb(jm_getType_0(l_layerInterface) <= RTSLayer__s_getMaxStaticType_0())))) {
+        if jt(jb(jt(jb(jm_getType_0(l_layerInterface) >= RTSLayer__s_getMinStaticType_0())) && jt(jb(jm_getType_0(l_layerInterface) <= RTSLayer__s_getMaxStaticType_0())))) && jexc == 0 {
             return 1
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn RTSLayer__m_implmentsTickableInterface_0(this: int): int {

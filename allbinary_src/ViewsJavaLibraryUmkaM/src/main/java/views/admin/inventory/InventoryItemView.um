@@ -53,6 +53,9 @@ fn InventoryItemView__init_1(this: int, p_transformInfoInterface: int): int {
     return 0
     }
         InventoryItemView__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         InventoryItemView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
         if (jexc != 0) {
     return 0
@@ -80,6 +83,9 @@ fn InventoryItemView__init_2(this: int, p_transformInfoInterface: int, p_empty: 
     return 0
     }
         InventoryItemView__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         InventoryItemView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
         if (jexc != 0) {
     return 0
@@ -107,9 +113,9 @@ fn InventoryItemView__m_getFormData_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_imageFileItemObject)) {
+        if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_imageFileItemObject)) && jexc == 0 {
             var l_fileItem: int = l_imageFileItemObject
-            if jt(jb(jt(jb(l_fileItem != 0)) && jt(jb(jm_getSize_0(l_fileItem) > 1)))) {
+            if jt(jb(jt(jb(l_fileItem != 0)) && jt(jb(jm_getSize_0(l_fileItem) > 1)))) && jexc == 0 {
                 InventoryItemView__uset_imageFileName(this, jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0(), jm_getName_0(l_fileItem)))
                 if (jexc != 0) {
     return 0
@@ -130,7 +136,7 @@ fn InventoryItemView__m_getFormData_0(this: int): int {
                 if (jexc != 0) {
     return 0
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     var l_stringBuffer: int = StringMaker__new_0()
                     if (jexc != 0) {
     return 0
@@ -156,8 +162,17 @@ fn InventoryItemView__m_getFormData_0(this: int): int {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         InventoryItemView__uset_itemInterface(this, BasicItem__new_1(jm_getRequestHashMap_0(this)))
         if (jexc != 0) {
     return 0
@@ -176,12 +191,12 @@ fn InventoryItemView__m_addDomNodeInterfaces_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N76619: bool = true
+            var jfirst_N76639: bool = true
             for true {
-                if (!jfirst_N76619) {
+                if (!jfirst_N76639) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N76619 = false
+                jfirst_N76639 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -208,27 +223,39 @@ fn InventoryItemView__m_getItemInterface_0(this: int): int {
         return InventoryItemView__uget_itemInterface(this)
 }
 fn InventoryItemView__m_view_0(this: int): int {
+        var jret_N76947: int = 0
         for true {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            return HttpStoreComponentView__m_view_0(this)
+            jret_N76947 = HttpStoreComponentView__m_view_0(this)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryItemView__uget_logUtil(this), jgetf_EXCEPTION(InventoryItemView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N76947
+    }
         if (jexc != 0) {
     return 0
     }
@@ -244,14 +271,17 @@ fn InventoryItemView__m_processImageFiles_0(this: int): int {
     return 0
     }
         var l_size: int = jr_alen(l_fieldNameArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N77318: bool = true
+            var jfirst_N77351: bool = true
             for true {
-                if (!jfirst_N77318) {
+                if (!jfirst_N77351) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77318 = false
+                jfirst_N77351 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -259,7 +289,7 @@ fn InventoryItemView__m_processImageFiles_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_1__hS(l_fieldName, jgetf_IMAGE(InventoryItemView__uget_basicItemData(this))) == 0)) {
+            if jt(jb(jm_compareTo_1__hS(l_fieldName, jgetf_IMAGE(InventoryItemView__uget_basicItemData(this))) == 0)) && jexc == 0 {
                 var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
                 if (jexc != 0) {
     break
@@ -277,6 +307,9 @@ fn InventoryItemView__m_processImageFiles_0(this: int): int {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {

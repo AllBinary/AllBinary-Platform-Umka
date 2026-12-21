@@ -52,6 +52,9 @@ fn TransformTemplateFactory__init_0(this: int): int {
         return 0
     }
     TransformTemplateFactory__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn TransformTemplateFactory__new_0(): int {
@@ -68,6 +71,7 @@ fn TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterf
     var l_templateName: int = p_templateName
     var l_propertiesHashMap: int = p_propertiesHashMap
     var l_pageContext: int = p_pageContext
+        var jret_N72794: int = 0
         for true {
             var l_transformInfoEntity: int = TransformInfoEntityBuilder__s_getInstance_0()
             if (jexc != 0) {
@@ -77,23 +81,34 @@ fn TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterf
             if (jexc != 0) {
     break
     }
-            return jm_getInstance_2__hOO__xAbeClientInformationInterface_TransformInfoInterface(TransformInfoObjectFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface)
+            jret_N72794 = jm_getInstance_2__hOO__xAbeClientInformationInterface_TransformInfoInterface(TransformInfoObjectFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
             var l_error: int = jr_str("Failed To Get Instance")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil(this), jr_concat(jr_concat(l_error, l_templateName), jr_str("->TemplateFactory")), this, jr_str("getInstance(viewName, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N72794
+    }
         if (jexc != 0) {
     return 0
     }

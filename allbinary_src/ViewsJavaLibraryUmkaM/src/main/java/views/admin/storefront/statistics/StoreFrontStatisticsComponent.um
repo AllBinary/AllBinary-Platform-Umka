@@ -38,6 +38,9 @@ fn StoreFrontStatisticsComponent__init_1(this: int, p_transformInfoInterface: in
     return 0
     }
         StoreFrontStatisticsComponent__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         StoreFrontStatisticsComponent__uset_newStoreFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_transformInfoInterface)))
         if (jexc != 0) {
     return 0
@@ -65,27 +68,39 @@ fn StoreFrontStatisticsComponent__m_addDomNodeInterfaces_0(this: int): int {
     return 0
 }
 fn StoreFrontStatisticsComponent__m_view_0(this: int): int {
+        var jret_N71510: int = 0
         for true {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            return HttpStoreComponentView__m_view_0(this)
+            jret_N71510 = HttpStoreComponentView__m_view_0(this)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontStatisticsComponent__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontStatisticsComponent__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             jthrow(l_e)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N71510
+    }
         if (jexc != 0) {
     return 0
     }

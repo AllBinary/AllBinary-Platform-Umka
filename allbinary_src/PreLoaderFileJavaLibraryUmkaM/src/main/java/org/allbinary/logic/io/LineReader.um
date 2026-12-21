@@ -46,6 +46,9 @@ fn LineReader__init_1(this: int, p_fileName: int): int {
         return 0
     }
     LineReader__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         for true {
             var l_bytes: int = jr_newArray(100000)
             if (jexc != 0) {
@@ -91,15 +94,24 @@ fn LineReader__new_1(p_fileName: int): int {
     return this
 }
 fn LineReader__m_hasNext_0(this: int): int {
+        var jret_N69626: int = 0
         for true {
             var l_nextIndex: int = jm_indexOf_2__hSI(LineReader__uget_string(this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_nextIndex == (-1))) {
-                return 0
+                jret_N69626 = 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
-            return 1
+            jret_N69626 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -112,12 +124,17 @@ fn LineReader__m_hasNext_0(this: int): int {
             }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69626
+    }
         if (jexc != 0) {
     return 0
     }
     return 0
 }
 fn LineReader__m_next_0(this: int): int {
+        var jret_N69908: int = 0
         for true {
             var l_nextIndex: int = jm_indexOf_2__hSI(LineReader__uget_string(this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this))
             if (jexc != 0) {
@@ -134,7 +151,11 @@ fn LineReader__m_next_0(this: int): int {
     break
     }
             LineReader__uset_index(this, ji(l_nextIndex + 1))
-            return l_temp
+            jret_N69908 = l_temp
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -150,6 +171,10 @@ fn LineReader__m_next_0(this: int): int {
     return 0
     }
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N69908
+    }
         if (jexc != 0) {
     return 0
     }

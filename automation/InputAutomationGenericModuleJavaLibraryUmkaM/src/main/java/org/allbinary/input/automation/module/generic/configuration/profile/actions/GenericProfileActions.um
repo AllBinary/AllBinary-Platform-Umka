@@ -54,6 +54,9 @@ fn GenericProfileActions__init_2(this: int, p_genericProfileActionsJPanel: int, 
         return 0
     }
     GenericProfileActions__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setName_1__hS(this, l_name)
         if (jexc != 0) {
     return 0
@@ -86,6 +89,9 @@ fn GenericProfileActions__init_3(this: int, p_genericProfileActionsJPanel: int, 
         return 0
     }
     GenericProfileActions__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setName_1__hS(this, l_name)
         if (jexc != 0) {
     return 0
@@ -118,6 +124,9 @@ fn GenericProfileActions__init_b_3(this: int, p_genericProfileActionsJPanel: int
         return 0
     }
     GenericProfileActions__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         jm_setName_1__hS(this, l_name)
         if (jexc != 0) {
     return 0
@@ -175,6 +184,9 @@ fn GenericProfileActions__m_save_0(this: int): int {
 fn GenericProfileActions__m_getFile_1__pS(this: int, p_name: int): int {
     var l_name: int = p_name
         var l_fileName: int = jr_concat(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH(this), l_name), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this)))
+        if (jexc != 0) {
+    return 0
+    }
         return File__new_1(l_fileName)
 }
 fn GenericProfileActions__m_load_0(this: int): int {
@@ -182,7 +194,7 @@ fn GenericProfileActions__m_load_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jm_isFile_0(l_file)) {
+        if jt(jm_isFile_0(l_file)) && jexc == 0 {
             var l_idFile: int = FileInputStream__new_1(l_file)
             if (jexc != 0) {
     return 0
@@ -191,12 +203,15 @@ fn GenericProfileActions__m_load_0(this: int): int {
             if (jexc != 0) {
     return 0
     }
-        } else {
-            jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_str("No Profile: "), jr_strOf(jm_getAbsolutePath_0(l_file))), this, jr_str("Contructor"))
+        } else if jexc == 0 {
+            jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this), jr_concat(jr_str("No Profile: "), jm_getAbsolutePath_0(l_file)), this, jr_str("Contructor"))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn GenericProfileActions__m_fileInit_1__pO__xFileInputStream(this: int, p_fileInputStream: int): int {
@@ -231,13 +246,13 @@ fn GenericProfileActions__m_fileInit_1__pO__xFileInputStream(this: int, p_fileIn
     }
         {
             var l_index: int = 0
-            var jfirst_N75436: bool = true
+            var jfirst_N75470: bool = true
             for true {
-                if (!jfirst_N75436) {
+                if (!jfirst_N75470) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75436 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nameNodeList)))) {
+                jfirst_N75470 = false
+                if (!jt(jb(l_index < jm_getLength_0(l_nameNodeList))) || jexc != 0) {
                     break
                 }
             var l_node: int = jm_item_1__hI(l_nameNodeList, l_index)
@@ -278,13 +293,13 @@ fn GenericProfileActions__m_initActions_1__pO__xNodeList(this: int, p_nodeList: 
     var l_nodeList: int = p_nodeList
         {
             var l_index: int = 0
-            var jfirst_N75868: bool = true
+            var jfirst_N75913: bool = true
             for true {
-                if (!jfirst_N75868) {
+                if (!jfirst_N75913) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75868 = false
-                if (!jt(jb(l_index < jm_getLength_0(l_nodeList)))) {
+                jfirst_N75913 = false
+                if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
             var l_actionNode: int = jm_item_1__hI(l_nodeList, l_index)
@@ -394,14 +409,17 @@ fn GenericProfileActions__m_toXmlNode_1__pO__xDocument(this: int, p_document: in
     return 0
     }
         var l_size: int = jr_alen(l_actionNameArray)
+        if (jexc != 0) {
+    return 0
+    }
         {
             var l_index: int = 0
-            var jfirst_N77202: bool = true
+            var jfirst_N77269: bool = true
             for true {
-                if (!jfirst_N77202) {
+                if (!jfirst_N77269) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77202 = false
+                jfirst_N77269 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }

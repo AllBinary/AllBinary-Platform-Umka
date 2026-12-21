@@ -65,6 +65,9 @@ fn WeaponLayer__init_8(this: int, p_name: int, p_remoteInfo: int, p_multiPlayerT
     return 0
     }
         WeaponLayer__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         WeaponLayer__uset_initAnimationInterface(this, l_animationInterface)
         jm_setAnimationInterface_1__hO__xAnimation(this, l_animationInterface)
         if (jexc != 0) {
@@ -158,23 +161,26 @@ fn WeaponLayer__m_setGroupInterfaces_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jr_aget(jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface(this)), 0) == jgetf_ENEMY(l_basicGroupFactory))) {
+        if jt(jb(jr_aget(jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface(this)), 0) == jgetf_ENEMY(l_basicGroupFactory))) && jexc == 0 {
             jm_setGroupInterface_1__hU(this, jgetf_ENEMY_ARRAY(l_basicGroupFactory))
             if (jexc != 0) {
     return 0
     }
-        } else {
+        } else if jexc == 0 {
             jm_setGroupInterface_1__hU(this, jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface(this)))
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
     var l_allBinaryLayerManager: int = p_allBinaryLayerManager
-        if jt(jb(jt(jm_isExhausted_0(this)) && jt(jnot(jm_isDestroyed_0(this))))) {
-            if jt(jm_isReadyForExplosion_0(this)) {
+        if jt(jb(jt(jm_isExhausted_0(this)) && jt(jnot(jm_isDestroyed_0(this))))) && jexc == 0 {
+            if jt(jm_isReadyForExplosion_0(this)) && jexc == 0 {
                 var l_indexedAnimationInterface: int = jm_getAnimationInterface_0(this)
                 if (jexc != 0) {
     return 0
@@ -183,23 +189,26 @@ fn WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: int, p_allBina
                 if (jexc != 0) {
     return 0
     }
-                if jt(jb(l_currentFrame < ji(jm_getAnimationSize_0(l_indexedAnimationInterface) - 1))) {
+                if jt(jb(l_currentFrame < ji(jm_getAnimationSize_0(l_indexedAnimationInterface) - 1))) && jexc == 0 {
                     jm_nextFrame_0(l_indexedAnimationInterface)
                     if (jexc != 0) {
     return 0
     }
-                } else {
+                } else if jexc == 0 {
                     jm_setDestroyed_1__hZ(this, 1)
                     if (jexc != 0) {
     return 0
     }
                 }
-            } else {
+                if (jexc != 0) {
+    return 0
+    }
+            } else if jexc == 0 {
                 var l_collidableWeaponBehavior: int = jm_getCollidableInferface_0(this)
                 if (jexc != 0) {
     return 0
     }
-                if jt(jm_isCollided_0(l_collidableWeaponBehavior)) {
+                if jt(jm_isCollided_0(l_collidableWeaponBehavior)) && jexc == 0 {
                     jm_setAnimationInterface_1__hO(this, WeaponLayer__uget_destroyedAnimationInterface(this))
                     if (jexc != 0) {
     return 0
@@ -212,14 +221,23 @@ fn WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager(this: int, p_allBina
                     if (jexc != 0) {
     return 0
     }
-                } else {
+                } else if jexc == 0 {
                     jm_setDestroyed_1__hZ(this, 1)
                     if (jexc != 0) {
     return 0
     }
                 }
+                if (jexc != 0) {
+    return 0
+    }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         jm_process_1__hO(WeaponLayer__uget_movement(this), this)
         if (jexc != 0) {
     return 0
@@ -248,16 +266,19 @@ fn WeaponLayer__m_givePoints_1__pI(this: int, p_total: int): int {
     return 0
 }
 fn WeaponLayer__m_isExhausted_0(this: int): int {
-        if jt(jb(jt(jb(WeaponLayer__uget_totalDamage(this) > jm_getInitDamage_0(this))) || jt(jb(WeaponLayer__uget_totalDamage(this) < 0)))) {
+        if jt(jb(jt(jb(WeaponLayer__uget_totalDamage(this) > jm_getInitDamage_0(this))) || jt(jb(WeaponLayer__uget_totalDamage(this) < 0)))) && jexc == 0 {
             return 1
-        } else {
+        } else if jexc == 0 {
             return 0
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WeaponLayer__m_getDamage_1__pI(this: int, p_damageType: int): int {
     var l_damageType: int = p_damageType
-        if jt(jnot(jm_isExhausted_0(this))) {
+        if jt(jnot(jm_isExhausted_0(this))) && jexc == 0 {
             var l_total: int = ji(jm_getInitDamage_0(this) - WeaponLayer__uget_totalDamage(this))
             if (jexc != 0) {
     return 0
@@ -268,12 +289,15 @@ fn WeaponLayer__m_getDamage_1__pI(this: int, p_damageType: int): int {
     }
             return l_total
         }
+        if (jexc != 0) {
+    return 0
+    }
         return 0
 }
 fn WeaponLayer__m_setDestroyed_1__pZ(this: int, p_destroyed: int): int {
     var l_destroyed: int = p_destroyed
         WeaponLayer__uset_destroyed(this, l_destroyed)
-        if jt(jm_isDestroyed_0(this)) {
+        if jt(jm_isDestroyed_0(this)) && jexc == 0 {
             WeaponLayer__uset_scoreableInterface(this, NoScoreable__s_getInstance_0())
             if (jexc != 0) {
     return 0
@@ -283,6 +307,9 @@ fn WeaponLayer__m_setDestroyed_1__pZ(this: int, p_destroyed: int): int {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn WeaponLayer__m_getInitDamage_0(this: int): int {

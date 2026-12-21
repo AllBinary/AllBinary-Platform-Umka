@@ -86,15 +86,21 @@ fn DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String(this: in
     return 0
     }
         DrawVerticalStringUtil__uset_offsetY(this, 0)
-        if jt(J2MEUtil__s_isHTML_0()) {
+        if jt(J2MEUtil__s_isHTML_0()) && jexc == 0 {
             DrawVerticalStringUtil__uset_charHeight(this, ji(DrawVerticalStringUtil__uget_charHeight(this) + 1))
-        } else if jt(jm_isAnyThreed_0(l_openGLFeatureUtil)) {
+        } else if jexc == 0 && jt(jm_isAnyThreed_0(l_openGLFeatureUtil)) && jexc == 0 {
             DrawVerticalStringUtil__uset_charHeight(this, ji(DrawVerticalStringUtil__uget_charHeight(this) + 2))
-            if jt(AndroidUtil__s_isAndroid_0()) {
-            } else {
+            if jt(AndroidUtil__s_isAndroid_0()) && jexc == 0 {
+            } else if jexc == 0 {
                 DrawVerticalStringUtil__uset_offsetY(this, ji(2 + (jidiv(ji(DrawVerticalStringUtil__uget_charHeight(this) * 2), 3))))
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
+        if (jexc != 0) {
+    return 0
+    }
         var l_size: int = jm_length_0(l_string)
         if (jexc != 0) {
     return 0
@@ -106,12 +112,12 @@ fn DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String(this: in
     }
         {
             var l_index: int = ji(l_size - 1)
-            var jfirst_N69181: bool = true
+            var jfirst_N69207: bool = true
             for true {
-                if (!jfirst_N69181) {
+                if (!jfirst_N69207) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69181 = false
+                jfirst_N69207 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
@@ -119,12 +125,15 @@ fn DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String(this: in
             if (jexc != 0) {
     break
     }
-            if jt(jm_isAnyThreed_0(l_openGLFeatureUtil)) {
+            if jt(jm_isAnyThreed_0(l_openGLFeatureUtil)) && jexc == 0 {
                 jr_aset(l_offsetXArray, l_index, jidiv(jm_charWidth_1__hC(l_font, l_aChar), 2))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             }
         }
         if (jexc != 0) {
@@ -146,12 +155,12 @@ fn DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_i
         var l_aChar: int = 0
         {
             var l_index: int = ji(l_size - 1)
-            var jfirst_N69573: bool = true
+            var jfirst_N69623: bool = true
             for true {
-                if (!jfirst_N69573) {
+                if (!jfirst_N69623) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69573 = false
+                jfirst_N69623 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
@@ -210,13 +219,13 @@ fn DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_
         var l_extraLines: int = 0
         {
             var l_index: int = 0
-            var jfirst_N70517: bool = true
+            var jfirst_N70612: bool = true
             for true {
-                if (!jfirst_N70517) {
+                if (!jfirst_N70612) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70517 = false
-                if (!jt(jb(l_index < jr_alen(l_stringArray)))) {
+                jfirst_N70612 = false
+                if (!jt(jb(l_index < jr_alen(l_stringArray))) || jexc != 0) {
                     break
                 }
             var l_string: int = jr_aget(l_stringArray, l_index)
@@ -231,6 +240,9 @@ fn DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_
                 var l_minTotalLines: int = 1
                 if jt(jb(l_width > l_maxWidth)) {
                     l_minTotalLines = ji((jidiv(l_width, l_maxWidth)) + 1)
+                    if (jexc != 0) {
+    break
+    }
                 }
                 var l_linePortion: int = jidiv(jm_length_0(l_string), l_minTotalLines)
                 if (jexc != 0) {
@@ -247,7 +259,7 @@ fn DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_
                         l_currentLength = ji(l_size - l_offset)
                     }
                     if jt(jb(ji(l_offset + l_currentLength) != l_size)) {
-                        for jt(jb(jt(jb(l_currentLength > 0)) && jt(jb(jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji(l_offset + l_currentLength)) != 32)))) {
+                        for jt(jb(jt(jb(l_currentLength > 0)) && jt(jb(jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji(l_offset + l_currentLength)) != 32)))) && jexc == 0 {
                             l_currentLength = ji(l_currentLength - 1)
                         }
                         if (jexc != 0) {

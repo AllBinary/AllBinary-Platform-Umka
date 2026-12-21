@@ -51,8 +51,14 @@ fn PlayerComposite__init_2(this: int, p_player: int, p_repeatTime: int): int {
         return 0
     }
     PlayerComposite__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         PlayerComposite__uset_player(this, l_player)
         jsetf_delay(PlayerComposite__uget_timeElapsedHelper(this), l_repeatTime)
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 fn PlayerComposite__new_2(p_player: int, p_repeatTime: int): int {
@@ -169,8 +175,13 @@ fn PlayerComposite__m_setLoopCount_1__pI(this: int, p_count: int): int {
 }
 fn PlayerComposite__m_setMediaTime_1__pL(this: int, p_now: int): int {
     var l_now: int = p_now
+        var jret_N81216: int = 0
         for true {
-            return jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now)
+            jret_N81216 = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now)
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
@@ -181,6 +192,10 @@ fn PlayerComposite__m_setMediaTime_1__pL(this: int, p_now: int): int {
     }
             return (-1)
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N81216
+    }
         if (jexc != 0) {
     return 0
     }
@@ -188,12 +203,15 @@ fn PlayerComposite__m_setMediaTime_1__pL(this: int, p_now: int): int {
 }
 fn PlayerComposite__m_start_0(this: int): int {
         for true {
-            if jt(jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this)))) {
+            if jt(jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this)))) && jexc == 0 {
                 jm_start_0(PlayerComposite__uget_player(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {

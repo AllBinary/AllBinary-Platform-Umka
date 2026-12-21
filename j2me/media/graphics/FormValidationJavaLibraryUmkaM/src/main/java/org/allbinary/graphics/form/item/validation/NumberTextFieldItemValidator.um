@@ -37,6 +37,9 @@ fn NumberTextFieldItemValidator__init_4(this: int, p_textFieldItem: int, p_maxCh
         return 0
     }
     NumberTextFieldItemValidator__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         NumberTextFieldItemValidator__uset_textFieldItem(this, l_textFieldItem)
         NumberTextFieldItemValidator__uset_min(this, l_min)
         NumberTextFieldItemValidator__uset_max(this, l_max)
@@ -142,7 +145,7 @@ fn NumberTextFieldItemValidator__m_toList_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_min(this))) {
+                if jt(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_min(this))) && jexc == 0 {
                     jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                     if (jexc != 0) {
     break
@@ -151,7 +154,7 @@ fn NumberTextFieldItemValidator__m_toList_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                } else if jt(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_max(this))) {
+                } else if jexc == 0 && jt(jb(jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_max(this))) && jexc == 0 {
                     jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
                     if (jexc != 0) {
     break
@@ -161,6 +164,9 @@ fn NumberTextFieldItemValidator__m_toList_0(this: int): int {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_NumberFormatException))) {

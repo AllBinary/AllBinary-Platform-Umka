@@ -45,6 +45,9 @@ fn OrderItemsEntity__init_0(this: int): int {
     return 0
     }
         OrderItemsEntity__initFields(this)
+        if (jexc != 0) {
+    return 0
+    }
         jm_setTableName_1__hS(this, OrderItemsEntity__uget_tableName(this))
         if (jexc != 0) {
     return 0
@@ -93,14 +96,17 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
     break
     }
             var l_itemsSize: int = jr_alen(l_itemsArray)
+            if (jexc != 0) {
+    break
+    }
             {
                 var l_i: int = 0
-                var jfirst_N79556: bool = true
+                var jfirst_N79562: bool = true
                 for true {
-                    if (!jfirst_N79556) {
+                    if (!jfirst_N79562) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N79556 = false
+                    jfirst_N79562 = false
                     if (!jt(jb(l_i < l_itemsSize))) {
                         break
                     }
@@ -112,7 +118,7 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
                 if (jexc != 0) {
     break
     }
-                l_vector = BasicArrayListD__new_0()
+                l_vector = jr_keep(BasicArrayListD__new_0(), l_vector)
                 if (jexc != 0) {
     break
     }
@@ -184,7 +190,7 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hU(l_vector, jm_getType_0(l_itemInterface))
+                jm_add_1__hS(l_vector, jm_getType_0(l_itemInterface))
                 if (jexc != 0) {
     break
     }
@@ -297,23 +303,29 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_putF_3__hSOU(OrderItemsEntity__uget_logUtil(this), jr_concat(jr_str("Command Success Added: "), jr_strOfLong(jm_size_0(l_items))), this, OrderItemsEntity__uget_INSERT(this))
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(OrderItemsEntity__uget_logUtil(this), jr_concat(jr_str("Command Success Added: "), jr_strOfLong(jm_size_0(l_items))), this, OrderItemsEntity__uget_INSERT(this))
                 if (jexc != 0) {
     break
     }
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
-                jm_put_4__hSOUU(OrderItemsEntity__uget_logUtil(this), jr_concat(jr_str("Command Failed: "), jm_toString_0(l_vector)), this, OrderItemsEntity__uget_INSERT(this), l_e)
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jr_concat(jr_str("Command Failed: "), jm_toString_0(l_vector)), this, OrderItemsEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -354,12 +366,15 @@ fn OrderItemsEntity__m_setStatus_3__pSSS(this: int, p_orderId: int, p_groupId: i
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings(this)), this, jr_str("setStatus"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
         }
         if (jexc != 0) {
     return 0
@@ -368,6 +383,7 @@ fn OrderItemsEntity__m_setStatus_3__pSSS(this: int, p_orderId: int, p_groupId: i
 }
 fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int {
     var l_orderId: int = p_orderId
+        var jret_N82372: int = 0
         for true {
             var l_itemStatusVector: int = AbSqlBean__m_getColumnWhere_3__hSSS(this, OrderHistoryData__sget_STATUS(), OrderData__sget_ID(), l_orderId)
             if (jexc != 0) {
@@ -379,12 +395,12 @@ fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int
     }
             {
                 var l_index: int = 0
-                var jfirst_N82396: bool = true
+                var jfirst_N82518: bool = true
                 for true {
-                    if (!jfirst_N82396) {
+                    if (!jfirst_N82518) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82396 = false
+                    jfirst_N82518 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
@@ -392,27 +408,45 @@ fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) != 0)) {
-                    return 0
+                if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) != 0)) && jexc == 0 {
+                    jret_N82372 = 0
+                    if (jexc == 0) {
+    jexc = -1
+    }
+                    break
                 }
+                if (jexc != 0) {
+    break
+    }
                 }
             }
             if (jexc != 0) {
     break
     }
-            return 1
+            jret_N82372 = 1
+            if (jexc == 0) {
+    jexc = -1
+    }
+            break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings(this)), this, jr_str("isEverythingShipped"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N82372
+    }
         if (jexc != 0) {
     return 0
     }
@@ -420,6 +454,7 @@ fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int
 }
 fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
     var l_orderId: int = p_orderId
+        var jret_N82952: int = 0
         for true {
             var l_basketReview: int = BasketReview__new_0()
             if (jexc != 0) {
@@ -441,7 +476,7 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jb(jt(jb(l_items != 0)) && jt(jb(jm_size_0(l_items) > 0)))) {
+            if jt(jb(jt(jb(l_items != 0)) && jt(jb(jm_size_0(l_items) > 0)))) && jexc == 0 {
                 var l_EMPTY_STRING: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
                 if (jexc != 0) {
     break
@@ -451,14 +486,17 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
     break
     }
                 var l_itemsSize: int = jr_alen(l_itemsArray)
+                if (jexc != 0) {
+    break
+    }
                 {
                     var l_i: int = 0
-                    var jfirst_N83267: bool = true
+                    var jfirst_N83412: bool = true
                     for true {
-                        if (!jfirst_N83267) {
+                        if (!jfirst_N83412) {
                             l_i = ji(l_i + 1)
                         }
-                        jfirst_N83267 = false
+                        jfirst_N83412 = false
                         if (!jt(jb(l_i < l_itemsSize))) {
                             break
                         }
@@ -511,23 +549,41 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
                 if (jexc != 0) {
     break
     }
-                return l_basketReview
-            } else {
-                return 0
+                jret_N82952 = l_basketReview
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
+            } else if jexc == 0 {
+                jret_N82952 = 0
+                if (jexc == 0) {
+    jexc = -1
+    }
+                break
             }
+            if (jexc != 0) {
+    break
+    }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
             jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) {
+            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings(this)), this, jr_str("getBasketReview"), l_e)
                 if (jexc != 0) {
     return 0
     }
             }
+            if (jexc != 0) {
+    return 0
+    }
             return 0
         }
+        if (jexc == -1) {
+    jexc = 0
+    return jret_N82952
+    }
         if (jexc != 0) {
     return 0
     }
@@ -682,7 +738,7 @@ fn OrderItemsEntity__m_createTableStatement_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hU(l_stringBuffer, jgetf_CATEGORY(OrderItemsEntity__uget_basicItemData(this)))
+        jm_append_1__hS(l_stringBuffer, jgetf_CATEGORY(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
     return 0
     }
@@ -690,7 +746,7 @@ fn OrderItemsEntity__m_createTableStatement_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hU(l_stringBuffer, jgetf_TYPE(OrderItemsEntity__uget_basicItemData(this)))
+        jm_append_1__hS(l_stringBuffer, jgetf_TYPE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
     return 0
     }
@@ -770,7 +826,7 @@ fn OrderItemsEntity__m_createTableStatement_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        jm_append_1__hU(l_stringBuffer, OrderHistoryData__sget_TAX())
+        jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_TAX())
         if (jexc != 0) {
     return 0
     }
@@ -913,7 +969,7 @@ fn OrderItemsEntity__m_createTableStatement_0(this: int): int {
         return jm_toString_0(l_stringBuffer)
 }
 fn OrderItemsEntity__m_createTable_0(this: int): int {
-        return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
 }
 fn OrderItemsEntity__m_dropTable_0(this: int): int {
         return AbSqlBean__m_dropTable_0(this)

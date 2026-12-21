@@ -37,6 +37,9 @@ fn TextItemNumberVisitor__init_0(this: int): int {
         return 0
     }
     TextItemNumberVisitor__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
 fn TextItemNumberVisitor__new_0(): int {
@@ -51,14 +54,14 @@ fn TextItemNumberVisitor__new_0(): int {
 fn TextItemNumberVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
     var l_anyType: int = p_anyType
         var l_value: int = l_anyType
-        if jt(jb(jm_length_0(l_value) < 2)) {
+        if jt(jb(jm_length_0(l_value) < 2)) && jexc == 0 {
             var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
             if (jexc != 0) {
     return 0
     }
-            if jt(jm_isNumber_1__hS(l_stringValidationUtil, l_value)) {
+            if jt(jm_isNumber_1__hS(l_stringValidationUtil, l_value)) && jexc == 0 {
                 return jgetf_TRUE(BooleanFactory__s_getInstance_0())
-            } else {
+            } else if jexc == 0 {
                 for true {
                     jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str("Numbers Only"))
                     if (jexc != 0) {
@@ -83,9 +86,15 @@ fn TextItemNumberVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
     }
                 return jgetf_FALSE(BooleanFactory__s_getInstance_0())
             }
-        } else {
+            if (jexc != 0) {
+    return 0
+    }
+        } else if jexc == 0 {
             return jgetf_FALSE(BooleanFactory__s_getInstance_0())
         }
+        if (jexc != 0) {
+    return 0
+    }
     return 0
 }
 

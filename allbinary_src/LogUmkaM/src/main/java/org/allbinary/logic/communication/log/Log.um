@@ -41,6 +41,9 @@ fn Log__init_4(this: int, p_specialMessage: int, p_anyType: int, p_functionName:
         return 0
     }
     Log__initFields(this)
+    if (jexc != 0) {
+        return 0
+    }
         Log__uset_specialMessage(this, l_specialMessage)
         Log__uset_anyType(this, l_anyType)
         Log__uset_functionName(this, l_functionName)
@@ -77,12 +80,15 @@ fn Log__m_toString_0(this: int): int {
         if (jexc != 0) {
     return 0
     }
-        if jt(jb(jm_getName_0(l_clazz) != 0)) {
+        if jt(jb(jm_getName_0(l_clazz) != 0)) && jexc == 0 {
             l_className = jm_getName_0(l_clazz)
             if (jexc != 0) {
     return 0
     }
         }
+        if (jexc != 0) {
+    return 0
+    }
         return jm_get_4__hSSSO(Log__uget_logFormatUtil(this), l_className, Log__uget_functionName(this), Log__uget_specialMessage(this), Log__uget_exception(this))
 }
 
