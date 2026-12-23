@@ -17,26 +17,36 @@
 var AbFileUpload__sinit: int = 0
 fn AbFileUpload__clinit(): int {
     if (AbFileUpload__sinit != 0) {
+        if (AbFileUpload__sinit == 2) {
+            return jr_noClassDef(jcid_AbFileUpload)
+        }
         return 0
     }
     AbFileUpload__sinit = 1
+    jx0 := jexc
     FileUpload__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbFileUpload__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbFileUpload__initFields(this: int): int {
     return 0
 }
 fn AbFileUpload__init_1(this: int, p_fileItemFactory: int): int {
-    var l_fileItemFactory: int = p_fileItemFactory
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_fileItemFactory: int = jr_lhold(1, p_fileItemFactory)
         FileUpload__init_1(this, l_fileItemFactory)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbFileUpload__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileUpload__new_1(p_fileItemFactory: int): int {
     AbFileUpload__clinit()
@@ -48,7 +58,9 @@ fn AbFileUpload__new_1(p_fileItemFactory: int): int {
     return this
 }
 fn AbFileUpload__m_getItemIterator_1__pO__xHttpServletRequest(this: int, p_request: int): int {
-    var l_request: int = p_request
-        return FileUpload__m_getItemIterator_1__hO__xServletRequestContext(this, ServletRequestContext__new_1(l_request))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+        return jr_fret(FileUpload__m_getItemIterator_1__hO__xServletRequestContext(this, ServletRequestContext__new_1(l_request)))
 }
 

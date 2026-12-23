@@ -15,13 +15,22 @@
 
 // jclass CryptService extends Object
 // jfield CryptService logUtil commonStrings abCryptUtil
+// jfieldref CryptService logUtil commonStrings abCryptUtil
 var CryptService__sinit: int = 0
 fn CryptService__clinit(): int {
     if (CryptService__sinit != 0) {
+        if (CryptService__sinit == 2) {
+            return jr_noClassDef(jcid_CryptService)
+        }
         return 0
     }
     CryptService__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CryptService__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CryptService__initFields(this: int): int {
@@ -40,23 +49,25 @@ fn CryptService__initFields(this: int): int {
     return 0
 }
 fn CryptService__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     CryptService__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        jm_init_2__hUS(Globals__s_getInstance_0(), jm_getClassLoader_0(jr_classNameOf(this)), jr_str("./"))
+        jm_init_2__hUS(jr_tmp(Globals__s_getInstance_0()), jm_getClassLoader_0(jr_classNameOf(this)), jr_str("./"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(CryptService__uget_logUtil(this), jr_concat(jr_str("Set Globals: "), URLGLOBALS__s_getWebappPath_0()), this, jgetf_CONSTRUCTOR(CryptService__uget_commonStrings(this)))
+        jm_putF_3__hSOS(jr_tmp(CryptService__uget_logUtil(this)), jr_concat(jr_str("Set Globals: "), URLGLOBALS__s_getWebappPath_0()), this, jgetf_CONSTRUCTOR(CryptService__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CryptService__new_0(): int {
     CryptService__clinit()
@@ -68,63 +79,65 @@ fn CryptService__new_0(): int {
     return this
 }
 fn CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream(this: int, p_abeClientInformation: int, p_name: int, p_inputStream: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_name: int = p_name
-    var l_inputStream: int = p_inputStream
-        var jret_N70498: int = 0
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_name: int = jr_lhold(2, p_name)
+    var l_inputStream: int = jr_lhold(3, p_inputStream)
+        var jret_N70508: int = 0
         for true {
-            var l_key: int = jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_name)
+            var l_key: int = jr_lset(4, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_name))
             if (jexc != 0) {
     break
     }
-            var l_decrypted: int = jm_decrypt_2__hOS__xInputStream_String(CryptService__uget_abCryptUtil(this), l_inputStream, l_key)
+            var l_decrypted: int = jr_lset(5, jm_decrypt_2__hOS__xInputStream_String(CryptService__uget_abCryptUtil(this), l_inputStream, l_key))
             if (jexc != 0) {
     break
     }
-            jret_N70498 = ByteArrayInputStream__new_1(l_decrypted)
+            jret_N70508 = ByteArrayInputStream__new_1(l_decrypted)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             jm_showLicenseDialog_2__hOU__xAbeClientInformationInterface_Exception(this, l_abeClientInformation, l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jm_showLicenseDialog_2__hOU__xAbeClientInformationInterface_Exception(this, l_abeClientInformation, l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70498
+    return jr_fret(jret_N70508)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exception(this: int, p_abeClientInformation: int, p_e: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_e: int = p_e
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_e: int = jr_lhold(2, p_e)
         for true {
             jm_put_4__hSOSO(CryptService__uget_logUtil(this), jgetf_EXCEPTION(CryptService__uget_commonStrings(this)), this, jgetf_INIT(CryptService__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
     break
     }
-            var l_basicTextJDialog: int = BasicTextJDialog__new_1(jm_getMessage_0(l_e))
+            var l_basicTextJDialog: int = jr_lset(3, BasicTextJDialog__new_1(jm_getMessage_0(l_e)))
             if (jexc != 0) {
     break
     }
             for true {
-                var l_abeLicenseInterface: int = jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation)
+                var l_abeLicenseInterface: int = jr_lset(4, jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation))
                 if (jexc != 0) {
     break
     }
@@ -145,8 +158,7 @@ fn CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exce
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-                var l_e2: int = jexc
-                jexc = 0
+                var l_e2: int = jr_catchTake(5)
                 jm_put_4__hSOSU(CryptService__uget_logUtil(this), jgetf_EXCEPTION(CryptService__uget_commonStrings(this)), this, jgetf_INIT(CryptService__uget_commonStrings(this)), l_e2)
                 if (jexc != 0) {
     break
@@ -166,16 +178,15 @@ fn CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exce
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e3: int = jexc
-            jexc = 0
+            var l_e3: int = jr_catchTake(6)
             jm_put_4__hSOSU(CryptService__uget_logUtil(this), jgetf_EXCEPTION(CryptService__uget_commonStrings(this)), this, jgetf_INIT(CryptService__uget_commonStrings(this)), l_e3)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -22,7 +22,7 @@ fn DomData__sget_ID(): int {
 }
 fn DomData__sset_ID(v: int): int {
     DomData__clinit()
-    DomData__sv_ID = v
+    DomData__sv_ID = jr_swap(DomData__sv_ID, v)
     return v
 }
 var DomData__sv_CHILD: int = 0
@@ -32,7 +32,7 @@ fn DomData__sget_CHILD(): int {
 }
 fn DomData__sset_CHILD(v: int): int {
     DomData__clinit()
-    DomData__sv_CHILD = v
+    DomData__sv_CHILD = jr_swap(DomData__sv_CHILD, v)
     return v
 }
 var DomData__sv_NAME: int = 0
@@ -42,7 +42,7 @@ fn DomData__sget_NAME(): int {
 }
 fn DomData__sset_NAME(v: int): int {
     DomData__clinit()
-    DomData__sv_NAME = v
+    DomData__sv_NAME = jr_swap(DomData__sv_NAME, v)
     return v
 }
 var DomData__sv_VALUE: int = 0
@@ -52,7 +52,7 @@ fn DomData__sget_VALUE(): int {
 }
 fn DomData__sset_VALUE(v: int): int {
     DomData__clinit()
-    DomData__sv_VALUE = v
+    DomData__sv_VALUE = jr_swap(DomData__sv_VALUE, v)
     return v
 }
 var DomData__sv_INDEX: int = 0
@@ -62,20 +62,28 @@ fn DomData__sget_INDEX(): int {
 }
 fn DomData__sset_INDEX(v: int): int {
     DomData__clinit()
-    DomData__sv_INDEX = v
+    DomData__sv_INDEX = jr_swap(DomData__sv_INDEX, v)
     return v
 }
 fn DomData__clinit(): int {
     if (DomData__sinit != 0) {
+        if (DomData__sinit == 2) {
+            return jr_noClassDef(jcid_DomData)
+        }
         return 0
     }
     DomData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DomData__sv_ID = jr_str("id")
-    DomData__sv_CHILD = jr_str("child")
-    DomData__sv_NAME = jr_str("name")
-    DomData__sv_VALUE = jr_str("value")
-    DomData__sv_INDEX = jr_str("index")
+    DomData__sv_ID = jr_swap(DomData__sv_ID, jr_str("id"))
+    DomData__sv_CHILD = jr_swap(DomData__sv_CHILD, jr_str("child"))
+    DomData__sv_NAME = jr_swap(DomData__sv_NAME, jr_str("name"))
+    DomData__sv_VALUE = jr_swap(DomData__sv_VALUE, jr_str("value"))
+    DomData__sv_INDEX = jr_swap(DomData__sv_INDEX, jr_str("index"))
+    if (jexc != 0 && jx0 == 0) {
+        DomData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DomData__initFields(this: int): int {

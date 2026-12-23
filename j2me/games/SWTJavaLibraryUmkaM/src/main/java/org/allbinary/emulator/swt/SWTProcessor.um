@@ -15,6 +15,7 @@
 
 // jclass SWTProcessor extends Object
 // jfield SWTProcessor runnable
+// jfieldref SWTProcessor runnable
 var SWTProcessor__sinit: int = 0
 var SWTProcessor__sv_instance: int = 0
 fn SWTProcessor__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SWTProcessor__sget_instance(): int {
 }
 fn SWTProcessor__sset_instance(v: int): int {
     SWTProcessor__clinit()
-    SWTProcessor__sv_instance = v
+    SWTProcessor__sv_instance = jr_swap(SWTProcessor__sv_instance, v)
     return v
 }
 fn SWTProcessor__clinit(): int {
     if (SWTProcessor__sinit != 0) {
+        if (SWTProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_SWTProcessor)
+        }
         return 0
     }
     SWTProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SWTProcessor__sv_instance = SWTProcessor__new_0()
+    SWTProcessor__sv_instance = jr_swap(SWTProcessor__sv_instance, SWTProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SWTProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SWTProcessor__initFields(this: int): int {
@@ -67,11 +76,13 @@ fn SWTProcessor__new_0(): int {
     return this
 }
 fn SWTProcessor__m_process_1__pO__xEclipseDisplay(this: int, p_display: int): int {
-    var l_display: int = p_display
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_display: int = jr_lhold(1, p_display)
         jm_sleep_0(l_display)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

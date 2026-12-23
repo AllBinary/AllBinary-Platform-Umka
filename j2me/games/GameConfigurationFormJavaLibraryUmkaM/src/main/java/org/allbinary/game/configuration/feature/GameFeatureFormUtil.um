@@ -15,6 +15,7 @@
 
 // jclass GameFeatureFormUtil extends Object
 // jfield GameFeatureFormUtil logUtil meUtil
+// jfieldref GameFeatureFormUtil logUtil meUtil
 var GameFeatureFormUtil__sinit: int = 0
 var GameFeatureFormUtil__sv_instance: int = 0
 fn GameFeatureFormUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameFeatureFormUtil__sget_instance(): int {
 }
 fn GameFeatureFormUtil__sset_instance(v: int): int {
     GameFeatureFormUtil__clinit()
-    GameFeatureFormUtil__sv_instance = v
+    GameFeatureFormUtil__sv_instance = jr_swap(GameFeatureFormUtil__sv_instance, v)
     return v
 }
 fn GameFeatureFormUtil__clinit(): int {
     if (GameFeatureFormUtil__sinit != 0) {
+        if (GameFeatureFormUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameFeatureFormUtil)
+        }
         return 0
     }
     GameFeatureFormUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameFeatureFormUtil__sv_instance = GameFeatureFormUtil__new_0()
+    GameFeatureFormUtil__sv_instance = jr_swap(GameFeatureFormUtil__sv_instance, GameFeatureFormUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameFeatureFormUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameFeatureFormUtil__initFields(this: int): int {
@@ -67,43 +76,46 @@ fn GameFeatureFormUtil__s_getInstance_0(): int {
         return GameFeatureFormUtil__sget_instance()
 }
 fn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int(this: int, p_hashtable: int, p_name: int, p_option: int): int {
-    var l_hashtable: int = p_hashtable
-    var l_name: int = p_name
+    jr_fenter2(1, 10)
+    jr_lhold(1, this)
+    var l_hashtable: int = jr_lhold(2, p_hashtable)
+    var l_name: int = jr_lhold(3, p_name)
     var l_option: int = p_option
-        var l_stringMaker: int = StringMaker__new_0()
+        var l_stringMaker: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_choiceGroup: int = ChoiceGroup__new_4(l_name, l_option, jm_getArrayInstance_0(StringUtil__s_getInstance_0()), NullImage__sget_NULL_IMAGE_ARRAY())
+        var l_choiceGroup: int = jr_lset(4, ChoiceGroup__new_4(l_name, l_option, jm_getArrayInstance_0(StringUtil__s_getInstance_0()), NullImage__sget_NULL_IMAGE_ARRAY()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = jm_get_1__hO__xAny(l_hashtable, l_name)
+        var l_list: int = jr_lset(5, jm_get_1__hO__xAny(l_hashtable, l_name))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(6, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_ADD_CHOICE: int = jr_str(": Adding Choice: ")
-        var l_GET_CHOICE_GROUP: int = jr_str("getChoiceGroup")
+        var l_ADD_CHOICE: int = jr_lset(7, jr_str(": Adding Choice: "))
+        var l_GET_CHOICE_GROUP: int = jr_lset(8, jr_str("getChoiceGroup"))
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N81210: bool = true
+            var jfirst_N81251: bool = true
             for true {
-                if (!jfirst_N81210) {
+                if (!jfirst_N81251) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81210 = false
+                jfirst_N81251 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_gameFeature: int = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_gameFeature: int = jr_lset(9, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
@@ -111,7 +123,7 @@ fn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int(this: 
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(GameFeatureFormUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), l_ADD_CHOICE), jm_toString_0(l_gameFeature))), this, l_GET_CHOICE_GROUP)
+            jm_putF_3__hSOS(jr_tmp(GameFeatureFormUtil__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), l_ADD_CHOICE)), jm_toString_0(l_gameFeature))), this, l_GET_CHOICE_GROUP)
             if (jexc != 0) {
     break
     }
@@ -131,41 +143,44 @@ fn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int(this: 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_choiceGroup
+        return jr_fret(l_choiceGroup)
 }
 fn GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int(this: int, p_form: int, p_hashtable: int, p_option: int): int {
-    var l_form: int = p_form
-    var l_hashtable: int = p_hashtable
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_form: int = jr_lhold(2, p_form)
+    var l_hashtable: int = jr_lhold(3, p_hashtable)
     var l_option: int = p_option
-        var l_stringMaker: int = StringMaker__new_0()
+        var l_stringMaker: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_ADDING_CHOICE_GROUP: int = jr_str("Adding Choice Group: ")
-        var l_ADD_CHOICE_GROUP: int = jr_str("addChoiceGroup")
+        var l_ADDING_CHOICE_GROUP: int = jr_lset(4, jr_str("Adding Choice Group: "))
+        var l_ADD_CHOICE_GROUP: int = jr_lset(5, jr_str("addChoiceGroup"))
         var l_size: int = jm_size_0(l_hashtable)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_objectArray: int = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable)
+        var l_objectArray: int = jr_lset(6, jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_name: int = 0
+        var l_name: int = jr_lset(7, 0)
         {
             var l_index: int = 0
-            var jfirst_N82046: bool = true
+            var jfirst_N82115: bool = true
             for true {
-                if (!jfirst_N82046) {
+                if (!jfirst_N82115) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82046 = false
+                jfirst_N82115 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_name = jr_aget(l_objectArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_name = jr_lset(7, jr_aget(l_objectArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -173,39 +188,42 @@ fn GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int(t
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(GameFeatureFormUtil__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_ADDING_CHOICE_GROUP), l_name)), this, l_ADD_CHOICE_GROUP)
+            jm_putF_3__hSOS(jr_tmp(GameFeatureFormUtil__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_ADDING_CHOICE_GROUP), l_name)), this, l_ADD_CHOICE_GROUP)
             if (jexc != 0) {
     break
     }
-            jm_appendItem_2__hOO(GameFeatureFormUtil__uget_meUtil(this), l_form, jm_getChoiceGroup_3__hOSI__xABHashtable_String_int(this, l_hashtable, l_name, l_option))
+            jm_appendItem_2__hOO(jr_tmp(GameFeatureFormUtil__uget_meUtil(this)), l_form, jm_getChoiceGroup_3__hOSI__xABHashtable_String_int(this, l_hashtable, l_name, l_option))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameFeatureFormUtil__m_setDefault_1__pO__xCommandForm(this: int, p_form: int): int {
-    var l_form: int = p_form
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_form: int = jr_lhold(1, p_form)
         var l_size: int = jm_size_0(l_form)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N82555: bool = true
+            var jfirst_N82639: bool = true
             for true {
-                if (!jfirst_N82555) {
+                if (!jfirst_N82639) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82555 = false
+                jfirst_N82639 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_item: int = jm_get_1__hI(l_form, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_item: int = jr_lset(2, jm_get_1__hI(l_form, l_index))
             if (jexc != 0) {
     break
     }
@@ -223,8 +241,8 @@ fn GameFeatureFormUtil__m_setDefault_1__pO__xCommandForm(this: int, p_form: int)
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

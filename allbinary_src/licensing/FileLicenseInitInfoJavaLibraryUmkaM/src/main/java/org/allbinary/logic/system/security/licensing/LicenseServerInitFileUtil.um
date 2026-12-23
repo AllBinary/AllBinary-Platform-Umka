@@ -15,13 +15,22 @@
 
 // jclass LicenseServerInitFileUtil extends Object
 // jfield LicenseServerInitFileUtil logUtil commonStrings NULL_OUTPUT_STREAM
+// jfieldref LicenseServerInitFileUtil logUtil commonStrings NULL_OUTPUT_STREAM
 var LicenseServerInitFileUtil__sinit: int = 0
 fn LicenseServerInitFileUtil__clinit(): int {
     if (LicenseServerInitFileUtil__sinit != 0) {
+        if (LicenseServerInitFileUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseServerInitFileUtil)
+        }
         return 0
     }
     LicenseServerInitFileUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LicenseServerInitFileUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseServerInitFileUtil__initFields(this: int): int {
@@ -56,12 +65,14 @@ fn LicenseServerInitFileUtil__new_0(): int {
     return this
 }
 fn LicenseServerInitFileUtil__m_init_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
-            var l_filePath: int = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+            var l_filePath: int = jr_lset(1, jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            jm_setFilePath_1__hS(jr_tmp(LicenseInitInfoUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -82,30 +93,31 @@ fn LicenseServerInitFileUtil__m_init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LicenseServerInitFileUtil__m_write_0(this: int): int {
-        var l_fileOutputStream: int = LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM(this)
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var l_fileOutputStream: int = jr_lset(1, LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM(this))
         for true {
-            var l_resourceUtil: int = ResourceUtil__s_getInstance_0()
+            var l_resourceUtil: int = jr_lset(2, ResourceUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_filePath: int = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+            var l_filePath: int = jr_lset(3, jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_inputStream: int = jm_getResourceAsStream_1__hS(l_resourceUtil, l_filePath)
+            var l_inputStream: int = jr_lset(4, jm_getResourceAsStream_1__hS(l_resourceUtil, l_filePath))
             if (jexc != 0) {
     break
     }
@@ -113,17 +125,18 @@ fn LicenseServerInitFileUtil__m_write_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_fileStreamFactory: int = FileStreamFactory__s_getInstance_0()
+            var l_fileStreamFactory: int = jr_lset(5, FileStreamFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            l_fileOutputStream = jr_keep(jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath), l_fileOutputStream)
+            l_fileOutputStream = jr_lset(1, jr_keep(jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath), l_fileOutputStream))
             if (jexc != 0) {
     break
     }
             var l_b: int = 0
             var l_index: int = 0
             for jt(1) {
+                if jpendN > 0 { jr_safe() }
                 l_b = jr_keep(jm_read_0(l_inputStream), l_b)
                 if (jexc != 0) {
     break
@@ -140,7 +153,7 @@ fn LicenseServerInitFileUtil__m_write_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_concat(jr_str("Wrote Bytes: "), jr_strOfLong(l_index)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
+            jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this), jr_concatF(jr_str("Wrote Bytes: "), jr_strOfLong(l_index), 0, 1), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
@@ -151,8 +164,7 @@ fn LicenseServerInitFileUtil__m_write_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             for true {
             jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)), this, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
@@ -162,19 +174,19 @@ fn LicenseServerInitFileUtil__m_write_0(this: int): int {
             }
         }
         {
-            var jsave_N72468: int = jexc
+            var jsave_N72481: int = jexc
             jexc = 0
             jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0(), l_fileOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N72468
+    jexc = jsave_N72481
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

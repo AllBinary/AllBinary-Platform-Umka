@@ -17,10 +17,18 @@
 var ScreenRepaintUtil__sinit: int = 0
 fn ScreenRepaintUtil__clinit(): int {
     if (ScreenRepaintUtil__sinit != 0) {
+        if (ScreenRepaintUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenRepaintUtil)
+        }
         return 0
     }
     ScreenRepaintUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ScreenRepaintUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenRepaintUtil__initFields(this: int): int {
@@ -43,13 +51,14 @@ fn ScreenRepaintUtil__new_0(): int {
     return this
 }
 fn ScreenRepaintUtil__s_repaint_1__pO(p_displayable: int): int {
+    jr_fenter2(0, 2)
     ScreenRepaintUtil__clinit()
-    var l_displayable: int = p_displayable
-        var l_canvas: int = l_displayable
+    var l_displayable: int = jr_lhold(0, p_displayable)
+        var l_canvas: int = jr_lset(1, l_displayable)
         jm_repaint_0(l_canvas)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -10,16 +10,24 @@ fn OpenGLUtil__sget_instance(): int {
 }
 fn OpenGLUtil__sset_instance(v: int): int {
     OpenGLUtil__clinit()
-    OpenGLUtil__sv_instance = v
+    OpenGLUtil__sv_instance = jr_swap(OpenGLUtil__sv_instance, v)
     return v
 }
 fn OpenGLUtil__clinit(): int {
     if (OpenGLUtil__sinit != 0) {
+        if (OpenGLUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLUtil)
+        }
         return 0
     }
     OpenGLUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLUtil__sv_instance = OpenGLUtil__new_0()
+    OpenGLUtil__sv_instance = jr_swap(OpenGLUtil__sv_instance, OpenGLUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLUtil__initFields(this: int): int {

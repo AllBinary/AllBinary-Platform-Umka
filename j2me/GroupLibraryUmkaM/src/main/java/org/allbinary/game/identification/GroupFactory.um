@@ -15,6 +15,7 @@
 
 // jclass GroupFactory extends Object
 // jfield GroupFactory logUtil NULL_GROUP_ARRAY list index
+// jfieldref GroupFactory logUtil NULL_GROUP_ARRAY list
 var GroupFactory__sinit: int = 0
 var GroupFactory__sv_instance: int = 0
 fn GroupFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GroupFactory__sget_instance(): int {
 }
 fn GroupFactory__sset_instance(v: int): int {
     GroupFactory__clinit()
-    GroupFactory__sv_instance = v
+    GroupFactory__sv_instance = jr_swap(GroupFactory__sv_instance, v)
     return v
 }
 fn GroupFactory__clinit(): int {
     if (GroupFactory__sinit != 0) {
+        if (GroupFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GroupFactory)
+        }
         return 0
     }
     GroupFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GroupFactory__sv_instance = GroupFactory__new_0()
+    GroupFactory__sv_instance = jr_swap(GroupFactory__sv_instance, GroupFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GroupFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GroupFactory__initFields(this: int): int {
@@ -40,7 +49,7 @@ fn GroupFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    GroupFactory__uset_NULL_GROUP_ARRAY(this, jr_newArray(0))
+    GroupFactory__uset_NULL_GROUP_ARRAY(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }
@@ -83,46 +92,51 @@ fn GroupFactory__m_getNextGroup_0(this: int): int {
         return l_group
 }
 fn GroupFactory__m_getNextGroupByName_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        var l_group: int = jm_getNextGroup_0(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        var l_group: int = jr_lset(2, jm_getNextGroup_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setName_1__hS(l_group, l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_group
+        return jr_fret(l_group)
 }
 fn GroupFactory__m_init_2__pIA__xshort_StringA(this: int, p_groups: int, p_nameArray: int): int {
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
     var l_groups: int = p_groups
-    var l_nameArray: int = p_nameArray
-        var l_stringMaker: int = StringMaker__new_0()
+    var l_nameArray: int = jr_lhold(2, p_nameArray)
+        var l_stringMaker: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+        var l_stringUtil: int = jr_lset(3, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_TEAM: int = jr_str("Team ")
+        var l_TEAM: int = jr_lset(4, jr_str("Team "))
         jm_clear_0(GroupFactory__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GroupFactory__uset_index(this, 0)
         var l_size: int = jm_size_0(GroupFactory__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_name: int = 0
+        var l_name: int = jr_lset(5, 0)
         for jt(jb(l_size < l_groups)) {
-            l_name = jgetf_EMPTY_STRING(l_stringUtil)
+            if jpendN > 0 { jr_safe() }
+            l_name = jr_lset(5, jgetf_EMPTY_STRING(l_stringUtil))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_size < jr_alen(l_nameArray))) && jexc == 0 {
-                l_name = jr_aget(l_nameArray, l_size)
+                l_name = jr_lset(5, jr_aget(l_nameArray, l_size))
                 if (jexc != 0) {
     break
     }
@@ -131,7 +145,7 @@ fn GroupFactory__m_init_2__pIA__xshort_StringA(this: int, p_groups: int, p_nameA
                 if (jexc != 0) {
     break
     }
-                l_name = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, l_TEAM), l_size))
+                l_name = jr_lset(5, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, l_TEAM), l_size)))
                 if (jexc != 0) {
     break
     }
@@ -139,15 +153,15 @@ fn GroupFactory__m_init_2__pIA__xshort_StringA(this: int, p_groups: int, p_nameA
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xGroup(GroupFactory__uget_list(this), Group__new_2(l_name, jr_i16((ji(l_size + 3)))))
+            jm_add_1__hO__xGroup(jr_tmp(GroupFactory__uget_list(this)), Group__new_2(l_name, jr_i16((ji(l_size + 3)))))
             if (jexc != 0) {
     break
     }
             l_size = ji(l_size + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

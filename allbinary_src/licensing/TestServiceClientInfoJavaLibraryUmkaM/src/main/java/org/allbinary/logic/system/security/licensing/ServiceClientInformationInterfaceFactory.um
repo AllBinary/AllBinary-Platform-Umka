@@ -22,16 +22,24 @@ fn ServiceClientInformationInterfaceFactory__sget_instance(): int {
 }
 fn ServiceClientInformationInterfaceFactory__sset_instance(v: int): int {
     ServiceClientInformationInterfaceFactory__clinit()
-    ServiceClientInformationInterfaceFactory__sv_instance = v
+    ServiceClientInformationInterfaceFactory__sv_instance = jr_swap(ServiceClientInformationInterfaceFactory__sv_instance, v)
     return v
 }
 fn ServiceClientInformationInterfaceFactory__clinit(): int {
     if (ServiceClientInformationInterfaceFactory__sinit != 0) {
+        if (ServiceClientInformationInterfaceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ServiceClientInformationInterfaceFactory)
+        }
         return 0
     }
     ServiceClientInformationInterfaceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ServiceClientInformationInterfaceFactory__sv_instance = TestClientInformation__new_0()
+    ServiceClientInformationInterfaceFactory__sv_instance = jr_swap(ServiceClientInformationInterfaceFactory__sv_instance, TestClientInformation__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ServiceClientInformationInterfaceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ServiceClientInformationInterfaceFactory__initFields(this: int): int {

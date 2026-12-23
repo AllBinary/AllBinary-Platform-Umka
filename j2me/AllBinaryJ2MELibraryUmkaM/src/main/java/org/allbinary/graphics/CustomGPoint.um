@@ -23,25 +23,34 @@ fn CustomGPoint__sget_NULL_CUSTOM_POINT(): int {
 }
 fn CustomGPoint__sset_NULL_CUSTOM_POINT(v: int): int {
     CustomGPoint__clinit()
-    CustomGPoint__sv_NULL_CUSTOM_POINT = v
+    CustomGPoint__sv_NULL_CUSTOM_POINT = jr_swap(CustomGPoint__sv_NULL_CUSTOM_POINT, v)
     return v
 }
 fn CustomGPoint__clinit(): int {
     if (CustomGPoint__sinit != 0) {
+        if (CustomGPoint__sinit == 2) {
+            return jr_noClassDef(jcid_CustomGPoint)
+        }
         return 0
     }
     CustomGPoint__sinit = 1
+    jx0 := jexc
     GPoint__clinit()
-    CustomGPoint__sv_NULL_CUSTOM_POINT = CustomGPoint__new_3(0, 0, 0)
+    CustomGPoint__sv_NULL_CUSTOM_POINT = jr_swap(CustomGPoint__sv_NULL_CUSTOM_POINT, CustomGPoint__new_3(0, 0, 0))
+    if (jexc != 0 && jx0 == 0) {
+        CustomGPoint__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomGPoint__initFields(this: int): int {
     return 0
 }
 fn CustomGPoint__s_getInstance_1__pO(p_point: int): int {
+    jr_fenter2(0, 1)
     CustomGPoint__clinit()
-    var l_point: int = p_point
-        return CustomGPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point))
+    var l_point: int = jr_lhold(0, p_point)
+        return jr_fret(CustomGPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point)))
 }
 fn CustomGPoint__s_getInstance3_2__pII(p_x: int, p_y: int): int {
     CustomGPoint__clinit()
@@ -50,18 +59,20 @@ fn CustomGPoint__s_getInstance3_2__pII(p_x: int, p_y: int): int {
         return CustomGPoint__new_3(l_x, l_y, 3)
 }
 fn CustomGPoint__init_3(this: int, p_x: int, p_y: int, p_z: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_x: int = p_x
     var l_y: int = p_y
     var l_z: int = p_z
         GPoint__init_3(this, l_x, l_y, l_z)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomGPoint__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomGPoint__new_3(p_x: int, p_y: int, p_z: int): int {
     CustomGPoint__clinit()

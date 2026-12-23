@@ -22,16 +22,24 @@ fn PointFactory__sget_pointArray(): int {
 }
 fn PointFactory__sset_pointArray(v: int): int {
     PointFactory__clinit()
-    PointFactory__sv_pointArray = v
+    PointFactory__sv_pointArray = jr_swap(PointFactory__sv_pointArray, v)
     return v
 }
 fn PointFactory__clinit(): int {
     if (PointFactory__sinit != 0) {
+        if (PointFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PointFactory)
+        }
         return 0
     }
     PointFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PointFactory__sv_pointArray = jr_newArray2(3000, 3000)
+    PointFactory__sv_pointArray = jr_swap(PointFactory__sv_pointArray, jr_newArray2R(3000, 3000))
+    if (jexc != 0 && jx0 == 0) {
+        PointFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PointFactory__initFields(this: int): int {
@@ -58,20 +66,21 @@ fn PointFactory__new_0(): int {
     return this
 }
 fn PointFactory__s_getInstance_2__pII(p_x: int, p_y: int): int {
+    jr_fenter2(0, 1)
     PointFactory__clinit()
     var l_x: int = p_x
     var l_y: int = p_y
-        var l_point: int = jr_aget(jr_aget(PointFactory__sget_pointArray(), l_x), l_y)
+        var l_point: int = jr_lset(0, jr_aget(jr_aget(PointFactory__sget_pointArray(), l_x), l_y))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_point == 0)) {
-            jr_aset(jr_aget(PointFactory__sget_pointArray(), l_x), l_y, Point__new_2(l_x, l_y))
-            l_point = jr_aget(jr_aget(PointFactory__sget_pointArray(), l_x), l_y)
+            jr_aset(jr_tmp(jr_aget(PointFactory__sget_pointArray(), l_x)), l_y, Point__new_2(l_x, l_y))
+            l_point = jr_lset(0, jr_aget(jr_tmp(jr_aget(PointFactory__sget_pointArray(), l_x)), l_y))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_point
+        return jr_fret(l_point)
 }
 

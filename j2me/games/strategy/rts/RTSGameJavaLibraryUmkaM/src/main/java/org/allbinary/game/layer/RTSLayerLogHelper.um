@@ -22,16 +22,24 @@ fn RTSLayerLogHelper__sget_instance(): int {
 }
 fn RTSLayerLogHelper__sset_instance(v: int): int {
     RTSLayerLogHelper__clinit()
-    RTSLayerLogHelper__sv_instance = v
+    RTSLayerLogHelper__sv_instance = jr_swap(RTSLayerLogHelper__sv_instance, v)
     return v
 }
 fn RTSLayerLogHelper__clinit(): int {
     if (RTSLayerLogHelper__sinit != 0) {
+        if (RTSLayerLogHelper__sinit == 2) {
+            return jr_noClassDef(jcid_RTSLayerLogHelper)
+        }
         return 0
     }
     RTSLayerLogHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RTSLayerLogHelper__sv_instance = RTSLayerLogHelper__new_0()
+    RTSLayerLogHelper__sv_instance = jr_swap(RTSLayerLogHelper__sv_instance, RTSLayerLogHelper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RTSLayerLogHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RTSLayerLogHelper__initFields(this: int): int {

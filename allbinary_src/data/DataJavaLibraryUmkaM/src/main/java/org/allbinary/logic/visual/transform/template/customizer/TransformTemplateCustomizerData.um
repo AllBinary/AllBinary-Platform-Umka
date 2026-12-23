@@ -22,16 +22,24 @@ fn TransformTemplateCustomizerData__sget_NAME(): int {
 }
 fn TransformTemplateCustomizerData__sset_NAME(v: int): int {
     TransformTemplateCustomizerData__clinit()
-    TransformTemplateCustomizerData__sv_NAME = v
+    TransformTemplateCustomizerData__sv_NAME = jr_swap(TransformTemplateCustomizerData__sv_NAME, v)
     return v
 }
 fn TransformTemplateCustomizerData__clinit(): int {
     if (TransformTemplateCustomizerData__sinit != 0) {
+        if (TransformTemplateCustomizerData__sinit == 2) {
+            return jr_noClassDef(jcid_TransformTemplateCustomizerData)
+        }
         return 0
     }
     TransformTemplateCustomizerData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransformTemplateCustomizerData__sv_NAME = jr_str("TEMPLATE_CUSTOMIZER_NAME")
+    TransformTemplateCustomizerData__sv_NAME = jr_swap(TransformTemplateCustomizerData__sv_NAME, jr_str("TEMPLATE_CUSTOMIZER_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        TransformTemplateCustomizerData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformTemplateCustomizerData__initFields(this: int): int {

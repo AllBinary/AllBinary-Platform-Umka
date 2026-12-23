@@ -15,13 +15,22 @@
 
 // jclass StatesView extends Object implements DomNodeInterface
 // jfield StatesView logUtil commonStrings
+// jfieldref StatesView logUtil commonStrings
 var StatesView__sinit: int = 0
 fn StatesView__clinit(): int {
     if (StatesView__sinit != 0) {
+        if (StatesView__sinit == 2) {
+            return jr_noClassDef(jcid_StatesView)
+        }
         return 0
     }
     StatesView__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StatesView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StatesView__initFields(this: int): int {
@@ -56,23 +65,26 @@ fn StatesView__new_0(): int {
     return this
 }
 fn StatesView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var jret_N71306: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var jret_N71310: int = 0
         for true {
-            var l_node: int = jm_createElement_1__hS(l_document, StreetAddressData__sget_STATES())
+            var l_node: int = jr_lset(2, jm_createElement_1__hS(l_document, StreetAddressData__sget_STATES()))
             if (jexc != 0) {
     break
     }
-            var l_statesFile: int = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_LINEDATAPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str("states.txt"))
+            var l_statesFile: int = jr_lset(3, jr_concatF(jr_concat(jr_tmp(URLGLOBALS__s_getMainPath_0()), jgetf_LINEDATAPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str("states.txt"), 1, 0))
             if (jexc != 0) {
     break
     }
-            var l_lineReader: int = LineReader__new_1(l_statesFile)
+            var l_lineReader: int = jr_lset(4, LineReader__new_1(l_statesFile))
             if (jexc != 0) {
     break
     }
             for jt(jm_hasNext_0(l_lineReader)) && jexc == 0 {
-                var l_option: int = jm_next_0(l_lineReader)
+                if jpendN > 0 { jr_safe() }
+                var l_option: int = jr_lset(5, jm_next_0(l_lineReader))
                 if (jexc != 0) {
     break
     }
@@ -84,33 +96,32 @@ fn StatesView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71306 = l_node
+            jret_N71310 = l_node
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(6)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StatesView__uget_logUtil(this), jgetf_FAILURE(StatesView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71306
+    return jr_fret(jret_N71310)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

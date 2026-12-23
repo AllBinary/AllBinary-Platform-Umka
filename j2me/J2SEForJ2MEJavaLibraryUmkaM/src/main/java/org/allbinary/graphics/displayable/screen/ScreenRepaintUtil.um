@@ -17,10 +17,18 @@
 var ScreenRepaintUtil__sinit: int = 0
 fn ScreenRepaintUtil__clinit(): int {
     if (ScreenRepaintUtil__sinit != 0) {
+        if (ScreenRepaintUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenRepaintUtil)
+        }
         return 0
     }
     ScreenRepaintUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ScreenRepaintUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenRepaintUtil__initFields(this: int): int {

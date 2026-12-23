@@ -15,6 +15,7 @@
 
 // jclass BasicArrayListUtil extends Object
 // jfield BasicArrayListUtil NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
+// jfieldref BasicArrayListUtil NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
 var BasicArrayListUtil__sinit: int = 0
 var BasicArrayListUtil__sv_instance: int = 0
 fn BasicArrayListUtil__sget_instance(): int {
@@ -23,20 +24,28 @@ fn BasicArrayListUtil__sget_instance(): int {
 }
 fn BasicArrayListUtil__sset_instance(v: int): int {
     BasicArrayListUtil__clinit()
-    BasicArrayListUtil__sv_instance = v
+    BasicArrayListUtil__sv_instance = jr_swap(BasicArrayListUtil__sv_instance, v)
     return v
 }
 fn BasicArrayListUtil__clinit(): int {
     if (BasicArrayListUtil__sinit != 0) {
+        if (BasicArrayListUtil__sinit == 2) {
+            return jr_noClassDef(jcid_BasicArrayListUtil)
+        }
         return 0
     }
     BasicArrayListUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicArrayListUtil__sv_instance = BasicArrayListUtil__new_0()
+    BasicArrayListUtil__sv_instance = jr_swap(BasicArrayListUtil__sv_instance, BasicArrayListUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicArrayListUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicArrayListUtil__initFields(this: int): int {
-    BasicArrayListUtil__uset_NULL_ARRAY_OF_ARRAY(this, jr_newArray2(0, 0))
+    BasicArrayListUtil__uset_NULL_ARRAY_OF_ARRAY(this, jr_newArray2R(0, 0))
     if (jexc != 0) {
         return 0
     }
@@ -71,39 +80,46 @@ fn BasicArrayListUtil__s_getInstance_0(): int {
         return BasicArrayListUtil__sget_instance()
 }
 fn BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
         var l_i_random: int = jm_getRandomIndex_1__hO__xBasicArrayList(this, l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(jgetf_objectArray(l_list), l_i_random)
+        return jr_fret(jr_aget(jgetf_objectArray(l_list), l_i_random))
 }
 fn BasicArrayListUtil__m_getRandomIndex_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
-        return jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory(this), jm_size_0(l_list))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
+        return jr_fret(jm_getAbsoluteNextInt_1__hI(jr_tmp(BasicArrayListUtil__uget_myRandomFactory(this)), jm_size_0(l_list)))
 }
 fn BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
         var l_lastMinusOneIndex: int = ji(jm_size_0(l_list) - 2)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_temp: int = 0
+        var l_temp: int = jr_lset(2, 0)
         var l_size: int = jidiv(l_lastMinusOneIndex, 2)
         var l_secondSwapIndex: int = 0
         {
             var l_index: int = 0
-            var jfirst_N68124: bool = true
+            var jfirst_N68144: bool = true
             for true {
-                if (!jfirst_N68124) {
+                if (!jfirst_N68144) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68124 = false
+                jfirst_N68144 = false
                 if (!jt(jb(l_index <= l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_secondSwapIndex = ji(l_lastMinusOneIndex - l_index)
-            l_temp = jm_removeAt_1__hI(l_list, l_index)
+            l_temp = jr_lset(2, jm_removeAt_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
     }
@@ -118,41 +134,44 @@ fn BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList(this: int, p_list: int):
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicArrayListUtil__m_log_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
-        var l_S_LABEL: int = jr_str(" s: ")
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_list: int = jr_lhold(2, p_list)
+        var l_S_LABEL: int = jr_lset(3, jr_str(" s: "))
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_size)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(l_size - 1)
-            var jfirst_N68668: bool = true
+            var jfirst_N68706: bool = true
             for true {
-                if (!jfirst_N68668) {
+                if (!jfirst_N68706) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68668 = false
+                jfirst_N68706 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_usedList: int = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_usedList: int = jr_lset(4, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
@@ -167,68 +186,69 @@ fn BasicArrayListUtil__m_log_1__pO__xBasicArrayList(this: int, p_list: int): int
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicArrayListUtil__m_getImmutableInstance_0(this: int): int {
         return BasicArrayListUtil__uget_immutableInstance(this)
 }
 fn BasicArrayListUtil__s_main_1__pA(p_args: int): int {
+    jr_fenter2(0, 3)
     BasicArrayListUtil__clinit()
-    var l_args: int = p_args
-        var l_commonPhoneStrings: int = CommonPhoneStrings__s_getInstance_0()
+    var l_args: int = jr_lhold(0, p_args)
+        var l_commonPhoneStrings: int = jr_lset(1, CommonPhoneStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = BasicArrayListD__new_0()
+        var l_list: int = jr_lset(2, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_ONE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_TWO(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_THREE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_FOUR(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_FIVE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_SIX(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_SEVEN(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_EIGHT(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_list, jgetf_NINE(l_commonPhoneStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_reverse_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0(), l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_println(jm_toString_0(l_list))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

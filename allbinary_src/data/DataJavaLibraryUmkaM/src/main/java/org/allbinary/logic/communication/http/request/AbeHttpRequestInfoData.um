@@ -15,6 +15,7 @@
 
 // jclass AbeHttpRequestInfoData extends Object
 // jfield AbeHttpRequestInfoData HTTP_USER_AGENT REMOTE_ADDRESS REMOTE_HOST REMOTE_HOST_BY_ADDRESS REMOTE_PORT REQUEST_FILE_PATH
+// jfieldref AbeHttpRequestInfoData HTTP_USER_AGENT REMOTE_ADDRESS REMOTE_HOST REMOTE_HOST_BY_ADDRESS REMOTE_PORT REQUEST_FILE_PATH
 var AbeHttpRequestInfoData__sinit: int = 0
 var AbeHttpRequestInfoData__sv_instance: int = 0
 fn AbeHttpRequestInfoData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbeHttpRequestInfoData__sget_instance(): int {
 }
 fn AbeHttpRequestInfoData__sset_instance(v: int): int {
     AbeHttpRequestInfoData__clinit()
-    AbeHttpRequestInfoData__sv_instance = v
+    AbeHttpRequestInfoData__sv_instance = jr_swap(AbeHttpRequestInfoData__sv_instance, v)
     return v
 }
 fn AbeHttpRequestInfoData__clinit(): int {
     if (AbeHttpRequestInfoData__sinit != 0) {
+        if (AbeHttpRequestInfoData__sinit == 2) {
+            return jr_noClassDef(jcid_AbeHttpRequestInfoData)
+        }
         return 0
     }
     AbeHttpRequestInfoData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbeHttpRequestInfoData__sv_instance = AbeHttpRequestInfoData__new_0()
+    AbeHttpRequestInfoData__sv_instance = jr_swap(AbeHttpRequestInfoData__sv_instance, AbeHttpRequestInfoData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbeHttpRequestInfoData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeHttpRequestInfoData__initFields(this: int): int {

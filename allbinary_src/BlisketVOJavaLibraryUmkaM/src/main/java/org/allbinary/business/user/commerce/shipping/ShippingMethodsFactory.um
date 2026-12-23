@@ -15,6 +15,7 @@
 
 // jclass ShippingMethodsFactory extends Object
 // jfield ShippingMethodsFactory defaultShippingMethodInterface document shippingVector
+// jfieldref ShippingMethodsFactory defaultShippingMethodInterface document shippingVector
 var ShippingMethodsFactory__sinit: int = 0
 var ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING: int = 0
 fn ShippingMethodsFactory__sget_SHIPPINGMETHODSFILEPATHSTRING(): int {
@@ -23,7 +24,7 @@ fn ShippingMethodsFactory__sget_SHIPPINGMETHODSFILEPATHSTRING(): int {
 }
 fn ShippingMethodsFactory__sset_SHIPPINGMETHODSFILEPATHSTRING(v: int): int {
     ShippingMethodsFactory__clinit()
-    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING = v
+    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING = jr_swap(ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING, v)
     return v
 }
 var ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME: int = 0
@@ -33,14 +34,26 @@ fn ShippingMethodsFactory__sget_SHIPPINGMETHODSFILENAME(): int {
 }
 fn ShippingMethodsFactory__sset_SHIPPINGMETHODSFILENAME(v: int): int {
     ShippingMethodsFactory__clinit()
-    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = v
+    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = jr_swap(ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME, v)
     return v
 }
 fn ShippingMethodsFactory__clinit(): int {
     if (ShippingMethodsFactory__sinit != 0) {
+        if (ShippingMethodsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ShippingMethodsFactory)
+        }
         return 0
     }
     ShippingMethodsFactory__sinit = 1
+    jx0 := jexc
+    ShippingMethodsFactory__clinitb()
+    if (jexc != 0 && jx0 == 0) {
+        ShippingMethodsFactory__sinit = 2
+        return jr_clinitFail()
+    }
+    return 0
+}
+fn ShippingMethodsFactory__clinitb(): int {
     Object__clinit()
         var l_stringBuffer: int = StringMaker__new_0()
         if (jexc != 0) {
@@ -74,103 +87,106 @@ fn ShippingMethodsFactory__clinit(): int {
         if (jexc != 0) {
     return 0
     }
-    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = jr_str("shippingMethods.xml")
+    ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME = jr_swap(ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME, jr_str("shippingMethods.xml"))
     return 0
 }
 fn ShippingMethodsFactory__initFields(this: int): int {
     return 0
 }
 fn ShippingMethodsFactory__init_2(this: int, p_abeClientInformation: int, p_storeFrontInterface: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_storeFrontInterface: int = p_storeFrontInterface
+    jr_fenter3(0, 16, 0)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_storeFrontInterface: int = jr_lhold(2, p_storeFrontInterface)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ShippingMethodsFactory__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_lset(3, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_sep: int = jgetf_SEPARATOR(AbPathData__s_getInstance_0())
+        var l_sep: int = jr_lset(4, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFrontInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_sep)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingMethodsFactory__sget_SHIPPINGMETHODSFILEPATHSTRING())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_abPath: int = AbPath__new_2(jm_toString_0(l_stringBuffer), ShippingMethodsFactory__uget_SHIPPINGMETHODSFILENAME(this))
+        var l_abPath: int = jr_lset(5, AbPath__new_2(jm_toString_0(l_stringBuffer), ShippingMethodsFactory__uget_SHIPPINGMETHODSFILENAME(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_data: int = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_abPath)
+        var l_data: int = jr_lset(6, jm_get_1__hO__xAbPath(CryptFileReader__new_2(jr_tmp(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_abPath))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ShippingMethodsFactory__uset_document(this, DomDocumentHelper__s_create_1__hS(l_data))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ShippingMethodsFactory__uset_shippingVector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nodeList: int = jm_getElementsByTagName_1__hS(ShippingMethodsFactory__uget_document(this), ShippingMethodsData__sget_NAME())
+        var l_nodeList: int = jr_lset(7, jm_getElementsByTagName_1__hS(ShippingMethodsFactory__uget_document(this), ShippingMethodsData__sget_NAME()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N73872: bool = true
+            var jfirst_N73918: bool = true
             for true {
-                if (!jfirst_N73872) {
+                if (!jfirst_N73918) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73872 = false
+                jfirst_N73918 = false
                 if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
-            var l_node: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(8, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
-            var l_shippingMethodNodeChildren: int = jm_getChildNodes_0(l_node)
+            var l_shippingMethodNodeChildren: int = jr_lset(9, jm_getChildNodes_0(l_node))
             if (jexc != 0) {
     break
     }
-            var l_shippingMethodNameNode: int = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(ShippingMethodData__sget_NAME(), l_shippingMethodNodeChildren)
+            var l_shippingMethodNameNode: int = jr_lset(10, DomSearchHelper__s_getNode_2__hSO__xString_NodeList(ShippingMethodData__sget_NAME(), l_shippingMethodNodeChildren))
             if (jexc != 0) {
     break
     }
-            var l_classNameNode: int = DomSearchHelper__s_getNode_2__hSU(DynamicObjectData__sget_NAME(), jm_getChildNodes_0(l_shippingMethodNameNode))
+            var l_classNameNode: int = jr_lset(11, DomSearchHelper__s_getNode_2__hSU(jr_tmp(DynamicObjectData__sget_NAME()), jm_getChildNodes_0(l_shippingMethodNameNode)))
             if (jexc != 0) {
     break
     }
-            var l_shippingMethodClassName: int = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_classNameNode)
+            var l_shippingMethodClassName: int = jr_lset(12, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_classNameNode))
             if (jexc != 0) {
     break
     }
-            var l_shippingMethodInterface: int = jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_shippingMethodClassName)
+            var l_shippingMethodInterface: int = jr_lset(13, jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_shippingMethodClassName))
             if (jexc != 0) {
     break
     }
@@ -178,11 +194,11 @@ fn ShippingMethodsFactory__init_2(this: int, p_abeClientInformation: int, p_stor
             if (jexc != 0) {
     break
     }
-            var l_defaultShippingMethodNameNode: int = DomSearchHelper__s_getNode_2__hSU(ShippingMethodData__sget_DEFAULT(), jm_getChildNodes_0(l_shippingMethodNameNode))
+            var l_defaultShippingMethodNameNode: int = jr_lset(14, DomSearchHelper__s_getNode_2__hSU(jr_tmp(ShippingMethodData__sget_DEFAULT()), jm_getChildNodes_0(l_shippingMethodNameNode)))
             if (jexc != 0) {
     break
     }
-            var l_defaultShippingMethodNameNodeValue: int = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_defaultShippingMethodNameNode)
+            var l_defaultShippingMethodNameNodeValue: int = jr_lset(15, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_defaultShippingMethodNameNode))
             if (jexc != 0) {
     break
     }
@@ -195,26 +211,26 @@ fn ShippingMethodsFactory__init_2(this: int, p_abeClientInformation: int, p_stor
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_size_0(ShippingMethodsFactory__uget_shippingVector(this)) < 1)) && jexc == 0 {
             ShippingMethodsFactory__uset_defaultShippingMethodInterface(this, BasicWeightShippingModuleView__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_add_1__hO(ShippingMethodsFactory__uget_shippingVector(this), ShippingMethodsFactory__uget_defaultShippingMethodInterface(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_add_1__hO__xNoShippingModuleView(ShippingMethodsFactory__uget_shippingVector(this), NoShippingModuleView__new_0())
+            jm_add_1__hO__xNoShippingModuleView(jr_tmp(ShippingMethodsFactory__uget_shippingVector(this)), NoShippingModuleView__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ShippingMethodsFactory__new_2(p_abeClientInformation: int, p_storeFrontInterface: int): int {
     ShippingMethodsFactory__clinit()

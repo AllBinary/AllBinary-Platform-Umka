@@ -15,6 +15,7 @@
 
 // jclass ImageActionScriptOutput extends BasicProfileActionScriptOutput implements ImageActionScriptOutputInterface
 // jfield ImageActionScriptOutput logUtil saved display imageTypes actionScriptOutputJPanel
+// jfieldref ImageActionScriptOutput logUtil imageTypes actionScriptOutputJPanel
 var ImageActionScriptOutput__sinit: int = 0
 var ImageActionScriptOutput__sv_NAME: int = 0
 fn ImageActionScriptOutput__sget_NAME(): int {
@@ -23,16 +24,24 @@ fn ImageActionScriptOutput__sget_NAME(): int {
 }
 fn ImageActionScriptOutput__sset_NAME(v: int): int {
     ImageActionScriptOutput__clinit()
-    ImageActionScriptOutput__sv_NAME = v
+    ImageActionScriptOutput__sv_NAME = jr_swap(ImageActionScriptOutput__sv_NAME, v)
     return v
 }
 fn ImageActionScriptOutput__clinit(): int {
     if (ImageActionScriptOutput__sinit != 0) {
+        if (ImageActionScriptOutput__sinit == 2) {
+            return jr_noClassDef(jcid_ImageActionScriptOutput)
+        }
         return 0
     }
     ImageActionScriptOutput__sinit = 1
+    jx0 := jexc
     BasicProfileActionScriptOutput__clinit()
-    ImageActionScriptOutput__sv_NAME = jr_str("Captures")
+    ImageActionScriptOutput__sv_NAME = jr_swap(ImageActionScriptOutput__sv_NAME, jr_str("Captures"))
+    if (jexc != 0 && jx0 == 0) {
+        ImageActionScriptOutput__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageActionScriptOutput__initFields(this: int): int {
@@ -51,45 +60,48 @@ fn ImageActionScriptOutput__initFields(this: int): int {
     return 0
 }
 fn ImageActionScriptOutput__init_1(this: int, p_node: int): int {
-    var l_node: int = p_node
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
         BasicProfileActionScriptOutput__init_2(this, ImageActionScriptOutput__uget_NAME(this), l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageActionScriptOutput__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(ImageActionScriptOutput__uget_logUtil(this), jgetf_START(ImageActionScriptOutput__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(ImageActionScriptOutput__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_actionNode: int = DomSearchHelper__s_getNode_2__hSU(ImageActionScriptOutputData__sget_NAME(), jm_getChildNodes_0(l_node))
+        var l_actionNode: int = jr_lset(2, DomSearchHelper__s_getNode_2__hSU(jr_tmp(ImageActionScriptOutputData__sget_NAME()), jm_getChildNodes_0(l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_actionNode != 0)) {
-            var l_nodeList: int = jm_getChildNodes_0(l_actionNode)
+            var l_nodeList: int = jr_lset(3, jm_getChildNodes_0(l_actionNode))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N71762: bool = true
+                var jfirst_N71796: bool = true
                 for true {
-                    if (!jfirst_N71762) {
+                    if (!jfirst_N71796) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71762 = false
+                    jfirst_N71796 = false
                     if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                         break
                     }
-                var l_childNode: int = jm_item_1__hI(l_nodeList, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_childNode: int = jr_lset(4, jm_item_1__hI(l_nodeList, l_index))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_SAVE()) == 0)) && jexc == 0 {
-                    var l_booleanString: int = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode)
+                    var l_booleanString: int = jr_lset(6, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                     if (jexc != 0) {
     break
     }
@@ -98,7 +110,7 @@ fn ImageActionScriptOutput__init_1(this: int, p_node: int): int {
     break
     }
                 } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_DISPLAY()) == 0)) && jexc == 0 {
-                    var l_booleanString: int = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode)
+                    var l_booleanString: int = jr_lset(5, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                     if (jexc != 0) {
     break
     }
@@ -123,23 +135,23 @@ fn ImageActionScriptOutput__init_1(this: int, p_node: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jthrow(Exception__new_1(jr_str("Action Script Output Node Null")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_setAllowsChildren_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageActionScriptOutput__uset_actionScriptOutputJPanel(this, ImageActionScriptOutputJPanel__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageActionScriptOutput__new_1(p_node: int): int {
     ImageActionScriptOutput__clinit()
@@ -151,27 +163,29 @@ fn ImageActionScriptOutput__new_1(p_node: int): int {
     return this
 }
 fn ImageActionScriptOutput__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         BasicProfileActionScriptOutput__init_1(this, ImageActionScriptOutput__uget_NAME(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageActionScriptOutput__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setImageTypes_1__hO__xImageTypes(this, ImageTypes__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setAllowsChildren_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageActionScriptOutput__uset_actionScriptOutputJPanel(this, ImageActionScriptOutputJPanel__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageActionScriptOutput__new_0(): int {
     ImageActionScriptOutput__clinit()
@@ -186,58 +200,66 @@ fn ImageActionScriptOutput__m_getActionScriptOutputJPanel_0(this: int): int {
         return ImageActionScriptOutput__uget_actionScriptOutputJPanel(this)
 }
 fn ImageActionScriptOutput__m_toHashMap_0(this: int): int {
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_hashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, ImageActionScriptOutputData__sget_DISPLAY(), jr_strOfBool(jm_isDisplay_0(this)))
+        jm_put_2__hSS(l_hashMap, jr_tmp(ImageActionScriptOutputData__sget_DISPLAY()), jr_strOfBool(jm_isDisplay_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, ImageActionScriptOutputData__sget_SAVE(), jr_strOfBool(jm_isSaved_0(this)))
+        jm_put_2__hSS(l_hashMap, jr_tmp(ImageActionScriptOutputData__sget_SAVE()), jr_strOfBool(jm_isSaved_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(ImageActionScriptOutput__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
+        jm_putF_3__hSOS(jr_tmp(ImageActionScriptOutput__uget_logUtil(this)), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toHashMap()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_node: int = BasicProfileActionScriptOutput__m_toXmlNode_1__hO__xDocument(this, l_document)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_node: int = jr_lset(2, BasicProfileActionScriptOutput__m_toXmlNode_1__hO__xDocument(this, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_newNode: int = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, ImageActionScriptOutputData__sget_NAME(), jm_toHashMap_0(this))
+        var l_newNode: int = jr_lset(3, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jr_tmp(ImageActionScriptOutputData__sget_NAME()), jm_toHashMap_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, jm_toXmlNode_1__hO__xDocument(jm_getImageTypes_0(this), l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_newNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ImageActionScriptOutput__m_process_1__pO__xLong(this: int, p_frame: int): int {
-    var l_frame: int = p_frame
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_frame: int = jr_lhold(1, p_frame)
         ImageActionScriptOutputProcessor__s_process_2__hOO(this, l_frame)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageActionScriptOutput__m_showDialog_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setVisible_1__hZ(jm_getCapturedImageActionJDialog_0(ImageActionScriptOutput__uget_actionScriptOutputJPanel(this)), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageActionScriptOutput__m_isSaved_0(this: int): int {
         return ImageActionScriptOutput__uget_saved(this)
@@ -256,42 +278,46 @@ fn ImageActionScriptOutput__m_setDisplay_1__pZ(this: int, p_display: int): int {
     return 0
 }
 fn ImageActionScriptOutput__m_future_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Is Save: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isSaved_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Is Display: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isDisplay_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getImageTypes_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ImageActionScriptOutput__m_log_0(this: int): int {
-        jm_putF_3__hSOS(ImageActionScriptOutput__uget_logUtil(this), jm_future_toString_0(this), this, jr_str("log"))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        jm_putF_3__hSOS(jr_tmp(ImageActionScriptOutput__uget_logUtil(this)), jm_future_toString_0(this), this, jr_str("log"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageActionScriptOutput__m_getImageTypes_0(this: int): int {
         return ImageActionScriptOutput__uget_imageTypes(this)

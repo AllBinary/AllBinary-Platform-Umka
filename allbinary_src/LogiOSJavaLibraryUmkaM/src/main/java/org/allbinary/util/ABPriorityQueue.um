@@ -17,10 +17,18 @@
 var ABPriorityQueue__sinit: int = 0
 fn ABPriorityQueue__clinit(): int {
     if (ABPriorityQueue__sinit != 0) {
+        if (ABPriorityQueue__sinit == 2) {
+            return jr_noClassDef(jcid_ABPriorityQueue)
+        }
         return 0
     }
     ABPriorityQueue__sinit = 1
+    jx0 := jexc
     PriorityQueue__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABPriorityQueue__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABPriorityQueue__initFields(this: int): int {

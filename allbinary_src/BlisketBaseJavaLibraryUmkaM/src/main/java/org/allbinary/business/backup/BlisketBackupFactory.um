@@ -15,6 +15,7 @@
 
 // jclass BlisketBackupFactory extends Object
 // jfield BlisketBackupFactory logUtil stringUtil commonStrings directory
+// jfieldref BlisketBackupFactory logUtil stringUtil commonStrings directory
 var BlisketBackupFactory__sinit: int = 0
 var BlisketBackupFactory__sv_instance: int = 0
 fn BlisketBackupFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BlisketBackupFactory__sget_instance(): int {
 }
 fn BlisketBackupFactory__sset_instance(v: int): int {
     BlisketBackupFactory__clinit()
-    BlisketBackupFactory__sv_instance = v
+    BlisketBackupFactory__sv_instance = jr_swap(BlisketBackupFactory__sv_instance, v)
     return v
 }
 fn BlisketBackupFactory__clinit(): int {
     if (BlisketBackupFactory__sinit != 0) {
+        if (BlisketBackupFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BlisketBackupFactory)
+        }
         return 0
     }
     BlisketBackupFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BlisketBackupFactory__sv_instance = BlisketBackupFactory__new_0()
+    BlisketBackupFactory__sv_instance = jr_swap(BlisketBackupFactory__sv_instance, BlisketBackupFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BlisketBackupFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BlisketBackupFactory__initFields(this: int): int {
@@ -75,24 +84,28 @@ fn BlisketBackupFactory__s_getInstance_0(): int {
         return BlisketBackupFactory__sget_instance()
 }
 fn BlisketBackupFactory__m_getFileBasicArrayList_1__pS(this: int, p_pathString: int): int {
-    var l_pathString: int = p_pathString
-        var l_path: int = AbPath__new_2(l_pathString, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_pathString: int = jr_lhold(1, p_pathString)
+        var l_path: int = jr_lset(2, AbPath__new_2(l_pathString, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path)
+        var l_file: int = jr_lset(3, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_search_2__hOZ__xAbFile_boolean(BlisketBackupFactory__uget_directory(this), l_file, 1)
+        return jr_fret(jm_search_2__hOZ__xAbFile_boolean(BlisketBackupFactory__uget_directory(this), l_file, 1))
 }
 fn BlisketBackupFactory__m_backup_0(this: int): int {
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
         for true {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backup()"))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -104,15 +117,15 @@ fn BlisketBackupFactory__m_backup_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_backupPath: int = jm_toString_0(l_stringBuffer)
+            var l_backupPath: int = jr_lset(2, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_path: int = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+            var l_path: int = jr_lset(3, AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this))))
             if (jexc != 0) {
     break
     }
-            var l_fileBasicArrayList: int = jm_getFileBasicArrayList_1__hS(this, l_backupPath)
+            var l_fileBasicArrayList: int = jr_lset(4, jm_getFileBasicArrayList_1__hS(this, l_backupPath))
             if (jexc != 0) {
     break
     }
@@ -123,25 +136,26 @@ fn BlisketBackupFactory__m_backup_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BlisketBackupFactory__m_backupViews_0(this: int): int {
+    jr_fenter2(1, 10)
+    jr_lhold(1, this)
         for true {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupViews()"))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -153,23 +167,23 @@ fn BlisketBackupFactory__m_backupViews_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_backupPath: int = jm_toString_0(l_stringBuffer)
+            var l_backupPath: int = jr_lset(2, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_path: int = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+            var l_path: int = jr_lset(3, AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this))))
             if (jexc != 0) {
     break
     }
-            var l_fileBasicArrayList: int = BasicArrayListD__new_0()
+            var l_fileBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_storeFrontsEntity: int = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+            var l_storeFrontsEntity: int = jr_lset(5, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_storeFrontNamesBasicArrayList: int = jm_getStoreFrontNames_0(l_storeFrontsEntity)
+            var l_storeFrontNamesBasicArrayList: int = jr_lset(6, jm_getStoreFrontNames_0(l_storeFrontsEntity))
             if (jexc != 0) {
     break
     }
@@ -177,20 +191,21 @@ fn BlisketBackupFactory__m_backupViews_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_nextStore: int = 0
-            var l_viewsPath: int = 0
+            var l_nextStore: int = jr_lset(7, 0)
+            var l_viewsPath: int = jr_lset(8, 0)
             {
                 var l_index: int = 0
-                var jfirst_N75463: bool = true
+                var jfirst_N75506: bool = true
                 for true {
-                    if (!jfirst_N75463) {
+                    if (!jfirst_N75506) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N75463 = false
+                    jfirst_N75506 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_nextStore = jr_keep(jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index), l_nextStore)
+                if jpendN > 0 { jr_safe() }
+                l_nextStore = jr_lset(7, jr_keep(jr_cast(jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index), jccid_String), l_nextStore))
                 if (jexc != 0) {
     break
     }
@@ -210,7 +225,7 @@ fn BlisketBackupFactory__m_backupViews_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                l_viewsPath = jr_keep(jm_toString_0(l_stringBuffer), l_viewsPath)
+                l_viewsPath = jr_lset(8, jr_keep(jm_toString_0(l_stringBuffer), l_viewsPath))
                 if (jexc != 0) {
     break
     }
@@ -254,25 +269,26 @@ fn BlisketBackupFactory__m_backupViews_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(9)
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupViews()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BlisketBackupFactory__m_backupResources_0(this: int): int {
+    jr_fenter2(1, 11)
+    jr_lhold(1, this)
         for true {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupResources()"))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -284,23 +300,23 @@ fn BlisketBackupFactory__m_backupResources_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_backupPath: int = jm_toString_0(l_stringBuffer)
+            var l_backupPath: int = jr_lset(2, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_path: int = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+            var l_path: int = jr_lset(3, AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this))))
             if (jexc != 0) {
     break
     }
-            var l_fileBasicArrayList: int = BasicArrayListD__new_0()
+            var l_fileBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_storeFrontsEntity: int = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+            var l_storeFrontsEntity: int = jr_lset(5, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_storeFrontNamesBasicArrayList: int = jm_getStoreFrontNames_0(l_storeFrontsEntity)
+            var l_storeFrontNamesBasicArrayList: int = jr_lset(6, jm_getStoreFrontNames_0(l_storeFrontsEntity))
             if (jexc != 0) {
     break
     }
@@ -308,25 +324,26 @@ fn BlisketBackupFactory__m_backupResources_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_nextStore: int = 0
-            var l_storeFrontInterface: int = 0
-            var l_resourcesPath: int = 0
+            var l_nextStore: int = jr_lset(7, 0)
+            var l_storeFrontInterface: int = jr_lset(8, 0)
+            var l_resourcesPath: int = jr_lset(9, 0)
             {
                 var l_index: int = 0
-                var jfirst_N76845: bool = true
+                var jfirst_N76929: bool = true
                 for true {
-                    if (!jfirst_N76845) {
+                    if (!jfirst_N76929) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76845 = false
+                    jfirst_N76929 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_nextStore = jr_keep(jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index), l_nextStore)
+                if jpendN > 0 { jr_safe() }
+                l_nextStore = jr_lset(7, jr_keep(jr_cast(jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index), jccid_String), l_nextStore))
                 if (jexc != 0) {
     break
     }
-                l_storeFrontInterface = jr_keep(jm_getStoreFrontInterface_1__hS(l_storeFrontsEntity, l_nextStore), l_storeFrontInterface)
+                l_storeFrontInterface = jr_lset(8, jr_keep(jm_getStoreFrontInterface_1__hS(l_storeFrontsEntity, l_nextStore), l_storeFrontInterface))
                 if (jexc != 0) {
     break
     }
@@ -346,7 +363,7 @@ fn BlisketBackupFactory__m_backupResources_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                l_resourcesPath = jr_keep(jm_toString_0(l_stringBuffer), l_resourcesPath)
+                l_resourcesPath = jr_lset(9, jr_keep(jm_toString_0(l_stringBuffer), l_resourcesPath))
                 if (jexc != 0) {
     break
     }
@@ -390,25 +407,26 @@ fn BlisketBackupFactory__m_backupResources_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(10)
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupResources()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BlisketBackupFactory__m_backupJsps_0(this: int): int {
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
         for true {
             jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jgetf_START(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupJsps()"))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -420,23 +438,23 @@ fn BlisketBackupFactory__m_backupJsps_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_backupPath: int = jm_toString_0(l_stringBuffer)
+            var l_backupPath: int = jr_lset(2, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_path: int = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+            var l_path: int = jr_lset(3, AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this))))
             if (jexc != 0) {
     break
     }
-            var l_fileBasicArrayList: int = BasicArrayListD__new_0()
+            var l_fileBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_storeFrontsEntity: int = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+            var l_storeFrontsEntity: int = jr_lset(5, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_storeFrontNamesBasicArrayList: int = jm_getStoreFrontNames_0(l_storeFrontsEntity)
+            var l_storeFrontNamesBasicArrayList: int = jr_lset(6, jm_getStoreFrontNames_0(l_storeFrontsEntity))
             if (jexc != 0) {
     break
     }
@@ -444,19 +462,20 @@ fn BlisketBackupFactory__m_backupJsps_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_nextStore: int = 0
+            var l_nextStore: int = jr_lset(7, 0)
             {
                 var l_index: int = 0
-                var jfirst_N78218: bool = true
+                var jfirst_N78346: bool = true
                 for true {
-                    if (!jfirst_N78218) {
+                    if (!jfirst_N78346) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N78218 = false
+                    jfirst_N78346 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_nextStore = jr_keep(jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index), l_nextStore)
+                if jpendN > 0 { jr_safe() }
+                l_nextStore = jr_lset(7, jr_keep(jr_cast(jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index), jccid_String), l_nextStore))
                 if (jexc != 0) {
     break
     }
@@ -492,23 +511,24 @@ fn BlisketBackupFactory__m_backupJsps_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backupJsps()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String(this: int, p_fileBasicArrayList: int, p_zipFile: int): int {
-    var l_fileBasicArrayList: int = p_fileBasicArrayList
-    var l_zipFile: int = p_zipFile
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_fileBasicArrayList: int = jr_lhold(2, p_fileBasicArrayList)
+    var l_zipFile: int = jr_lhold(3, p_zipFile)
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -547,16 +567,15 @@ fn BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String(this: int, p_fi
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil(this), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass DeleteCloud extends Object
 // jfield DeleteCloud logUtil
+// jfieldref DeleteCloud logUtil
 var DeleteCloud__sinit: int = 0
 fn DeleteCloud__clinit(): int {
     if (DeleteCloud__sinit != 0) {
+        if (DeleteCloud__sinit == 2) {
+            return jr_noClassDef(jcid_DeleteCloud)
+        }
         return 0
     }
     DeleteCloud__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        DeleteCloud__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DeleteCloud__initFields(this: int): int {
@@ -52,13 +61,15 @@ fn DeleteCloud__new_0(): int {
     return this
 }
 fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_total: int): int {
-    var l_prePath: int = p_prePath
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_prePath: int = jr_lhold(2, p_prePath)
     var l_current: int = p_current
     var l_total: int = p_total
-        var jret_N69299: int = 0
+        var jret_N69303: int = 0
         for true {
             if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) && jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
     break
     }
@@ -70,15 +81,15 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
                 if (jexc != 0) {
     break
     }
-                var l_path: int = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+                var l_path: int = jr_lset(3, AbPath__new_2(jr_tmp(jm_toString_0(l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
                 if (jexc != 0) {
     break
     }
-                var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path)
+                var l_file: int = jr_lset(4, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path))
                 if (jexc != 0) {
     break
     }
-                var l_fileBasicArrayList: int = jm_search_2__hOZ__xAbFile_boolean(Directory__s_getInstance_0(), l_file, 1)
+                var l_fileBasicArrayList: int = jr_lset(5, jm_search_2__hOZ__xAbFile_boolean(Directory__s_getInstance_0(), l_file, 1))
                 if (jexc != 0) {
     break
     }
@@ -131,28 +142,29 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(DeleteCloud__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("initialize()"))
+                jm_putF_3__hSOS(jr_tmp(DeleteCloud__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("initialize()"))
                 if (jexc != 0) {
     break
     }
-                var l_nextFile: int = 0
+                var l_nextFile: int = jr_lset(6, 0)
                 {
                     var l_index: int = l_start
-                    var jfirst_N70313: bool = true
+                    var jfirst_N70343: bool = true
                     for true {
-                        if (!jfirst_N70313) {
+                        if (!jfirst_N70343) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N70313 = false
+                        jfirst_N70343 = false
                         if (!jt(jb(l_index < l_end))) {
                             break
                         }
-                    l_nextFile = jr_keep(jm_get_1__hI(l_fileBasicArrayList, l_index), l_nextFile)
+                    if jpendN > 0 { jr_safe() }
+                    l_nextFile = jr_lset(6, jr_keep(jr_cast(jm_get_1__hI(l_fileBasicArrayList, l_index), jccid_AbFile), l_nextFile))
                     if (jexc != 0) {
     break
     }
                     for true {
-                        if jt(jb(jm_indexOf_1__hS(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0)) && jexc == 0 {
+                        if jt(jb(jm_indexOf_1__hS(jr_tmp(jm_getPath_0(l_nextFile)), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0)) && jexc == 0 {
                             jm_delete_0(l_nextFile)
                             if (jexc != 0) {
     break
@@ -164,8 +176,7 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
                         break
                     }
                     if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                        var l_e: int = jexc
-                        jexc = 0
+                        var l_e: int = jr_catchTake(7)
                     }
                     if (jexc != 0) {
     break
@@ -183,28 +194,27 @@ fn DeleteCloud__m_delete_3__pSII(this: int, p_prePath: int, p_current: int, p_to
             if (jexc != 0) {
     break
     }
-            jret_N69299 = 1
+            jret_N69303 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             jm_put_4__hSOSU(DeleteCloud__uget_logUtil(this), jr_str("Unable to copy installer files into cloud"), this, jr_str("initialize()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69299
+    return jr_fret(jret_N69303)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass CharArrayFactory extends Object
 // jfield CharArrayFactory zeroCharArray
+// jfieldref CharArrayFactory zeroCharArray
 var CharArrayFactory__sinit: int = 0
 var CharArrayFactory__sv_instance: int = 0
 fn CharArrayFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CharArrayFactory__sget_instance(): int {
 }
 fn CharArrayFactory__sset_instance(v: int): int {
     CharArrayFactory__clinit()
-    CharArrayFactory__sv_instance = v
+    CharArrayFactory__sv_instance = jr_swap(CharArrayFactory__sv_instance, v)
     return v
 }
 fn CharArrayFactory__clinit(): int {
     if (CharArrayFactory__sinit != 0) {
+        if (CharArrayFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CharArrayFactory)
+        }
         return 0
     }
     CharArrayFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CharArrayFactory__sv_instance = CharArrayFactory__new_0()
+    CharArrayFactory__sv_instance = jr_swap(CharArrayFactory__sv_instance, CharArrayFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CharArrayFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CharArrayFactory__initFields(this: int): int {

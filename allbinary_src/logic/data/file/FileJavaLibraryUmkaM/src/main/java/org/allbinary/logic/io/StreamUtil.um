@@ -15,6 +15,7 @@
 
 // jclass StreamUtil extends Object
 // jfield StreamUtil logUtil
+// jfieldref StreamUtil logUtil
 var StreamUtil__sinit: int = 0
 var StreamUtil__sv_instance: int = 0
 fn StreamUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn StreamUtil__sget_instance(): int {
 }
 fn StreamUtil__sset_instance(v: int): int {
     StreamUtil__clinit()
-    StreamUtil__sv_instance = v
+    StreamUtil__sv_instance = jr_swap(StreamUtil__sv_instance, v)
     return v
 }
 fn StreamUtil__clinit(): int {
     if (StreamUtil__sinit != 0) {
+        if (StreamUtil__sinit == 2) {
+            return jr_noClassDef(jcid_StreamUtil)
+        }
         return 0
     }
     StreamUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StreamUtil__sv_instance = StreamUtil__new_0()
+    StreamUtil__sv_instance = jr_swap(StreamUtil__sv_instance, StreamUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StreamUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StreamUtil__initFields(this: int): int {
@@ -67,11 +76,14 @@ fn StreamUtil__new_0(): int {
     return this
 }
 fn StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(this: int, p_inputStream: int, p_outputStream: int, p_buffer: int): int {
-    var l_inputStream: int = p_inputStream
-    var l_outputStream: int = p_outputStream
-    var l_buffer: int = p_buffer
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_inputStream: int = jr_lhold(1, p_inputStream)
+    var l_outputStream: int = jr_lhold(2, p_outputStream)
+    var l_buffer: int = jr_lhold(3, p_buffer)
         var l_len: int = 0
         for jt(1) {
+            if jpendN > 0 { jr_safe() }
             l_len = jm_read_3__hAII(l_inputStream, l_buffer, 0, jr_alen(l_buffer))
             if (jexc != 0) {
     break
@@ -86,30 +98,31 @@ fn StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(this: int, p_input
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_outputStream
+        return jr_fret(l_outputStream)
 }
 fn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(this: int, p_inputStream: int, p_outputStream2: int, p_byteArray: int): int {
-    var l_inputStream: int = p_inputStream
-    var l_outputStream2: int = p_outputStream2
-    var l_byteArray: int = p_byteArray
-        var l_outputStream: int = l_outputStream2
-        var jret_N69244: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_inputStream: int = jr_lhold(1, p_inputStream)
+    var l_outputStream2: int = jr_lhold(2, p_outputStream2)
+    var l_byteArray: int = jr_lhold(3, p_byteArray)
+        var l_outputStream: int = jr_lset(4, l_outputStream2)
+        var jret_N69260: int = 0
         for true {
             jm_get_3__hOOA(this, l_inputStream, l_outputStream, l_byteArray)
             if (jexc != 0) {
     break
     }
-            jret_N69244 = jm_toByteArray_0(l_outputStream)
+            jret_N69260 = jm_toByteArray_0(l_outputStream)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             for true {
             jthrow(l_e)
             if (jexc != 0) {
@@ -119,28 +132,30 @@ fn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(
             }
         }
         {
-            var jsave_N69244: int = jexc
+            var jsave_N69260: int = jexc
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N69244
+    jexc = jsave_N69260
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69244
+    return jr_fret(jret_N69260)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StreamUtil__m_close_1__pO__xCloseable(this: int, p_closeable: int): int {
-    var l_closeable: int = p_closeable
-        var jret_N69518: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_closeable: int = jr_lhold(1, p_closeable)
+        var jret_N69547: int = 0
         for true {
             if jt(jb(l_closeable != 0)) {
                 jm_close_0(l_closeable)
@@ -148,32 +163,31 @@ fn StreamUtil__m_close_1__pO__xCloseable(this: int, p_closeable: int): int {
     break
     }
             }
-            jret_N69518 = 1
+            jret_N69547 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(2)
+            var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(StreamUtil__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_CLOSE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69518
+    return jr_fret(jret_N69547)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

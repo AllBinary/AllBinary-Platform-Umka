@@ -22,16 +22,24 @@ fn NoMotionEventProcessor__sget_SINGLETON(): int {
 }
 fn NoMotionEventProcessor__sset_SINGLETON(v: int): int {
     NoMotionEventProcessor__clinit()
-    NoMotionEventProcessor__sv_SINGLETON = v
+    NoMotionEventProcessor__sv_SINGLETON = jr_swap(NoMotionEventProcessor__sv_SINGLETON, v)
     return v
 }
 fn NoMotionEventProcessor__clinit(): int {
     if (NoMotionEventProcessor__sinit != 0) {
+        if (NoMotionEventProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_NoMotionEventProcessor)
+        }
         return 0
     }
     NoMotionEventProcessor__sinit = 1
+    jx0 := jexc
     MotionEventProcessor__clinit()
-    NoMotionEventProcessor__sv_SINGLETON = MotionEventProcessor__new_0()
+    NoMotionEventProcessor__sv_SINGLETON = jr_swap(NoMotionEventProcessor__sv_SINGLETON, MotionEventProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoMotionEventProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoMotionEventProcessor__initFields(this: int): int {

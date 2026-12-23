@@ -15,13 +15,22 @@
 
 // jclass PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor
 // jfield PathFinderGraphHackVisitor logUtil
+// jfieldref PathFinderGraphHackVisitor logUtil
 var PathFinderGraphHackVisitor__sinit: int = 0
 fn PathFinderGraphHackVisitor__clinit(): int {
     if (PathFinderGraphHackVisitor__sinit != 0) {
+        if (PathFinderGraphHackVisitor__sinit == 2) {
+            return jr_noClassDef(jcid_PathFinderGraphHackVisitor)
+        }
         return 0
     }
     PathFinderGraphHackVisitor__sinit = 1
+    jx0 := jexc
     BasePathFinderGraphVisitor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PathFinderGraphHackVisitor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PathFinderGraphHackVisitor__initFields(this: int): int {
@@ -32,19 +41,21 @@ fn PathFinderGraphHackVisitor__initFields(this: int): int {
     return 0
 }
 fn PathFinderGraphHackVisitor__init_4(this: int, p_geographicMapInterface: int, p_edgeMinimum: int, p_minPathWeight: int, p_maxPathWeight: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
     var l_edgeMinimum: int = p_edgeMinimum
     var l_minPathWeight: int = p_minPathWeight
     var l_maxPathWeight: int = p_maxPathWeight
         BasePathFinderGraphVisitor__init_4(this, l_geographicMapInterface, l_edgeMinimum, l_minPathWeight, l_maxPathWeight)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PathFinderGraphHackVisitor__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__new_4(p_geographicMapInterface: int, p_edgeMinimum: int, p_minPathWeight: int, p_maxPathWeight: int): int {
     PathFinderGraphHackVisitor__clinit()
@@ -56,50 +67,55 @@ fn PathFinderGraphHackVisitor__new_4(p_geographicMapInterface: int, p_edgeMinimu
     return this
 }
 fn PathFinderGraphHackVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList(this: int, p_graph: int, p_startPathFindingNodeList: int, p_endPathFindingNodeList: int): int {
-    var l_graph: int = p_graph
-    var l_startPathFindingNodeList: int = p_startPathFindingNodeList
-    var l_endPathFindingNodeList: int = p_endPathFindingNodeList
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_graph: int = jr_lhold(1, p_graph)
+    var l_startPathFindingNodeList: int = jr_lhold(2, p_startPathFindingNodeList)
+    var l_endPathFindingNodeList: int = jr_lhold(3, p_endPathFindingNodeList)
         jm_fixStart_2__hOO__xSimpleWeightedGraph_BasicArrayList(this, l_graph, l_startPathFindingNodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_fixEnd_2__hOO__xSimpleWeightedGraph_BasicArrayList(this, l_graph, l_endPathFindingNodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_fixOverPassEdges_1__hO__xSimpleWeightedGraph(this, l_graph)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArrayList(this: int, p_graph: int, p_startPathFindingNodeList: int): int {
-    var l_graph: int = p_graph
-    var l_startPathFindingNodeList: int = p_startPathFindingNodeList
-        var l_geographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_graph: int = jr_lhold(1, p_graph)
+    var l_startPathFindingNodeList: int = jr_lhold(2, p_startPathFindingNodeList)
+        var l_geographicMapCellPositionFactory: int = jr_lset(3, jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tiledLayer: int = jm_getAllBinaryTiledLayer_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+        var l_tiledLayer: int = jr_lset(4, jm_getAllBinaryTiledLayer_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jm_size_0(l_startPathFindingNodeList) - 1)
-            var jfirst_N72945: bool = true
+            var jfirst_N72969: bool = true
             for jexc == 0 {
-                if (!jfirst_N72945) {
+                if (!jfirst_N72969) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N72945 = false
+                jfirst_N72969 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_startPathFindingNode: int = jm_get_1__hI(l_startPathFindingNodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_startPathFindingNode: int = jr_lset(5, jm_get_1__hI(l_startPathFindingNodeList, l_index))
             if (jexc != 0) {
     break
     }
-            var l_geographicMapCellPosition: int = jgetf_geographicMapCellPosition(l_startPathFindingNode)
+            var l_geographicMapCellPosition: int = jr_lset(6, jgetf_geographicMapCellPosition(l_startPathFindingNode))
             if (jexc != 0) {
     break
     }
@@ -113,7 +129,7 @@ fn PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArra
     }
             var l_nextRow: int = ji(l_row + 1)
             if jt(jm_isOnTileLayer_2__hII(l_tiledLayer, l_column, l_nextRow)) && jexc == 0 {
-                var l_geographicMapCellPositionNeighbor: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_nextRow)
+                var l_geographicMapCellPositionNeighbor: int = jr_lset(7, jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_nextRow))
                 if (jexc != 0) {
     break
     }
@@ -128,37 +144,40 @@ fn PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArra
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayList(this: int, p_graph: int, p_endPathFindingNodeList: int): int {
-    var l_graph: int = p_graph
-    var l_endPathFindingNodeList: int = p_endPathFindingNodeList
-        var l_geographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_graph: int = jr_lhold(1, p_graph)
+    var l_endPathFindingNodeList: int = jr_lhold(2, p_endPathFindingNodeList)
+        var l_geographicMapCellPositionFactory: int = jr_lset(3, jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tiledLayer: int = jm_getAllBinaryTiledLayer_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+        var l_tiledLayer: int = jr_lset(4, jm_getAllBinaryTiledLayer_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jm_size_0(l_endPathFindingNodeList) - 1)
-            var jfirst_N73618: bool = true
+            var jfirst_N73663: bool = true
             for jexc == 0 {
-                if (!jfirst_N73618) {
+                if (!jfirst_N73663) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N73618 = false
+                jfirst_N73663 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_endPathFindingNode: int = jm_get_1__hI(l_endPathFindingNodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_endPathFindingNode: int = jr_lset(5, jm_get_1__hI(l_endPathFindingNodeList, l_index))
             if (jexc != 0) {
     break
     }
-            var l_geographicMapCellPosition: int = jgetf_geographicMapCellPosition(l_endPathFindingNode)
+            var l_geographicMapCellPosition: int = jr_lset(6, jgetf_geographicMapCellPosition(l_endPathFindingNode))
             if (jexc != 0) {
     break
     }
@@ -176,7 +195,7 @@ fn PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayL
     }
             var l_nextRow: int = ji(l_row + 1)
             if jt(jm_isOnTileLayer_2__hII(l_tiledLayer, l_column, l_nextRow)) && jexc == 0 {
-                var l_geographicMapCellPositionNeighbor: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_nextRow)
+                var l_geographicMapCellPositionNeighbor: int = jr_lset(7, jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_nextRow))
                 if (jexc != 0) {
     break
     }
@@ -191,49 +210,52 @@ fn PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayL
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph(this: int, p_graph: int): int {
-    var l_graph: int = p_graph
-        var l_geographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_graph: int = jr_lhold(1, p_graph)
+        var l_geographicMapCellPositionFactory: int = jr_lset(2, jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_raceTrackGeographicMap: int = PathFinderGraphHackVisitor__uget_geographicMapInterface(this)
-        var l_CellPositionArray: int = jm_getOverPassGeographicMapCellPositionArray_0(jm_getRaceTrackData_0(l_raceTrackGeographicMap))
+        var l_raceTrackGeographicMap: int = jr_lset(3, PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+        var l_CellPositionArray: int = jr_lset(4, jm_getOverPassGeographicMapCellPositionArray_0(jm_getRaceTrackData_0(l_raceTrackGeographicMap)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jr_alen(l_CellPositionArray) - 1)
-            var jfirst_N74383: bool = true
+            var jfirst_N74453: bool = true
             for true {
-                if (!jfirst_N74383) {
+                if (!jfirst_N74453) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N74383 = false
+                jfirst_N74453 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_overPassGeographicMapCellPosition: int = jr_aget(l_CellPositionArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_overPassGeographicMapCellPosition: int = jr_lset(5, jr_aget(l_CellPositionArray, l_index))
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(PathFinderGraphHackVisitor__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Fixing Over Pass: "), jr_strOfLong(jm_getColumn_0(l_overPassGeographicMapCellPosition))), jr_str(", ")), jr_strOfLong(jm_getRow_0(l_overPassGeographicMapCellPosition))), this, jr_str("fixOverPassEdges"))
+            jm_putF_3__hSOS(jr_tmp(PathFinderGraphHackVisitor__uget_logUtil(this)), jr_concatF(jr_concatF(jr_concatF(jr_str("Fixing Over Pass: "), jr_strOfLong(jm_getColumn_0(l_overPassGeographicMapCellPosition)), 0, 1), jr_str(", "), 1, 0), jr_strOfLong(jm_getRow_0(l_overPassGeographicMapCellPosition)), 1, 1), this, jr_str("fixOverPassEdges"))
             if (jexc != 0) {
     break
     }
-            var l_underPassGeographicMapCellPosition: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, jm_getColumn_0(l_overPassGeographicMapCellPosition), jm_getRow_0(l_overPassGeographicMapCellPosition))
+            var l_underPassGeographicMapCellPosition: int = jr_lset(6, jm_getAt_2__hII(l_geographicMapCellPositionFactory, jm_getColumn_0(l_overPassGeographicMapCellPosition), jm_getRow_0(l_overPassGeographicMapCellPosition)))
             if (jexc != 0) {
     break
     }
-            var l_rightUnderPassGeographicMapCellPosition: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_overPassGeographicMapCellPosition) + 1), jm_getRow_0(l_overPassGeographicMapCellPosition))
+            var l_rightUnderPassGeographicMapCellPosition: int = jr_lset(7, jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_overPassGeographicMapCellPosition) + 1), jm_getRow_0(l_overPassGeographicMapCellPosition)))
             if (jexc != 0) {
     break
     }
-            var l_leftUnderPassGeographicMapCellPosition: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_overPassGeographicMapCellPosition) - 1), jm_getRow_0(l_overPassGeographicMapCellPosition))
+            var l_leftUnderPassGeographicMapCellPosition: int = jr_lset(8, jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_overPassGeographicMapCellPosition) - 1), jm_getRow_0(l_overPassGeographicMapCellPosition)))
             if (jexc != 0) {
     break
     }
@@ -260,30 +282,33 @@ fn PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph(th
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList(this: int, p_startPathFindingNodeList: int, p_endPathFindingNodeList: int, p_pathList: int): int {
-    var l_startPathFindingNodeList: int = p_startPathFindingNodeList
-    var l_endPathFindingNodeList: int = p_endPathFindingNodeList
-    var l_pathList: int = p_pathList
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_startPathFindingNodeList: int = jr_lhold(1, p_startPathFindingNodeList)
+    var l_endPathFindingNodeList: int = jr_lhold(2, p_endPathFindingNodeList)
+    var l_pathList: int = jr_lhold(3, p_pathList)
         {
             var l_index: int = ji(jm_size_0(l_startPathFindingNodeList) - 1)
-            var jfirst_N75149: bool = true
+            var jfirst_N75254: bool = true
             for jexc == 0 {
-                if (!jfirst_N75149) {
+                if (!jfirst_N75254) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N75149 = false
+                jfirst_N75254 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_endPathFindingNode: int = jm_get_1__hI(l_endPathFindingNodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_endPathFindingNode: int = jr_lset(4, jm_get_1__hI(l_endPathFindingNodeList, l_index))
             if (jexc != 0) {
     break
     }
-            var l_startPathFindingNode: int = jm_get_1__hI(l_startPathFindingNodeList, l_index)
+            var l_startPathFindingNode: int = jr_lset(5, jm_get_1__hI(l_startPathFindingNodeList, l_index))
             if (jexc != 0) {
     break
     }
@@ -308,41 +333,44 @@ fn PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_removeOverPassEdges_1__hO__xBasicArrayList(this, l_pathList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList(this: int, p_pathList: int): int {
-    var l_pathList: int = p_pathList
-        var l_geographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_pathList: int = jr_lhold(1, p_pathList)
+        var l_geographicMapCellPositionFactory: int = jr_lset(2, jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_raceTrackGeographicMap: int = PathFinderGraphHackVisitor__uget_geographicMapInterface(this)
-        var l_CellPositionArray: int = jm_getOverPassGeographicMapCellPositionArray_0(jm_getRaceTrackData_0(l_raceTrackGeographicMap))
+        var l_raceTrackGeographicMap: int = jr_lset(3, PathFinderGraphHackVisitor__uget_geographicMapInterface(this))
+        var l_CellPositionArray: int = jr_lset(4, jm_getOverPassGeographicMapCellPositionArray_0(jm_getRaceTrackData_0(l_raceTrackGeographicMap)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jr_alen(l_CellPositionArray) - 1)
-            var jfirst_N75862: bool = true
+            var jfirst_N75992: bool = true
             for true {
-                if (!jfirst_N75862) {
+                if (!jfirst_N75992) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N75862 = false
+                jfirst_N75992 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_overPassGeographicMapCellPosition: int = jr_aget(l_CellPositionArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_overPassGeographicMapCellPosition: int = jr_lset(5, jr_aget(l_CellPositionArray, l_index))
             if (jexc != 0) {
     break
     }
-            var l_underPassGeographicMapCellPosition: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, jm_getColumn_0(l_overPassGeographicMapCellPosition), jm_getRow_0(l_overPassGeographicMapCellPosition))
+            var l_underPassGeographicMapCellPosition: int = jr_lset(6, jm_getAt_2__hII(l_geographicMapCellPositionFactory, jm_getColumn_0(l_overPassGeographicMapCellPosition), jm_getRow_0(l_overPassGeographicMapCellPosition)))
             if (jexc != 0) {
     break
     }
@@ -359,20 +387,22 @@ fn PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList(this
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFinderGraphHackVisitor__m_isValid_1__pO__xGraphPath(this: int, p_graphPath: int): int {
-    var l_graphPath: int = p_graphPath
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphPath: int = jr_lhold(1, p_graphPath)
         if jt(jb(jt(jb(jt(jb(jm_size_0(jm_getEdgeList_0(l_graphPath)) > PathFinderGraphHackVisitor__uget_edgeMinimum(this))) && jt(jb(jm_getWeight_0(l_graphPath) < PathFinderGraphHackVisitor__uget_maxPathWeight(this))))) && jt(jb(jm_getWeight_0(l_graphPath) > PathFinderGraphHackVisitor__uget_minPathWeight(this))))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

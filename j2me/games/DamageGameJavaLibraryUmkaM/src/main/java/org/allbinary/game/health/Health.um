@@ -15,6 +15,7 @@
 
 // jclass Health extends Object implements HealthInterface
 // jfield Health health maxHealth healthListenerInterface
+// jfieldref Health healthListenerInterface
 var Health__sinit: int = 0
 var Health__sv_NULL_HEALTH: int = 0
 fn Health__sget_NULL_HEALTH(): int {
@@ -23,7 +24,7 @@ fn Health__sget_NULL_HEALTH(): int {
 }
 fn Health__sset_NULL_HEALTH(v: int): int {
     Health__clinit()
-    Health__sv_NULL_HEALTH = v
+    Health__sv_NULL_HEALTH = jr_swap(Health__sv_NULL_HEALTH, v)
     return v
 }
 var Health__sv_NAME: int = 0
@@ -33,7 +34,7 @@ fn Health__sget_NAME(): int {
 }
 fn Health__sset_NAME(v: int): int {
     Health__clinit()
-    Health__sv_NAME = v
+    Health__sv_NAME = jr_swap(Health__sv_NAME, v)
     return v
 }
 var Health__sv_HEALTH_LABEL: int = 0
@@ -43,7 +44,7 @@ fn Health__sget_HEALTH_LABEL(): int {
 }
 fn Health__sset_HEALTH_LABEL(v: int): int {
     Health__clinit()
-    Health__sv_HEALTH_LABEL = v
+    Health__sv_HEALTH_LABEL = jr_swap(Health__sv_HEALTH_LABEL, v)
     return v
 }
 var Health__sv_MAX_HEALTH_LABEL: int = 0
@@ -53,19 +54,27 @@ fn Health__sget_MAX_HEALTH_LABEL(): int {
 }
 fn Health__sset_MAX_HEALTH_LABEL(v: int): int {
     Health__clinit()
-    Health__sv_MAX_HEALTH_LABEL = v
+    Health__sv_MAX_HEALTH_LABEL = jr_swap(Health__sv_MAX_HEALTH_LABEL, v)
     return v
 }
 fn Health__clinit(): int {
     if (Health__sinit != 0) {
+        if (Health__sinit == 2) {
+            return jr_noClassDef(jcid_Health)
+        }
         return 0
     }
     Health__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Health__sv_NULL_HEALTH = Health__new_1(0)
-    Health__sv_NAME = jr_str("Health Resource")
-    Health__sv_HEALTH_LABEL = jr_str("Health: ")
-    Health__sv_MAX_HEALTH_LABEL = jr_str(" Max: ")
+    Health__sv_NULL_HEALTH = jr_swap(Health__sv_NULL_HEALTH, Health__new_1(0))
+    Health__sv_NAME = jr_swap(Health__sv_NAME, jr_str("Health Resource"))
+    Health__sv_HEALTH_LABEL = jr_swap(Health__sv_HEALTH_LABEL, jr_str("Health: "))
+    Health__sv_MAX_HEALTH_LABEL = jr_swap(Health__sv_MAX_HEALTH_LABEL, jr_str(" Max: "))
+    if (jexc != 0 && jx0 == 0) {
+        Health__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Health__initFields(this: int): int {
@@ -76,24 +85,26 @@ fn Health__initFields(this: int): int {
     return 0
 }
 fn Health__init_1(this: int, p_maxHealth: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_maxHealth: int = p_maxHealth
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Health__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setMaxHealth_1__hI(this, l_maxHealth)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setHealth_1__hI(this, l_maxHealth)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Health__new_1(p_maxHealth: int): int {
     Health__clinit()
@@ -105,94 +116,104 @@ fn Health__new_1(p_maxHealth: int): int {
     return this
 }
 fn Health__m_heal_1__pI(this: int, p_ahealth: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_ahealth: int = p_ahealth
         var l_newHealth: int = ji(jm_getHealth_0(this) + l_ahealth)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_newHealth > jm_getMaxHealth_0(this))) && jexc == 0 {
             jm_setHealth_1__hI(this, jm_getMaxHealth_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_setHealth_1__hI(this, l_newHealth)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Health__m_healMax_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setHealth_1__hI(this, jm_getMaxHealth_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Health__m_isDamaged_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jm_getHealth_0(this) != jm_getMaxHealth_0(this))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Health__m_damage_1__pI(this: int, p_ahealth: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
     var l_ahealth: int = p_ahealth
         if jt(jb(l_ahealth < 0)) {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("******* Trying to heal when damaging. Damage: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_appendint_1__hI(l_stringBuffer, l_ahealth)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             ForcedLogUtil__s_log_2__hSO(jm_toString_0(l_stringBuffer), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         var l_health: int = ji(jm_getHealth_0(this) - l_ahealth)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setHealth_1__hI(this, l_health)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Health__m_isAlive_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jm_getHealth_0(this) <= 0)) && jexc == 0 {
-            return 0
+            return jr_fret(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Health__m_getMaxHealth_0(this: int): int {
         return Health__uget_maxHealth(this)
@@ -203,11 +224,13 @@ fn Health__m_setMaxHealth_1__pI(this: int, p_maxHealth: int): int {
     return 0
 }
 fn Health__m_setHealth_1__pI(this: int, p_health: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_health: int = p_health
         if jt(jb(l_health > jm_getMaxHealth_0(this))) && jexc == 0 {
             Health__uset_health(this, jm_getMaxHealth_0(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jb(l_health < 0)) {
             Health__uset_health(this, 0)
@@ -215,15 +238,15 @@ fn Health__m_setHealth_1__pI(this: int, p_health: int): int {
             Health__uset_health(this, l_health)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(Health__uget_healthListenerInterface(this) != 0)) {
             jm_onHealthChange_0(Health__uget_healthListenerInterface(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn Health__m_getHealth_0(this: int): int {
         return Health__uget_health(this)
@@ -234,26 +257,28 @@ fn Health__m_addListener_1__pO__xHealthListenerInterface(this: int, p_healthGrap
     return 0
 }
 fn Health__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, Health__sget_HEALTH_LABEL())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, Health__uget_health(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, Health__sget_MAX_HEALTH_LABEL())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, Health__uget_maxHealth(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

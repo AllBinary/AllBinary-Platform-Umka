@@ -22,16 +22,24 @@ fn NullOutputStream__sget_NULL_OUTPUT_STREAM(): int {
 }
 fn NullOutputStream__sset_NULL_OUTPUT_STREAM(v: int): int {
     NullOutputStream__clinit()
-    NullOutputStream__sv_NULL_OUTPUT_STREAM = v
+    NullOutputStream__sv_NULL_OUTPUT_STREAM = jr_swap(NullOutputStream__sv_NULL_OUTPUT_STREAM, v)
     return v
 }
 fn NullOutputStream__clinit(): int {
     if (NullOutputStream__sinit != 0) {
+        if (NullOutputStream__sinit == 2) {
+            return jr_noClassDef(jcid_NullOutputStream)
+        }
         return 0
     }
     NullOutputStream__sinit = 1
+    jx0 := jexc
     OutputStream__clinit()
-    NullOutputStream__sv_NULL_OUTPUT_STREAM = NullOutputStream__new_0()
+    NullOutputStream__sv_NULL_OUTPUT_STREAM = jr_swap(NullOutputStream__sv_NULL_OUTPUT_STREAM, NullOutputStream__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullOutputStream__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullOutputStream__initFields(this: int): int {

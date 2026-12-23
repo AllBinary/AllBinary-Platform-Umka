@@ -15,6 +15,7 @@
 
 // jclass Globals extends Object
 // jfield Globals logUtil
+// jfieldref Globals logUtil
 var Globals__sinit: int = 0
 var Globals__sv_instance: int = 0
 fn Globals__sget_instance(): int {
@@ -23,16 +24,24 @@ fn Globals__sget_instance(): int {
 }
 fn Globals__sset_instance(v: int): int {
     Globals__clinit()
-    Globals__sv_instance = v
+    Globals__sv_instance = jr_swap(Globals__sv_instance, v)
     return v
 }
 fn Globals__clinit(): int {
     if (Globals__sinit != 0) {
+        if (Globals__sinit == 2) {
+            return jr_noClassDef(jcid_Globals)
+        }
         return 0
     }
     Globals__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Globals__sv_instance = Globals__new_0()
+    Globals__sv_instance = jr_swap(Globals__sv_instance, Globals__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        Globals__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Globals__initFields(this: int): int {
@@ -67,109 +76,111 @@ fn Globals__new_0(): int {
     return this
 }
 fn Globals__m_init_2__pOS__xClassLoader_String(this: int, p_classLoader: int, p_pathString: int): int {
-    var l_classLoader: int = p_classLoader
-    var l_pathString: int = p_pathString
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_classLoader: int = jr_lhold(2, p_classLoader)
+    var l_pathString: int = jr_lhold(3, p_pathString)
+        var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_appUrlGlobals: int = AppUrlGlobals__new_0()
+        var l_appUrlGlobals: int = jr_lset(5, AppUrlGlobals__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setWebappPath_1__hS(l_appUrlGlobals, l_pathString)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         URLGLOBALS__s_init_1__hO__xAppUrlGlobals(l_appUrlGlobals)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         WebappClassLoaderInfo__s_setLoader_1__hO__xClassLoader(l_classLoader)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Setting Up AllBinary System Configuration Args: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_pathString)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" ClassLoader: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_classLoader))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(Globals__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
+        jm_putF_3__hSOS(jr_tmp(Globals__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+        var l_stringValidationUtil: int = jr_lset(6, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_pathString)) && jexc == 0 {
             jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("No Path Provided. Using Process Path: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_pathString)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(Globals__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
+            jm_putF_3__hSOS(jr_tmp(Globals__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Webapp Path Set To: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(Globals__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
+        jm_putF_3__hSOS(jr_tmp(Globals__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

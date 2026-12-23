@@ -15,6 +15,7 @@
 
 // jclass WindowsOperatingSystemFactory extends Object
 // jfield WindowsOperatingSystemFactory logUtil
+// jfieldref WindowsOperatingSystemFactory logUtil
 var WindowsOperatingSystemFactory__sinit: int = 0
 var WindowsOperatingSystemFactory__sv_instance: int = 0
 fn WindowsOperatingSystemFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn WindowsOperatingSystemFactory__sget_instance(): int {
 }
 fn WindowsOperatingSystemFactory__sset_instance(v: int): int {
     WindowsOperatingSystemFactory__clinit()
-    WindowsOperatingSystemFactory__sv_instance = v
+    WindowsOperatingSystemFactory__sv_instance = jr_swap(WindowsOperatingSystemFactory__sv_instance, v)
     return v
 }
 fn WindowsOperatingSystemFactory__clinit(): int {
     if (WindowsOperatingSystemFactory__sinit != 0) {
+        if (WindowsOperatingSystemFactory__sinit == 2) {
+            return jr_noClassDef(jcid_WindowsOperatingSystemFactory)
+        }
         return 0
     }
     WindowsOperatingSystemFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    WindowsOperatingSystemFactory__sv_instance = WindowsOperatingSystemFactory__new_0()
+    WindowsOperatingSystemFactory__sv_instance = jr_swap(WindowsOperatingSystemFactory__sv_instance, WindowsOperatingSystemFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        WindowsOperatingSystemFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WindowsOperatingSystemFactory__initFields(this: int): int {
@@ -67,50 +76,52 @@ fn WindowsOperatingSystemFactory__new_0(): int {
     return this
 }
 fn WindowsOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
-        var jret_N69110: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var jret_N69114: int = 0
         for true {
-            var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
+            var l_operatingSystems: int = jr_lset(1, OperatingSystems__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_osName: int = jm_getName_0(SystemProperties__s_getInstance_0())
+            var l_osName: int = jr_lset(2, jm_getName_0(SystemProperties__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_operatingSystemInterface: int = 0
+            var l_operatingSystemInterface: int = jr_lset(3, 0)
             if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_WINDOWS_NT(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_osName, jgetf_WINDOWS_10(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_osName, jgetf_WINDOWS_11(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_osName, jgetf_WINDOWS2000(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_osName, jgetf_WINDOWS_XP(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_osName, jgetf_WINDOWS_VISTA(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 {
                 if jt(jm_isUnknownSpecificOSAllowed_0(l_operatingSystems)) && jexc == 0 {
-                    l_operatingSystemInterface = jr_keep(WindowsOS__new_0(), l_operatingSystemInterface)
+                    l_operatingSystemInterface = jr_lset(3, jr_keep(WindowsOS__new_0(), l_operatingSystemInterface))
                     if (jexc != 0) {
     break
     }
@@ -127,37 +138,36 @@ fn WindowsOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int
             if (jexc != 0) {
     break
     }
-            jret_N69110 = l_operatingSystemInterface
+            jret_N69114 = l_operatingSystemInterface
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(WindowsOperatingSystemFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
+            return jr_fret(NoOperatingSystem__sget_NO_OPERATING_SYSTEM())
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69110
+    return jr_fret(jret_N69114)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

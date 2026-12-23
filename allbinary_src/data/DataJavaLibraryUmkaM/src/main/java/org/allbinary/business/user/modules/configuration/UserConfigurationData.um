@@ -22,7 +22,7 @@ fn UserConfigurationData__sget_NAME(): int {
 }
 fn UserConfigurationData__sset_NAME(v: int): int {
     UserConfigurationData__clinit()
-    UserConfigurationData__sv_NAME = v
+    UserConfigurationData__sv_NAME = jr_swap(UserConfigurationData__sv_NAME, v)
     return v
 }
 var UserConfigurationData__sv_UNCRYPTED_EXTENSION: int = 0
@@ -32,7 +32,7 @@ fn UserConfigurationData__sget_UNCRYPTED_EXTENSION(): int {
 }
 fn UserConfigurationData__sset_UNCRYPTED_EXTENSION(v: int): int {
     UserConfigurationData__clinit()
-    UserConfigurationData__sv_UNCRYPTED_EXTENSION = v
+    UserConfigurationData__sv_UNCRYPTED_EXTENSION = jr_swap(UserConfigurationData__sv_UNCRYPTED_EXTENSION, v)
     return v
 }
 var UserConfigurationData__sv_ENCRYPTED_EXTENSION: int = 0
@@ -42,18 +42,26 @@ fn UserConfigurationData__sget_ENCRYPTED_EXTENSION(): int {
 }
 fn UserConfigurationData__sset_ENCRYPTED_EXTENSION(v: int): int {
     UserConfigurationData__clinit()
-    UserConfigurationData__sv_ENCRYPTED_EXTENSION = v
+    UserConfigurationData__sv_ENCRYPTED_EXTENSION = jr_swap(UserConfigurationData__sv_ENCRYPTED_EXTENSION, v)
     return v
 }
 fn UserConfigurationData__clinit(): int {
     if (UserConfigurationData__sinit != 0) {
+        if (UserConfigurationData__sinit == 2) {
+            return jr_noClassDef(jcid_UserConfigurationData)
+        }
         return 0
     }
     UserConfigurationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UserConfigurationData__sv_NAME = jr_str("USER_CONFIGURATION_NAME")
-    UserConfigurationData__sv_UNCRYPTED_EXTENSION = jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
-    UserConfigurationData__sv_ENCRYPTED_EXTENSION = jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+    UserConfigurationData__sv_NAME = jr_swap(UserConfigurationData__sv_NAME, jr_str("USER_CONFIGURATION_NAME"))
+    UserConfigurationData__sv_UNCRYPTED_EXTENSION = jr_swap(UserConfigurationData__sv_UNCRYPTED_EXTENSION, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
+    UserConfigurationData__sv_ENCRYPTED_EXTENSION = jr_swap(UserConfigurationData__sv_ENCRYPTED_EXTENSION, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        UserConfigurationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserConfigurationData__initFields(this: int): int {

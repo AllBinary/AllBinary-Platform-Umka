@@ -18,10 +18,18 @@
 var GameTickTimeDelayHelper__sinit: int = 0
 fn GameTickTimeDelayHelper__clinit(): int {
     if (GameTickTimeDelayHelper__sinit != 0) {
+        if (GameTickTimeDelayHelper__sinit == 2) {
+            return jr_noClassDef(jcid_GameTickTimeDelayHelper)
+        }
         return 0
     }
     GameTickTimeDelayHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameTickTimeDelayHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameTickTimeDelayHelper__initFields(this: int): int {
@@ -51,22 +59,26 @@ fn GameTickTimeDelayHelper__new_1(p_startTime: int): int {
     return this
 }
 fn GameTickTimeDelayHelper__m_setStartTime_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         GameTickTimeDelayHelper__uset_startTime(this, System__s_currentTimeMillis_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GameTickTimeDelayHelper__uget_startTime(this)
+        return jr_fret(GameTickTimeDelayHelper__uget_startTime(this))
 }
 fn GameTickTimeDelayHelper__m_loop_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(GameTickTimeDelayHelper__uget_lastStartTime(this) == Long__sget_MIN_VALUE())) {
             GameTickTimeDelayHelper__uset_timeDelta(this, 0)
         } else {
             GameTickTimeDelayHelper__uset_timeDelta(this, jlsub(System__s_currentTimeMillis_0(), GameTickTimeDelayHelper__uget_lastStartTime(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn GameTickTimeDelayHelper__m_getTimeFromStart_0(this: int): int {
         return jlsub(GameTickTimeDelayHelper__uget_startTime(this), GameTickTimeDelayHelper__uget_lastStartTime(this))

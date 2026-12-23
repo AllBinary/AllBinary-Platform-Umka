@@ -22,16 +22,24 @@ fn LogUtil__sget_instance(): int {
 }
 fn LogUtil__sset_instance(v: int): int {
     LogUtil__clinit()
-    LogUtil__sv_instance = v
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, v)
     return v
 }
 fn LogUtil__clinit(): int {
     if (LogUtil__sinit != 0) {
+        if (LogUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LogUtil)
+        }
         return 0
     }
     LogUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogUtil__sv_instance = LogUtil__new_0()
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, LogUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogUtil__initFields(this: int): int {
@@ -62,12 +70,14 @@ fn LogUtil__new_0(): int {
     return this
 }
 fn LogUtil__m_putL_1__pO__xLog(this: int, p_log: int): int {
-    var l_log: int = p_log
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_log: int = jr_lhold(1, p_log)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogUtil__m_putF_3__pSOS__xString_Any_String(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int): int {
     var l_specialMessage: int = p_specialMessage
@@ -82,14 +92,16 @@ fn LogUtil__m_putFS_3__pSSS(this: int, p_specialMessage: int, p_className: int, 
     return 0
 }
 fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int, p_exception: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+    var l_exception: int = jr_lhold(4, p_exception)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

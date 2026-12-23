@@ -15,13 +15,22 @@
 
 // jclass ItemView extends Object
 // jfield ItemView itemInterface vector
+// jfieldref ItemView itemInterface vector
 var ItemView__sinit: int = 0
 fn ItemView__clinit(): int {
     if (ItemView__sinit != 0) {
+        if (ItemView__sinit == 2) {
+            return jr_noClassDef(jcid_ItemView)
+        }
         return 0
     }
     ItemView__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ItemView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ItemView__initFields(this: int): int {
@@ -52,59 +61,62 @@ fn ItemView__new_2(p_itemInterface: int, p_vector: int): int {
     return this
 }
 fn ItemView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_hashMap: int = jm_toHashMap_0(ItemView__uget_itemInterface(this))
+    jr_fenter2(0, 11)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_hashMap: int = jr_lset(2, jm_toHashMap_0(ItemView__uget_itemInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keySet: int = jm_keySet_0(l_hashMap)
+        var l_keySet: int = jr_lset(3, jm_keySet_0(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_node: int = jm_createElement_1__hS(l_document, ItemData__sget_ITEM())
+        var l_node: int = jr_lset(4, jm_createElement_1__hS(l_document, ItemData__sget_ITEM()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_basicItemView: int = BasicItemView__new_2(ItemView__uget_itemInterface(this), ItemView__uget_vector(this))
+        var l_basicItemView: int = jr_lset(5, BasicItemView__new_2(ItemView__uget_itemInterface(this), ItemView__uget_vector(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(l_basicItemView, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+        var l_stringUtil: int = jr_lset(6, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nameArray: int = jm_toArray_0(l_keySet)
+        var l_nameArray: int = jr_lset(7, jm_toArray_0(l_keySet))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_nameArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70718: bool = true
+            var jfirst_N70736: bool = true
             for true {
-                if (!jfirst_N70718) {
+                if (!jfirst_N70736) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70718 = false
+                jfirst_N70736 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_name: int = jr_aget(l_nameArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_name: int = jr_lset(8, jr_aget(l_nameArray, l_index))
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_get_1__hS(l_hashMap, l_name)
+            var l_value: int = jr_lset(9, jm_get_1__hS(l_hashMap, l_name))
             if (jexc != 0) {
     break
     }
-            l_value = jm_getNonNull_1__hS(l_stringUtil, l_value)
+            l_value = jr_lset(9, jm_getNonNull_1__hS(l_stringUtil, l_value))
             if (jexc != 0) {
     break
     }
@@ -115,16 +127,16 @@ fn ItemView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_shippingAddressNode: int = jm_createElement_1__hS(l_document, StreetAddressData__sget_NAME())
+        var l_shippingAddressNode: int = jr_lset(10, jm_createElement_1__hS(l_document, StreetAddressData__sget_NAME()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_shippingAddressNode, jm_toXmlNode_1__hO__xDocument(jm_getShippingAddress_0(ItemView__uget_itemInterface(this)), l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

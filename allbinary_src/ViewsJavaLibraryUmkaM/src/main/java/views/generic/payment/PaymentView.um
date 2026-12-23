@@ -15,13 +15,22 @@
 
 // jclass PaymentView extends HttpStoreComponentView implements DomNodeInterface
 // jfield PaymentView logUtil
+// jfieldref PaymentView logUtil
 var PaymentView__sinit: int = 0
 fn PaymentView__clinit(): int {
     if (PaymentView__sinit != 0) {
+        if (PaymentView__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentView)
+        }
         return 0
     }
     PaymentView__sinit = 1
+    jx0 := jexc
     HttpStoreComponentView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PaymentView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentView__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn PaymentView__initFields(this: int): int {
     return 0
 }
 fn PaymentView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         HttpStoreComponentView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PaymentView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentView__new_1(p_transformInfoInterface: int): int {
     PaymentView__clinit()
@@ -53,10 +64,12 @@ fn PaymentView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn PaymentView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var jret_N72714: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var jret_N72724: int = 0
         for true {
-            var l_paymentNode: int = jm_createElement_1__hS(l_document, PaymentData__sget_PAYMENT())
+            var l_paymentNode: int = jr_lset(2, jm_createElement_1__hS(l_document, PaymentData__sget_PAYMENT()))
             if (jexc != 0) {
     break
     }
@@ -64,7 +77,7 @@ fn PaymentView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            var l_paymentVector: int = jm_get_1__hS(jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0()), jm_getUserName_0(jm_getWeblisketSession_0(this)))
+            var l_paymentVector: int = jr_lset(3, jm_get_1__hS(jr_tmp(jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0())), jm_getUserName_0(jm_getWeblisketSession_0(this))))
             if (jexc != 0) {
     break
     }
@@ -74,16 +87,17 @@ fn PaymentView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N72938: bool = true
+                var jfirst_N72955: bool = true
                 for true {
-                    if (!jfirst_N72938) {
+                    if (!jfirst_N72955) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72938 = false
+                    jfirst_N72955 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_payment: int = jm_get_1__hI(l_paymentVector, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_payment: int = jr_lset(4, jr_cast(jm_get_1__hI(l_paymentVector, l_index), jccid_Payment))
                 if (jexc != 0) {
     break
     }
@@ -96,80 +110,82 @@ fn PaymentView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72714 = l_paymentNode
+            jret_N72724 = l_paymentNode
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentView__uget_logUtil(this), jgetf_FAILURE(PaymentView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72714
+    return jr_fret(jret_N72724)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentView__m_addDomNodeInterfaces_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_addDomNodeInterface_1__hO__xDomNodeInterface(this, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentView__m_view_0(this: int): int {
-        var jret_N73435: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N73471: int = 0
         for true {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            jret_N73435 = HttpStoreComponentView__m_view_0(this)
+            jret_N73471 = HttpStoreComponentView__m_view_0(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to view Payment")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            var l_error: int = jr_lset(2, jr_str("Failed to view Payment"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentView__uget_logUtil(this), jgetf_EXCEPTION(PaymentView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73435
+    return jr_fret(jret_N73471)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

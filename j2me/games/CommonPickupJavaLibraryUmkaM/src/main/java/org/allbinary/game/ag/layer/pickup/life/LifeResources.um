@@ -15,6 +15,7 @@
 
 // jclass LifeResources extends Object
 // jfield LifeResources RESOURCE
+// jfieldref LifeResources RESOURCE
 var LifeResources__sinit: int = 0
 var LifeResources__sv_SINGLETON: int = 0
 fn LifeResources__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn LifeResources__sget_SINGLETON(): int {
 }
 fn LifeResources__sset_SINGLETON(v: int): int {
     LifeResources__clinit()
-    LifeResources__sv_SINGLETON = v
+    LifeResources__sv_SINGLETON = jr_swap(LifeResources__sv_SINGLETON, v)
     return v
 }
 fn LifeResources__clinit(): int {
     if (LifeResources__sinit != 0) {
+        if (LifeResources__sinit == 2) {
+            return jr_noClassDef(jcid_LifeResources)
+        }
         return 0
     }
     LifeResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LifeResources__sv_SINGLETON = LifeResources__new_0()
+    LifeResources__sv_SINGLETON = jr_swap(LifeResources__sv_SINGLETON, LifeResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LifeResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LifeResources__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass PrimitiveLongUtil extends Object
 // jfield PrimitiveLongUtil logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
+// jfieldref PrimitiveLongUtil logUtil charArray primitiveLongSingleton
 var PrimitiveLongUtil__sinit: int = 0
 fn PrimitiveLongUtil__clinit(): int {
     if (PrimitiveLongUtil__sinit != 0) {
+        if (PrimitiveLongUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PrimitiveLongUtil)
+        }
         return 0
     }
     PrimitiveLongUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PrimitiveLongUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PrimitiveLongUtil__initFields(this: int): int {
@@ -36,50 +45,53 @@ fn PrimitiveLongUtil__initFields(this: int): int {
     return 0
 }
 fn PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen: int): int {
+    jr_fenter2(0, 3)
     PrimitiveLongUtil__clinit()
     var l_powerOfTen: int = p_powerOfTen
-        var l_primitiveLongUtil: int = PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+        var l_primitiveLongUtil: int = jr_lset(0, PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jirem(l_powerOfTen, 10) != 0)) {
-            var l_logUtil: int = LogUtil__s_getInstance_0()
+            var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_put_4__hSOSO__xString_PrimitiveLongUtil_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_primitiveLongUtil, jgetf_CONSTRUCTOR(l_commonStrings), Exception__new_1(jr_str("Max must be power of 10")))
+            jm_put_4__hSOSO__xString_PrimitiveLongUtil_String_Exception(l_logUtil, jr_tmp(jgetf_EXCEPTION(l_commonStrings)), l_primitiveLongUtil, jr_tmp(jgetf_CONSTRUCTOR(l_commonStrings)), Exception__new_1(jr_str("Max must be power of 10")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_primitiveLongUtil
+        return jr_fret(l_primitiveLongUtil)
 }
 fn PrimitiveLongUtil__init_2(this: int, p_powerOfTen: int, p_unused: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     var l_powerOfTen: int = p_powerOfTen
-    var l_unused: int = p_unused
+    var l_unused: int = jr_lhold(1, p_unused)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PrimitiveLongUtil__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         PrimitiveLongUtil__uset_maxDigits(this, jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0(), l_powerOfTen))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PrimitiveLongUtil__uset_powerOfTen(this, l_powerOfTen)
         PrimitiveLongUtil__uset_maxValue(this, ji((ji(l_powerOfTen * 10)) - 1))
         PrimitiveLongUtil__uset_charArray(this, jr_newArray(PrimitiveLongUtil__uget_maxDigits(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PrimitiveLongUtil__new_2(p_powerOfTen: int, p_unused: int): int {
     PrimitiveLongUtil__clinit()
@@ -91,25 +103,28 @@ fn PrimitiveLongUtil__new_2(p_powerOfTen: int, p_unused: int): int {
     return this
 }
 fn PrimitiveLongUtil__m_getCharArray_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         if jt(jb(l_value < 10)) {
             jm_setCurrentTotalDigits_1__hI(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value)
+            return jr_fret(jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value))
         }
         if jt(jb(l_value > PrimitiveLongUtil__uget_maxValue(this))) {
             jm_setCurrentTotalDigits_1__hI(this, 3)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this))
+            return jr_fret(jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this)))
         }
         var l_index: int = 0
         var l_div: int = PrimitiveLongUtil__uget_powerOfTen(this)
         var l_lastValue: int = 0
         for jt(jb(l_div >= 1)) {
+            if jpendN > 0 { jr_safe() }
             var l_digit: int = jidiv((ji(l_value - l_lastValue)), l_div)
             if (jexc != 0) {
     break
@@ -127,13 +142,13 @@ fn PrimitiveLongUtil__m_getCharArray_1__pI(this: int, p_value: int): int {
             l_div = jidiv(l_div, 10)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCurrentTotalDigits_1__hI(this, l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PrimitiveLongUtil__uget_charArray(this)
+        return jr_fret(PrimitiveLongUtil__uget_charArray(this))
 }
 fn PrimitiveLongUtil__m_setCurrentTotalDigits_1__pI(this: int, p_currentTotalDigits: int): int {
     var l_currentTotalDigits: int = p_currentTotalDigits

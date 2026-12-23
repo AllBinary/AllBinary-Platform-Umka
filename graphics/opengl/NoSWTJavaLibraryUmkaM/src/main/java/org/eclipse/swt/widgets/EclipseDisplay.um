@@ -18,10 +18,18 @@
 var EclipseDisplay__sinit: int = 0
 fn EclipseDisplay__clinit(): int {
     if (EclipseDisplay__sinit != 0) {
+        if (EclipseDisplay__sinit == 2) {
+            return jr_noClassDef(jcid_EclipseDisplay)
+        }
         return 0
     }
     EclipseDisplay__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        EclipseDisplay__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EclipseDisplay__initFields(this: int): int {

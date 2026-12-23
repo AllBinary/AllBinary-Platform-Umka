@@ -15,13 +15,22 @@
 
 // jclass FileTableMapping extends Object implements TableMappingInterface
 // jfield FileTableMapping file
+// jfieldref FileTableMapping file
 var FileTableMapping__sinit: int = 0
 fn FileTableMapping__clinit(): int {
     if (FileTableMapping__sinit != 0) {
+        if (FileTableMapping__sinit == 2) {
+            return jr_noClassDef(jcid_FileTableMapping)
+        }
         return 0
     }
     FileTableMapping__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        FileTableMapping__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileTableMapping__initFields(this: int): int {
@@ -50,96 +59,102 @@ fn FileTableMapping__new_1(p_file: int): int {
     return this
 }
 fn FileTableMapping__m_getKey_0(this: int): int {
-        return jm_getPath_0(FileTableMapping__uget_file(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getPath_0(FileTableMapping__uget_file(this)))
 }
 fn FileTableMapping__m_toVector_0(this: int): int {
-        var l_filePropertyVector: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_filePropertyVector: int = jr_lset(1, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_filePropertyVector, jm_getAbsolutePath_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_filePropertyVector, jm_getCanonicalPath_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_filePropertyVector, jm_getName_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_filePropertyVector, jm_getParent_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_filePropertyVector, jm_getPath_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_filePropertyVector
+        return jr_fret(l_filePropertyVector)
 }
 fn FileTableMapping__m_toHashMap_0(this: int): int {
-        var l_filePropertyHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var l_filePropertyHashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pathData: int = AbPathData__s_getInstance_0()
+        var l_pathData: int = jr_lset(2, AbPathData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pathUtil: int = PathUtil__s_getInstance_0()
+        var l_pathUtil: int = jr_lset(3, PathUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_rootFileName: int = jm_getNameFromPath_1__hS(l_pathData, jm_getWithoutExtension_1__hS(l_pathUtil, jm_getPath_0(FileTableMapping__uget_file(this))))
+        var l_rootFileName: int = jr_lset(4, jm_getNameFromPath_1__hS(l_pathData, jm_getWithoutExtension_1__hS(l_pathUtil, jm_getPath_0(FileTableMapping__uget_file(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_fileData: int = FileData__s_getInstance_0()
+        var l_fileData: int = jr_lset(5, FileData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_filePropertyHashMap, jgetf_ROOT_NAME(l_fileData), l_rootFileName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_ISFILE(l_fileData), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isFile_0(FileTableMapping__uget_file(this)))))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_ISFILE(l_fileData)), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isFile_0(FileTableMapping__uget_file(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_ISDIRECTORY(l_fileData), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isDirectory_0(FileTableMapping__uget_file(this)))))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_ISDIRECTORY(l_fileData)), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isDirectory_0(FileTableMapping__uget_file(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_ISHIDDEN(l_fileData), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isHidden_0(FileTableMapping__uget_file(this)))))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_ISHIDDEN(l_fileData)), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isHidden_0(FileTableMapping__uget_file(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_ISABSOLUTE(l_fileData), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isAbsolute_0(FileTableMapping__uget_file(this)))))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_ISABSOLUTE(l_fileData)), jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isAbsolute_0(FileTableMapping__uget_file(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_ABSOLUTE_PATH(l_fileData), jm_getAbsolutePath_0(FileTableMapping__uget_file(this)))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_ABSOLUTE_PATH(l_fileData)), jm_getAbsolutePath_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_CANONICAL_PATH(l_fileData), jm_getCanonicalPath_0(FileTableMapping__uget_file(this)))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_CANONICAL_PATH(l_fileData)), jm_getCanonicalPath_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_NAME(l_fileData), jm_getName_0(FileTableMapping__uget_file(this)))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_NAME(l_fileData)), jm_getName_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_PARENT(l_fileData), jm_getParent_0(FileTableMapping__uget_file(this)))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_PARENT(l_fileData)), jm_getParent_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_filePropertyHashMap, jgetf_PATH(l_fileData), jm_getPath_0(FileTableMapping__uget_file(this)))
+        jm_put_2__hSS(l_filePropertyHashMap, jr_tmp(jgetf_PATH(l_fileData)), jm_getPath_0(FileTableMapping__uget_file(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_filePropertyHashMap
+        return jr_fret(l_filePropertyHashMap)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass ImageComparisonResult extends Object
 // jfield ImageComparisonResult logUtil commonStrings bufferedImages name isSameHeight isSameWidth imageHeight imageWidth nonMatchingPixelVector frameOne frameTwo pixelsThatMatch pixelsIgnored tolerance matchingPercent
+// jfieldref ImageComparisonResult logUtil commonStrings bufferedImages name nonMatchingPixelVector frameOne frameTwo
 var ImageComparisonResult__sinit: int = 0
 fn ImageComparisonResult__clinit(): int {
     if (ImageComparisonResult__sinit != 0) {
+        if (ImageComparisonResult__sinit == 2) {
+            return jr_noClassDef(jcid_ImageComparisonResult)
+        }
         return 0
     }
     ImageComparisonResult__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageComparisonResult__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageComparisonResult__initFields(this: int): int {
@@ -33,7 +42,7 @@ fn ImageComparisonResult__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    ImageComparisonResult__uset_bufferedImages(this, jr_newArray(2))
+    ImageComparisonResult__uset_bufferedImages(this, jr_newArrayR(2))
     if (jexc != 0) {
         return 0
     }
@@ -44,102 +53,104 @@ fn ImageComparisonResult__initFields(this: int): int {
     return 0
 }
 fn ImageComparisonResult__init_6(this: int, p_name: int, p_bufferedImage: int, p_bufferedImage2: int, p_frameOne: int, p_frameTwo: int, p_tolerance: int): int {
-    var l_name: int = p_name
-    var l_bufferedImage: int = p_bufferedImage
-    var l_bufferedImage2: int = p_bufferedImage2
-    var l_frameOne: int = p_frameOne
-    var l_frameTwo: int = p_frameTwo
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_bufferedImage: int = jr_lhold(2, p_bufferedImage)
+    var l_bufferedImage2: int = jr_lhold(3, p_bufferedImage2)
+    var l_frameOne: int = jr_lhold(4, p_frameOne)
+    var l_frameTwo: int = jr_lhold(5, p_frameTwo)
     var l_tolerance: int = p_tolerance
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ImageComparisonResult__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         ImageComparisonResult__uset_name(this, l_name)
         ImageComparisonResult__uset_nonMatchingPixelVector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(ImageComparisonResult__uget_bufferedImages(this), 0, l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(ImageComparisonResult__uget_bufferedImages(this), 1, l_bufferedImage2)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageComparisonResult__uset_frameOne(this, l_frameOne)
         ImageComparisonResult__uset_frameTwo(this, l_frameTwo)
         jm_setTolerance_1__hI(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_imageHeight: int = jm_getHeight_0(l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_imageWidth: int = jm_getWidth_0(l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getHeight_0(l_bufferedImage) != jm_getHeight_0(l_bufferedImage2))) && jexc == 0 {
             ImageComparisonResult__uset_isSameHeight(this, 0)
             if jt(jb(l_imageHeight > jm_getHeight_0(l_bufferedImage2))) && jexc == 0 {
                 l_imageHeight = jm_getHeight_0(l_bufferedImage2)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             ImageComparisonResult__uset_isSameHeight(this, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getWidth_0(l_bufferedImage) != jm_getWidth_0(l_bufferedImage2))) && jexc == 0 {
             ImageComparisonResult__uset_isSameWidth(this, 0)
             if jt(jb(l_imageWidth > jm_getWidth_0(l_bufferedImage2))) && jexc == 0 {
                 l_imageWidth = jm_getWidth_0(l_bufferedImage2)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             ImageComparisonResult__uset_isSameWidth(this, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageComparisonResult__uset_imageWidth(this, l_imageWidth)
         ImageComparisonResult__uset_imageHeight(this, l_imageHeight)
         if jt(jb(jt(jnot(ImageComparisonResult__uget_isSameWidth(this))) || jt(jnot(ImageComparisonResult__uget_isSameHeight(this))))) {
-            var l_imageUtil: int = ImageUtil__s_getInstance_0()
+            var l_imageUtil: int = jr_lset(6, ImageUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil(this), jr_str("Images were not the same size? Most likely a resolution change."), this, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil(this), jr_concat(jr_str("1: "), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage)), this, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(ImageComparisonResult__uget_logUtil(this)), jr_concat(jr_str("1: "), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage)), this, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil(this), jr_concat(jr_str("2: "), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage2)), this, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(ImageComparisonResult__uget_logUtil(this)), jr_concat(jr_str("2: "), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage2)), this, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn ImageComparisonResult__new_6(p_name: int, p_bufferedImage: int, p_bufferedImage2: int, p_frameOne: int, p_frameTwo: int, p_tolerance: int): int {
     ImageComparisonResult__clinit()
@@ -157,18 +168,22 @@ fn ImageComparisonResult__m_getMatchingPercent_0(this: int): int {
         return ImageComparisonResult__uget_matchingPercent(this)
 }
 fn ImageComparisonResult__m_add_1__pO__xPixelDelta(this: int, p_pixel: int): int {
-    var l_pixel: int = p_pixel
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_pixel: int = jr_lhold(1, p_pixel)
         jm_add_1__hO__xPixelDelta(ImageComparisonResult__uget_nonMatchingPixelVector(this), l_pixel)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageComparisonResult__m_getNonMatchingPixelVector_0(this: int): int {
         return ImageComparisonResult__uget_nonMatchingPixelVector(this)
 }
 fn ImageComparisonResult__m_toString_0(this: int): int {
-        return jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("ImageComparisonInfo: ")), ImageComparisonResult__uget_name(this)), jr_str(" Number Of Matching Pixels: ")), ImageComparisonResult__uget_pixelsThatMatch(this)), jr_str("\nNumber Of Non-Matching Pixels: ")), jm_size_0(jm_getNonMatchingPixelVector_0(this))), jr_str("\nNumber Of Pixels Ignored: ")), ImageComparisonResult__uget_pixelsIgnored(this)), jr_str("\nMatching Percentage: ")), jm_getMatchingPercent_0(this)))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_appendfloat_1__hF(jr_tmp(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("ImageComparisonInfo: ")), ImageComparisonResult__uget_name(this)), jr_str(" Number Of Matching Pixels: ")), ImageComparisonResult__uget_pixelsThatMatch(this)), jr_str("\nNumber Of Non-Matching Pixels: "))), jm_size_0(jm_getNonMatchingPixelVector_0(this))), jr_str("\nNumber Of Pixels Ignored: ")), ImageComparisonResult__uget_pixelsIgnored(this)), jr_str("\nMatching Percentage: "))), jm_getMatchingPercent_0(this))))
 }
 fn ImageComparisonResult__m_getBufferedImages_0(this: int): int {
         return ImageComparisonResult__uget_bufferedImages(this)

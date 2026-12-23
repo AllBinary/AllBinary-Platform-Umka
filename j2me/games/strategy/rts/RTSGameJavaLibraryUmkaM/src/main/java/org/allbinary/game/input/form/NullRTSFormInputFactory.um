@@ -22,16 +22,24 @@ fn NullRTSFormInputFactory__sget_SINGLETON(): int {
 }
 fn NullRTSFormInputFactory__sset_SINGLETON(v: int): int {
     NullRTSFormInputFactory__clinit()
-    NullRTSFormInputFactory__sv_SINGLETON = v
+    NullRTSFormInputFactory__sv_SINGLETON = jr_swap(NullRTSFormInputFactory__sv_SINGLETON, v)
     return v
 }
 fn NullRTSFormInputFactory__clinit(): int {
     if (NullRTSFormInputFactory__sinit != 0) {
+        if (NullRTSFormInputFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NullRTSFormInputFactory)
+        }
         return 0
     }
     NullRTSFormInputFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullRTSFormInputFactory__sv_SINGLETON = RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()))
+    NullRTSFormInputFactory__sv_SINGLETON = jr_swap(NullRTSFormInputFactory__sv_SINGLETON, RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        NullRTSFormInputFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullRTSFormInputFactory__initFields(this: int): int {

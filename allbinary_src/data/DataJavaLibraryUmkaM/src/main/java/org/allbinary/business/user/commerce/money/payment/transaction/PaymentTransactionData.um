@@ -22,16 +22,24 @@ fn PaymentTransactionData__sget_NAME(): int {
 }
 fn PaymentTransactionData__sset_NAME(v: int): int {
     PaymentTransactionData__clinit()
-    PaymentTransactionData__sv_NAME = v
+    PaymentTransactionData__sv_NAME = jr_swap(PaymentTransactionData__sv_NAME, v)
     return v
 }
 fn PaymentTransactionData__clinit(): int {
     if (PaymentTransactionData__sinit != 0) {
+        if (PaymentTransactionData__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentTransactionData)
+        }
         return 0
     }
     PaymentTransactionData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PaymentTransactionData__sv_NAME = jr_str("PAYMENTTRANSACTION_NAME")
+    PaymentTransactionData__sv_NAME = jr_swap(PaymentTransactionData__sv_NAME, jr_str("PAYMENTTRANSACTION_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        PaymentTransactionData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentTransactionData__initFields(this: int): int {

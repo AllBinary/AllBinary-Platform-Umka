@@ -15,6 +15,7 @@
 
 // jclass GraphicItemFactory extends Object
 // jfield GraphicItemFactory graphicItems DEFAULT
+// jfieldref GraphicItemFactory graphicItems DEFAULT
 var GraphicItemFactory__sinit: int = 0
 var GraphicItemFactory__sv_instance: int = 0
 fn GraphicItemFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GraphicItemFactory__sget_instance(): int {
 }
 fn GraphicItemFactory__sset_instance(v: int): int {
     GraphicItemFactory__clinit()
-    GraphicItemFactory__sv_instance = v
+    GraphicItemFactory__sv_instance = jr_swap(GraphicItemFactory__sv_instance, v)
     return v
 }
 fn GraphicItemFactory__clinit(): int {
     if (GraphicItemFactory__sinit != 0) {
+        if (GraphicItemFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GraphicItemFactory)
+        }
         return 0
     }
     GraphicItemFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GraphicItemFactory__sv_instance = GraphicItemFactory__new_0()
+    GraphicItemFactory__sv_instance = jr_swap(GraphicItemFactory__sv_instance, GraphicItemFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GraphicItemFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GraphicItemFactory__initFields(this: int): int {
@@ -47,23 +56,25 @@ fn GraphicItemFactory__s_getInstance_0(): int {
         return GraphicItemFactory__sget_instance()
 }
 fn GraphicItemFactory__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GraphicItemFactory__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         GraphicItemFactory__uset_graphicItems(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSO__xString_LinesGraphicItemFactory(GraphicItemFactory__uget_graphicItems(this), LinesGraphicItem__s_getStaticName_0(), LinesGraphicItemFactory__new_0())
+        jm_put_2__hSO__xString_LinesGraphicItemFactory(jr_tmp(GraphicItemFactory__uget_graphicItems(this)), jr_tmp(LinesGraphicItem__s_getStaticName_0()), LinesGraphicItemFactory__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GraphicItemFactory__new_0(): int {
     GraphicItemFactory__clinit()
@@ -75,43 +86,48 @@ fn GraphicItemFactory__new_0(): int {
     return this
 }
 fn GraphicItemFactory__m_getInstance_1__pS(this: int, p_itemName: int): int {
-    var l_itemName: int = p_itemName
-        var l_graphicsItemInterfaceFactoryInterface: int = jm_get_1__hS(GraphicItemFactory__uget_graphicItems(this), l_itemName)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_itemName: int = jr_lhold(1, p_itemName)
+        var l_graphicsItemInterfaceFactoryInterface: int = jr_lset(2, jm_get_1__hS(GraphicItemFactory__uget_graphicItems(this), l_itemName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_graphicsItemInterfaceFactoryInterface == 0)) {
-            l_graphicsItemInterfaceFactoryInterface = GraphicItemFactory__uget_DEFAULT(this)
+            l_graphicsItemInterfaceFactoryInterface = jr_lset(2, GraphicItemFactory__uget_DEFAULT(this))
         }
-        return l_graphicsItemInterfaceFactoryInterface
+        return jr_fret(l_graphicsItemInterfaceFactoryInterface)
 }
 fn GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList(this: int, p_graphicItemNodeList: int): int {
-    var l_graphicItemNodeList: int = p_graphicItemNodeList
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_graphicItemNodeList: int = jr_lhold(1, p_graphicItemNodeList)
         var l_numberOfItems: int = jm_size_0(l_graphicItemNodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphicItemHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+        var l_graphicItemHashMap: int = jr_lset(2, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) && jexc == 0 {
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71274: bool = true
+            var jfirst_N71319: bool = true
             for true {
-                if (!jfirst_N71274) {
+                if (!jfirst_N71319) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71274 = false
+                jfirst_N71319 = false
                 if (!jt(jb(l_index < l_numberOfItems))) {
                     break
                 }
-            var l_graphicItem: int = GraphicItemBuilder__s_getInstance_1__hO__xNode(jm_get_1__hI(l_graphicItemNodeList, l_index))
+            if jpendN > 0 { jr_safe() }
+            var l_graphicItem: int = jr_lset(3, GraphicItemBuilder__s_getInstance_1__hO__xNode(jm_get_1__hI(l_graphicItemNodeList, l_index)))
             if (jexc != 0) {
     break
     }
@@ -122,8 +138,8 @@ fn GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList(this: int, p_graphic
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_graphicItemHashMap
+        return jr_fret(l_graphicItemHashMap)
 }
 

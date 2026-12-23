@@ -17,10 +17,18 @@
 var DomNodeHelper__sinit: int = 0
 fn DomNodeHelper__clinit(): int {
     if (DomNodeHelper__sinit != 0) {
+        if (DomNodeHelper__sinit == 2) {
+            return jr_noClassDef(jcid_DomNodeHelper)
+        }
         return 0
     }
     DomNodeHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        DomNodeHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DomNodeHelper__initFields(this: int): int {
@@ -47,29 +55,31 @@ fn DomNodeHelper__new_0(): int {
     return this
 }
 fn DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode: int): int {
+    jr_fenter2(0, 3)
     DomNodeHelper__clinit()
-    var l_parentNode: int = p_parentNode
-        var l_node: int = jm_getFirstChild_0(l_parentNode)
+    var l_parentNode: int = jr_lhold(0, p_parentNode)
+        var l_node: int = jr_lset(1, jm_getFirstChild_0(l_parentNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(l_node != 0)) && jt(jb(jm_getNodeType_0(l_node) != Node__sget_ELEMENT_NODE())))) && jexc == 0 {
-            var l_nodeList: int = jm_getChildNodes_0(l_parentNode)
+            var l_nodeList: int = jr_lset(2, jm_getChildNodes_0(l_parentNode))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N68374: bool = true
+                var jfirst_N68383: bool = true
                 for true {
-                    if (!jfirst_N68374) {
+                    if (!jfirst_N68383) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68374 = false
+                    jfirst_N68383 = false
                     if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                         break
                     }
-                l_node = jm_item_1__hI(l_nodeList, l_index)
+                if jpendN > 0 { jr_safe() }
+                l_node = jr_lset(1, jm_item_1__hI(l_nodeList, l_index))
                 if (jexc != 0) {
     break
     }
@@ -82,61 +92,65 @@ fn DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn DomNodeHelper__s_getTextNodeValue_1__pO(p_node: int): int {
+    jr_fenter2(0, 2)
     DomNodeHelper__clinit()
-    var l_node: int = p_node
-        var l_nodeTextNode: int = jm_getFirstChild_0(l_node)
+    var l_node: int = jr_lhold(0, p_node)
+        var l_nodeTextNode: int = jr_lset(1, jm_getFirstChild_0(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_nodeTextNode != 0)) {
-            return jm_getNodeValue_0(l_nodeTextNode)
+            return jr_fret(jm_getNodeValue_0(l_nodeTextNode))
         } else {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
-    return 0
+    return jr_fret(0)
 }
 fn DomNodeHelper__s_getTextNodeValue_2__pSO(p_nodeName: int, p_nodeList: int): int {
+    jr_fenter2(0, 3)
     DomNodeHelper__clinit()
-    var l_nodeName: int = p_nodeName
-    var l_nodeList: int = p_nodeList
-        var l_node: int = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(l_nodeName, l_nodeList)
+    var l_nodeName: int = jr_lhold(0, p_nodeName)
+    var l_nodeList: int = jr_lhold(1, p_nodeList)
+        var l_node: int = jr_lset(2, DomSearchHelper__s_getNode_2__hSO__xString_NodeList(l_nodeName, l_nodeList))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_node)
+        return jr_fret(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_node))
 }
 fn DomNodeHelper__s_getTextNodesValue_1__pO(p_node: int): int {
+    jr_fenter2(1, 4)
     DomNodeHelper__clinit()
-    var l_node: int = p_node
-        var l_stringBuffer: int = StringMaker__new_0()
+    var l_node: int = jr_lhold(1, p_node)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nodeList: int = jm_getChildNodes_0(l_node)
+        var l_nodeList: int = jr_lset(2, jm_getChildNodes_0(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69058: bool = true
+            var jfirst_N69097: bool = true
             for true {
-                if (!jfirst_N69058) {
+                if (!jfirst_N69097) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69058 = false
+                jfirst_N69097 = false
                 if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
-            var l_nodeTextNode: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_nodeTextNode: int = jr_lset(3, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
@@ -154,8 +168,8 @@ fn DomNodeHelper__s_getTextNodesValue_1__pO(p_node: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -3,6 +3,7 @@
 
 // jclass AndroidResources extends Object
 // jfield AndroidResources drawable id layout raw string
+// jfieldref AndroidResources drawable id layout raw string
 var AndroidResources__sinit: int = 0
 var AndroidResources__sv_instance: int = 0
 fn AndroidResources__sget_instance(): int {
@@ -11,16 +12,24 @@ fn AndroidResources__sget_instance(): int {
 }
 fn AndroidResources__sset_instance(v: int): int {
     AndroidResources__clinit()
-    AndroidResources__sv_instance = v
+    AndroidResources__sv_instance = jr_swap(AndroidResources__sv_instance, v)
     return v
 }
 fn AndroidResources__clinit(): int {
     if (AndroidResources__sinit != 0) {
+        if (AndroidResources__sinit == 2) {
+            return jr_noClassDef(jcid_AndroidResources)
+        }
         return 0
     }
     AndroidResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AndroidResources__sv_instance = AndroidResources__new_0()
+    AndroidResources__sv_instance = jr_swap(AndroidResources__sv_instance, AndroidResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AndroidResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AndroidResources__initFields(this: int): int {

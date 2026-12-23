@@ -15,6 +15,7 @@
 
 // jclass FontFamilyData extends Object
 // jfield FontFamilyData NAME VALUE
+// jfieldref FontFamilyData NAME VALUE
 var FontFamilyData__sinit: int = 0
 var FontFamilyData__sv_instance: int = 0
 fn FontFamilyData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FontFamilyData__sget_instance(): int {
 }
 fn FontFamilyData__sset_instance(v: int): int {
     FontFamilyData__clinit()
-    FontFamilyData__sv_instance = v
+    FontFamilyData__sv_instance = jr_swap(FontFamilyData__sv_instance, v)
     return v
 }
 fn FontFamilyData__clinit(): int {
     if (FontFamilyData__sinit != 0) {
+        if (FontFamilyData__sinit == 2) {
+            return jr_noClassDef(jcid_FontFamilyData)
+        }
         return 0
     }
     FontFamilyData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FontFamilyData__sv_instance = FontFamilyData__new_0()
+    FontFamilyData__sv_instance = jr_swap(FontFamilyData__sv_instance, FontFamilyData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FontFamilyData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FontFamilyData__initFields(this: int): int {

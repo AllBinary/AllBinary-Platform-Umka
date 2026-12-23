@@ -3,6 +3,7 @@
 
 // jclass GameMidletStateFactory extends Object
 // jfield GameMidletStateFactory logUtil currentGameState
+// jfieldref GameMidletStateFactory logUtil currentGameState
 var GameMidletStateFactory__sinit: int = 0
 var GameMidletStateFactory__sv_INSTANCE: int = 0
 fn GameMidletStateFactory__sget_INSTANCE(): int {
@@ -11,16 +12,24 @@ fn GameMidletStateFactory__sget_INSTANCE(): int {
 }
 fn GameMidletStateFactory__sset_INSTANCE(v: int): int {
     GameMidletStateFactory__clinit()
-    GameMidletStateFactory__sv_INSTANCE = v
+    GameMidletStateFactory__sv_INSTANCE = jr_swap(GameMidletStateFactory__sv_INSTANCE, v)
     return v
 }
 fn GameMidletStateFactory__clinit(): int {
     if (GameMidletStateFactory__sinit != 0) {
+        if (GameMidletStateFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameMidletStateFactory)
+        }
         return 0
     }
     GameMidletStateFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameMidletStateFactory__sv_INSTANCE = GameMidletStateFactory__new_0()
+    GameMidletStateFactory__sv_INSTANCE = jr_swap(GameMidletStateFactory__sv_INSTANCE, GameMidletStateFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameMidletStateFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameMidletStateFactory__initFields(this: int): int {
@@ -62,12 +71,14 @@ fn GameMidletStateFactory__m_getCurrentGameState_0(this: int): int {
         return GameMidletStateFactory__uget_currentGameState(this)
 }
 fn GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState(this: int, p_currentGameState: int): int {
-    var l_currentGameState: int = p_currentGameState
-        jm_putF_3__hSOS(GameMidletStateFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_CURRENT(CommonLabels__s_getInstance_0())), jr_str(" GameState: ")), jm_toString_1__hO__xGameState(StringUtil__s_getInstance_0(), l_currentGameState))), this, jr_str("setCurrentGameState"))
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_currentGameState: int = jr_lhold(2, p_currentGameState)
+        jm_putF_3__hSOS(jr_tmp(GameMidletStateFactory__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_CURRENT(CommonLabels__s_getInstance_0())), jr_str(" GameState: "))), jm_toString_1__hO__xGameState(StringUtil__s_getInstance_0(), l_currentGameState))), this, jr_str("setCurrentGameState"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameMidletStateFactory__uset_currentGameState(this, l_currentGameState)
-    return 0
+    return jr_fret(0)
 }
 

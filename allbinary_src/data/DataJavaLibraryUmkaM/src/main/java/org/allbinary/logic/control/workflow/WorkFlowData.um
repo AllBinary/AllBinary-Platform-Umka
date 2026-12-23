@@ -15,6 +15,7 @@
 
 // jclass WorkFlowData extends Object
 // jfield WorkFlowData WORKFLOWS WORKFLOW NAME DATA
+// jfieldref WorkFlowData WORKFLOWS WORKFLOW NAME DATA
 var WorkFlowData__sinit: int = 0
 var WorkFlowData__sv_instance: int = 0
 fn WorkFlowData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn WorkFlowData__sget_instance(): int {
 }
 fn WorkFlowData__sset_instance(v: int): int {
     WorkFlowData__clinit()
-    WorkFlowData__sv_instance = v
+    WorkFlowData__sv_instance = jr_swap(WorkFlowData__sv_instance, v)
     return v
 }
 fn WorkFlowData__clinit(): int {
     if (WorkFlowData__sinit != 0) {
+        if (WorkFlowData__sinit == 2) {
+            return jr_noClassDef(jcid_WorkFlowData)
+        }
         return 0
     }
     WorkFlowData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    WorkFlowData__sv_instance = WorkFlowData__new_0()
+    WorkFlowData__sv_instance = jr_swap(WorkFlowData__sv_instance, WorkFlowData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        WorkFlowData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WorkFlowData__initFields(this: int): int {

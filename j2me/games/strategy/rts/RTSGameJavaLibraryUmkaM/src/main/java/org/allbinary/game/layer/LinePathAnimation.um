@@ -22,16 +22,24 @@ fn LinePathAnimation__sget_instance(): int {
 }
 fn LinePathAnimation__sset_instance(v: int): int {
     LinePathAnimation__clinit()
-    LinePathAnimation__sv_instance = v
+    LinePathAnimation__sv_instance = jr_swap(LinePathAnimation__sv_instance, v)
     return v
 }
 fn LinePathAnimation__clinit(): int {
     if (LinePathAnimation__sinit != 0) {
+        if (LinePathAnimation__sinit == 2) {
+            return jr_noClassDef(jcid_LinePathAnimation)
+        }
         return 0
     }
     LinePathAnimation__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LinePathAnimation__sv_instance = LinePathAnimation__new_0()
+    LinePathAnimation__sv_instance = jr_swap(LinePathAnimation__sv_instance, LinePathAnimation__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LinePathAnimation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LinePathAnimation__initFields(this: int): int {
@@ -58,14 +66,16 @@ fn LinePathAnimation__s_getInstance_0(): int {
         return LinePathAnimation__sget_instance()
 }
 fn LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer(this: int, p_graphics: int, p_point: int, p_nextPoint: int, p_tiledLayer: int): int {
-    var l_graphics: int = p_graphics
-    var l_point: int = p_point
-    var l_nextPoint: int = p_nextPoint
-    var l_tiledLayer: int = p_tiledLayer
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+    var l_point: int = jr_lhold(2, p_point)
+    var l_nextPoint: int = jr_lhold(3, p_nextPoint)
+    var l_tiledLayer: int = jr_lhold(4, p_tiledLayer)
         jm_drawLine_4__hIIII(l_graphics, jm_getX_0(l_nextPoint), jm_getY_0(l_nextPoint), jm_getX_0(l_point), jm_getY_0(l_point))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

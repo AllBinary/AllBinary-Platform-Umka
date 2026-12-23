@@ -15,6 +15,7 @@
 
 // jclass GameStrings extends Object
 // jfield GameStrings PROCESS_TICK ON_GAME_INITIALIZED UPDATESURFACE ON_SET_DISPLAYABLE UNPAUSE TOGGLE_MENU SET_GAME_OVER GAME_STATE SET_GAME_STATE STOP_GAME_CANVAS_RUNNABLE_INTERFACE
+// jfieldref GameStrings PROCESS_TICK ON_GAME_INITIALIZED UPDATESURFACE ON_SET_DISPLAYABLE UNPAUSE TOGGLE_MENU SET_GAME_OVER GAME_STATE SET_GAME_STATE STOP_GAME_CANVAS_RUNNABLE_INTERFACE
 var GameStrings__sinit: int = 0
 var GameStrings__sv_instance: int = 0
 fn GameStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameStrings__sget_instance(): int {
 }
 fn GameStrings__sset_instance(v: int): int {
     GameStrings__clinit()
-    GameStrings__sv_instance = v
+    GameStrings__sv_instance = jr_swap(GameStrings__sv_instance, v)
     return v
 }
 fn GameStrings__clinit(): int {
     if (GameStrings__sinit != 0) {
+        if (GameStrings__sinit == 2) {
+            return jr_noClassDef(jcid_GameStrings)
+        }
         return 0
     }
     GameStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameStrings__sv_instance = GameStrings__new_0()
+    GameStrings__sv_instance = jr_swap(GameStrings__sv_instance, GameStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameStrings__initFields(this: int): int {

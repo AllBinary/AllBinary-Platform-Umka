@@ -22,16 +22,24 @@ fn ThirdPartyStoreFactory__sget_instance(): int {
 }
 fn ThirdPartyStoreFactory__sset_instance(v: int): int {
     ThirdPartyStoreFactory__clinit()
-    ThirdPartyStoreFactory__sv_instance = v
+    ThirdPartyStoreFactory__sv_instance = jr_swap(ThirdPartyStoreFactory__sv_instance, v)
     return v
 }
 fn ThirdPartyStoreFactory__clinit(): int {
     if (ThirdPartyStoreFactory__sinit != 0) {
+        if (ThirdPartyStoreFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ThirdPartyStoreFactory)
+        }
         return 0
     }
     ThirdPartyStoreFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThirdPartyStoreFactory__sv_instance = NoThirdPartyStore__new_0()
+    ThirdPartyStoreFactory__sv_instance = jr_swap(ThirdPartyStoreFactory__sv_instance, NoThirdPartyStore__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThirdPartyStoreFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThirdPartyStoreFactory__initFields(this: int): int {

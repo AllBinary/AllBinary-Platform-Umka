@@ -17,10 +17,18 @@
 var GraphicItemBuilder__sinit: int = 0
 fn GraphicItemBuilder__clinit(): int {
     if (GraphicItemBuilder__sinit != 0) {
+        if (GraphicItemBuilder__sinit == 2) {
+            return jr_noClassDef(jcid_GraphicItemBuilder)
+        }
         return 0
     }
     GraphicItemBuilder__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GraphicItemBuilder__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GraphicItemBuilder__initFields(this: int): int {
@@ -47,23 +55,24 @@ fn GraphicItemBuilder__new_0(): int {
     return this
 }
 fn GraphicItemBuilder__s_getInstance_1__pO(p_node: int): int {
+    jr_fenter2(0, 2)
     GraphicItemBuilder__clinit()
-    var l_node: int = p_node
-        var l_graphicItemName: int = jm_getNodeName_0(l_node)
+    var l_node: int = jr_lhold(0, p_node)
+        var l_graphicItemName: int = jr_lset(1, jm_getNodeName_0(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_compareTo_1__hS(l_graphicItemName, jgetf_LINES(PointsDomUtil__s_getInstance_0())) == 0)) && jexc == 0 {
-            return LinesGraphicItem__new_1(l_node)
+            return jr_fret(LinesGraphicItem__new_1(l_node))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("Graphic Item Does Not Exist: "), l_graphicItemName)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -67,9 +67,17 @@
 var UserInterface__sinit: int = 0
 fn UserInterface__clinit(): int {
     if (UserInterface__sinit != 0) {
+        if (UserInterface__sinit == 2) {
+            return jr_noClassDef(jcid_UserInterface)
+        }
         return 0
     }
     UserInterface__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        UserInterface__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

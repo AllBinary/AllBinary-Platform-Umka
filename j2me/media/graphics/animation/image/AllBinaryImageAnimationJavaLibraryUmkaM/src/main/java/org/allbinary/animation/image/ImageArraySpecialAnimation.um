@@ -15,13 +15,22 @@
 
 // jclass ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialAnimationInterface
 // jfield ImageArraySpecialAnimation timeDelayHelper loopCount loopCountTotal
+// jfieldref ImageArraySpecialAnimation timeDelayHelper
 var ImageArraySpecialAnimation__sinit: int = 0
 fn ImageArraySpecialAnimation__clinit(): int {
     if (ImageArraySpecialAnimation__sinit != 0) {
+        if (ImageArraySpecialAnimation__sinit == 2) {
+            return jr_noClassDef(jcid_ImageArraySpecialAnimation)
+        }
         return 0
     }
     ImageArraySpecialAnimation__sinit = 1
+    jx0 := jexc
     ImageArrayAnimation__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageArraySpecialAnimation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageArraySpecialAnimation__initFields(this: int): int {
@@ -40,21 +49,23 @@ fn ImageArraySpecialAnimation__initFields(this: int): int {
     return 0
 }
 fn ImageArraySpecialAnimation__init_2(this: int, p_imageArray: int, p_animationBehavior: int): int {
-    var l_imageArray: int = p_imageArray
-    var l_animationBehavior: int = p_animationBehavior
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_imageArray: int = jr_lhold(1, p_imageArray)
+    var l_animationBehavior: int = jr_lhold(2, p_animationBehavior)
         ImageArrayAnimation__init_2(this, l_imageArray, l_animationBehavior)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageArraySpecialAnimation__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_reset_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageArraySpecialAnimation__new_2(p_imageArray: int, p_animationBehavior: int): int {
     ImageArraySpecialAnimation__clinit()
@@ -69,67 +80,77 @@ fn ImageArraySpecialAnimation__m_getLoopCount_0(this: int): int {
         return ImageArraySpecialAnimation__uget_loopCount(this)
 }
 fn ImageArraySpecialAnimation__m_setLastFrame_0(this: int): int {
-        jm_setIndex_1__hI(ImageArraySpecialAnimation__uget_circularIndexUtil(this), ji(jm_getSize_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)) - 1))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        jm_setIndex_1__hI(jr_tmp(ImageArraySpecialAnimation__uget_circularIndexUtil(this)), ji(jm_getSize_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)) - 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageArraySpecialAnimation__m_reset_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setFrame_1__hI(this, ji(jm_getSize_0(this) - 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageArraySpecialAnimation__uset_loopCount(this, 0)
-    return 0
+    return jr_fret(0)
 }
 fn ImageArraySpecialAnimation__m_nextFrame_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jm_getFrame_0(this) > 0)) && jexc == 0 {
-            if jt(jm_isTime_1__hL(ImageArraySpecialAnimation__uget_timeDelayHelper(this), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_isTime_1__hL(jr_tmp(ImageArraySpecialAnimation__uget_timeDelayHelper(this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_previousFrame_0(this)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 if jt(jb(jm_getFrame_0(this) == 0)) && jexc == 0 {
                     ImageArraySpecialAnimation__uset_loopCount(this, ji(ImageArraySpecialAnimation__uget_loopCount(this) + 1))
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageArraySpecialAnimation__m_isComplete_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jt(jb(ImageArraySpecialAnimation__uget_loopCount(this) < ImageArraySpecialAnimation__uget_loopCountTotal(this))) || jt(jb(jm_getFrame_0(this) != 0)))) && jexc == 0 {
-            return 0
+            return jr_fret(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: int, p_x: int, p_y: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
     var l_x: int = p_x
     var l_y: int = p_y
         l_x = ji(jm_getLastHalfWidth_0(DisplayInfoSingleton__s_getInstance_0()) - (jishr(jm_getWidth_0(jm_getImage_1__hI(this, jm_getIndex_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)))), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_y = 5
         ImageArrayAnimation__m_paintXY_3__hOII__xGraphics_int_int(this, l_graphics, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

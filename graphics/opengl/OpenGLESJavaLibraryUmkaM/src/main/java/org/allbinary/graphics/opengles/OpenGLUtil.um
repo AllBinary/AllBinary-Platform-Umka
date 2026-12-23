@@ -3,6 +3,7 @@
 
 // jclass OpenGLUtil extends Object
 // jfield OpenGLUtil logUtil commonStrings renderStrings canvasStrings displayInfoSingleton preResourceImageUtil lockObject anyType list runnableList created surfaceCreatedAndInitialized
+// jfieldref OpenGLUtil logUtil commonStrings renderStrings canvasStrings displayInfoSingleton preResourceImageUtil lockObject anyType list runnableList
 var OpenGLUtil__sinit: int = 0
 var OpenGLUtil__sv_instance: int = 0
 fn OpenGLUtil__sget_instance(): int {
@@ -11,16 +12,24 @@ fn OpenGLUtil__sget_instance(): int {
 }
 fn OpenGLUtil__sset_instance(v: int): int {
     OpenGLUtil__clinit()
-    OpenGLUtil__sv_instance = v
+    OpenGLUtil__sv_instance = jr_swap(OpenGLUtil__sv_instance, v)
     return v
 }
 fn OpenGLUtil__clinit(): int {
     if (OpenGLUtil__sinit != 0) {
+        if (OpenGLUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLUtil)
+        }
         return 0
     }
     OpenGLUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLUtil__sv_instance = OpenGLUtil__new_0()
+    OpenGLUtil__sv_instance = jr_swap(OpenGLUtil__sv_instance, OpenGLUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLUtil__initFields(this: int): int {
@@ -95,11 +104,13 @@ fn OpenGLUtil__s_getInstance_0(): int {
         return OpenGLUtil__sget_instance()
 }
 fn OpenGLUtil__m_onSurfaceCreated_1__pO__xGL10(this: int, p_gl: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
         for true {
             if jt(jnot(OpenGLUtil__uget_created(this))) {
                 OpenGLUtil__uset_created(this, 1)
-                PreLogUtil__s_put_3__hSOS(jr_concat(jgetf_START_LABEL(CommonLabels__s_getInstance_0()), jm_toString_0(OpenGLCapabilities__s_getInstance_0())), this, jgetf_ON_SURFACE_CREATED(OpenGLUtil__uget_renderStrings(this)))
+                PreLogUtil__s_put_3__hSOS(jr_concat(jr_tmp(jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_0(OpenGLCapabilities__s_getInstance_0())), this, jgetf_ON_SURFACE_CREATED(OpenGLUtil__uget_renderStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -107,21 +118,22 @@ fn OpenGLUtil__m_onSurfaceCreated_1__pO__xGL10(this: int, p_gl: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(OpenGLUtil__uget_logUtil(this), jgetf_EXCEPTION(OpenGLUtil__uget_commonStrings(this)), this, jgetf_ON_SURFACE_CREATED(OpenGLUtil__uget_renderStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLUtil__m_onSurfaceCreated_2__pOO__xGL10_LoadTextures(this: int, p_gl: int, p_loadTextures: int): int {
-    var l_gl: int = p_gl
-    var l_loadTextures: int = p_loadTextures
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
+    var l_loadTextures: int = jr_lhold(2, p_loadTextures)
         for true {
             jm_load_1__hO__xGL10(l_loadTextures, l_gl)
             if (jexc != 0) {
@@ -134,118 +146,128 @@ fn OpenGLUtil__m_onSurfaceCreated_2__pOO__xGL10_LoadTextures(this: int, p_gl: in
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jm_put_4__hSOSU(OpenGLUtil__uget_logUtil(this), jgetf_EXCEPTION(OpenGLUtil__uget_commonStrings(this)), this, jgetf_ON_SURFACE_CREATED(OpenGLUtil__uget_renderStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLUtil__m_onSurfaceChanged_2__pOO__xGL10_OpenGLESGraphics(this: int, p_gl: int, p_graphics: int): int {
-    var l_gl: int = p_gl
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
+    var l_graphics: int = jr_lhold(2, p_graphics)
         if jt(jnot(OpenGLUtil__uget_surfaceCreatedAndInitialized(this))) {
             jm_init_0(l_graphics)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             OpenGLUtil__uset_surfaceCreatedAndInitialized(this, 1)
         }
         jm_update_0(l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_progressCanvas: int = ProgressCanvasFactory__s_getInstance_0()
+        var l_progressCanvas: int = jr_lset(3, ProgressCanvasFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_update_1__hO__xOpenGLESGraphics(l_progressCanvas, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_update_1__hO__xGL10((OpenGLImageCacheFactory__s_getInstance_0()), l_gl)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_processRunnables_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_set_1__hO__xGL10(this, l_gl)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLUtil__m_addImage_1__pO__xImage(this: int, p_image: int): int {
-    var l_image: int = p_image
-        var l_encapsulateImage: int = jm_encapsulate_1__hO__xImage(OpenGLUtil__uget_preResourceImageUtil(this), l_image)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+        var l_encapsulateImage: int = jr_lset(2, jm_encapsulate_1__hO__xImage(OpenGLUtil__uget_preResourceImageUtil(this), l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_encapsulateImage != l_image)) {
             {
                 jm_add_1__hO__xImage(OpenGLUtil__uget_list(this), l_encapsulateImage)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
-            return l_encapsulateImage
+            return jr_fret(l_encapsulateImage)
         }
-        return l_image
+        return jr_fret(l_image)
 }
 fn OpenGLUtil__m_clear_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         {
             jm_clear_0(OpenGLUtil__uget_list(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLUtil__m_addRunnable_1__pO__xRunnable(this: int, p_runnable: int): int {
-    var l_runnable: int = p_runnable
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_runnable: int = jr_lhold(1, p_runnable)
         {
             if jt(jnot(jm_contains_1__hO__xRunnable(OpenGLUtil__uget_runnableList(this), l_runnable))) && jexc == 0 {
                 jm_add_1__hO__xRunnable(OpenGLUtil__uget_runnableList(this), l_runnable)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_add_1__hS(OpenGLUtil__uget_displayInfoSingleton(this), jgetf_SCALED_IMAGES(OpenGLUtil__uget_canvasStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLUtil__m_processRunnables_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         {
-            var l_runnable: int = 0
+            var l_runnable: int = jr_lset(1, 0)
             var l_size: int = jm_size_0(OpenGLUtil__uget_runnableList(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N88995: bool = true
+                var jfirst_N89054: bool = true
                 for true {
-                    if (!jfirst_N88995) {
+                    if (!jfirst_N89054) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N88995 = false
+                    jfirst_N89054 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_runnable = jm_get_1__hI(OpenGLUtil__uget_runnableList(this), l_index)
+                if jpendN > 0 { jr_safe() }
+                l_runnable = jr_lset(1, jm_get_1__hI(OpenGLUtil__uget_runnableList(this), l_index))
                 if (jexc != 0) {
     break
     }
@@ -256,34 +278,37 @@ fn OpenGLUtil__m_processRunnables_0(this: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_clear_0(OpenGLUtil__uget_runnableList(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLUtil__m_set_1__pO__xGL10(this: int, p_gl: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
         var l_size: int = jm_size_0(OpenGLUtil__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_image: int = 0
+        var l_image: int = jr_lset(2, 0)
         {
             var l_index2: int = 0
-            var jfirst_N89301: bool = true
+            var jfirst_N89368: bool = true
             for true {
-                if (!jfirst_N89301) {
+                if (!jfirst_N89368) {
                     l_index2 = ji(l_index2 + 1)
                 }
-                jfirst_N89301 = false
+                jfirst_N89368 = false
                 if (!jt(jb(l_index2 < l_size))) {
                     break
                 }
-            l_image = jm_get_1__hI(OpenGLUtil__uget_list(this), l_index2)
+            if jpendN > 0 { jr_safe() }
+            l_image = jr_lset(2, jm_get_1__hI(OpenGLUtil__uget_list(this), l_index2))
             if (jexc != 0) {
     break
     }
@@ -294,8 +319,8 @@ fn OpenGLUtil__m_set_1__pO__xGL10(this: int, p_gl: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

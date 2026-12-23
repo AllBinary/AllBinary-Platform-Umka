@@ -15,6 +15,7 @@
 
 // jclass BasicPlayer extends Object implements Player Controllable2
 // jfield BasicPlayer commonStrings listenersList stateP loopCountP
+// jfieldref BasicPlayer commonStrings listenersList
 var BasicPlayer__sinit: int = 0
 var BasicPlayer__sv_CONTROL_TYPE: int = 0
 fn BasicPlayer__sget_CONTROL_TYPE(): int {
@@ -23,16 +24,24 @@ fn BasicPlayer__sget_CONTROL_TYPE(): int {
 }
 fn BasicPlayer__sset_CONTROL_TYPE(v: int): int {
     BasicPlayer__clinit()
-    BasicPlayer__sv_CONTROL_TYPE = v
+    BasicPlayer__sv_CONTROL_TYPE = jr_swap(BasicPlayer__sv_CONTROL_TYPE, v)
     return v
 }
 fn BasicPlayer__clinit(): int {
     if (BasicPlayer__sinit != 0) {
+        if (BasicPlayer__sinit == 2) {
+            return jr_noClassDef(jcid_BasicPlayer)
+        }
         return 0
     }
     BasicPlayer__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicPlayer__sv_CONTROL_TYPE = jr_str("ToneControl")
+    BasicPlayer__sv_CONTROL_TYPE = jr_swap(BasicPlayer__sv_CONTROL_TYPE, jr_str("ToneControl"))
+    if (jexc != 0 && jx0 == 0) {
+        BasicPlayer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicPlayer__initFields(this: int): int {
@@ -47,23 +56,25 @@ fn BasicPlayer__initFields(this: int): int {
     return 0
 }
 fn BasicPlayer__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BasicPlayer__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setLoopCount_1__hI(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setState_1__hI(this, Player__sget_UNREALIZED())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPlayer__new_0(): int {
     BasicPlayer__clinit()
@@ -75,38 +86,46 @@ fn BasicPlayer__new_0(): int {
     return this
 }
 fn BasicPlayer__m_getContentType_0(this: int): int {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn BasicPlayer__m_getControl_1__pS(this: int, p_controlType: int): int {
-    var l_controlType: int = p_controlType
-        return NullControl__new_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_controlType: int = jr_lhold(1, p_controlType)
+        return jr_fret(NullControl__new_0())
 }
 fn BasicPlayer__m_getControls_0(this: int): int {
-        return jr_newArray(0)
+        return jr_newArrayR(0)
 }
 fn BasicPlayer__m_close_0(this: int): int {
     return 0
 }
 fn BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener(this: int, p_playerListener: int): int {
-    var l_playerListener: int = p_playerListener
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_playerListener: int = jr_lhold(1, p_playerListener)
         if jt(jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this), l_playerListener))) && jexc == 0 {
             jm_add_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this), l_playerListener)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener(this: int, p_playerListener: int): int {
-    var l_playerListener: int = p_playerListener
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_playerListener: int = jr_lhold(1, p_playerListener)
         jm_remove_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this), l_playerListener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPlayer__m_getState_0(this: int): int {
         return BasicPlayer__uget_stateP(this)
@@ -144,18 +163,22 @@ fn BasicPlayer__m_setMediaTime_1__pL(this: int, p_now: int): int {
         return 0
 }
 fn BasicPlayer__m_start_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setState_1__hI(this, Player__sget_STARTED())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPlayer__m_stop_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setState_1__hI(this, Player__sget_PREFETCHED())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPlayer__m_setVolume_2__pII(this: int, p_leftVolume: int, p_rightVolume: int): int {
     var l_leftVolume: int = p_leftVolume

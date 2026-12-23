@@ -15,13 +15,22 @@
 
 // jclass AbSqlBean extends AbSqlRow
 // jfield AbSqlBean logUtil METHOD_GET_FIELD METHOD_IS_SUBSET_OF_ENTRY
+// jfieldref AbSqlBean logUtil METHOD_GET_FIELD METHOD_IS_SUBSET_OF_ENTRY
 var AbSqlBean__sinit: int = 0
 fn AbSqlBean__clinit(): int {
     if (AbSqlBean__sinit != 0) {
+        if (AbSqlBean__sinit == 2) {
+            return jr_noClassDef(jcid_AbSqlBean)
+        }
         return 0
     }
     AbSqlBean__sinit = 1
+    jx0 := jexc
     AbSqlRow__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbSqlBean__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbSqlBean__initFields(this: int): int {
@@ -40,16 +49,18 @@ fn AbSqlBean__initFields(this: int): int {
     return 0
 }
 fn AbSqlBean__init_1(this: int, p_databaseConnectionInfoInterface: int): int {
-    var l_databaseConnectionInfoInterface: int = p_databaseConnectionInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_databaseConnectionInfoInterface: int = jr_lhold(1, p_databaseConnectionInfoInterface)
         AbSqlRow__init_1(this, l_databaseConnectionInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbSqlBean__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBean__new_1(p_databaseConnectionInfoInterface: int): int {
     AbSqlBean__clinit()
@@ -61,69 +72,72 @@ fn AbSqlBean__new_1(p_databaseConnectionInfoInterface: int): int {
     return this
 }
 fn AbSqlBean__m_getField_3__pSSS(this: int, p_key: int, p_value: int, p_requestedField: int): int {
-    var l_key: int = p_key
-    var l_value: int = p_value
-    var l_requestedField: int = p_requestedField
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_key: int = jr_lhold(2, p_key)
+    var l_value: int = jr_lhold(3, p_value)
+    var l_requestedField: int = jr_lhold(4, p_requestedField)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_requestedField)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_key)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUAL_QUOTE(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_value)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_CLOSE_QUOTE(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+        var l_sqlStatement: int = jr_lset(5, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N72033: int = 0
+        var jret_N72056: int = 0
         for true {
-            var l_field: int = jgetf_EMPTY_STRING(AbSqlBean__uget_stringUtil(this))
+            var l_field: int = jr_lset(6, jgetf_EMPTY_STRING(AbSqlBean__uget_stringUtil(this)))
             if (jexc != 0) {
     break
     }
-            var l_rset: int = AbSqlBean__u_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(7, AbSqlBean__u_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                l_field = jr_keep(jm_getString_1__hS(l_rset, l_requestedField), l_field)
+                if jpendN > 0 { jr_safe() }
+                l_field = jr_lset(6, jr_keep(jm_getString_1__hS(l_rset, l_requestedField), l_field))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                     if (jexc != 0) {
     break
@@ -144,7 +158,7 @@ fn AbSqlBean__m_getField_3__pSSS(this: int, p_key: int, p_value: int, p_requeste
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(AbSqlBean__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, AbSqlBean__uget_METHOD_GET_FIELD(this))
+                    jm_putF_3__hSOS(jr_tmp(AbSqlBean__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, AbSqlBean__uget_METHOD_GET_FIELD(this))
                     if (jexc != 0) {
     break
     }
@@ -152,7 +166,7 @@ fn AbSqlBean__m_getField_3__pSSS(this: int, p_key: int, p_value: int, p_requeste
                 if (jexc != 0) {
     break
     }
-                jret_N72033 = l_field
+                jret_N72056 = l_field
                 if (jexc == 0) {
     jexc = -1
     }
@@ -161,73 +175,74 @@ fn AbSqlBean__m_getField_3__pSSS(this: int, p_key: int, p_value: int, p_requeste
             if (jexc != 0) {
     break
     }
-            jret_N72033 = 0
+            jret_N72056 = 0
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(8)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBean__uget_logUtil(this), jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlBean__uget_METHOD_GET_FIELD(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement)
+            return jr_fret(jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72033
+    return jr_fret(jret_N72056)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBean__m_getField_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, p_requestedField: int): int {
-    var l_keysAndValues: int = p_keysAndValues
-    var l_requestedField: int = p_requestedField
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 13)
+    jr_lhold(1, this)
+    var l_keysAndValues: int = jr_lhold(2, p_keysAndValues)
+    var l_requestedField: int = jr_lhold(3, p_requestedField)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_requestedField)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N73101: int = 0
+        var jret_N73155: int = 0
         for true {
-            var l_field: int = jgetf_EMPTY_STRING(AbSqlBean__uget_stringUtil(this))
+            var l_field: int = jr_lset(4, jgetf_EMPTY_STRING(AbSqlBean__uget_stringUtil(this)))
             if (jexc != 0) {
     break
     }
-            var l_set: int = jm_keySet_0(l_keysAndValues)
+            var l_set: int = jr_lset(5, jm_keySet_0(l_keysAndValues))
             if (jexc != 0) {
     break
     }
-            var l_keyArray: int = jm_toArray_0(l_set)
+            var l_keyArray: int = jr_lset(6, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -235,24 +250,25 @@ fn AbSqlBean__m_getField_2__pOS__xHashMap_String(this: int, p_keysAndValues: int
             if (jexc != 0) {
     break
     }
-            var l_key: int = 0
-            var l_value: int = 0
+            var l_key: int = jr_lset(7, 0)
+            var l_value: int = jr_lset(8, 0)
             {
                 var l_i: int = 0
-                var jfirst_N73364: bool = true
+                var jfirst_N73425: bool = true
                 for true {
-                    if (!jfirst_N73364) {
+                    if (!jfirst_N73425) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N73364 = false
+                    jfirst_N73425 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
-                l_key = jr_keep(jr_aget(l_keyArray, l_i), l_key)
+                if jpendN > 0 { jr_safe() }
+                l_key = jr_lset(7, jr_keep(jr_cast(jr_aget(l_keyArray, l_i), jccid_String), l_key))
                 if (jexc != 0) {
     break
     }
-                l_value = jr_keep(jr_newString1(jm_get_1__hS(l_keysAndValues, l_key)), l_value)
+                l_value = jr_lset(8, jr_keep(jr_newString1(jr_cast(jm_get_1__hS(l_keysAndValues, l_key), jccid_String)), l_value))
                 if (jexc != 0) {
     break
     }
@@ -283,20 +299,21 @@ fn AbSqlBean__m_getField_2__pOS__xHashMap_String(this: int, p_keysAndValues: int
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(9, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_rset: int = AbSqlBean__u_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(10, AbSqlBean__u_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                l_field = jr_keep(jm_getString_1__hS(l_rset, l_requestedField), l_field)
+                if jpendN > 0 { jr_safe() }
+                l_field = jr_lset(4, jr_keep(jm_getString_1__hS(l_rset, l_requestedField), l_field))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                     if (jexc != 0) {
     break
@@ -317,7 +334,7 @@ fn AbSqlBean__m_getField_2__pOS__xHashMap_String(this: int, p_keysAndValues: int
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(AbSqlBean__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, AbSqlBean__uget_METHOD_GET_FIELD(this))
+                    jm_putF_3__hSOS(jr_tmp(AbSqlBean__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, AbSqlBean__uget_METHOD_GET_FIELD(this))
                     if (jexc != 0) {
     break
     }
@@ -325,7 +342,7 @@ fn AbSqlBean__m_getField_2__pOS__xHashMap_String(this: int, p_keysAndValues: int
                 if (jexc != 0) {
     break
     }
-                jret_N73101 = l_field
+                jret_N73155 = l_field
                 if (jexc == 0) {
     jexc = -1
     }
@@ -334,54 +351,55 @@ fn AbSqlBean__m_getField_2__pOS__xHashMap_String(this: int, p_keysAndValues: int
             if (jexc != 0) {
     break
     }
-            jret_N73101 = 0
+            jret_N73155 = 0
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_e: int = jr_catchTake(11)
+            var l_sqlStatement: int = jr_lset(12, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBean__uget_logUtil(this), jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlBean__uget_METHOD_GET_FIELD(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement)
+            return jr_fret(jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73101
+    return jr_fret(jret_N73155)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap(this: int, p_key: int, p_value: int, p_columnsAndValues: int): int {
-    var l_key: int = p_key
-    var l_value: int = p_value
-    var l_columnsAndValues: int = p_columnsAndValues
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 13)
+    jr_lhold(1, this)
+    var l_key: int = jr_lhold(2, p_key)
+    var l_value: int = jr_lhold(3, p_value)
+    var l_columnsAndValues: int = jr_lhold(4, p_columnsAndValues)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT(AbSqlBean__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N74749: int = 0
+        var jret_N74847: int = 0
         for true {
-            var l_keyArray: int = jm_toArray_0(jm_keySet_0(l_columnsAndValues))
+            var l_keyArray: int = jr_lset(5, jm_toArray_0(jm_keySet_0(l_columnsAndValues)))
             if (jexc != 0) {
     break
     }
@@ -399,15 +417,16 @@ fn AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap(this: int, p_key
     }
             {
                 var l_i: int = 0
-                var jfirst_N74944: bool = true
+                var jfirst_N75046: bool = true
                 for true {
-                    if (!jfirst_N74944) {
+                    if (!jfirst_N75046) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N74944 = false
+                    jfirst_N75046 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_append_1__hS(l_stringBuffer, jgetf_SPACE(AbSqlBean__uget_commonSeps(this)))
                 if (jexc != 0) {
     break
@@ -449,18 +468,19 @@ fn AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap(this: int, p_key
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(6, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_rset: int = AbSqlBean__u_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(7, AbSqlBean__u_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_columnName: int = 0
-            var l_field: int = 0
+            var l_columnName: int = jr_lset(8, 0)
+            var l_field: int = jr_lset(9, 0)
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                var l_keyArray2: int = jm_toArray_0(jm_keySet_0(l_columnsAndValues))
+                if jpendN > 0 { jr_safe() }
+                var l_keyArray2: int = jr_lset(10, jm_toArray_0(jm_keySet_0(l_columnsAndValues)))
                 if (jexc != 0) {
     break
     }
@@ -470,25 +490,26 @@ fn AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap(this: int, p_key
     }
                 {
                     var l_i: int = 0
-                    var jfirst_N75656: bool = true
+                    var jfirst_N75774: bool = true
                     for true {
-                        if (!jfirst_N75656) {
+                        if (!jfirst_N75774) {
                             l_i = ji(l_i + 1)
                         }
-                        jfirst_N75656 = false
+                        jfirst_N75774 = false
                         if (!jt(jb(l_i < l_size2))) {
                             break
                         }
-                    l_columnName = jr_keep(jm_toString_0(jr_aget(l_keyArray2, l_i)), l_columnName)
+                    if jpendN > 0 { jr_safe() }
+                    l_columnName = jr_lset(8, jr_keep(jm_toString_0(jr_aget(l_keyArray2, l_i)), l_columnName))
                     if (jexc != 0) {
     break
     }
-                    l_field = jr_keep(jm_toString_0(jm_getObject_1__hS(l_rset, l_columnName)), l_field)
+                    l_field = jr_lset(9, jr_keep(jm_toString_0(jm_getObject_1__hS(l_rset, l_columnName)), l_field))
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_compareTo_1__hS(l_field, jm_get_1__hS(l_columnsAndValues, l_columnName)) != 0)) && jexc == 0 {
-                        jret_N74749 = GLOBALS2__sget_NOTASUBSET()
+                    if jt(jb(jm_compareTo_1__hS(l_field, jr_cast(jm_get_1__hS(l_columnsAndValues, l_columnName), jccid_String)) != 0)) && jexc == 0 {
+                        jret_N74847 = GLOBALS2__sget_NOTASUBSET()
                         if (jexc == 0) {
     jexc = -1
     }
@@ -507,13 +528,13 @@ fn AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap(this: int, p_key
     break
     }
             if jt(jb(jm_getRow_0(l_rset) != 1)) && jexc == 0 {
-                jret_N74749 = GLOBALS2__sget_NOTASUBSET()
+                jret_N74847 = GLOBALS2__sget_NOTASUBSET()
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else if jexc == 0 {
-                jret_N74749 = GLOBALS2__sget_ISASUBSET()
+                jret_N74847 = GLOBALS2__sget_ISASUBSET()
                 if (jexc == 0) {
     jexc = -1
     }
@@ -525,30 +546,29 @@ fn AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap(this: int, p_key
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_e: int = jr_catchTake(11)
+            var l_sqlStatement: int = jr_lset(12, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBean__uget_logUtil(this), jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlBean__uget_METHOD_IS_SUBSET_OF_ENTRY(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement)
+            return jr_fret(jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74749
+    return jr_fret(jret_N74847)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

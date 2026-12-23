@@ -22,32 +22,42 @@ fn WorkWaypoint__sget_ID(): int {
 }
 fn WorkWaypoint__sset_ID(v: int): int {
     WorkWaypoint__clinit()
-    WorkWaypoint__sv_ID = v
+    WorkWaypoint__sv_ID = jr_swap(WorkWaypoint__sv_ID, v)
     return v
 }
 fn WorkWaypoint__clinit(): int {
     if (WorkWaypoint__sinit != 0) {
+        if (WorkWaypoint__sinit == 2) {
+            return jr_noClassDef(jcid_WorkWaypoint)
+        }
         return 0
     }
     WorkWaypoint__sinit = 1
+    jx0 := jexc
     Waypoint__clinit()
-    WorkWaypoint__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 25)
+    WorkWaypoint__sv_ID = jr_swap(WorkWaypoint__sv_ID, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 25))
+    if (jexc != 0 && jx0 == 0) {
+        WorkWaypoint__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WorkWaypoint__initFields(this: int): int {
     return 0
 }
 fn WorkWaypoint__init_1(this: int, p_ownerLayer: int): int {
-    var l_ownerLayer: int = p_ownerLayer
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_ownerLayer: int = jr_lhold(1, p_ownerLayer)
         Waypoint__init_2(this, l_ownerLayer, WorkSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         WorkWaypoint__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WorkWaypoint__new_1(p_ownerLayer: int): int {
     WorkWaypoint__clinit()
@@ -59,38 +69,41 @@ fn WorkWaypoint__new_1(p_ownerLayer: int): int {
     return this
 }
 fn WorkWaypoint__m_visit_1__pO__xUnitLayer(this: int, p_unitLayer: int): int {
-    var l_unitLayer: int = p_unitLayer
-        if jt(jb(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0) != jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer(this)), 0))) && jexc == 0 {
-            return 0
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_unitLayer: int = jr_lhold(1, p_unitLayer)
+        if jt(jb(jr_tmp(jr_aget(jm_getGroupInterface_0(l_unitLayer), 0)) != jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer(this)), 0))) && jexc == 0 {
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(jm_getConnectedWaypointList_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_size > 0)) {
-            var l_occupyList: int = jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer(this)))
+            var l_occupyList: int = jr_lset(2, jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_outOfResources: int = 1
-            var l_geologicalGeographicMapCellPosition: int = 0
-            var l_geologicalResource: int = 0
+            var l_geologicalGeographicMapCellPosition: int = jr_lset(3, 0)
+            var l_geologicalResource: int = jr_lset(4, 0)
             {
                 var l_index: int = jm_size_0(l_occupyList)
-                var jfirst_N79358: bool = true
+                var jfirst_N79373: bool = true
                 for jexc == 0 {
-                    jfirst_N79358 = false
+                    jfirst_N79373 = false
                     if (!jt(jb(jr_predec(&l_index) >= 0))) {
                         break
                     }
-                l_geologicalGeographicMapCellPosition = jm_get_1__hI(l_occupyList, l_index)
+                if jpendN > 0 { jr_safe() }
+                l_geologicalGeographicMapCellPosition = jr_lset(3, jm_get_1__hI(l_occupyList, l_index))
                 if (jexc != 0) {
     break
     }
-                l_geologicalResource = jm_getGeologicalResource_0(l_geologicalGeographicMapCellPosition)
+                l_geologicalResource = jr_lset(4, jm_getGeologicalResource_0(l_geologicalGeographicMapCellPosition))
                 if (jexc != 0) {
     break
     }
@@ -115,29 +128,30 @@ fn WorkWaypoint__m_visit_1__pO__xUnitLayer(this: int, p_unitLayer: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_waypointInfoHudPaintable: int = jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer(this))
+            var l_waypointInfoHudPaintable: int = jr_lset(5, jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jb(WorkWaypoint__uget_ownerLayer(this) == jm_getRtsLayer_0(l_waypointInfoHudPaintable))) && jexc == 0 {
+            if jt(jb(jr_tmp(WorkWaypoint__uget_ownerLayer(this)) == jm_getRtsLayer_0(l_waypointInfoHudPaintable))) && jexc == 0 {
                 jm_updateSelectionInfo_0(l_waypointInfoHudPaintable)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(l_outOfResources)) {
-                var l_unitWaypointBehavior: int = jm_getWaypointBehavior_0(l_unitLayer)
+                var l_unitWaypointBehavior: int = jr_lset(6, jm_getWaypointBehavior_0(l_unitLayer))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_rtsLayer: int = 0
+                var l_rtsLayer: int = jr_lset(7, 0)
                 for jt(jb(jm_size_0(jm_getConnectedWaypointList_0(this)) > 0)) && jexc == 0 {
-                    l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0(this), 0)
+                    if jpendN > 0 { jr_safe() }
+                    l_rtsLayer = jr_lset(7, jm_get_1__hI(jm_getConnectedWaypointList_0(this), 0))
                     if (jexc != 0) {
     break
     }
@@ -158,11 +172,11 @@ fn WorkWaypoint__m_visit_1__pO__xUnitLayer(this: int, p_unitLayer: int): int {
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-    return 0
+    return jr_fret(0)
 }
 fn WorkWaypoint__m_getType_0(this: int): int {
         return 2

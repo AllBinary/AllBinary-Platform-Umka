@@ -17,26 +17,36 @@
 var GraphicsPipeline__sinit: int = 0
 fn GraphicsPipeline__clinit(): int {
     if (GraphicsPipeline__sinit != 0) {
+        if (GraphicsPipeline__sinit == 2) {
+            return jr_noClassDef(jcid_GraphicsPipeline)
+        }
         return 0
     }
     GraphicsPipeline__sinit = 1
+    jx0 := jexc
     BasicGraphicsPipeline__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GraphicsPipeline__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GraphicsPipeline__initFields(this: int): int {
     return 0
 }
 fn GraphicsPipeline__init_1(this: int, p_points: int): int {
-    var l_points: int = p_points
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_points: int = jr_lhold(1, p_points)
         BasicGraphicsPipeline__init_1(this, l_points)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GraphicsPipeline__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GraphicsPipeline__new_1(p_points: int): int {
     GraphicsPipeline__clinit()
@@ -48,27 +58,30 @@ fn GraphicsPipeline__new_1(p_points: int): int {
     return this
 }
 fn GraphicsPipeline__m_rotateTheta_1__pD(this: int, p_aTheta: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
     var l_aTheta: int = p_aTheta
-        var l_newVector: int = BasicArrayListD__new_0()
+        var l_newVector: int = jr_lset(1, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(GraphicsPipeline__uget_pointBasicArrayList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67011: bool = true
+            var jfirst_N67022: bool = true
             for true {
-                if (!jfirst_N67011) {
+                if (!jfirst_N67022) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67011 = false
+                jfirst_N67022 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_secondPoint: int = jm_get_1__hI(GraphicsPipeline__uget_pointBasicArrayList(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_secondPoint: int = jr_lset(2, jm_get_1__hI(GraphicsPipeline__uget_pointBasicArrayList(this), l_index))
             if (jexc != 0) {
     break
     }
@@ -80,7 +93,7 @@ fn GraphicsPipeline__m_rotateTheta_1__pD(this: int, p_aTheta: int): int {
             if (jexc != 0) {
     break
     }
-            var l_point: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), (jr_d2i(l_secondX)), (jr_d2i(l_secondY)))
+            var l_point: int = jr_lset(3, jm_createXY_2__hII(PointFactory__s_getInstance_0(), (jr_d2i(l_secondX)), (jr_d2i(l_secondY))))
             if (jexc != 0) {
     break
     }
@@ -91,9 +104,9 @@ fn GraphicsPipeline__m_rotateTheta_1__pD(this: int, p_aTheta: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GraphicsPipeline__uset_pointBasicArrayList(this, l_newVector)
-    return 0
+    return jr_fret(0)
 }
 

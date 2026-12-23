@@ -22,9 +22,17 @@
 var DebugInterface__sinit: int = 0
 fn DebugInterface__clinit(): int {
     if (DebugInterface__sinit != 0) {
+        if (DebugInterface__sinit == 2) {
+            return jr_noClassDef(jcid_DebugInterface)
+        }
         return 0
     }
     DebugInterface__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        DebugInterface__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

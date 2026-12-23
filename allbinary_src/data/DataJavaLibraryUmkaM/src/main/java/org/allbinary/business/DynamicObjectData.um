@@ -22,16 +22,24 @@ fn DynamicObjectData__sget_NAME(): int {
 }
 fn DynamicObjectData__sset_NAME(v: int): int {
     DynamicObjectData__clinit()
-    DynamicObjectData__sv_NAME = v
+    DynamicObjectData__sv_NAME = jr_swap(DynamicObjectData__sv_NAME, v)
     return v
 }
 fn DynamicObjectData__clinit(): int {
     if (DynamicObjectData__sinit != 0) {
+        if (DynamicObjectData__sinit == 2) {
+            return jr_noClassDef(jcid_DynamicObjectData)
+        }
         return 0
     }
     DynamicObjectData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DynamicObjectData__sv_NAME = jr_str("DYNAMICCOMPONENT_NAME")
+    DynamicObjectData__sv_NAME = jr_swap(DynamicObjectData__sv_NAME, jr_str("DYNAMICCOMPONENT_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        DynamicObjectData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DynamicObjectData__initFields(this: int): int {

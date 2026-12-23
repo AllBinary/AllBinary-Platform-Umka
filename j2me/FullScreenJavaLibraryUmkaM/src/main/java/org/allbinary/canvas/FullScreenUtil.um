@@ -22,16 +22,24 @@ fn FullScreenUtil__sget_instance(): int {
 }
 fn FullScreenUtil__sset_instance(v: int): int {
     FullScreenUtil__clinit()
-    FullScreenUtil__sv_instance = v
+    FullScreenUtil__sv_instance = jr_swap(FullScreenUtil__sv_instance, v)
     return v
 }
 fn FullScreenUtil__clinit(): int {
     if (FullScreenUtil__sinit != 0) {
+        if (FullScreenUtil__sinit == 2) {
+            return jr_noClassDef(jcid_FullScreenUtil)
+        }
         return 0
     }
     FullScreenUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FullScreenUtil__sv_instance = FullScreenUtil__new_0()
+    FullScreenUtil__sv_instance = jr_swap(FullScreenUtil__sv_instance, FullScreenUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FullScreenUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FullScreenUtil__initFields(this: int): int {
@@ -58,66 +66,74 @@ fn FullScreenUtil__s_getInstance_0(): int {
         return FullScreenUtil__sget_instance()
 }
 fn FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener(this: int, p_fullScreenInterface: int, p_commandListener: int): int {
-    var l_fullScreenInterface: int = p_fullScreenInterface
-    var l_commandListener: int = p_commandListener
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_fullScreenInterface: int = jr_lhold(1, p_fullScreenInterface)
+    var l_commandListener: int = jr_lhold(2, p_commandListener)
         jm_waitOnNotify_1__hI((l_fullScreenInterface), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_commandListener != 0)) {
             jm_init_1__hO__xCanvas(this, l_fullScreenInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn FullScreenUtil__m_init_1__pO__xCanvas(this: int, p_fullScreenInterface: int): int {
-    var l_fullScreenInterface: int = p_fullScreenInterface
-        var l_mainFeatureFactory: int = MainFeatureFactory__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_fullScreenInterface: int = jr_lhold(1, p_fullScreenInterface)
+        var l_mainFeatureFactory: int = jr_lset(2, MainFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(3, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory))) && jexc == 0 {
             jm_setFullScreenMode_1__hZ(l_fullScreenInterface, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_setFullScreenMode_1__hZ(l_fullScreenInterface, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FullScreenUtil__m_isScreenChange_1__pZ(this: int, p_isFullScreen: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
     var l_isFullScreen: int = p_isFullScreen
-        var l_mainFeatureFactory: int = MainFeatureFactory__s_getInstance_0()
+        var l_mainFeatureFactory: int = jr_lset(1, MainFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(2, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen)) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas(this: int, p_fullScreenInterface: int): int {
-    var l_fullScreenInterface: int = p_fullScreenInterface
-        return jm_isScreenChange_1__hZ(this, jm_isFullScreenMode_0(l_fullScreenInterface))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_fullScreenInterface: int = jr_lhold(1, p_fullScreenInterface)
+        return jr_fret(jm_isScreenChange_1__hZ(this, jm_isFullScreenMode_0(l_fullScreenInterface)))
 }
 

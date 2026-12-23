@@ -15,6 +15,7 @@
 
 // jclass GameSkill extends Object
 // jfield GameSkill gameSkillType extra time vector GAME_SKILL_LABEL EXTRA_LABEL TIME_LABEL
+// jfieldref GameSkill gameSkillType extra vector GAME_SKILL_LABEL EXTRA_LABEL TIME_LABEL
 var GameSkill__sinit: int = 0
 var GameSkill__sv_hashMap: int = 0
 fn GameSkill__sget_hashMap(): int {
@@ -23,16 +24,24 @@ fn GameSkill__sget_hashMap(): int {
 }
 fn GameSkill__sset_hashMap(v: int): int {
     GameSkill__clinit()
-    GameSkill__sv_hashMap = v
+    GameSkill__sv_hashMap = jr_swap(GameSkill__sv_hashMap, v)
     return v
 }
 fn GameSkill__clinit(): int {
     if (GameSkill__sinit != 0) {
+        if (GameSkill__sinit == 2) {
+            return jr_noClassDef(jcid_GameSkill)
+        }
         return 0
     }
     GameSkill__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameSkill__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    GameSkill__sv_hashMap = jr_swap(GameSkill__sv_hashMap, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameSkill__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameSkill__initFields(this: int): int {
@@ -51,38 +60,40 @@ fn GameSkill__initFields(this: int): int {
     return 0
 }
 fn GameSkill__init_3(this: int, p_gameSkillType: int, p_extra: int, p_time: int): int {
-    var l_gameSkillType: int = p_gameSkillType
-    var l_extra: int = p_extra
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_gameSkillType: int = jr_lhold(1, p_gameSkillType)
+    var l_extra: int = jr_lhold(2, p_extra)
     var l_time: int = p_time
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GameSkill__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setGameSkillType_1__hO__xGameSkillType(this, l_gameSkillType)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setExtra_1__hS(this, l_extra)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTime_1__hI(this, l_time)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameSkill__uset_vector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSO(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(jm_getGameSkillType_0(this))), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)), this)
+        jm_put_2__hSO(jr_tmp(GameSkill__sget_hashMap()), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(jm_getGameSkillType_0(this)))), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameSkill__new_3(p_gameSkillType: int, p_extra: int, p_time: int): int {
     GameSkill__clinit()
@@ -118,63 +129,68 @@ fn GameSkill__m_setTime_1__pI(this: int, p_time: int): int {
     return 0
 }
 fn GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface(this: int, p_gameSkillPropertyInterface: int): int {
-    var l_gameSkillPropertyInterface: int = p_gameSkillPropertyInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameSkillPropertyInterface: int = jr_lhold(1, p_gameSkillPropertyInterface)
         jm_add_1__hO__xGameSkillPropertyInterface(GameSkill__uget_vector(this), l_gameSkillPropertyInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameSkill__m_getProperties_0(this: int): int {
         return GameSkill__uget_vector(this)
 }
 fn GameSkill__s_getInstance_2__pOS(p_gameSkillType: int, p_extra: int): int {
+    jr_fenter2(1, 3)
     GameSkill__clinit()
-    var l_gameSkillType: int = p_gameSkillType
-    var l_extra: int = p_extra
-        return jm_get_1__hS(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_gameSkillType)), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)))
+    var l_gameSkillType: int = jr_lhold(1, p_gameSkillType)
+    var l_extra: int = jr_lhold(2, p_extra)
+        return jr_fret(jm_get_1__hS(jr_tmp(GameSkill__sget_hashMap()), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_getName_0(l_gameSkillType))), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra))))
 }
 fn GameSkill__m_toString_0(this: int): int {
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_commonSeps: int = jr_lset(2, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GameSkill__uget_GAME_SKILL_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameSkillType_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GameSkill__uget_EXTRA_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getExtra_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GameSkill__uget_TIME_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendlong_1__hI(l_stringBuffer, jm_getTime_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -17,10 +17,18 @@
 var BasicErrorNodeUtil__sinit: int = 0
 fn BasicErrorNodeUtil__clinit(): int {
     if (BasicErrorNodeUtil__sinit != 0) {
+        if (BasicErrorNodeUtil__sinit == 2) {
+            return jr_noClassDef(jcid_BasicErrorNodeUtil)
+        }
         return 0
     }
     BasicErrorNodeUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicErrorNodeUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicErrorNodeUtil__initFields(this: int): int {
@@ -47,12 +55,13 @@ fn BasicErrorNodeUtil__new_0(): int {
     return this
 }
 fn BasicErrorNodeUtil__s_get_2__pOS(p_document: int, p_errorText: int): int {
+    jr_fenter2(0, 4)
     BasicErrorNodeUtil__clinit()
-    var l_document: int = p_document
-    var l_errorText: int = p_errorText
-        var jret_N68029: int = 0
+    var l_document: int = jr_lhold(0, p_document)
+    var l_errorText: int = jr_lhold(1, p_errorText)
+        var jret_N68032: int = 0
         for true {
-            var l_node: int = jm_createElement_1__hS(l_document, jgetf_NAME(ErrorData__s_getInstance_0()))
+            var l_node: int = jr_lset(2, jm_createElement_1__hS(l_document, jgetf_NAME(ErrorData__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
@@ -60,27 +69,26 @@ fn BasicErrorNodeUtil__s_get_2__pOS(p_document: int, p_errorText: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N68029 = l_node
+            jret_N68032 = l_node
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jthrow(Exception__new_1(jr_str("Error Node Creation Failure")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68029
+    return jr_fret(jret_N68032)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

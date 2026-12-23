@@ -15,6 +15,7 @@
 
 // jclass OutputTypeData extends Object
 // jfield OutputTypeData NAME
+// jfieldref OutputTypeData NAME
 var OutputTypeData__sinit: int = 0
 var OutputTypeData__sv_instance: int = 0
 fn OutputTypeData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn OutputTypeData__sget_instance(): int {
 }
 fn OutputTypeData__sset_instance(v: int): int {
     OutputTypeData__clinit()
-    OutputTypeData__sv_instance = v
+    OutputTypeData__sv_instance = jr_swap(OutputTypeData__sv_instance, v)
     return v
 }
 fn OutputTypeData__clinit(): int {
     if (OutputTypeData__sinit != 0) {
+        if (OutputTypeData__sinit == 2) {
+            return jr_noClassDef(jcid_OutputTypeData)
+        }
         return 0
     }
     OutputTypeData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OutputTypeData__sv_instance = OutputTypeData__new_0()
+    OutputTypeData__sv_instance = jr_swap(OutputTypeData__sv_instance, OutputTypeData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OutputTypeData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OutputTypeData__initFields(this: int): int {

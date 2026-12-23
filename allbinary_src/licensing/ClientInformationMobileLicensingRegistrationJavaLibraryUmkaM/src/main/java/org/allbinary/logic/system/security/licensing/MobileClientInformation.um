@@ -22,7 +22,7 @@ fn MobileClientInformation__sget_DESC(): int {
 }
 fn MobileClientInformation__sset_DESC(v: int): int {
     MobileClientInformation__clinit()
-    MobileClientInformation__sv_DESC = v
+    MobileClientInformation__sv_DESC = jr_swap(MobileClientInformation__sv_DESC, v)
     return v
 }
 var MobileClientInformation__sv_ANDROID_DESC: int = 0
@@ -32,71 +32,81 @@ fn MobileClientInformation__sget_ANDROID_DESC(): int {
 }
 fn MobileClientInformation__sset_ANDROID_DESC(v: int): int {
     MobileClientInformation__clinit()
-    MobileClientInformation__sv_ANDROID_DESC = v
+    MobileClientInformation__sv_ANDROID_DESC = jr_swap(MobileClientInformation__sv_ANDROID_DESC, v)
     return v
 }
 fn MobileClientInformation__clinit(): int {
     if (MobileClientInformation__sinit != 0) {
+        if (MobileClientInformation__sinit == 2) {
+            return jr_noClassDef(jcid_MobileClientInformation)
+        }
         return 0
     }
     MobileClientInformation__sinit = 1
+    jx0 := jexc
     AbeClientInformation__clinit()
-    MobileClientInformation__sv_DESC = jr_str("Mobile")
-    MobileClientInformation__sv_ANDROID_DESC = jr_concat(jr_str("Android"), MobileClientInformation__sget_DESC())
+    MobileClientInformation__sv_DESC = jr_swap(MobileClientInformation__sv_DESC, jr_str("Mobile"))
+    MobileClientInformation__sv_ANDROID_DESC = jr_swap(MobileClientInformation__sv_ANDROID_DESC, jr_concat(jr_str("Android"), MobileClientInformation__sget_DESC()))
+    if (jexc != 0 && jx0 == 0) {
+        MobileClientInformation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MobileClientInformation__initFields(this: int): int {
     return 0
 }
 fn MobileClientInformation__init_4(this: int, p_name: int, p_version: int, p_specialName: int, p_shortName: int): int {
-    var l_name: int = p_name
-    var l_version: int = p_version
-    var l_specialName: int = p_specialName
-    var l_shortName: int = p_shortName
-        AbeClientInformation__init_4(this, l_name, l_version, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_specialName), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_get_0(PartnerIdentifierFileUtil__s_getInstance_0()))), l_shortName)
+    jr_fenter3(0, 8, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_version: int = jr_lhold(2, p_version)
+    var l_specialName: int = jr_lhold(3, p_specialName)
+    var l_shortName: int = jr_lhold(4, p_shortName)
+        AbeClientInformation__init_4(this, l_name, l_version, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(StringMaker__new_0(), l_specialName)), jgetf_SPACE(CommonSeps__s_getInstance_0()))), jm_get_0(PartnerIdentifierFileUtil__s_getInstance_0()))), l_shortName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         MobileClientInformation__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_string: int = jm_getSpecialName_0(this)
+        var l_string: int = jr_lset(5, jm_getSpecialName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_number: int = jm_substring_1__hI(l_string, ji(jm_length_0(l_string) - 1))
+        var l_number: int = jr_lset(6, jm_substring_1__hI(l_string, ji(jm_length_0(l_string) - 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(Integer__s_getInteger_1__hS(l_number) == 0)) && jexc == 0 {
             jm_setHardSale_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isHardSale_0(this)) && jexc == 0 {
             jm_putF_3__hSOS(MobileClientInformation__uget_logUtil(this), jr_str("Use Hard Coded Selling"), this, jgetf_CONSTRUCTOR(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_putF_3__hSOS(MobileClientInformation__uget_logUtil(this), jr_str("Don't Use Hard Coded Selling"), this, jgetf_CONSTRUCTOR(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MobileClientInformation__new_4(p_name: int, p_version: int, p_specialName: int, p_shortName: int): int {
     MobileClientInformation__clinit()
@@ -108,18 +118,20 @@ fn MobileClientInformation__new_4(p_name: int, p_version: int, p_specialName: in
     return this
 }
 fn MobileClientInformation__m_toHashtable_0(this: int): int {
-        var l_hashtable: int = AbeClientInformation__m_toHashtable_0(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_hashtable: int = jr_lset(1, AbeClientInformation__m_toHashtable_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_registrationConfiguration: int = RegistrationConfiguration__s_getInstance_0()
+        var l_registrationConfiguration: int = jr_lset(2, RegistrationConfiguration__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jgetf_NAME(l_registrationConfiguration), jm_getRegistrationCode_0(l_registrationConfiguration))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_NAME(l_registrationConfiguration)), jm_getRegistrationCode_0(l_registrationConfiguration))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashtable
+        return jr_fret(l_hashtable)
 }
 

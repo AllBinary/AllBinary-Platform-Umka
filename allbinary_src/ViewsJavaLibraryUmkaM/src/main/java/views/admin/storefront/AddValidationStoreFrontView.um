@@ -15,13 +15,22 @@
 
 // jclass AddValidationStoreFrontView extends HttpContextView implements ValidationComponentInterface
 // jfield AddValidationStoreFrontView logUtil newStoreFrontInterface
+// jfieldref AddValidationStoreFrontView logUtil newStoreFrontInterface
 var AddValidationStoreFrontView__sinit: int = 0
 fn AddValidationStoreFrontView__clinit(): int {
     if (AddValidationStoreFrontView__sinit != 0) {
+        if (AddValidationStoreFrontView__sinit == 2) {
+            return jr_noClassDef(jcid_AddValidationStoreFrontView)
+        }
         return 0
     }
     AddValidationStoreFrontView__sinit = 1
+    jx0 := jexc
     HttpContextView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AddValidationStoreFrontView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AddValidationStoreFrontView__initFields(this: int): int {
@@ -32,29 +41,31 @@ fn AddValidationStoreFrontView__initFields(this: int): int {
     return 0
 }
 fn AddValidationStoreFrontView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         HttpContextView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AddValidationStoreFrontView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AddValidationStoreFrontView__uset_newStoreFrontInterface(this, StoreFront__new_1(jm_getRequest_0(jm_getPageContext_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)) == 0)) && jexc == 0 {
-            jm_setName_1__hS(AddValidationStoreFrontView__uget_newStoreFrontInterface(this), jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+            jm_setName_1__hS(jr_tmp(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)), jm_getStoreName_0(jm_getWeblisketSession_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddValidationStoreFrontView__new_1(p_transformInfoInterface: int): int {
     AddValidationStoreFrontView__clinit()
@@ -66,14 +77,16 @@ fn AddValidationStoreFrontView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn AddValidationStoreFrontView__m_isValid_0(this: int): int {
-        var jret_N74474: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N74486: int = 0
         for true {
-            var l_valid: int = Boolean__s_valueOf_1__hZ(1)
+            var l_valid: int = jr_lset(1, Boolean__s_valueOf_1__hZ(1))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-                l_valid = jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid)
+            if jt(jb(jr_tmp(jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this))) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                l_valid = jr_lset(1, jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid))
                 if (jexc != 0) {
     break
     }
@@ -82,7 +95,7 @@ fn AddValidationStoreFrontView__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this))) != 0)) && jexc == 0 {
-                l_valid = jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid)
+                l_valid = jr_lset(1, jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid))
                 if (jexc != 0) {
     break
     }
@@ -90,8 +103,8 @@ fn AddValidationStoreFrontView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0(this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))) && jexc == 0 {
-                l_valid = jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid)
+            if jt(jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jr_tmp(jm_getStoreViewsPath_0(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))) && jexc == 0 {
+                l_valid = jr_lset(1, jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid))
                 if (jexc != 0) {
     break
     }
@@ -99,62 +112,65 @@ fn AddValidationStoreFrontView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N74474 = l_valid
+            jret_N74486 = l_valid
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AddValidationStoreFrontView__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(AddValidationStoreFrontView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74474
+    return jr_fret(jret_N74486)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddValidationStoreFrontView__m_getStoreViewsPath_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn AddValidationStoreFrontView__m_validationInfo_0(this: int): int {
-        var jret_N75278: int = 0
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var jret_N75319: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+            if jt(jb(jr_tmp(jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this))) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(AddValidationStoreFrontView__uget_newStoreFrontInterface(this)))
                 if (jexc != 0) {
     break
@@ -172,7 +188,7 @@ fn AddValidationStoreFrontView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0(this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))) && jexc == 0 {
+            if jt(jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jr_tmp(jm_getStoreViewsPath_0(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jr_str("Store name clashes with template name<br/>"))
                 if (jexc != 0) {
     break
@@ -181,34 +197,33 @@ fn AddValidationStoreFrontView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N75278 = jm_toString_0(l_stringBuffer)
+            jret_N75319 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AddValidationStoreFrontView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75278
+    return jr_fret(jret_N75319)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddValidationStoreFrontView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -218,9 +233,13 @@ fn AddValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument(this: in
         return 0
 }
 fn AddValidationStoreFrontView__m_view_0(this: int): int {
-        return jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this))
 }
 fn AddValidationStoreFrontView__m_getTransformInfoInterface_0(this: int): int {
-        return HttpContextView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(HttpContextView__m_getTransformInfoInterface_0(this))
 }
 

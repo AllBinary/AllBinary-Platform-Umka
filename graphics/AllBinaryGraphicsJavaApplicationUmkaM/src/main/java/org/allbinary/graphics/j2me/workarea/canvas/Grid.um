@@ -15,13 +15,22 @@
 
 // jclass Grid extends Object
 // jfield Grid grid isGridOn isGridPossible zoom isChanged
+// jfieldref Grid grid
 var Grid__sinit: int = 0
 fn Grid__clinit(): int {
     if (Grid__sinit != 0) {
+        if (Grid__sinit == 2) {
+            return jr_noClassDef(jcid_Grid)
+        }
         return 0
     }
     Grid__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Grid__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Grid__initFields(this: int): int {
@@ -64,32 +73,34 @@ fn Grid__new_0(): int {
     return this
 }
 fn Grid__init_1(this: int, p_grid: int): int {
-    var l_grid: int = p_grid
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_grid: int = jr_lhold(1, p_grid)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Grid__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Grid__uset_grid(this, jgetf_grid(l_grid))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_showGrid_1__hZ(this, jgetf_isGridOn(l_grid))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         Grid__uset_isGridPossible(this, jgetf_isGridPossible(l_grid))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setZoom_1__hI(this, jm_getZoom_0(l_grid))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Grid__new_1(p_grid: int): int {
     Grid__clinit()

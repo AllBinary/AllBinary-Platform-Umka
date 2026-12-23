@@ -17,10 +17,18 @@
 var InitException__sinit: int = 0
 fn InitException__clinit(): int {
     if (InitException__sinit != 0) {
+        if (InitException__sinit == 2) {
+            return jr_noClassDef(jcid_InitException)
+        }
         return 0
     }
     InitException__sinit = 1
+    jx0 := jexc
     Exception__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InitException__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitException__initFields(this: int): int {
@@ -47,16 +55,18 @@ fn InitException__new_0(): int {
     return this
 }
 fn InitException__init_1(this: int, p_msg: int): int {
-    var l_msg: int = p_msg
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_msg: int = jr_lhold(1, p_msg)
         Exception__init_1(this, l_msg)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InitException__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitException__new_1(p_msg: int): int {
     InitException__clinit()

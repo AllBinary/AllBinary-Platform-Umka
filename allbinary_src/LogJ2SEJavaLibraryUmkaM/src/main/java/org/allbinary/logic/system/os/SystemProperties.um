@@ -15,6 +15,7 @@
 
 // jclass SystemProperties extends Object
 // jfield SystemProperties commonStrings OS_NAME OS_ARCH OS_VERSION USER_HOME
+// jfieldref SystemProperties commonStrings OS_NAME OS_ARCH OS_VERSION USER_HOME
 var SystemProperties__sinit: int = 0
 var SystemProperties__sv_instance: int = 0
 fn SystemProperties__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SystemProperties__sget_instance(): int {
 }
 fn SystemProperties__sset_instance(v: int): int {
     SystemProperties__clinit()
-    SystemProperties__sv_instance = v
+    SystemProperties__sv_instance = jr_swap(SystemProperties__sv_instance, v)
     return v
 }
 fn SystemProperties__clinit(): int {
     if (SystemProperties__sinit != 0) {
+        if (SystemProperties__sinit == 2) {
+            return jr_noClassDef(jcid_SystemProperties)
+        }
         return 0
     }
     SystemProperties__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SystemProperties__sv_instance = SystemProperties__new_0()
+    SystemProperties__sv_instance = jr_swap(SystemProperties__sv_instance, SystemProperties__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SystemProperties__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SystemProperties__initFields(this: int): int {
@@ -83,185 +92,201 @@ fn SystemProperties__new_0(): int {
     return this
 }
 fn SystemProperties__m_getName_0(this: int): int {
-        return System__s_getProperty_1__hS(SystemProperties__uget_OS_NAME(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_OS_NAME(this)))
 }
 fn SystemProperties__m_getArch_0(this: int): int {
-        return System__s_getProperty_1__hS(SystemProperties__uget_OS_ARCH(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_OS_ARCH(this)))
 }
 fn SystemProperties__m_getVersion_0(this: int): int {
-        return System__s_getProperty_1__hS(SystemProperties__uget_OS_VERSION(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_OS_VERSION(this)))
 }
 fn SystemProperties__m_getUserHomePath_0(this: int): int {
-        return System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(this)))
 }
 fn SystemProperties__m_getJavaHome_0(this: int): int {
-        var jret_N68171: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N68191: int = 0
         for true {
-            jret_N68171 = System__s_getProperty_1__hS(jr_str("java.java.home"))
+            jret_N68191 = System__s_getProperty_1__hS(jr_str("java.java.home"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getJavaHome()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68171
+    return jr_fret(jret_N68191)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getTempDir_0(this: int): int {
-        var jret_N68375: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N68401: int = 0
         for true {
-            jret_N68375 = System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
+            jret_N68401 = System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getTempDir()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68375
+    return jr_fret(jret_N68401)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getLibraryPath_0(this: int): int {
-        var jret_N68566: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N68598: int = 0
         for true {
-            jret_N68566 = System__s_getProperty_1__hS(jr_str("java.library.path"))
+            jret_N68598 = System__s_getProperty_1__hS(jr_str("java.library.path"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getLibraryPath()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68566
+    return jr_fret(jret_N68598)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getClassPath_0(this: int): int {
-        var jret_N68766: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N68804: int = 0
         for true {
-            jret_N68766 = System__s_getProperty_1__hS(jr_str("java.class.path"))
+            jret_N68804 = System__s_getProperty_1__hS(jr_str("java.class.path"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getClassPath()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68766
+    return jr_fret(jret_N68804)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getUserHome_0(this: int): int {
-        var jret_N68962: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N69006: int = 0
         for true {
-            jret_N68962 = System__s_getProperty_1__hS(jr_str("user.home"))
+            jret_N69006 = System__s_getProperty_1__hS(jr_str("user.home"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getUserHome()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68962
+    return jr_fret(jret_N69006)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_getUserDir_0(this: int): int {
-        var jret_N69162: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N69212: int = 0
         for true {
-            jret_N69162 = System__s_getProperty_1__hS(jr_str("user.dir"))
+            jret_N69212 = System__s_getProperty_1__hS(jr_str("user.dir"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getUserDir()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69162
+    return jr_fret(jret_N69212)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SystemProperties__m_printUsage_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
-        jr_println(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Usage: java -cp ")), jm_getClassPath_0(this)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jr_classNameOf(l_anyType))))
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+        jr_println(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Usage: java -cp "))), jm_getClassPath_0(this))), jgetf_SPACE(CommonSeps__s_getInstance_0()))), jr_classNameOf(l_anyType))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

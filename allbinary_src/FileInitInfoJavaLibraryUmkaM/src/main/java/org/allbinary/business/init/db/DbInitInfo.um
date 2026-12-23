@@ -15,13 +15,22 @@
 
 // jclass DbInitInfo extends DbConnectionInfo
 // jfield DbInitInfo commonStrings directory httpData GET_URL PACKAGE initFileName hasRead
+// jfieldref DbInitInfo commonStrings directory httpData GET_URL PACKAGE initFileName
 var DbInitInfo__sinit: int = 0
 fn DbInitInfo__clinit(): int {
     if (DbInitInfo__sinit != 0) {
+        if (DbInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_DbInitInfo)
+        }
         return 0
     }
     DbInitInfo__sinit = 1
+    jx0 := jexc
     DbConnectionInfo__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        DbInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DbInitInfo__initFields(this: int): int {
@@ -52,29 +61,31 @@ fn DbInitInfo__initFields(this: int): int {
     return 0
 }
 fn DbInitInfo__init_2(this: int, p_initFileName: int, p_read: int): int {
-    var l_initFileName: int = p_initFileName
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_initFileName: int = jr_lhold(1, p_initFileName)
     var l_read: int = p_read
         DbConnectionInfo__init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DbInitInfo__uset_initFileName(this, l_initFileName)
         if jt(l_read) {
             jm_updateIfNeeded_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jm_setHasRead_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn DbInitInfo__new_2(p_initFileName: int, p_read: int): int {
     DbInitInfo__clinit()
@@ -86,36 +97,40 @@ fn DbInitInfo__new_2(p_initFileName: int, p_read: int): int {
     return this
 }
 fn DbInitInfo__m_getUrl_0(this: int): int {
-        var l_url: int = DbConnectionInfo__m_getUrl_0(this)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_url: int = jr_lset(1, DbConnectionInfo__m_getUrl_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             PreLogUtil__s_put_3__hSOS(jr_concat(jgetf_URL_LABEL(DbInitInfo__uget_httpData(this)), l_url), this, DbInitInfo__uget_GET_URL(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_url
+        return jr_fret(l_url)
 }
 fn DbInitInfo__m_write_0(this: int): int {
-        var l_PATH: int = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+        var l_PATH: int = jr_lset(1, AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_create_1__hO__xAbPath(DbInitInfo__uget_directory(this), l_PATH)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_FILEABPATH: int = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), DbInitInfo__uget_initFileName(this))
+        var l_FILEABPATH: int = jr_lset(2, AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), DbInitInfo__uget_initFileName(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_newFile: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            var l_newFile: int = jr_lset(3, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
             if (jexc != 0) {
     break
     }
@@ -123,36 +138,36 @@ fn DbInitInfo__m_write_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_dataOutputStream: int = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
+            var l_dataOutputStream: int = jr_lset(4, jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile))
             if (jexc != 0) {
     break
     }
             for true {
-                var l_cryptedJdbcDriver: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getJdbcDriver_0(this)))
+                var l_cryptedJdbcDriver: int = jr_lset(5, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getJdbcDriver_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_cryptedName: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getName_0(this)))
+                var l_cryptedName: int = jr_lset(6, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getName_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_cryptedUserName: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getUserName_0(this)))
+                var l_cryptedUserName: int = jr_lset(7, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getUserName_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_cryptedPassword: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(4), jm_getPassword_0(this)))
+                var l_cryptedPassword: int = jr_lset(8, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(4), jm_getPassword_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_cryptedSchema: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(5), jm_getSchema_0(this)))
+                var l_cryptedSchema: int = jr_lset(9, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(5), jm_getSchema_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_cryptedServer: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(6), jm_getServer_0(this)))
+                var l_cryptedServer: int = jr_lset(10, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(6), jm_getServer_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_cryptedPort: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(7), jm_getPort_0(this)))
+                var l_cryptedPort: int = jr_lset(11, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(7), jm_getPort_0(this))))
                 if (jexc != 0) {
     break
     }
@@ -188,14 +203,14 @@ fn DbInitInfo__m_write_0(this: int): int {
                 break
             }
             {
-                var jsave_N73723: int = jexc
+                var jsave_N73746: int = jexc
                 jexc = 0
                 jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
                 if (jexc != 0) {
     break
     }
                 if (jexc == 0) {
-    jexc = jsave_N73723
+    jexc = jsave_N73746
     }
             }
             if (jexc != 0) {
@@ -204,68 +219,69 @@ fn DbInitInfo__m_write_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(12)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Failed Write: "), jm_toString_0(l_FILEABPATH)), this, jr_str("write"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DbInitInfo__m_load_0(this: int): int {
-        var l_FILEABPATH: int = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), DbInitInfo__uget_initFileName(this))
+    jr_fenter2(0, 14)
+    jr_lhold(0, this)
+        var l_FILEABPATH: int = jr_lset(1, AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this)), DbInitInfo__uget_initFileName(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            var l_file: int = jr_lset(2, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
             if (jexc != 0) {
     break
     }
             if jt(jm_isFile_0(l_file)) && jexc == 0 {
-                var l_iFile: int = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+                var l_iFile: int = jr_lset(3, AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
                 if (jexc != 0) {
     break
     }
-                var l_iData: int = AbDataInputStream__new_1(l_iFile)
+                var l_iData: int = jr_lset(4, AbDataInputStream__new_1(l_iFile))
                 if (jexc != 0) {
     break
     }
                 for true {
-                    var l_decryptedJdbcDriver: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedJdbcDriver: int = jr_lset(5, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
-                    var l_decryptedName: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedName: int = jr_lset(6, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
-                    var l_decryptedUserName: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedUserName: int = jr_lset(7, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
-                    var l_decryptedPassword: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedPassword: int = jr_lset(8, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
-                    var l_decryptedSchema: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedSchema: int = jr_lset(9, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
-                    var l_decryptedServer: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedServer: int = jr_lset(10, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
-                    var l_decryptedPort: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                    var l_decryptedPort: int = jr_lset(11, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                     if (jexc != 0) {
     break
     }
@@ -297,21 +313,21 @@ fn DbInitInfo__m_load_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_stringUtil: int = StringUtil__s_getInstance_0()
+                    var l_stringUtil: int = jr_lset(12, StringUtil__s_getInstance_0())
                     if (jexc != 0) {
     break
     }
                     break
                 }
                 {
-                    var jsave_N75455: int = jexc
+                    var jsave_N75513: int = jexc
                     jexc = 0
                     jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0(), l_iData)
                     if (jexc != 0) {
     break
     }
                     if (jexc == 0) {
-    jexc = jsave_N75455
+    jexc = jsave_N75513
     }
                 }
                 if (jexc != 0) {
@@ -319,7 +335,7 @@ fn DbInitInfo__m_load_0(this: int): int {
     }
             } else if jexc == 0 {
                 DbInitInfo__uset_hasRead(this, 0)
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0(l_FILEABPATH)), this, jgetf_LOAD(DbInitInfo__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -335,22 +351,21 @@ fn DbInitInfo__m_load_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(13)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Failed Loading: "), jm_toString_0(l_FILEABPATH)), this, jgetf_LOAD(DbInitInfo__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DbInitInfo__m_setHasRead_1__pZ(this: int, p_value: int): int {
     var l_value: int = p_value
@@ -358,6 +373,8 @@ fn DbInitInfo__m_setHasRead_1__pZ(this: int, p_value: int): int {
     return 0
 }
 fn DbInitInfo__m_updateIfNeeded_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         for true {
             if jt(jnot(DbInitInfo__uget_hasRead(this))) {
                 DbInitInfo__uset_hasRead(this, 1)
@@ -369,81 +386,92 @@ fn DbInitInfo__m_updateIfNeeded_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DbInitInfo__uget_commonStrings(this)), this, jr_str("updateIfNeeded"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DbInitInfo__m_getName_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), DbConnectionInfo__m_getName_0(this)), this, jr_str("getName"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getName_0(this)
+        return jr_fret(DbConnectionInfo__m_getName_0(this))
 }
 fn DbInitInfo__m_getUserName_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), DbConnectionInfo__m_getUserName_0(this)), this, jr_str("getUserName"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getUserName_0(this)
+        return jr_fret(DbConnectionInfo__m_getUserName_0(this))
 }
 fn DbInitInfo__m_getPassword_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getPassword_0(this)
+        return jr_fret(DbConnectionInfo__m_getPassword_0(this))
 }
 fn DbInitInfo__m_getSchema_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getSchema_0(this)
+        return jr_fret(DbConnectionInfo__m_getSchema_0(this))
 }
 fn DbInitInfo__m_getServer_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getServer_0(this)
+        return jr_fret(DbConnectionInfo__m_getServer_0(this))
 }
 fn DbInitInfo__m_getPort_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return DbConnectionInfo__m_getPort_0(this)
+        return jr_fret(DbConnectionInfo__m_getPort_0(this))
 }
 

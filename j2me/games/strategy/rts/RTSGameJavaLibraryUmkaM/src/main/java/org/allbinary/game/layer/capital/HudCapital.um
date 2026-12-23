@@ -15,13 +15,22 @@
 
 // jclass HudCapital extends Capital
 // jfield HudCapital capitalGraphic
+// jfieldref HudCapital capitalGraphic
 var HudCapital__sinit: int = 0
 fn HudCapital__clinit(): int {
     if (HudCapital__sinit != 0) {
+        if (HudCapital__sinit == 2) {
+            return jr_noClassDef(jcid_HudCapital)
+        }
         return 0
     }
     HudCapital__sinit = 1
+    jx0 := jexc
     Capital__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HudCapital__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HudCapital__initFields(this: int): int {
@@ -50,30 +59,36 @@ fn HudCapital__new_1(p_moneyGraphic: int): int {
     return this
 }
 fn HudCapital__m_removeMoney_1__pI(this: int, p_points: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_points: int = p_points
         Capital__m_removeMoney_1__hI(this, l_points)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_reduce_1__hI(HudCapital__uget_capitalGraphic(this), l_points)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HudCapital__m_getTotalMoney_0(this: int): int {
-        return jm_get_0(HudCapital__uget_capitalGraphic(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_0(HudCapital__uget_capitalGraphic(this)))
 }
 fn HudCapital__m_addMoney_1__pI(this: int, p_points: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_points: int = p_points
         Capital__m_addMoney_1__hI(this, l_points)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hI(HudCapital__uget_capitalGraphic(this), l_points)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

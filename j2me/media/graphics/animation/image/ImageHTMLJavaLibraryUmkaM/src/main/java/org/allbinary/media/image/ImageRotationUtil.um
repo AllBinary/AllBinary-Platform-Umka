@@ -22,16 +22,24 @@ fn ImageRotationUtil__sget_instance(): int {
 }
 fn ImageRotationUtil__sset_instance(v: int): int {
     ImageRotationUtil__clinit()
-    ImageRotationUtil__sv_instance = v
+    ImageRotationUtil__sv_instance = jr_swap(ImageRotationUtil__sv_instance, v)
     return v
 }
 fn ImageRotationUtil__clinit(): int {
     if (ImageRotationUtil__sinit != 0) {
+        if (ImageRotationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageRotationUtil)
+        }
         return 0
     }
     ImageRotationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+    ImageRotationUtil__sv_instance = jr_swap(ImageRotationUtil__sv_instance, ImageRotationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageRotationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageRotationUtil__initFields(this: int): int {
@@ -62,61 +70,63 @@ fn ImageRotationUtil__new_0(): int {
     return this
 }
 fn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int(this: int, p_originalImage: int, p_rotationInDegrees: int): int {
-    var l_originalImage: int = p_originalImage
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_originalImage: int = jr_lhold(1, p_originalImage)
     var l_rotationInDegrees: int = p_rotationInDegrees
-        var l_image: int = jm_getInstance_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage))
+        var l_image: int = jr_lset(2, jm_getInstance_2__hII(jr_tmp(ImageCreationUtil__s_getInstance_0()), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isMutable_0(l_image)) && jexc == 0 {
-            var l_originalPlayNImage: int = 0
+            var l_originalPlayNImage: int = jr_lset(3, 0)
             if jt(jm_isMutable_0(l_originalImage)) && jexc == 0 {
-                var l_originalHTMLImage: int = l_originalImage
-                l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+                var l_originalHTMLImage: int = jr_lset(5, l_originalImage)
+                l_originalPlayNImage = jr_lset(3, jm_getImage_0(l_originalHTMLImage))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 {
-                var l_originalHTMLImage: int = l_originalImage
-                l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+                var l_originalHTMLImage: int = jr_lset(4, l_originalImage)
+                l_originalPlayNImage = jr_lset(3, jm_getImage_0(l_originalHTMLImage))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_htmlImage: int = l_image
-            var l_canvasImage: int = jm_getImage_0(l_htmlImage)
+            var l_htmlImage: int = jr_lset(6, l_image)
+            var l_canvasImage: int = jr_lset(7, jm_getImage_0(l_htmlImage))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_canvasSurface: int = jm_getCanvasSurface_1__hO__xCanvasImage(l_htmlImage, l_canvasImage)
+            var l_canvasSurface: int = jr_lset(8, jm_getCanvasSurface_1__hO__xCanvasImage(l_htmlImage, l_canvasImage))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_translate_2__hUU(l_canvasSurface, jidiv(jm_width_0(l_originalPlayNImage), 2), jidiv(jm_height_0(l_originalPlayNImage), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_rotate_1__hD(l_canvasSurface, jd2f(Math__s_toRadians_1(jl2d(l_rotationInDegrees))))
+            jm_rotate_1__hF(l_canvasSurface, jd2f(Math__s_toRadians_1(jl2d(l_rotationInDegrees))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_drawImage_3__hOUU(l_canvasSurface, l_originalPlayNImage, jidiv(ji(0 - jm_width_0(l_originalPlayNImage)), 2), jidiv(ji(0 - jm_height_0(l_originalPlayNImage)), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_image
+            return jr_fret(l_image)
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

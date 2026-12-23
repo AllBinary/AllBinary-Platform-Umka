@@ -15,13 +15,22 @@
 
 // jclass BasicPersitance extends Object
 // jfield BasicPersitance logUtil commonStrings persistanceStrings platformRecordIdUtil recordId valueList idList
+// jfieldref BasicPersitance logUtil commonStrings persistanceStrings platformRecordIdUtil recordId valueList idList
 var BasicPersitance__sinit: int = 0
 fn BasicPersitance__clinit(): int {
     if (BasicPersitance__sinit != 0) {
+        if (BasicPersitance__sinit == 2) {
+            return jr_noClassDef(jcid_BasicPersitance)
+        }
         return 0
     }
     BasicPersitance__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicPersitance__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicPersitance__initFields(this: int): int {
@@ -74,31 +83,36 @@ fn BasicPersitance__new_1(p_recordId: int): int {
     return this
 }
 fn BasicPersitance__m_deleteRecoreStore_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
         RecordStore__s_deleteRecordStore_1__hS(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPersitance__m_deleteAll_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
         var l_size: int = jm_size_0(BasicPersitance__uget_idList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69514: bool = true
+            var jfirst_N69525: bool = true
             for true {
-                if (!jfirst_N69514) {
+                if (!jfirst_N69525) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69514 = false
+                jfirst_N69525 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_integer: int = jr_aget(jgetf_objectArray(BasicPersitance__uget_idList(this)), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_integer: int = jr_lset(2, jr_aget(jgetf_objectArray(BasicPersitance__uget_idList(this)), l_index))
             if (jexc != 0) {
     break
     }
@@ -109,24 +123,26 @@ fn BasicPersitance__m_deleteAll_1__pO__xAbeClientInformationInterface(this: int,
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int(this: int, p_abeClientInformation: int, p_deleteId: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
     var l_deleteId: int = p_deleteId
-        var l_recordStore: int = NullRecordStore__sget_NULL_RECORD_STORE()
+        var l_recordStore: int = jr_lset(3, NullRecordStore__sget_NULL_RECORD_STORE())
         for true {
-            jm_putF_3__hSOS(BasicPersitance__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_DELETING_WITH_ID(BasicPersitance__uget_persistanceStrings(this))), l_deleteId)), this, jgetf_delete(BasicPersitance__uget_commonStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(BasicPersitance__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_DELETING_WITH_ID(BasicPersitance__uget_persistanceStrings(this))), l_deleteId)), this, jgetf_delete(BasicPersitance__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
-            l_recordStore = jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1), l_recordStore)
+            l_recordStore = jr_lset(3, jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1), l_recordStore))
             if (jexc != 0) {
     break
     }
@@ -137,8 +153,7 @@ fn BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int(this: in
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             for true {
             jthrow(l_e)
             if (jexc != 0) {
@@ -148,30 +163,32 @@ fn BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int(this: in
             }
         }
         {
-            var jsave_N69833: int = jexc
+            var jsave_N69853: int = jexc
             jexc = 0
             if jt(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(BasicPersitance__uget_persistanceStrings(this)), this, jgetf_delete(BasicPersitance__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N69833
+    jexc = jsave_N69853
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicPersitance__m_getRecordId_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-        return jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(BasicPersitance__uget_platformRecordIdUtil(this), l_abeClientInformation, BasicPersitance__uget_recordId(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+        return jr_fret(jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(BasicPersitance__uget_platformRecordIdUtil(this), l_abeClientInformation, BasicPersitance__uget_recordId(this)))
 }
 fn BasicPersitance__m_getList_0(this: int): int {
         return BasicPersitance__uget_valueList(this)
@@ -180,14 +197,16 @@ fn BasicPersitance__m_getIds_0(this: int): int {
         return BasicPersitance__uget_idList(this)
 }
 fn BasicPersitance__m_clear_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_clear_0(BasicPersitance__uget_valueList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(BasicPersitance__uget_idList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

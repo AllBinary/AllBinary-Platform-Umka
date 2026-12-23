@@ -22,16 +22,24 @@ fn MyFontProcessor__sget_instance(): int {
 }
 fn MyFontProcessor__sset_instance(v: int): int {
     MyFontProcessor__clinit()
-    MyFontProcessor__sv_instance = v
+    MyFontProcessor__sv_instance = jr_swap(MyFontProcessor__sv_instance, v)
     return v
 }
 fn MyFontProcessor__clinit(): int {
     if (MyFontProcessor__sinit != 0) {
+        if (MyFontProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_MyFontProcessor)
+        }
         return 0
     }
     MyFontProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MyFontProcessor__sv_instance = MyFontProcessor__new_0()
+    MyFontProcessor__sv_instance = jr_swap(MyFontProcessor__sv_instance, MyFontProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MyFontProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MyFontProcessor__initFields(this: int): int {
@@ -54,15 +62,17 @@ fn MyFontProcessor__new_0(): int {
     return this
 }
 fn MyFontProcessor__s_defaultCharWidth_1__pO(p_font: int): int {
+    jr_fenter2(0, 1)
     MyFontProcessor__clinit()
-    var l_font: int = p_font
-        return jm_charWidth_1__hC(l_font, 67)
+    var l_font: int = jr_lhold(0, p_font)
+        return jr_fret(jm_charWidth_1__hC(l_font, 67))
 }
 fn MyFontProcessor__s_defaultStringWidth_2__pOI(p_font: int, p_size: int): int {
+    jr_fenter2(0, 1)
     MyFontProcessor__clinit()
-    var l_font: int = p_font
+    var l_font: int = jr_lhold(0, p_font)
     var l_size: int = p_size
-        return ji(MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font) * l_size)
+        return jr_fret(ji(MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font) * l_size))
 }
 fn MyFontProcessor__s_getInstance_0(): int {
     MyFontProcessor__clinit()

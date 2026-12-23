@@ -22,16 +22,24 @@ fn PreResourceImageUtil__sget_instance(): int {
 }
 fn PreResourceImageUtil__sset_instance(v: int): int {
     PreResourceImageUtil__clinit()
-    PreResourceImageUtil__sv_instance = v
+    PreResourceImageUtil__sv_instance = jr_swap(PreResourceImageUtil__sv_instance, v)
     return v
 }
 fn PreResourceImageUtil__clinit(): int {
     if (PreResourceImageUtil__sinit != 0) {
+        if (PreResourceImageUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PreResourceImageUtil)
+        }
         return 0
     }
     PreResourceImageUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PreResourceImageUtil__sv_instance = PreResourceImageUtil__new_0()
+    PreResourceImageUtil__sv_instance = jr_swap(PreResourceImageUtil__sv_instance, PreResourceImageUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PreResourceImageUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PreResourceImageUtil__initFields(this: int): int {

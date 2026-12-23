@@ -22,16 +22,24 @@ fn GenericProfilesData__sget_NAME(): int {
 }
 fn GenericProfilesData__sset_NAME(v: int): int {
     GenericProfilesData__clinit()
-    GenericProfilesData__sv_NAME = v
+    GenericProfilesData__sv_NAME = jr_swap(GenericProfilesData__sv_NAME, v)
     return v
 }
 fn GenericProfilesData__clinit(): int {
     if (GenericProfilesData__sinit != 0) {
+        if (GenericProfilesData__sinit == 2) {
+            return jr_noClassDef(jcid_GenericProfilesData)
+        }
         return 0
     }
     GenericProfilesData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GenericProfilesData__sv_NAME = jr_str("GENERIC_PROFILES_NAME")
+    GenericProfilesData__sv_NAME = jr_swap(GenericProfilesData__sv_NAME, jr_str("GENERIC_PROFILES_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        GenericProfilesData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericProfilesData__initFields(this: int): int {

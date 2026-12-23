@@ -15,6 +15,7 @@
 
 // jclass ImageCopyUtil extends Object
 // jfield ImageCopyUtil logUtil imageCreationUtil anchor
+// jfieldref ImageCopyUtil logUtil imageCreationUtil
 var ImageCopyUtil__sinit: int = 0
 var ImageCopyUtil__sv_instance: int = 0
 fn ImageCopyUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImageCopyUtil__sget_instance(): int {
 }
 fn ImageCopyUtil__sset_instance(v: int): int {
     ImageCopyUtil__clinit()
-    ImageCopyUtil__sv_instance = v
+    ImageCopyUtil__sv_instance = jr_swap(ImageCopyUtil__sv_instance, v)
     return v
 }
 fn ImageCopyUtil__clinit(): int {
     if (ImageCopyUtil__sinit != 0) {
+        if (ImageCopyUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCopyUtil)
+        }
         return 0
     }
     ImageCopyUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageCopyUtil__sv_instance = ImageCopyUtil__new_0()
+    ImageCopyUtil__sv_instance = jr_swap(ImageCopyUtil__sv_instance, ImageCopyUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageCopyUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCopyUtil__initFields(this: int): int {
@@ -75,43 +84,49 @@ fn ImageCopyUtil__new_0(): int {
     return this
 }
 fn ImageCopyUtil__m_createImageForRotation_1__pO__xImage(this: int, p_originalImage: int): int {
-    var l_originalImage: int = p_originalImage
-        return jm_createImage_1__hO__xImage(this, l_originalImage)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_originalImage: int = jr_lhold(1, p_originalImage)
+        return jr_fret(jm_createImage_1__hO__xImage(this, l_originalImage))
 }
 fn ImageCopyUtil__m_createImage_1__pO__xImage(this: int, p_originalImage: int): int {
-    var l_originalImage: int = p_originalImage
-        var l_image: int = jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_originalImage: int = jr_lhold(1, p_originalImage)
+        var l_image: int = jr_lset(2, jm_getInstance_2__hII(jr_tmp(ImageCopyUtil__uget_imageCreationUtil(this)), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isMutable_0(l_image)) && jexc == 0 {
             jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_image
+            return jr_fret(l_image)
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
-fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: int, p_originalImage: int, p_canvasScale: int, p_resize: int): int {
-    var l_originalImage: int = p_originalImage
+fn ImageCopyUtil__m_createImageScale_3__pOFZ__xImage_float_boolean(this: int, p_originalImage: int, p_canvasScale: int, p_resize: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_originalImage: int = jr_lhold(1, p_originalImage)
     var l_canvasScale: int = p_canvasScale
     var l_resize: int = p_resize
         var l_newWidth: int = jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_newHeight: int = jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_canvasScale)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(l_resize) {
             if jt(jb(l_newWidth < l_newHeight)) {
@@ -121,37 +136,37 @@ fn ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean(this: int, p_
                 l_newHeight = l_newWidth
             }
         }
-        var l_image: int = jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), l_newWidth, l_newHeight)
+        var l_image: int = jr_lset(2, jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), l_newWidth, l_newHeight))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isMutable_0(l_image)) && jexc == 0 {
             var l_halfWidthDelta: int = jidiv((ji(l_newWidth - jm_getWidth_0(l_originalImage))), 2)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_halfHeightDelta: int = jidiv((ji(l_newHeight - jm_getHeight_0(l_originalImage))), 2)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_graphics: int = jm_getGraphics_0(l_image)
+            var l_graphics: int = jr_lset(3, jm_getGraphics_0(l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, l_originalImage, l_halfWidthDelta, l_halfHeightDelta, ImageCopyUtil__uget_anchor(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_image
+            return jr_fret(l_image)
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Mutable")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

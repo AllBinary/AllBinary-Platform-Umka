@@ -15,68 +15,80 @@
 
 // jclass StoreFrontUsersStatistics extends Object implements StoreFrontUsersStatisticsInterface
 // jfield StoreFrontUsersStatistics totalNumberOfUsers totalUsersByRoleHashMap
+// jfieldref StoreFrontUsersStatistics totalNumberOfUsers totalUsersByRoleHashMap
 var StoreFrontUsersStatistics__sinit: int = 0
 fn StoreFrontUsersStatistics__clinit(): int {
     if (StoreFrontUsersStatistics__sinit != 0) {
+        if (StoreFrontUsersStatistics__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontUsersStatistics)
+        }
         return 0
     }
     StoreFrontUsersStatistics__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontUsersStatistics__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontUsersStatistics__initFields(this: int): int {
     return 0
 }
 fn StoreFrontUsersStatistics__init_1(this: int, p_storeFrontInterface: int): int {
-    var l_storeFrontInterface: int = p_storeFrontInterface
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_storeFrontInterface: int = jr_lhold(1, p_storeFrontInterface)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     StoreFrontUsersStatistics__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         StoreFrontUsersStatistics__uset_totalUsersByRoleHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_userEntityInterface: int = UserEntityFactory__s_getInstance_0()
+        var l_userEntityInterface: int = jr_lset(2, UserEntityFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_userVector: int = jm_getCustomers_0(l_userEntityInterface)
+        var l_userVector: int = jr_lset(3, jm_getCustomers_0(l_userEntityInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreFrontUsersStatistics__uset_totalNumberOfUsers(this, Long__new_1(jm_size_0(l_userVector)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_userVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70133: bool = true
+            var jfirst_N70164: bool = true
             for true {
-                if (!jfirst_N70133) {
+                if (!jfirst_N70164) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70133 = false
+                jfirst_N70164 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_userInterface: int = jm_get_1__hI(l_userVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_userInterface: int = jr_lset(4, jm_get_1__hI(l_userVector, l_index))
             if (jexc != 0) {
     break
     }
-            var l_nextUserRole: int = jm_getRole_0(l_userInterface)
+            var l_nextUserRole: int = jr_lset(5, jm_getRole_0(l_userInterface))
             if (jexc != 0) {
     break
     }
-            var l_currentNumberOfUsersForRole: int = jm_getNewTotal_1__hO__xUserRole(this, l_nextUserRole)
+            var l_currentNumberOfUsersForRole: int = jr_lset(6, jm_getNewTotal_1__hO__xUserRole(this, l_nextUserRole))
             if (jexc != 0) {
     break
     }
@@ -87,9 +99,9 @@ fn StoreFrontUsersStatistics__init_1(this: int, p_storeFrontInterface: int): int
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontUsersStatistics__new_1(p_storeFrontInterface: int): int {
     StoreFrontUsersStatistics__clinit()
@@ -101,81 +113,88 @@ fn StoreFrontUsersStatistics__new_1(p_storeFrontInterface: int): int {
     return this
 }
 fn StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole(this: int, p_userRole: int): int {
-    var l_userRole: int = p_userRole
-        var l_numberOfUsersForRoleLong: int = jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_userRole)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_userRole: int = jr_lhold(1, p_userRole)
+        var l_numberOfUsersForRoleLong: int = jr_lset(2, jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_userRole))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_numberOfUsersForRoleLong == 0)) {
-            l_numberOfUsersForRoleLong = Long__new_1(0)
+            l_numberOfUsersForRoleLong = jr_lset(2, Long__new_1(0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return Long__new_1(jladd(jm_longValue_0(l_numberOfUsersForRoleLong), 1))
+        return jr_fret(Long__new_1(jladd(jm_longValue_0(l_numberOfUsersForRoleLong), 1)))
 }
 fn StoreFrontUsersStatistics__m_getNumberOfUsers_0(this: int): int {
         return StoreFrontUsersStatistics__uget_totalNumberOfUsers(this)
 }
 fn StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS(this: int, p_role: int): int {
-    var l_role: int = p_role
-        var l_totalForRole: int = jm_get_1__hS(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_role)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_role: int = jr_lhold(1, p_role)
+        var l_totalForRole: int = jr_lset(2, jm_get_1__hS(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_role))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_totalForRole
+        return jr_fret(l_totalForRole)
 }
 fn StoreFrontUsersStatistics__m_toHashMap_0(this: int): int {
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var l_hashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, jgetf_NUMBEROFUSERS(StoreFrontUsersStatisticsData__s_getInstance_0()), jm_toString_0(jm_getNumberOfUsers_0(this)))
+        jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_NUMBEROFUSERS(StoreFrontUsersStatisticsData__s_getInstance_0())), jm_toString_0(jm_getNumberOfUsers_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_setOfUserRoles: int = jm_keySet_0(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this))
+        var l_setOfUserRoles: int = jr_lset(2, jm_keySet_0(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nextUserRole: int = 0
-        var l_userRoleArray: int = jm_toArray_0(l_setOfUserRoles)
+        var l_nextUserRole: int = jr_lset(3, 0)
+        var l_userRoleArray: int = jr_lset(4, jm_toArray_0(l_setOfUserRoles))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_userRoleArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71168: bool = true
+            var jfirst_N71237: bool = true
             for true {
-                if (!jfirst_N71168) {
+                if (!jfirst_N71237) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71168 = false
+                jfirst_N71237 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_nextUserRole = jr_aget(l_userRoleArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_nextUserRole = jr_lset(3, jr_aget(l_userRoleArray, l_index))
             if (jexc != 0) {
     break
     }
-            var l_totalForRole: int = jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_nextUserRole)
+            var l_totalForRole: int = jr_lset(5, jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap(this), l_nextUserRole))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashMap, jm_toString_0(l_nextUserRole), jm_toString_0(l_totalForRole))
+            jm_put_2__hSS(l_hashMap, jr_tmp(jm_toString_0(l_nextUserRole)), jm_toString_0(l_totalForRole))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn StoreFrontUsersStatistics__m_toVector_0(this: int): int {
         return 0

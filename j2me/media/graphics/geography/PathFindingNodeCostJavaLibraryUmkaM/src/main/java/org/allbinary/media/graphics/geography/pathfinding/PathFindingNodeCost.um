@@ -15,6 +15,7 @@
 
 // jclass PathFindingNodeCost extends PathFindingNode implements Comparable
 // jfield PathFindingNodeCost commonSeps pathFindingNodeCostInfoP
+// jfieldref PathFindingNodeCost commonSeps pathFindingNodeCostInfoP
 var PathFindingNodeCost__sinit: int = 0
 var PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: int = 0
 fn PathFindingNodeCost__sget_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(): int {
@@ -23,16 +24,24 @@ fn PathFindingNodeCost__sget_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(): int {
 }
 fn PathFindingNodeCost__sset_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(v: int): int {
     PathFindingNodeCost__clinit()
-    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = v
+    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = jr_swap(PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY, v)
     return v
 }
 fn PathFindingNodeCost__clinit(): int {
     if (PathFindingNodeCost__sinit != 0) {
+        if (PathFindingNodeCost__sinit == 2) {
+            return jr_noClassDef(jcid_PathFindingNodeCost)
+        }
         return 0
     }
     PathFindingNodeCost__sinit = 1
+    jx0 := jexc
     PathFindingNode__clinit()
-    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = jr_newArray2(0, 0)
+    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = jr_swap(PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY, jr_newArray2R(0, 0))
+    if (jexc != 0 && jx0 == 0) {
+        PathFindingNodeCost__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PathFindingNodeCost__initFields(this: int): int {
@@ -43,34 +52,36 @@ fn PathFindingNodeCost__initFields(this: int): int {
     return 0
 }
 fn PathFindingNodeCost__init_3(this: int, p_parent: int, p_geographicMapCellPosition: int, p_pathFindingNodeCostInfo: int): int {
-    var l_parent: int = p_parent
-    var l_geographicMapCellPosition: int = p_geographicMapCellPosition
-    var l_pathFindingNodeCostInfo: int = p_pathFindingNodeCostInfo
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_parent: int = jr_lhold(1, p_parent)
+    var l_geographicMapCellPosition: int = jr_lhold(2, p_geographicMapCellPosition)
+    var l_pathFindingNodeCostInfo: int = jr_lhold(3, p_pathFindingNodeCostInfo)
         PathFindingNode__init_2(this, l_parent, l_geographicMapCellPosition)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PathFindingNodeCost__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PathFindingNodeCost__uset_pathFindingNodeCostInfoP(this, l_pathFindingNodeCostInfo)
         if jt(jb(PathFindingNodeCost__uget_geographicMapCellPosition(this) == 0)) {
             jthrow(Exception__new_1(jr_str("No GeographicMapCellPosition")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jt(jb(jm_getPathFindingNodeCostInfo_0(this) == 0)) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("No PathFindingNodeCostInfo")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathFindingNodeCost__new_3(p_parent: int, p_geographicMapCellPosition: int, p_pathFindingNodeCostInfo: int): int {
     PathFindingNodeCost__clinit()
@@ -90,36 +101,41 @@ fn PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCost
     return 0
 }
 fn PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost(this: int, p_pathFindingNodeCost: int): int {
-    var l_pathFindingNodeCost: int = p_pathFindingNodeCost
-        return jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this), jgetf_pathFindingNodeCostInfoP(l_pathFindingNodeCost))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_pathFindingNodeCost: int = jr_lhold(1, p_pathFindingNodeCost)
+        return jr_fret(jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this), jgetf_pathFindingNodeCostInfoP(l_pathFindingNodeCost)))
 }
 fn PathFindingNodeCost__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getPathFindingNodeCostInfo_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Path: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(PathFindingNodeCost__uget_geographicMapCellPosition(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pathFindingNode: int = PathFindingNodeCost__uget_parent(this)
+        var l_pathFindingNode: int = jr_lset(2, PathFindingNodeCost__uget_parent(this))
         for jt(jb(l_pathFindingNode != 0)) {
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_geographicMapCellPosition(l_pathFindingNode)))
             if (jexc != 0) {
     break
@@ -128,14 +144,14 @@ fn PathFindingNodeCost__m_toString_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            l_pathFindingNode = jgetf_parent(l_pathFindingNode)
+            l_pathFindingNode = jr_lset(2, jgetf_parent(l_pathFindingNode))
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

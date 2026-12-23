@@ -15,6 +15,7 @@
 
 // jclass GameInfoData extends Object
 // jfield GameInfoData GAME_TYPE GAME_MODE PLAYER_TYPE HIGHEST_LEVEL CURRENT_LEVEL SOFTWARE_INFORMATION
+// jfieldref GameInfoData GAME_TYPE GAME_MODE PLAYER_TYPE HIGHEST_LEVEL CURRENT_LEVEL SOFTWARE_INFORMATION
 var GameInfoData__sinit: int = 0
 var GameInfoData__sv_instance: int = 0
 fn GameInfoData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameInfoData__sget_instance(): int {
 }
 fn GameInfoData__sset_instance(v: int): int {
     GameInfoData__clinit()
-    GameInfoData__sv_instance = v
+    GameInfoData__sv_instance = jr_swap(GameInfoData__sv_instance, v)
     return v
 }
 fn GameInfoData__clinit(): int {
     if (GameInfoData__sinit != 0) {
+        if (GameInfoData__sinit == 2) {
+            return jr_noClassDef(jcid_GameInfoData)
+        }
         return 0
     }
     GameInfoData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameInfoData__sv_instance = GameInfoData__new_0()
+    GameInfoData__sv_instance = jr_swap(GameInfoData__sv_instance, GameInfoData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameInfoData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInfoData__initFields(this: int): int {

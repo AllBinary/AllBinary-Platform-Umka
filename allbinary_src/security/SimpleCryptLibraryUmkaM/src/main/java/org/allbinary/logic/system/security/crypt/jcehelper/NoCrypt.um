@@ -17,10 +17,18 @@
 var NoCrypt__sinit: int = 0
 fn NoCrypt__clinit(): int {
     if (NoCrypt__sinit != 0) {
+        if (NoCrypt__sinit == 2) {
+            return jr_noClassDef(jcid_NoCrypt)
+        }
         return 0
     }
     NoCrypt__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NoCrypt__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoCrypt__initFields(this: int): int {

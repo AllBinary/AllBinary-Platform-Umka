@@ -22,7 +22,7 @@ fn MyGraphicItemEventService__sget_listenerList(): int {
 }
 fn MyGraphicItemEventService__sset_listenerList(v: int): int {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_listenerList = v
+    MyGraphicItemEventService__sv_listenerList = jr_swap(MyGraphicItemEventService__sv_listenerList, v)
     return v
 }
 var MyGraphicItemEventService__sv_DELETE: int = 0
@@ -32,7 +32,7 @@ fn MyGraphicItemEventService__sget_DELETE(): int {
 }
 fn MyGraphicItemEventService__sset_DELETE(v: int): int {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_DELETE = v
+    MyGraphicItemEventService__sv_DELETE = jr_swap(MyGraphicItemEventService__sv_DELETE, v)
     return v
 }
 var MyGraphicItemEventService__sv_DESELECT: int = 0
@@ -42,7 +42,7 @@ fn MyGraphicItemEventService__sget_DESELECT(): int {
 }
 fn MyGraphicItemEventService__sset_DESELECT(v: int): int {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_DESELECT = v
+    MyGraphicItemEventService__sv_DESELECT = jr_swap(MyGraphicItemEventService__sv_DESELECT, v)
     return v
 }
 var MyGraphicItemEventService__sv_SELECT: int = 0
@@ -52,7 +52,7 @@ fn MyGraphicItemEventService__sget_SELECT(): int {
 }
 fn MyGraphicItemEventService__sset_SELECT(v: int): int {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_SELECT = v
+    MyGraphicItemEventService__sv_SELECT = jr_swap(MyGraphicItemEventService__sv_SELECT, v)
     return v
 }
 var MyGraphicItemEventService__sv_DUPLICATE: int = 0
@@ -62,7 +62,7 @@ fn MyGraphicItemEventService__sget_DUPLICATE(): int {
 }
 fn MyGraphicItemEventService__sset_DUPLICATE(v: int): int {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_DUPLICATE = v
+    MyGraphicItemEventService__sv_DUPLICATE = jr_swap(MyGraphicItemEventService__sv_DUPLICATE, v)
     return v
 }
 var MyGraphicItemEventService__sv_ROTATE: int = 0
@@ -72,21 +72,29 @@ fn MyGraphicItemEventService__sget_ROTATE(): int {
 }
 fn MyGraphicItemEventService__sset_ROTATE(v: int): int {
     MyGraphicItemEventService__clinit()
-    MyGraphicItemEventService__sv_ROTATE = v
+    MyGraphicItemEventService__sv_ROTATE = jr_swap(MyGraphicItemEventService__sv_ROTATE, v)
     return v
 }
 fn MyGraphicItemEventService__clinit(): int {
     if (MyGraphicItemEventService__sinit != 0) {
+        if (MyGraphicItemEventService__sinit == 2) {
+            return jr_noClassDef(jcid_MyGraphicItemEventService)
+        }
         return 0
     }
     MyGraphicItemEventService__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MyGraphicItemEventService__sv_listenerList = EventListenerList__new_0()
-    MyGraphicItemEventService__sv_DELETE = jr_str("delete")
-    MyGraphicItemEventService__sv_DESELECT = jr_str("deselect")
-    MyGraphicItemEventService__sv_SELECT = jr_str("select")
-    MyGraphicItemEventService__sv_DUPLICATE = jr_str("duplicate")
-    MyGraphicItemEventService__sv_ROTATE = jr_str("rotate")
+    MyGraphicItemEventService__sv_listenerList = jr_swap(MyGraphicItemEventService__sv_listenerList, EventListenerList__new_0())
+    MyGraphicItemEventService__sv_DELETE = jr_swap(MyGraphicItemEventService__sv_DELETE, jr_str("delete"))
+    MyGraphicItemEventService__sv_DESELECT = jr_swap(MyGraphicItemEventService__sv_DESELECT, jr_str("deselect"))
+    MyGraphicItemEventService__sv_SELECT = jr_swap(MyGraphicItemEventService__sv_SELECT, jr_str("select"))
+    MyGraphicItemEventService__sv_DUPLICATE = jr_swap(MyGraphicItemEventService__sv_DUPLICATE, jr_str("duplicate"))
+    MyGraphicItemEventService__sv_ROTATE = jr_swap(MyGraphicItemEventService__sv_ROTATE, jr_str("rotate"))
+    if (jexc != 0 && jx0 == 0) {
+        MyGraphicItemEventService__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MyGraphicItemEventService__initFields(this: int): int {
@@ -113,42 +121,46 @@ fn MyGraphicItemEventService__new_0(): int {
     return this
 }
 fn MyGraphicItemEventService__s_addListener_1__pO(p_listener: int): int {
+    jr_fenter2(0, 1)
     MyGraphicItemEventService__clinit()
-    var l_listener: int = p_listener
-        jm_add_2__hOO__xClass_EventListener(MyGraphicItemEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
+    var l_listener: int = jr_lhold(0, p_listener)
+        jm_add_2__hOO__xClass_EventListener(jr_tmp(MyGraphicItemEventService__sget_listenerList()), jr_classNameOf(l_listener), l_listener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MyGraphicItemEventService__s_removeListener_1__pO(p_listener: int): int {
+    jr_fenter2(0, 1)
     MyGraphicItemEventService__clinit()
-    var l_listener: int = p_listener
-        jm_remove_2__hOO__xClass_EventListener(MyGraphicItemEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
+    var l_listener: int = jr_lhold(0, p_listener)
+        jm_remove_2__hOO__xClass_EventListener(jr_tmp(MyGraphicItemEventService__sget_listenerList()), jr_classNameOf(l_listener), l_listener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MyGraphicItemEventService__s_fire_1__pO(p_evt: int): int {
+    jr_fenter2(0, 2)
     MyGraphicItemEventService__clinit()
-    var l_evt: int = p_evt
-        var l_listeners: int = jm_getListenerList_0(MyGraphicItemEventService__uget_listenerList(0))
+    var l_evt: int = jr_lhold(0, p_evt)
+        var l_listeners: int = jr_lset(1, jm_getListenerList_0(MyGraphicItemEventService__uget_listenerList(0)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N67173: bool = true
+            var jfirst_N67192: bool = true
             for true {
-                if (!jfirst_N67173) {
+                if (!jfirst_N67192) {
                     l_i = ji(l_i + 2)
                 }
-                jfirst_N67173 = false
+                jfirst_N67192 = false
                 if (!jt(jb(l_i < jr_alen(l_listeners))) || jexc != 0) {
                     break
                 }
-            if jt(jb(jr_aget(l_listeners, l_i) == jr_classNameOf(jr_aget(l_listeners, ji(l_i + 1))))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
+            if jt(jb(jr_tmp(jr_aget(l_listeners, l_i)) == jr_classNameOf(jr_aget(l_listeners, ji(l_i + 1))))) && jexc == 0 {
                 if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyGraphicItemEventService__sget_SELECT()) == 0)) && jexc == 0 {
                     jm_highlight_1__hO__xMyGraphicItemEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
@@ -185,8 +197,8 @@ fn MyGraphicItemEventService__s_fire_1__pO(p_evt: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

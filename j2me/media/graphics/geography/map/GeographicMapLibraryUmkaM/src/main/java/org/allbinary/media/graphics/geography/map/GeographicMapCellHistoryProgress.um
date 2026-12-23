@@ -15,13 +15,22 @@
 
 // jclass GeographicMapCellHistoryProgress extends GeographicMapCellHistoryProgressBase
 // jfield GeographicMapCellHistoryProgress totalVisitedArray geographicMapCellHistoryArray
+// jfieldref GeographicMapCellHistoryProgress totalVisitedArray geographicMapCellHistoryArray
 var GeographicMapCellHistoryProgress__sinit: int = 0
 fn GeographicMapCellHistoryProgress__clinit(): int {
     if (GeographicMapCellHistoryProgress__sinit != 0) {
+        if (GeographicMapCellHistoryProgress__sinit == 2) {
+            return jr_noClassDef(jcid_GeographicMapCellHistoryProgress)
+        }
         return 0
     }
     GeographicMapCellHistoryProgress__sinit = 1
+    jx0 := jexc
     GeographicMapCellHistoryProgressBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GeographicMapCellHistoryProgress__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GeographicMapCellHistoryProgress__initFields(this: int): int {
@@ -36,21 +45,23 @@ fn GeographicMapCellHistoryProgress__initFields(this: int): int {
     return 0
 }
 fn GeographicMapCellHistoryProgress__init_1(this: int, p_geographicMapCellHistoryArray: int): int {
-    var l_geographicMapCellHistoryArray: int = p_geographicMapCellHistoryArray
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_geographicMapCellHistoryArray: int = jr_lhold(1, p_geographicMapCellHistoryArray)
     GeographicMapCellHistoryProgressBase__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GeographicMapCellHistoryProgress__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this, l_geographicMapCellHistoryArray)
         jm_init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeographicMapCellHistoryProgress__new_1(p_geographicMapCellHistoryArray: int): int {
     GeographicMapCellHistoryProgress__clinit()
@@ -69,24 +80,27 @@ fn GeographicMapCellHistoryProgress__m_init_0(this: int): int {
     return 0
 }
 fn GeographicMapCellHistoryProgress__m_isAnyProgress_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         var l_isProgressing: int = 0
         var l_size: int = jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_currentTotalVisited: int = 0
         var l_totalVisited: int = 0
         {
             var l_index: int = 0
-            var jfirst_N67508: bool = true
+            var jfirst_N67517: bool = true
             for true {
-                if (!jfirst_N67508) {
+                if (!jfirst_N67517) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67508 = false
+                jfirst_N67517 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_totalVisited = jm_getTotalVisited_0(jr_aget(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this), l_index))
             if (jexc != 0) {
     break
@@ -105,8 +119,8 @@ fn GeographicMapCellHistoryProgress__m_isAnyProgress_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_isProgressing
+        return jr_fret(l_isProgressing)
 }
 

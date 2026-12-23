@@ -15,13 +15,22 @@
 
 // jclass UserEmailEventListenerModule extends Object implements UserEmailEventListenerInterface
 // jfield UserEmailEventListenerModule logUtil userInterface
+// jfieldref UserEmailEventListenerModule logUtil userInterface
 var UserEmailEventListenerModule__sinit: int = 0
 fn UserEmailEventListenerModule__clinit(): int {
     if (UserEmailEventListenerModule__sinit != 0) {
+        if (UserEmailEventListenerModule__sinit == 2) {
+            return jr_noClassDef(jcid_UserEmailEventListenerModule)
+        }
         return 0
     }
     UserEmailEventListenerModule__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UserEmailEventListenerModule__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserEmailEventListenerModule__initFields(this: int): int {
@@ -54,44 +63,48 @@ fn UserEmailEventListenerModule__new_1(p_userInterface: int): int {
     return this
 }
 fn UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent(this: int, p_emailEvent: int): int {
-    var l_emailEvent: int = p_emailEvent
-        var l_to: int = jm_getSecondaryEmail_0(UserEmailEventListenerModule__uget_userInterface(this))
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_emailEvent: int = jr_lhold(2, p_emailEvent)
+        var l_to: int = jr_lset(3, jm_getSecondaryEmail_0(UserEmailEventListenerModule__uget_userInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_email: int = BasicEmail__new_2(jm_getEmailInfo_0(l_emailEvent), l_to)
+        var l_email: int = jr_hold(0, BasicEmail__new_2(jm_getEmailInfo_0(l_emailEvent), l_to))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_offer_1__hO__xEmailInterface(EmailQueueFactory__s_getInstance_0(), jm_getEmail_0(l_email))
+        jm_offer_1__hO__xEmailInterface(jr_tmp(EmailQueueFactory__s_getInstance_0()), jm_getEmail_0(l_email))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent(this: int, p_emailEvent: int): int {
-    var l_emailEvent: int = p_emailEvent
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(UserEmailEventListenerModule__uget_logUtil(this), jr_concat(jr_str("Add Email To Que For Sending: "), jm_toString_0(l_emailEvent)), this, jr_str("onEmailSendRequest"))
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_emailEvent: int = jr_lhold(2, p_emailEvent)
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(UserEmailEventListenerModule__uget_logUtil(this)), jr_concat(jr_str("Add Email To Que For Sending: "), jm_toString_0(l_emailEvent)), this, jr_str("onEmailSendRequest"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_to: int = jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface(this))
+        var l_to: int = jr_lset(3, jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_email: int = BasicEmail__new_2(jm_getEmailInfo_0(l_emailEvent), l_to)
+        var l_email: int = jr_hold(0, BasicEmail__new_2(jm_getEmailInfo_0(l_emailEvent), l_to))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_offer_1__hO__xEmailInterface(EmailQueueFactory__s_getInstance_0(), jm_getEmail_0(l_email))
+        jm_offer_1__hO__xEmailInterface(jr_tmp(EmailQueueFactory__s_getInstance_0()), jm_getEmail_0(l_email))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

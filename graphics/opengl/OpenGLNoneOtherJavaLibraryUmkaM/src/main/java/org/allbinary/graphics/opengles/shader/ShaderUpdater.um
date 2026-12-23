@@ -15,6 +15,7 @@
 
 // jclass ShaderUpdater extends Object
 // jfield ShaderUpdater commonStrings rendererStrings
+// jfieldref ShaderUpdater commonStrings rendererStrings
 var ShaderUpdater__sinit: int = 0
 var ShaderUpdater__sv_instance: int = 0
 fn ShaderUpdater__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ShaderUpdater__sget_instance(): int {
 }
 fn ShaderUpdater__sset_instance(v: int): int {
     ShaderUpdater__clinit()
-    ShaderUpdater__sv_instance = v
+    ShaderUpdater__sv_instance = jr_swap(ShaderUpdater__sv_instance, v)
     return v
 }
 fn ShaderUpdater__clinit(): int {
     if (ShaderUpdater__sinit != 0) {
+        if (ShaderUpdater__sinit == 2) {
+            return jr_noClassDef(jcid_ShaderUpdater)
+        }
         return 0
     }
     ShaderUpdater__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ShaderUpdater__sv_instance = ShaderUpdater__new_0()
+    ShaderUpdater__sv_instance = jr_swap(ShaderUpdater__sv_instance, ShaderUpdater__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ShaderUpdater__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShaderUpdater__initFields(this: int): int {

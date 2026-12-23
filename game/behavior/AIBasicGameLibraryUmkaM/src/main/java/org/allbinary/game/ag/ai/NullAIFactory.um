@@ -22,16 +22,24 @@ fn NullAIFactory__sget_NULL_AI(): int {
 }
 fn NullAIFactory__sset_NULL_AI(v: int): int {
     NullAIFactory__clinit()
-    NullAIFactory__sv_NULL_AI = v
+    NullAIFactory__sv_NULL_AI = jr_swap(NullAIFactory__sv_NULL_AI, v)
     return v
 }
 fn NullAIFactory__clinit(): int {
     if (NullAIFactory__sinit != 0) {
+        if (NullAIFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NullAIFactory)
+        }
         return 0
     }
     NullAIFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullAIFactory__sv_NULL_AI = NullAI__new_0()
+    NullAIFactory__sv_NULL_AI = jr_swap(NullAIFactory__sv_NULL_AI, NullAI__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullAIFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullAIFactory__initFields(this: int): int {

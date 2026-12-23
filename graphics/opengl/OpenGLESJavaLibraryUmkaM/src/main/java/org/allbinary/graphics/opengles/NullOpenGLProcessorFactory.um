@@ -10,16 +10,24 @@ fn NullOpenGLProcessorFactory__sget_instance(): int {
 }
 fn NullOpenGLProcessorFactory__sset_instance(v: int): int {
     NullOpenGLProcessorFactory__clinit()
-    NullOpenGLProcessorFactory__sv_instance = v
+    NullOpenGLProcessorFactory__sv_instance = jr_swap(NullOpenGLProcessorFactory__sv_instance, v)
     return v
 }
 fn NullOpenGLProcessorFactory__clinit(): int {
     if (NullOpenGLProcessorFactory__sinit != 0) {
+        if (NullOpenGLProcessorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NullOpenGLProcessorFactory)
+        }
         return 0
     }
     NullOpenGLProcessorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullOpenGLProcessorFactory__sv_instance = OpenGLProcessor__new_0()
+    NullOpenGLProcessorFactory__sv_instance = jr_swap(NullOpenGLProcessorFactory__sv_instance, OpenGLProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullOpenGLProcessorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullOpenGLProcessorFactory__initFields(this: int): int {

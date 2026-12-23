@@ -15,6 +15,7 @@
 
 // jclass AllBinarySensorManager extends Object
 // jfield AllBinarySensorManager ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE list
+// jfieldref AllBinarySensorManager ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE list
 var AllBinarySensorManager__sinit: int = 0
 var AllBinarySensorManager__sv_instance: int = 0
 fn AllBinarySensorManager__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AllBinarySensorManager__sget_instance(): int {
 }
 fn AllBinarySensorManager__sset_instance(v: int): int {
     AllBinarySensorManager__clinit()
-    AllBinarySensorManager__sv_instance = v
+    AllBinarySensorManager__sv_instance = jr_swap(AllBinarySensorManager__sv_instance, v)
     return v
 }
 fn AllBinarySensorManager__clinit(): int {
     if (AllBinarySensorManager__sinit != 0) {
+        if (AllBinarySensorManager__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinarySensorManager)
+        }
         return 0
     }
     AllBinarySensorManager__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AllBinarySensorManager__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    AllBinarySensorManager__sv_instance = jr_swap(AllBinarySensorManager__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        AllBinarySensorManager__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinarySensorManager__initFields(this: int): int {
@@ -52,7 +61,7 @@ fn AllBinarySensorManager__initFields(this: int): int {
 }
 fn AllBinarySensorManager__s_getInstance_0(): int {
     AllBinarySensorManager__clinit()
-        if jt(jb(AllBinarySensorManager__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(AllBinarySensorManager__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0())
             if (jexc != 0) {
     return 0

@@ -15,6 +15,7 @@
 
 // jclass InventoryColumnUtil extends Object
 // jfield InventoryColumnUtil logUtil basicItemData
+// jfieldref InventoryColumnUtil logUtil basicItemData
 var InventoryColumnUtil__sinit: int = 0
 var InventoryColumnUtil__sv_instance: int = 0
 fn InventoryColumnUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InventoryColumnUtil__sget_instance(): int {
 }
 fn InventoryColumnUtil__sset_instance(v: int): int {
     InventoryColumnUtil__clinit()
-    InventoryColumnUtil__sv_instance = v
+    InventoryColumnUtil__sv_instance = jr_swap(InventoryColumnUtil__sv_instance, v)
     return v
 }
 fn InventoryColumnUtil__clinit(): int {
     if (InventoryColumnUtil__sinit != 0) {
+        if (InventoryColumnUtil__sinit == 2) {
+            return jr_noClassDef(jcid_InventoryColumnUtil)
+        }
         return 0
     }
     InventoryColumnUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InventoryColumnUtil__sv_instance = InventoryColumnUtil__new_0()
+    InventoryColumnUtil__sv_instance = jr_swap(InventoryColumnUtil__sv_instance, InventoryColumnUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InventoryColumnUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventoryColumnUtil__initFields(this: int): int {
@@ -67,41 +76,44 @@ fn InventoryColumnUtil__s_getInstance_0(): int {
         return InventoryColumnUtil__sget_instance()
 }
 fn InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String(this: int, p_inventoryEntity: int, p_category: int, p_column: int): int {
-    var l_inventoryEntity: int = p_inventoryEntity
-    var l_category: int = p_category
-    var l_column: int = p_column
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_inventoryEntity: int = jr_lhold(1, p_inventoryEntity)
+    var l_category: int = jr_lhold(2, p_category)
+    var l_column: int = jr_lhold(3, p_column)
         jm_putF_3__hSOS(InventoryColumnUtil__uget_logUtil(this), jr_concat(jr_str("Start Category: "), l_category), this, jr_str("getKeywords"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keywords: int = BasicArrayListD__new_0()
+        var l_keywords: int = jr_lset(4, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vectorOfHashMaps: int = jm_getAllRows_0(l_inventoryEntity)
+        var l_vectorOfHashMaps: int = jr_lset(5, jm_getAllRows_0(l_inventoryEntity))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vectorOfHashMaps)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71719: bool = true
+            var jfirst_N71727: bool = true
             for true {
-                if (!jfirst_N71719) {
+                if (!jfirst_N71727) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71719 = false
+                jfirst_N71727 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_hashMap: int = jm_get_1__hI(l_vectorOfHashMaps, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_hashMap: int = jr_lset(6, jm_get_1__hI(l_vectorOfHashMaps, l_index))
             if (jexc != 0) {
     break
     }
-            var l_categoryName: int = jm_get_1__hS(l_hashMap, jgetf_CATEGORY(InventoryColumnUtil__uget_basicItemData(this)))
+            var l_categoryName: int = jr_lset(7, jm_get_1__hS(l_hashMap, jgetf_CATEGORY(InventoryColumnUtil__uget_basicItemData(this))))
             if (jexc != 0) {
     break
     }
@@ -117,8 +129,8 @@ fn InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_St
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_keywords
+        return jr_fret(l_keywords)
 }
 

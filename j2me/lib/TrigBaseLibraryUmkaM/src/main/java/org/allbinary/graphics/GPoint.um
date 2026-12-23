@@ -23,25 +23,34 @@ fn GPoint__sget_POINT_LABEL(): int {
 }
 fn GPoint__sset_POINT_LABEL(v: int): int {
     GPoint__clinit()
-    GPoint__sv_POINT_LABEL = v
+    GPoint__sv_POINT_LABEL = jr_swap(GPoint__sv_POINT_LABEL, v)
     return v
 }
 fn GPoint__clinit(): int {
     if (GPoint__sinit != 0) {
+        if (GPoint__sinit == 2) {
+            return jr_noClassDef(jcid_GPoint)
+        }
         return 0
     }
     GPoint__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GPoint__sv_POINT_LABEL = jr_str("Point: ")
+    GPoint__sv_POINT_LABEL = jr_swap(GPoint__sv_POINT_LABEL, jr_str("Point: "))
+    if (jexc != 0 && jx0 == 0) {
+        GPoint__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GPoint__initFields(this: int): int {
     return 0
 }
 fn GPoint__s_getInstance_1__pO(p_point: int): int {
+    jr_fenter2(0, 1)
     GPoint__clinit()
-    var l_point: int = p_point
-        return GPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point))
+    var l_point: int = jr_lhold(0, p_point)
+        return jr_fret(GPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point)))
 }
 fn GPoint__init_3(this: int, p_x: int, p_y: int, p_z: int): int {
     var l_x: int = p_x
@@ -88,57 +97,60 @@ fn GPoint__m_getRawZ_0(this: int): int {
         return GPoint__uget_z(this)
 }
 fn GPoint__m_toString_0(this: int): int {
-        return GPoint__s_toStringStatic_3__hIII(jm_getX_0(this), jm_getY_0(this), jm_getZ_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(GPoint__s_toStringStatic_3__hIII(jm_getX_0(this), jm_getY_0(this), jm_getZ_0(this)))
 }
 fn GPoint__s_toStringStatic_3__pIII(p_x: int, p_y: int, p_z: int): int {
+    jr_fenter2(1, 2)
     GPoint__clinit()
     var l_x: int = p_x
     var l_y: int = p_y
     var l_z: int = p_z
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_positionStrings: int = PositionStrings__s_getInstance_0()
+        var l_positionStrings: int = jr_lset(1, PositionStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, GPoint__sget_POINT_LABEL())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_x)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_z)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

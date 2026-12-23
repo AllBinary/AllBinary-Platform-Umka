@@ -15,6 +15,7 @@
 
 // jclass PlayerTypesFactory extends Object
 // jfield PlayerTypesFactory PLAYER_TYPE_ONE PLAYER_TYPE_TWO PLAYER_TYPE_THREE
+// jfieldref PlayerTypesFactory PLAYER_TYPE_ONE PLAYER_TYPE_TWO PLAYER_TYPE_THREE
 var PlayerTypesFactory__sinit: int = 0
 var PlayerTypesFactory__sv_SINGLETON: int = 0
 fn PlayerTypesFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn PlayerTypesFactory__sget_SINGLETON(): int {
 }
 fn PlayerTypesFactory__sset_SINGLETON(v: int): int {
     PlayerTypesFactory__clinit()
-    PlayerTypesFactory__sv_SINGLETON = v
+    PlayerTypesFactory__sv_SINGLETON = jr_swap(PlayerTypesFactory__sv_SINGLETON, v)
     return v
 }
 fn PlayerTypesFactory__clinit(): int {
     if (PlayerTypesFactory__sinit != 0) {
+        if (PlayerTypesFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PlayerTypesFactory)
+        }
         return 0
     }
     PlayerTypesFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlayerTypesFactory__sv_SINGLETON = PlayerTypesFactory__new_0()
+    PlayerTypesFactory__sv_SINGLETON = jr_swap(PlayerTypesFactory__sv_SINGLETON, PlayerTypesFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlayerTypesFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlayerTypesFactory__initFields(this: int): int {

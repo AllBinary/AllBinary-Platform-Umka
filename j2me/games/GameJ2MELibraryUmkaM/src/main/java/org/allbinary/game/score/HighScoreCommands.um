@@ -15,6 +15,7 @@
 
 // jclass HighScoreCommands extends Object
 // jfield HighScoreCommands DISPLAY PERSONAL WORLD
+// jfieldref HighScoreCommands DISPLAY PERSONAL WORLD
 var HighScoreCommands__sinit: int = 0
 var HighScoreCommands__sv_instance: int = 0
 fn HighScoreCommands__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HighScoreCommands__sget_instance(): int {
 }
 fn HighScoreCommands__sset_instance(v: int): int {
     HighScoreCommands__clinit()
-    HighScoreCommands__sv_instance = v
+    HighScoreCommands__sv_instance = jr_swap(HighScoreCommands__sv_instance, v)
     return v
 }
 fn HighScoreCommands__clinit(): int {
     if (HighScoreCommands__sinit != 0) {
+        if (HighScoreCommands__sinit == 2) {
+            return jr_noClassDef(jcid_HighScoreCommands)
+        }
         return 0
     }
     HighScoreCommands__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HighScoreCommands__sv_instance = HighScoreCommands__new_0()
+    HighScoreCommands__sv_instance = jr_swap(HighScoreCommands__sv_instance, HighScoreCommands__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HighScoreCommands__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HighScoreCommands__initFields(this: int): int {

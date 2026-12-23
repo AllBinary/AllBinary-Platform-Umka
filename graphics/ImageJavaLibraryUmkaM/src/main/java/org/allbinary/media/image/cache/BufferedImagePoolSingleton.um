@@ -22,16 +22,28 @@ fn BufferedImagePoolSingleton__sget_poolInterface(): int {
 }
 fn BufferedImagePoolSingleton__sset_poolInterface(v: int): int {
     BufferedImagePoolSingleton__clinit()
-    BufferedImagePoolSingleton__sv_poolInterface = v
+    BufferedImagePoolSingleton__sv_poolInterface = jr_swap(BufferedImagePoolSingleton__sv_poolInterface, v)
     return v
 }
 fn BufferedImagePoolSingleton__clinit(): int {
     if (BufferedImagePoolSingleton__sinit != 0) {
+        if (BufferedImagePoolSingleton__sinit == 2) {
+            return jr_noClassDef(jcid_BufferedImagePoolSingleton)
+        }
         return 0
     }
     BufferedImagePoolSingleton__sinit = 1
+    jx0 := jexc
+    BufferedImagePoolSingleton__clinitb()
+    if (jexc != 0 && jx0 == 0) {
+        BufferedImagePoolSingleton__sinit = 2
+        return jr_clinitFail()
+    }
+    return 0
+}
+fn BufferedImagePoolSingleton__clinitb(): int {
     Object__clinit()
-    BufferedImagePoolSingleton__sv_poolInterface = 0
+    BufferedImagePoolSingleton__sv_poolInterface = jr_swap(BufferedImagePoolSingleton__sv_poolInterface, 0)
         var l_logUtil: int = LogUtil__s_getInstance_0()
         if (jexc != 0) {
     return 0
@@ -47,7 +59,7 @@ fn BufferedImagePoolSingleton__clinit(): int {
             if (jexc != 0) {
     break
     }
-            BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOUU(BufferedImageCacheableFactory__new_0(), jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0()), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
+            BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOUU(BufferedImageCacheableFactory__new_0(), jr_tmp(jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0())), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
@@ -59,7 +71,7 @@ fn BufferedImagePoolSingleton__clinit(): int {
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
-            jexc = 0
+            jr_exc0()
             jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e)
             if (jexc != 0) {
     return 0

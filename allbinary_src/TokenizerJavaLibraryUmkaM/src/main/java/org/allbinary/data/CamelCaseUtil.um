@@ -15,6 +15,7 @@
 
 // jclass CamelCaseUtil extends Object
 // jfield CamelCaseUtil commonSeps
+// jfieldref CamelCaseUtil commonSeps
 var CamelCaseUtil__sinit: int = 0
 var CamelCaseUtil__sv_instance: int = 0
 fn CamelCaseUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CamelCaseUtil__sget_instance(): int {
 }
 fn CamelCaseUtil__sset_instance(v: int): int {
     CamelCaseUtil__clinit()
-    CamelCaseUtil__sv_instance = v
+    CamelCaseUtil__sv_instance = jr_swap(CamelCaseUtil__sv_instance, v)
     return v
 }
 fn CamelCaseUtil__clinit(): int {
     if (CamelCaseUtil__sinit != 0) {
+        if (CamelCaseUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CamelCaseUtil)
+        }
         return 0
     }
     CamelCaseUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CamelCaseUtil__sv_instance = CamelCaseUtil__new_0()
+    CamelCaseUtil__sv_instance = jr_swap(CamelCaseUtil__sv_instance, CamelCaseUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CamelCaseUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CamelCaseUtil__initFields(this: int): int {
@@ -63,49 +72,52 @@ fn CamelCaseUtil__s_getInstance_0(): int {
         return CamelCaseUtil__sget_instance()
 }
 fn CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker(this: int, p_string: int, p_stringBuilder: int): int {
-    var l_string: int = p_string
-    var l_stringBuilder: int = p_stringBuilder
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_string: int = jr_lhold(2, p_string)
+    var l_stringBuilder: int = jr_lhold(3, p_stringBuilder)
+        var l_stringValidationUtil: int = jr_lset(4, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = BasicArrayListD__new_0()
+        var l_list: int = jr_lset(5, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tokenizer: int = Tokenizer__new_1(jgetf_UNDERSCORE(CamelCaseUtil__uget_commonSeps(this)))
+        var l_tokenizer: int = jr_hold(0, Tokenizer__new_1(jgetf_UNDERSCORE(CamelCaseUtil__uget_commonSeps(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getTokensFromString_2__hSO__xString_BasicArrayList(l_tokenizer, l_string, l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_word: int = 0
+        var l_word: int = jr_lset(6, 0)
         {
             var l_i: int = 0
-            var jfirst_N69273: bool = true
+            var jfirst_N69287: bool = true
             for true {
-                if (!jfirst_N69273) {
+                if (!jfirst_N69287) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N69273 = false
+                jfirst_N69287 = false
                 if (!jt(jb(l_i < l_size))) {
                     break
                 }
-            l_word = jm_get_1__hI(l_list, l_i)
+            if jpendN > 0 { jr_safe() }
+            l_word = jr_lset(6, jm_get_1__hI(l_list, l_i))
             if (jexc != 0) {
     break
     }
-            l_word = ((jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_word))) ? l_word : jm_toString_0(jm_append_1__hS(jm_appendchar_1__hC(StringMaker__new_0(), Character__s_toUpperCase_1__hC(jm_charAt_1__hI(l_word, 0))), jm_toLowerCase_0(jm_substring_1__hI(l_word, 1)))))
+            l_word = jr_lset(6, ((jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_word))) ? l_word : jm_toString_0(jm_append_1__hS(jr_tmp(jm_appendchar_1__hC(StringMaker__new_0(), Character__s_toUpperCase_1__hC(jm_charAt_1__hI(l_word, 0)))), jm_toLowerCase_0(jm_substring_1__hI(l_word, 1))))))
             if (jexc != 0) {
     break
     }
@@ -116,8 +128,8 @@ fn CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker(this: int, p_stri
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuilder)
+        return jr_fret(jm_toString_0(l_stringBuilder))
 }
 

@@ -22,16 +22,24 @@ fn EchoResponseTypeOneData__sget_NAME(): int {
 }
 fn EchoResponseTypeOneData__sset_NAME(v: int): int {
     EchoResponseTypeOneData__clinit()
-    EchoResponseTypeOneData__sv_NAME = v
+    EchoResponseTypeOneData__sv_NAME = jr_swap(EchoResponseTypeOneData__sv_NAME, v)
     return v
 }
 fn EchoResponseTypeOneData__clinit(): int {
     if (EchoResponseTypeOneData__sinit != 0) {
+        if (EchoResponseTypeOneData__sinit == 2) {
+            return jr_noClassDef(jcid_EchoResponseTypeOneData)
+        }
         return 0
     }
     EchoResponseTypeOneData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EchoResponseTypeOneData__sv_NAME = jr_str("ECHOTYPE1")
+    EchoResponseTypeOneData__sv_NAME = jr_swap(EchoResponseTypeOneData__sv_NAME, jr_str("ECHOTYPE1"))
+    if (jexc != 0 && jx0 == 0) {
+        EchoResponseTypeOneData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EchoResponseTypeOneData__initFields(this: int): int {

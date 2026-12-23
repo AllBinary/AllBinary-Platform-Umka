@@ -15,13 +15,22 @@
 
 // jclass GameNotificationEvent extends AllBinaryEventObject
 // jfield GameNotificationEvent string seconds basicColor removeable
+// jfieldref GameNotificationEvent string seconds basicColor removeable
 var GameNotificationEvent__sinit: int = 0
 fn GameNotificationEvent__clinit(): int {
     if (GameNotificationEvent__sinit != 0) {
+        if (GameNotificationEvent__sinit == 2) {
+            return jr_noClassDef(jcid_GameNotificationEvent)
+        }
         return 0
     }
     GameNotificationEvent__sinit = 1
+    jx0 := jexc
     AllBinaryEventObject__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameNotificationEvent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameNotificationEvent__initFields(this: int): int {
@@ -36,30 +45,32 @@ fn GameNotificationEvent__initFields(this: int): int {
     return 0
 }
 fn GameNotificationEvent__init_5(this: int, p_anyType: int, p_string: int, p_seconds: int, p_basicColor: int, p_permanent: int): int {
-    var l_anyType: int = p_anyType
-    var l_string: int = p_string
-    var l_seconds: int = p_seconds
-    var l_basicColor: int = p_basicColor
-    var l_permanent: int = p_permanent
+    jr_fenter3(0, 6, 0)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+    var l_string: int = jr_lhold(2, p_string)
+    var l_seconds: int = jr_lhold(3, p_seconds)
+    var l_basicColor: int = jr_lhold(4, p_basicColor)
+    var l_permanent: int = jr_lhold(5, p_permanent)
         AllBinaryEventObject__init_1(this, l_anyType)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameNotificationEvent__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setString_1__hS(this, l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameNotificationEvent__uset_seconds(this, l_seconds)
         jm_setBasicColorP_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameNotificationEvent__uset_removeable(this, l_permanent)
-    return 0
+    return jr_fret(0)
 }
 fn GameNotificationEvent__new_5(p_anyType: int, p_string: int, p_seconds: int, p_basicColor: int, p_permanent: int): int {
     GameNotificationEvent__clinit()

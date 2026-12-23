@@ -15,13 +15,22 @@
 
 // jclass EditThemeValidationView extends ThemeCustomizerView implements ValidationComponentInterface
 // jfield EditThemeValidationView logUtil
+// jfieldref EditThemeValidationView logUtil
 var EditThemeValidationView__sinit: int = 0
 fn EditThemeValidationView__clinit(): int {
     if (EditThemeValidationView__sinit != 0) {
+        if (EditThemeValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_EditThemeValidationView)
+        }
         return 0
     }
     EditThemeValidationView__sinit = 1
+    jx0 := jexc
     ThemeCustomizerView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        EditThemeValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EditThemeValidationView__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn EditThemeValidationView__initFields(this: int): int {
     return 0
 }
 fn EditThemeValidationView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         ThemeCustomizerView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         EditThemeValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn EditThemeValidationView__new_1(p_transformInfoInterface: int): int {
     EditThemeValidationView__clinit()
@@ -53,38 +64,40 @@ fn EditThemeValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn EditThemeValidationView__m_isValid_0(this: int): int {
-        var jret_N72251: int = 0
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+        var jret_N72261: int = 0
         for true {
-            var l_isValid: int = Boolean__s_valueOf_1__hZ(1)
+            var l_isValid: int = jr_lset(1, Boolean__s_valueOf_1__hZ(1))
             if (jexc != 0) {
     break
     }
-            var l_categoryFactoryInterface: int = StoreThemeCategoryFactory__new_1(jm_getTransformInfoInterface_0(this))
+            var l_categoryFactoryInterface: int = jr_lset(2, StoreThemeCategoryFactory__new_1(jm_getTransformInfoInterface_0(this)))
             if (jexc != 0) {
     break
     }
-            var l_categoryLoaderInterface: int = CategoryLoaderFactory__s_getInstance_1__hO__xCategoryFactoryInterface(l_categoryFactoryInterface)
+            var l_categoryLoaderInterface: int = jr_lset(3, CategoryLoaderFactory__s_getInstance_1__hO__xCategoryFactoryInterface(l_categoryFactoryInterface))
             if (jexc != 0) {
     break
     }
-            var l_rootStoreThemeCategoryInterface: int = jm_getRootInstance_0(l_categoryFactoryInterface)
+            var l_rootStoreThemeCategoryInterface: int = jr_lset(4, jr_cast(jm_getRootInstance_0(l_categoryFactoryInterface), jccid_StoreThemeCategoryInterface))
             if (jexc != 0) {
     break
     }
-            var l_storeThemeCategoryInterface: int = jm_getAll_1__hO__xCategoryInterface(l_categoryLoaderInterface, l_rootStoreThemeCategoryInterface)
+            var l_storeThemeCategoryInterface: int = jr_lset(5, jr_cast(jm_getAll_1__hO__xCategoryInterface(l_categoryLoaderInterface, jr_cast(l_rootStoreThemeCategoryInterface, jccid_CategoryInterface)), jccid_StoreThemeCategoryInterface))
             if (jexc != 0) {
     break
     }
-            EditThemeValidationView__uset_validationInterface(this, StoreThemeCategoryPathValidationView__new_1(l_storeThemeCategoryInterface))
+            EditThemeValidationView__uset_validationInterface(this, StoreThemeCategoryPathValidationView__new_1(jr_cast(l_storeThemeCategoryInterface, jccid_StoreThemeCategoryInterface)))
             if (jexc != 0) {
     break
     }
-            l_isValid = jr_keep(jm_isValid_0(EditThemeValidationView__uget_validationInterface(this)), l_isValid)
+            l_isValid = jr_lset(1, jr_keep(jm_isValid_0(EditThemeValidationView__uget_validationInterface(this)), l_isValid))
             if (jexc != 0) {
     break
     }
-            var l_domNodeInterface: int = EditThemeValidationView__uget_validationInterface(this)
-            var l_document: int = DomDocumentHelper__s_create_0()
+            var l_domNodeInterface: int = jr_lset(6, jr_cast(EditThemeValidationView__uget_validationInterface(this), jccid_DomNodeInterface))
+            var l_document: int = jr_lset(7, DomDocumentHelper__s_create_0())
             if (jexc != 0) {
     break
     }
@@ -92,11 +105,11 @@ fn EditThemeValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_documentString: int = XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)
+            var l_documentString: int = jr_lset(8, XmlDocumentHelper__s_toString_1__hO__xDocument(l_document))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(EditThemeValidationView__uget_logUtil(this), jr_concat(jr_str("Setting Data: "), l_documentString), this, jgetf_CONSTRUCTOR(EditThemeValidationView__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -109,39 +122,40 @@ fn EditThemeValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72251 = l_isValid
+            jret_N72261 = l_isValid
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(EditThemeValidationView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(EditThemeValidationView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72251
+    return jr_fret(jret_N72261)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn EditThemeValidationView__m_validationInfo_0(this: int): int {
-        var jret_N73225: int = 0
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var jret_N73263: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -149,34 +163,33 @@ fn EditThemeValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73225 = jm_toString_0(l_stringBuffer)
+            jret_N73263 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(EditThemeValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Getting Validation Info")
+            return jr_fret(jr_str("Error Getting Validation Info"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73225
+    return jr_fret(jret_N73263)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn EditThemeValidationView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -186,6 +199,8 @@ fn EditThemeValidationView__m_toValidationInfoNode_1__pO__xDocument(this: int, p
         return 0
 }
 fn EditThemeValidationView__m_getTransformInfoInterface_0(this: int): int {
-        return ThemeCustomizerView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ThemeCustomizerView__m_getTransformInfoInterface_0(this))
 }
 

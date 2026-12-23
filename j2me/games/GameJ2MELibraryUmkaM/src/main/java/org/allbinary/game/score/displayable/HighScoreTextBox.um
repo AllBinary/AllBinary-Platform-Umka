@@ -15,13 +15,22 @@
 
 // jclass HighScoreTextBox extends CustomTextBox
 // jfield HighScoreTextBox virtualKeyboardEventHandler highScoreUtil pleaseWait paintable submitted
+// jfieldref HighScoreTextBox virtualKeyboardEventHandler highScoreUtil pleaseWait paintable
 var HighScoreTextBox__sinit: int = 0
 fn HighScoreTextBox__clinit(): int {
     if (HighScoreTextBox__sinit != 0) {
+        if (HighScoreTextBox__sinit == 2) {
+            return jr_noClassDef(jcid_HighScoreTextBox)
+        }
         return 0
     }
     HighScoreTextBox__sinit = 1
+    jx0 := jexc
     CustomTextBox__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HighScoreTextBox__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HighScoreTextBox__initFields(this: int): int {
@@ -29,7 +38,7 @@ fn HighScoreTextBox__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    HighScoreTextBox__uset_pleaseWait(this, SimpleTextPaintable__new_2(jgetf_PLEASE_WAIT(HighScoreTextBox__uget_commonStrings(this)), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+    HighScoreTextBox__uset_pleaseWait(this, SimpleTextPaintable__new_2(jr_tmp(jgetf_PLEASE_WAIT(HighScoreTextBox__uget_commonStrings(this))), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
     if (jexc != 0) {
         return 0
     }
@@ -44,45 +53,47 @@ fn HighScoreTextBox__initFields(this: int): int {
     return 0
 }
 fn HighScoreTextBox__init_9(this: int, p_highScoresFactoryInterface: int, p_highScoresHelper: int, p_abeClientInformation: int, p_gameInfo: int, p_cmdListener: int, p_name: int, p_highScore: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_highScoresFactoryInterface: int = p_highScoresFactoryInterface
-    var l_highScoresHelper: int = p_highScoresHelper
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_gameInfo: int = p_gameInfo
-    var l_cmdListener: int = p_cmdListener
-    var l_name: int = p_name
-    var l_highScore: int = p_highScore
-    var l_backgrounBasicColor: int = p_backgrounBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    jr_fenter3(0, 12, 0)
+    jr_lhold(0, this)
+    var l_highScoresFactoryInterface: int = jr_lhold(1, p_highScoresFactoryInterface)
+    var l_highScoresHelper: int = jr_lhold(2, p_highScoresHelper)
+    var l_abeClientInformation: int = jr_lhold(3, p_abeClientInformation)
+    var l_gameInfo: int = jr_lhold(4, p_gameInfo)
+    var l_cmdListener: int = jr_lhold(5, p_cmdListener)
+    var l_name: int = jr_lhold(6, p_name)
+    var l_highScore: int = jr_lhold(7, p_highScore)
+    var l_backgrounBasicColor: int = jr_lhold(8, p_backgrounBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(9, p_foregroundBasicColor)
         CustomTextBox__init_8(this, l_cmdListener, jr_str("New High Score Enter Name:"), l_name, 12, TextField__sget_ANY(), Font__s_getDefaultFont_0(), l_backgrounBasicColor, l_foregroundBasicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HighScoreTextBox__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HighScoreTextBox__uset_highScoreUtil(this, HighScoreUtil__new_7(l_highScoresFactoryInterface, l_highScoresHelper, l_abeClientInformation, l_gameInfo, l_cmdListener, l_name, l_highScore))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_operatingSystemInterface: int = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+        var l_operatingSystemInterface: int = jr_lset(10, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isOverScan_0(l_operatingSystemInterface)) && jexc == 0 {
-            var l_username: int = jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0())
+            var l_username: int = jr_lset(11, jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setString_1__hS(jm_getTextFieldItem_0(this), l_username)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__new_9(p_highScoresFactoryInterface: int, p_highScoresHelper: int, p_abeClientInformation: int, p_gameInfo: int, p_cmdListener: int, p_name: int, p_highScore: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
     HighScoreTextBox__clinit()
@@ -94,118 +105,132 @@ fn HighScoreTextBox__new_9(p_highScoresFactoryInterface: int, p_highScoresHelper
     return this
 }
 fn HighScoreTextBox__m_initCommands_1__pO__xCommandListener(this: int, p_cmdListener: int): int {
-    var l_cmdListener: int = p_cmdListener
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_cmdListener: int = jr_lhold(1, p_cmdListener)
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addCommands_1__hO(PostGameCommandFactory__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addCommand_1__hU(this, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__m_open_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_open_0(HighScoreTextBox__uget_virtualKeyboardEventHandler(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HighScoreTextBox__uset_paintable(this, NullPaintable__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomTextBox__m_open_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__m_close_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_close_0(HighScoreTextBox__uget_virtualKeyboardEventHandler(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HighScoreTextBox__uset_paintable(this, HighScoreTextBox__uget_pleaseWait(this))
         jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior(this), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomTextBox__m_close_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_removeCommand_1__hU(this, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_update_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(HighScoreTextBox__uget_submitted(this)) {
             jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
         }
         HighScoreTextBox__uset_paintable(this, NullPaintable__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior(this), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__m_update_0(this: int): int {
-        var l_name: int = jm_getString_0(jm_getTextFieldItem_0(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_name: int = jr_lset(1, jm_getString_0(jm_getTextFieldItem_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_update_1__hS(HighScoreTextBox__uget_highScoreUtil(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomTextBox__m_update_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         CustomTextBox__m_paint_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_paint_1__hO__xGraphics(HighScoreTextBox__uget_paintable(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__m_saveHighScore_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoreTextBox__m_submit_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_submit_1__hO(HighScoreTextBox__uget_highScoreUtil(this), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

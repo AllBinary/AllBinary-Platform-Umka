@@ -22,16 +22,24 @@ fn NullRunnable__sget_instance(): int {
 }
 fn NullRunnable__sset_instance(v: int): int {
     NullRunnable__clinit()
-    NullRunnable__sv_instance = v
+    NullRunnable__sv_instance = jr_swap(NullRunnable__sv_instance, v)
     return v
 }
 fn NullRunnable__clinit(): int {
     if (NullRunnable__sinit != 0) {
+        if (NullRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_NullRunnable)
+        }
         return 0
     }
     NullRunnable__sinit = 1
+    jx0 := jexc
     ARunnable__clinit()
-    NullRunnable__sv_instance = NullRunnable__new_0()
+    NullRunnable__sv_instance = jr_swap(NullRunnable__sv_instance, NullRunnable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullRunnable__initFields(this: int): int {

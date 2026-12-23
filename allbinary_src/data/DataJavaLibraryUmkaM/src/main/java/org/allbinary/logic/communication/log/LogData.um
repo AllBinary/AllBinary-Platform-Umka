@@ -15,13 +15,22 @@
 
 // jclass LogData extends Object
 // jfield LogData MAX extension backupFileExt ALLBINARY NAME DESCRIPTION
+// jfieldref LogData extension backupFileExt ALLBINARY NAME DESCRIPTION
 var LogData__sinit: int = 0
 fn LogData__clinit(): int {
     if (LogData__sinit != 0) {
+        if (LogData__sinit == 2) {
+            return jr_noClassDef(jcid_LogData)
+        }
         return 0
     }
     LogData__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LogData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogData__initFields(this: int): int {
@@ -33,7 +42,7 @@ fn LogData__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    LogData__uset_backupFileExt(this, jr_concat(jr_concat(jr_concat(jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jr_str("bak")), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jr_str("txt")))
+    LogData__uset_backupFileExt(this, jr_concatF(jr_concatF(jr_concat(jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jr_str("bak")), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), 1, 0), jr_str("txt"), 1, 0))
     if (jexc != 0) {
         return 0
     }

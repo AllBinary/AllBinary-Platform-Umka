@@ -15,6 +15,7 @@
 
 // jclass AbeFactory extends Object
 // jfield AbeFactory logUtil useCustomLoader
+// jfieldref AbeFactory logUtil
 var AbeFactory__sinit: int = 0
 var AbeFactory__sv_instance: int = 0
 fn AbeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbeFactory__sget_instance(): int {
 }
 fn AbeFactory__sset_instance(v: int): int {
     AbeFactory__clinit()
-    AbeFactory__sv_instance = v
+    AbeFactory__sv_instance = jr_swap(AbeFactory__sv_instance, v)
     return v
 }
 fn AbeFactory__clinit(): int {
     if (AbeFactory__sinit != 0) {
+        if (AbeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AbeFactory)
+        }
         return 0
     }
     AbeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbeFactory__sv_instance = AbeFactory__new_0()
+    AbeFactory__sv_instance = jr_swap(AbeFactory__sv_instance, AbeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeFactory__initFields(this: int): int {
@@ -71,95 +80,97 @@ fn AbeFactory__new_0(): int {
     return this
 }
 fn AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String(this: int, p_abeClientInformation: int, p_className: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_className: int = p_className
-        var jret_N69510: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_className: int = jr_lhold(2, p_className)
+        var jret_N69514: int = 0
         for true {
-            jret_N69510 = jm_newInstance_0(jm_getClass_2__hOS__xAbeClientInformationInterface_String(this, l_abeClientInformation, l_className))
+            jret_N69514 = jm_newInstance_0(jm_getClass_2__hOS__xAbeClientInformationInterface_String(this, l_abeClientInformation, l_className))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getInstance(classname)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getInstance(classname)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69510
+    return jr_fret(jret_N69514)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(this: int, p_abeClientInformation: int, p_className: int, p_classes: int, p_params: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_className: int = p_className
-    var l_classes: int = p_classes
-    var l_params: int = p_params
-        var l_constructor: int = 0
-        var jret_N70018: int = 0
+    jr_fenter2(1, 13)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_className: int = jr_lhold(3, p_className)
+    var l_classes: int = jr_lhold(4, p_classes)
+    var l_params: int = jr_lhold(5, p_params)
+        var l_constructor: int = jr_lset(6, 0)
+        var jret_N70037: int = 0
         for true {
-            var l_parent: int = WebappClassLoaderInfo__s_getLoader_0()
+            var l_parent: int = jr_lset(7, WebappClassLoaderInfo__s_getLoader_0())
             if (jexc != 0) {
     break
     }
             if jt(AbeFactory__uget_useCustomLoader(this)) {
-                var l_loader: int = AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className))
+                var l_loader: int = jr_lset(9, AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className)))
                 if (jexc != 0) {
     break
     }
-                var l_myClass: int = jm_loadClass_1__hS(l_loader, l_className)
+                var l_myClass: int = jr_lset(10, jm_loadClass_1__hS(l_loader, l_className))
                 if (jexc != 0) {
     break
     }
-                l_constructor = jr_keep(jm_getConstructor_1__hA(l_myClass, l_classes), l_constructor)
+                l_constructor = jr_lset(6, jr_keep(jm_getConstructor_1__hA(l_myClass, l_classes), l_constructor))
                 if (jexc != 0) {
     break
     }
-                jret_N70018 = jm_newInstance_1__hA(l_constructor, l_params)
+                jret_N70037 = jm_newInstance_1__hA(l_constructor, l_params)
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else {
-                var l_myClass: int = jm_loadClass_1__hS(l_parent, l_className)
+                var l_myClass: int = jr_lset(8, jm_loadClass_1__hS(l_parent, l_className))
                 if (jexc != 0) {
     break
     }
-                l_constructor = jr_keep(jm_getConstructor_1__hA(l_myClass, l_classes), l_constructor)
+                l_constructor = jr_lset(6, jr_keep(jm_getConstructor_1__hA(l_myClass, l_classes), l_constructor))
                 if (jexc != 0) {
     break
     }
-                jret_N70018 = jm_newInstance_1__hA(l_constructor, l_params)
+                jret_N70037 = jm_newInstance_1__hA(l_constructor, l_params)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -168,113 +179,113 @@ fn AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_Cla
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+            var l_e: int = jr_catchTake(11)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Failure for: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, l_className)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_view_2__hOS__xConstructor_String(l_constructor, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("getInstance(className,params)"), l_e)
+                jm_put_4__hSOSU(jr_tmp(AbeFactory__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("getInstance(className,params)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+            var l_e: int = jr_catchTake(12)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("Failure for: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, l_className)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_view_2__hOS__xConstructor_String(l_constructor, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("getInstance(className,params)"), l_e)
+                jm_put_4__hSOSU(jr_tmp(AbeFactory__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("getInstance(className,params)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70018
+    return jr_fret(jret_N70037)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String(this: int, p_abeClientInformation: int, p_className: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_className: int = p_className
-        var jret_N71366: int = 0
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_className: int = jr_lhold(2, p_className)
+        var jret_N71436: int = 0
         for true {
-            var l_parent: int = WebappClassLoaderInfo__s_getLoader_0()
+            var l_parent: int = jr_lset(3, WebappClassLoaderInfo__s_getLoader_0())
             if (jexc != 0) {
     break
     }
             if jt(AbeFactory__uget_useCustomLoader(this)) {
-                var l_loader: int = AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className))
+                var l_loader: int = jr_lset(5, AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className)))
                 if (jexc != 0) {
     break
     }
-                var l_c: int = jm_loadClass_1__hS(l_loader, l_className)
+                var l_c: int = jr_lset(6, jm_loadClass_1__hS(l_loader, l_className))
                 if (jexc != 0) {
     break
     }
-                jret_N71366 = l_c
+                jret_N71436 = l_c
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else {
-                var l_c: int = jm_loadClass_1__hS(l_parent, l_className)
+                var l_c: int = jr_lset(4, jm_loadClass_1__hS(l_parent, l_className))
                 if (jexc != 0) {
     break
     }
-                jret_N71366 = l_c
+                jret_N71436 = l_c
                 if (jexc == 0) {
     jexc = -1
     }
@@ -283,42 +294,40 @@ fn AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String(this: in
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getClass(className)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(8)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbeFactory__uget_logUtil(this), jr_concat(jr_str("Failure for: "), l_className), this, jr_str("getClass(className)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71366
+    return jr_fret(jret_N71436)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

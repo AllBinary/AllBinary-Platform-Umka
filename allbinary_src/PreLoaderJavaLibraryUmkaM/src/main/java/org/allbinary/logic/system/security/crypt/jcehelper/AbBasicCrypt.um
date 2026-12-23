@@ -15,28 +15,39 @@
 
 // jclass AbBasicCrypt extends Object implements CryptInterface
 // jfield AbBasicCrypt cipher secretKey algorithm key
+// jfieldref AbBasicCrypt cipher secretKey algorithm key
 var AbBasicCrypt__sinit: int = 0
 fn AbBasicCrypt__clinit(): int {
     if (AbBasicCrypt__sinit != 0) {
+        if (AbBasicCrypt__sinit == 2) {
+            return jr_noClassDef(jcid_AbBasicCrypt)
+        }
         return 0
     }
     AbBasicCrypt__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbBasicCrypt__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbBasicCrypt__initFields(this: int): int {
     return 0
 }
 fn AbBasicCrypt__init_2(this: int, p_algorithm: int, p_key: int): int {
-    var l_algorithm: int = p_algorithm
-    var l_key: int = p_key
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_algorithm: int = jr_lhold(1, p_algorithm)
+    var l_key: int = jr_lhold(2, p_key)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     AbBasicCrypt__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
             AbBasicCrypt__uset_algorithm(this, l_algorithm)
@@ -51,21 +62,20 @@ fn AbBasicCrypt__init_2(this: int, p_algorithm: int, p_key: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jr_str("AbCrypt(alg,key)"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbBasicCrypt__new_2(p_algorithm: int, p_key: int): int {
     AbBasicCrypt__clinit()
@@ -77,8 +87,10 @@ fn AbBasicCrypt__new_2(p_algorithm: int, p_key: int): int {
     return this
 }
 fn AbBasicCrypt__m_init_0(this: int): int {
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
         for true {
-            var l_sunJce: int = SunJCE__new_0()
+            var l_sunJce: int = jr_lset(1, SunJCE__new_0())
             if (jexc != 0) {
     break
     }
@@ -86,11 +98,11 @@ fn AbBasicCrypt__m_init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_keySpec: int = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbBasicCrypt__uget_algorithm(this), AbBasicCrypt__uget_key(this))
+            var l_keySpec: int = jr_lset(2, jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbBasicCrypt__uget_algorithm(this), AbBasicCrypt__uget_key(this)))
             if (jexc != 0) {
     break
     }
-            var l_keyFactory: int = SecretKeyFactory__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this))
+            var l_keyFactory: int = jr_lset(3, SecretKeyFactory__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this)))
             if (jexc != 0) {
     break
     }
@@ -105,57 +117,59 @@ fn AbBasicCrypt__m_init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(4)
+            var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jr_str("init Failed"), this, jgetf_INIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbBasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
-        var jret_N67545: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_array: int = jr_lhold(1, p_array)
+        var jret_N67573: int = 0
         for true {
             jm_init_2__hIO__xint_SecretKey(AbBasicCrypt__uget_cipher(this), Cipher__sget_ENCRYPT_MODE(), AbBasicCrypt__uget_secretKey(this))
             if (jexc != 0) {
     break
     }
-            var l_ivArray: int = jm_getEncoded_0(AbBasicCrypt__uget_secretKey(this))
+            var l_ivArray: int = jr_lset(2, jm_getEncoded_0(AbBasicCrypt__uget_secretKey(this)))
             if (jexc != 0) {
     break
     }
-            var l_encrypted: int = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this), l_array)
+            var l_encrypted: int = jr_lset(3, jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this), l_array))
             if (jexc != 0) {
     break
     }
-            var l_result: int = jr_newArray(ji(jr_alen(l_ivArray) + jr_alen(l_encrypted)))
+            var l_result: int = jr_lset(4, jr_newArray(ji(jr_alen(l_ivArray) + jr_alen(l_encrypted))))
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("ivArray Length: "), jr_strOfLong(jr_alen(l_ivArray))), this, jr_str("encrypt"))
+            PreLogUtil__s_put_3__hSOS(jr_concatF(jr_str("ivArray Length: "), jr_strOfLong(jr_alen(l_ivArray)), 0, 1), this, jr_str("encrypt"))
             if (jexc != 0) {
     break
     }
             {
                 var l_index: int = 0
-                var jfirst_N67860: bool = true
+                var jfirst_N67892: bool = true
                 for true {
-                    if (!jfirst_N67860) {
+                    if (!jfirst_N67892) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N67860 = false
+                    jfirst_N67892 = false
                     if (!jt(jb(l_index < jr_alen(l_ivArray))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jr_aset(l_result, l_index, jr_aget(l_ivArray, l_index))
                 if (jexc != 0) {
     break
@@ -167,15 +181,16 @@ fn AbBasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N68008: bool = true
+                var jfirst_N68040: bool = true
                 for true {
-                    if (!jfirst_N68008) {
+                    if (!jfirst_N68040) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68008 = false
+                    jfirst_N68040 = false
                     if (!jt(jb(l_index < jr_alen(l_encrypted))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jr_aset(l_result, ji(l_index + jr_alen(l_ivArray)), jr_aget(l_encrypted, l_index))
                 if (jexc != 0) {
     break
@@ -185,53 +200,55 @@ fn AbBasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N67545 = l_result
+            jret_N67573 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), this, jr_str("encrypt"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67545
+    return jr_fret(jret_N67573)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbBasicCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
-        var jret_N68332: int = 0
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_array: int = jr_lhold(2, p_array)
+        var jret_N68371: int = 0
         for true {
             jm_init_2__hIO__xint_SecretKey(AbBasicCrypt__uget_cipher(this), Cipher__sget_DECRYPT_MODE(), AbBasicCrypt__uget_secretKey(this))
             if (jexc != 0) {
     break
     }
-            var l_ivArray: int = jr_newArray(8)
+            var l_ivArray: int = jr_hold(0, jr_newArray(8))
             if (jexc != 0) {
     break
     }
             {
                 var l_index: int = 0
-                var jfirst_N68439: bool = true
+                var jfirst_N68480: bool = true
                 for true {
-                    if (!jfirst_N68439) {
+                    if (!jfirst_N68480) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68439 = false
+                    jfirst_N68480 = false
                     if (!jt(jb(l_index < 8))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jr_aset(l_ivArray, l_index, jr_aget(l_array, l_index))
                 if (jexc != 0) {
     break
@@ -241,25 +258,26 @@ fn AbBasicCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("ivArray Length: "), jr_strOfLong(jr_alen(l_ivArray))), this, jr_str("encrypt"))
+            PreLogUtil__s_put_3__hSOS(jr_concatF(jr_str("ivArray Length: "), jr_strOfLong(jr_alen(l_ivArray)), 0, 1), this, jr_str("encrypt"))
             if (jexc != 0) {
     break
     }
-            var l_result: int = jr_newArray(ji(jr_alen(l_array) - jr_alen(l_ivArray)))
+            var l_result: int = jr_lset(3, jr_newArray(ji(jr_alen(l_array) - jr_alen(l_ivArray))))
             if (jexc != 0) {
     break
     }
             {
                 var l_index: int = jr_alen(l_ivArray)
-                var jfirst_N68721: bool = true
+                var jfirst_N68763: bool = true
                 for jexc == 0 {
-                    if (!jfirst_N68721) {
+                    if (!jfirst_N68763) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68721 = false
+                    jfirst_N68763 = false
                     if (!jt(jb(l_index < jr_alen(l_array))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jr_aset(l_result, ji(l_index - jr_alen(l_ivArray)), jr_aget(l_array, l_index))
                 if (jexc != 0) {
     break
@@ -269,32 +287,31 @@ fn AbBasicCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
             if (jexc != 0) {
     break
     }
-            var l_decrypted: int = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this), l_result)
+            var l_decrypted: int = jr_lset(4, jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this), l_result))
             if (jexc != 0) {
     break
     }
-            jret_N68332 = l_result
+            jret_N68371 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), this, jr_str("decrypt"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68332
+    return jr_fret(jret_N68371)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

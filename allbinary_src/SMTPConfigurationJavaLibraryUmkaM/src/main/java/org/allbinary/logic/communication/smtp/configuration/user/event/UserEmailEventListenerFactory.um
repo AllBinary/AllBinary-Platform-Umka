@@ -17,10 +17,18 @@
 var UserEmailEventListenerFactory__sinit: int = 0
 fn UserEmailEventListenerFactory__clinit(): int {
     if (UserEmailEventListenerFactory__sinit != 0) {
+        if (UserEmailEventListenerFactory__sinit == 2) {
+            return jr_noClassDef(jcid_UserEmailEventListenerFactory)
+        }
         return 0
     }
     UserEmailEventListenerFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UserEmailEventListenerFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserEmailEventListenerFactory__initFields(this: int): int {
@@ -47,26 +55,27 @@ fn UserEmailEventListenerFactory__new_0(): int {
     return this
 }
 fn UserEmailEventListenerFactory__s_getInstance_3__pOOO(p_abeClientInformation: int, p_userEmailEventConfigurationInterface: int, p_userInterface: int): int {
+    jr_fenter2(0, 5)
     UserEmailEventListenerFactory__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_userEmailEventConfigurationInterface: int = p_userEmailEventConfigurationInterface
-    var l_userInterface: int = p_userInterface
-        var l_params: int = jr_newArray(1)
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_userEmailEventConfigurationInterface: int = jr_lhold(1, p_userEmailEventConfigurationInterface)
+    var l_userInterface: int = jr_lhold(2, p_userInterface)
+        var l_params: int = jr_lset(3, jr_newArrayR(1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_classes: int = jr_newArray(1)
+        var l_classes: int = jr_lset(4, jr_newArrayR(1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_classes, 0, jr_str("UserInterface"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_params, 0, l_userInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, jm_getEventListenerClassPath_0(l_userEmailEventConfigurationInterface), l_classes, l_params)
+        return jr_fret(jm_getInstance_4__hOSAA(jr_tmp(AbeFactory__s_getInstance_0()), l_abeClientInformation, jm_getEventListenerClassPath_0(l_userEmailEventConfigurationInterface), l_classes, l_params))
 }
 

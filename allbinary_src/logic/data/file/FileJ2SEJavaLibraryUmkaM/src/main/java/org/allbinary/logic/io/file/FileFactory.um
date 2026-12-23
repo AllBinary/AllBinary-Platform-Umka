@@ -22,16 +22,24 @@ fn FileFactory__sget_instance(): int {
 }
 fn FileFactory__sset_instance(v: int): int {
     FileFactory__clinit()
-    FileFactory__sv_instance = v
+    FileFactory__sv_instance = jr_swap(FileFactory__sv_instance, v)
     return v
 }
 fn FileFactory__clinit(): int {
     if (FileFactory__sinit != 0) {
+        if (FileFactory__sinit == 2) {
+            return jr_noClassDef(jcid_FileFactory)
+        }
         return 0
     }
     FileFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileFactory__sv_instance = FileFactory__new_0()
+    FileFactory__sv_instance = jr_swap(FileFactory__sv_instance, FileFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FileFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileFactory__initFields(this: int): int {
@@ -58,28 +66,34 @@ fn FileFactory__s_getInstance_0(): int {
         return FileFactory__sget_instance()
 }
 fn FileFactory__m_getInstance_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
-        return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
+        return jr_fret(AbFile__s_createAbFileFromRawPath_1__hS(l_filePath))
 }
 fn FileFactory__m_getInstance_2__pOS__xAbFile_String(this: int, p_file: int, p_childFilePath: int): int {
-    var l_file: int = p_file
-    var l_childFilePath: int = p_childFilePath
-        return AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+    var l_childFilePath: int = jr_lhold(2, p_childFilePath)
+        return jr_fret(AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath))
 }
 fn FileFactory__m_isFile_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        var l_file: int = AbFile__s_createAbFile_1__hS(l_path)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+        var l_file: int = jr_lset(2, AbFile__s_createAbFile_1__hS(l_path))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_exists_0(l_file)) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

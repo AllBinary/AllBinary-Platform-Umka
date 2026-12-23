@@ -15,6 +15,7 @@
 
 // jclass AnimationFactoryImageScaleUtil extends Object
 // jfield AnimationFactoryImageScaleUtil imageScaleUtil
+// jfieldref AnimationFactoryImageScaleUtil imageScaleUtil
 var AnimationFactoryImageScaleUtil__sinit: int = 0
 var AnimationFactoryImageScaleUtil__sv_instance: int = 0
 fn AnimationFactoryImageScaleUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AnimationFactoryImageScaleUtil__sget_instance(): int {
 }
 fn AnimationFactoryImageScaleUtil__sset_instance(v: int): int {
     AnimationFactoryImageScaleUtil__clinit()
-    AnimationFactoryImageScaleUtil__sv_instance = v
+    AnimationFactoryImageScaleUtil__sv_instance = jr_swap(AnimationFactoryImageScaleUtil__sv_instance, v)
     return v
 }
 fn AnimationFactoryImageScaleUtil__clinit(): int {
     if (AnimationFactoryImageScaleUtil__sinit != 0) {
+        if (AnimationFactoryImageScaleUtil__sinit == 2) {
+            return jr_noClassDef(jcid_AnimationFactoryImageScaleUtil)
+        }
         return 0
     }
     AnimationFactoryImageScaleUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AnimationFactoryImageScaleUtil__sv_instance = AnimationFactoryImageScaleUtil__new_0()
+    AnimationFactoryImageScaleUtil__sv_instance = jr_swap(AnimationFactoryImageScaleUtil__sv_instance, AnimationFactoryImageScaleUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AnimationFactoryImageScaleUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AnimationFactoryImageScaleUtil__initFields(this: int): int {
@@ -63,65 +72,69 @@ fn AnimationFactoryImageScaleUtil__s_getInstance_0(): int {
         return AnimationFactoryImageScaleUtil__sget_instance()
 }
 fn AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int(this: int, p_image: int, p_width: int, p_height: int, p_scaleWidth: int, p_scaleHeight: int): int {
-    var l_image: int = p_image
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
     var l_width: int = p_width
     var l_height: int = p_height
     var l_scaleWidth: int = p_scaleWidth
     var l_scaleHeight: int = p_scaleHeight
-        var l_scaledImage: int = 0
+        var l_scaledImage: int = jr_lset(2, 0)
         if jt(jb(jt(jb(l_scaleWidth != 0)) && jt(jb(l_scaleHeight != 0)))) {
             var l_scaleX: int = jd2f(jd(jr_ddiv(jf((jd2f(jl2d(l_scaleWidth)))), jf((jd2f(jl2d(l_width)))))))
             var l_scaleY: int = jd2f(jd(jr_ddiv(jf((jd2f(jl2d(l_scaleHeight)))), jf((jd2f(jl2d(l_height)))))))
             if jt(jb(jt((jb(jt(jb(jf(l_scaleX) == jf(jd(1.0)))) && jt(jb(jf(l_scaleY) == jf(jd(1.0))))))) || jt((jb(jt(jb(jf(l_scaleX) == jf(jd(0.0)))) || jt(jb(jf(l_scaleY) == jf(jd(0.0))))))))) {
-                l_scaledImage = l_image
+                l_scaledImage = jr_lset(2, l_image)
             } else {
                 var l_scaledWidth: int = jr_d2i((jd2f(jd(jf(l_scaleX) * jf(jd2f(jl2d(l_width)))))))
                 var l_scaledHeight: int = jr_d2i((jd2f(jd(jf(l_scaleY) * jf(jd2f(jl2d(l_height)))))))
-                l_scaledImage = jm_scale_3__hOII__xImage_int_int(AnimationFactoryImageScaleUtil__uget_imageScaleUtil(this), l_image, l_scaledWidth, l_scaledHeight)
+                l_scaledImage = jr_lset(2, jm_scale_3__hOII__xImage_int_int(AnimationFactoryImageScaleUtil__uget_imageScaleUtil(this), l_image, l_scaledWidth, l_scaledHeight))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else {
-            l_scaledImage = l_image
+            l_scaledImage = jr_lset(2, l_image)
         }
-        return l_scaledImage
+        return jr_fret(l_scaledImage)
 }
 fn AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory(this: int, p_baseImageAnimationFactory: int): int {
-    var l_baseImageAnimationFactory: int = p_baseImageAnimationFactory
-        var l_scaleProperties: int = jm_getScalePropertiesP_0(l_baseImageAnimationFactory)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_baseImageAnimationFactory: int = jr_lhold(1, p_baseImageAnimationFactory)
+        var l_scaleProperties: int = jr_lset(2, jm_getScalePropertiesP_0(l_baseImageAnimationFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(jgetf_scaleWidth(l_scaleProperties) != 0)) && jt(jb(jgetf_scaleHeight(l_scaleProperties) != 0)))) && jexc == 0 {
-            var l_animationFactoryInitializationVisitor: int = jm_getAnimationFactoryInitializationVisitorP_0(l_baseImageAnimationFactory)
+            var l_animationFactoryInitializationVisitor: int = jr_lset(3, jm_getAnimationFactoryInitializationVisitorP_0(l_baseImageAnimationFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_scaleX: int = jd2f(jd(jr_ddiv(jf((jd2f(jl2d(jgetf_scaleWidth(l_scaleProperties))))), jf((jd2f(jl2d(jgetf_width(l_animationFactoryInitializationVisitor))))))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_scaleY: int = jd2f(jd(jr_ddiv(jf((jd2f(jl2d(jgetf_scaleHeight(l_scaleProperties))))), jf((jd2f(jl2d(jgetf_height(l_animationFactoryInitializationVisitor))))))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jt((jb(jt(jb(jf(l_scaleX) == jf(jd(1.0)))) && jt(jb(jf(l_scaleY) == jf(jd(1.0))))))) || jt((jb(jt(jb(jf(l_scaleX) == jf(jd(0.0)))) || jt(jb(jf(l_scaleY) == jf(jd(0.0))))))))) {
             } else {
                 jsetf_dx(l_animationFactoryInitializationVisitor, jr_d2i((jd2f(jd(jf(jd2f(jl2d(jgetf_originalDx(l_animationFactoryInitializationVisitor)))) * jf(l_scaleX))))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jsetf_dy(l_animationFactoryInitializationVisitor, jr_d2i((jd2f(jd(jf(jd2f(jl2d(jgetf_originalDy(l_animationFactoryInitializationVisitor)))) * jf(l_scaleY))))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else if jexc == 0 {
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

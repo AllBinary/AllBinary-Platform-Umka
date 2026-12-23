@@ -15,6 +15,7 @@
 
 // jclass WebCommandProcessor extends Object
 // jfield WebCommandProcessor logUtil aboutCommandProcessor WEB_VIEW_ACTIVITY list
+// jfieldref WebCommandProcessor logUtil aboutCommandProcessor WEB_VIEW_ACTIVITY list
 var WebCommandProcessor__sinit: int = 0
 var WebCommandProcessor__sv_instance: int = 0
 fn WebCommandProcessor__sget_instance(): int {
@@ -23,16 +24,24 @@ fn WebCommandProcessor__sget_instance(): int {
 }
 fn WebCommandProcessor__sset_instance(v: int): int {
     WebCommandProcessor__clinit()
-    WebCommandProcessor__sv_instance = v
+    WebCommandProcessor__sv_instance = jr_swap(WebCommandProcessor__sv_instance, v)
     return v
 }
 fn WebCommandProcessor__clinit(): int {
     if (WebCommandProcessor__sinit != 0) {
+        if (WebCommandProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_WebCommandProcessor)
+        }
         return 0
     }
     WebCommandProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    WebCommandProcessor__sv_instance = WebCommandProcessor__new_0()
+    WebCommandProcessor__sv_instance = jr_swap(WebCommandProcessor__sv_instance, WebCommandProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        WebCommandProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WebCommandProcessor__initFields(this: int): int {
@@ -75,19 +84,21 @@ fn WebCommandProcessor__s_getInstance_0(): int {
         return WebCommandProcessor__sget_instance()
 }
 fn WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas(this: int, p_midletCommandListener: int, p_command: int, p_canvas: int): int {
-    var l_midletCommandListener: int = p_midletCommandListener
-    var l_command: int = p_command
-    var l_canvas: int = p_canvas
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_midletCommandListener: int = jr_lhold(1, p_midletCommandListener)
+    var l_command: int = jr_lhold(2, p_command)
+    var l_canvas: int = jr_lhold(3, p_canvas)
         for true {
-            var l_context: int = jm_getContext_0(WebCommandProcessor__uget_aboutCommandProcessor(this))
+            var l_context: int = jr_lset(4, jm_getContext_0(WebCommandProcessor__uget_aboutCommandProcessor(this)))
             if (jexc != 0) {
     break
     }
-            var l_intent: int = Intent__new_2(l_context, jm_loadClass_1__hS(jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0(), this), WebCommandProcessor__uget_WEB_VIEW_ACTIVITY(this)))
+            var l_intent: int = jr_lset(5, Intent__new_2(l_context, jm_loadClass_1__hS(jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0(), this), WebCommandProcessor__uget_WEB_VIEW_ACTIVITY(this))))
             if (jexc != 0) {
     break
     }
-            jm_putExtra_2__hSS(l_intent, jgetf_URL(WebCommandProcessor__uget_aboutCommandProcessor(this)), jm_removeAt_1__hI(WebCommandProcessor__uget_list(this), 0))
+            jm_putExtra_2__hSS(l_intent, jr_tmp(jgetf_URL(WebCommandProcessor__uget_aboutCommandProcessor(this))), jm_removeAt_1__hI(WebCommandProcessor__uget_list(this), 0))
             if (jexc != 0) {
     break
     }
@@ -102,20 +113,19 @@ fn WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas(this:
             break
         }
         if (jexc != 0 && (jr_catch(jcid_ClassNotFoundException))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("process"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -18,30 +18,40 @@
 var XYOscillateVelocityMovement__sinit: int = 0
 fn XYOscillateVelocityMovement__clinit(): int {
     if (XYOscillateVelocityMovement__sinit != 0) {
+        if (XYOscillateVelocityMovement__sinit == 2) {
+            return jr_noClassDef(jcid_XYOscillateVelocityMovement)
+        }
         return 0
     }
     XYOscillateVelocityMovement__sinit = 1
+    jx0 := jexc
     BasicConstantVelocityMovement__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        XYOscillateVelocityMovement__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn XYOscillateVelocityMovement__initFields(this: int): int {
     return 0
 }
 fn XYOscillateVelocityMovement__init_3(this: int, p_speedBasicDecimal: int, p_oscillateMin: int, p_oscillateMax: int): int {
-    var l_speedBasicDecimal: int = p_speedBasicDecimal
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_speedBasicDecimal: int = jr_lhold(1, p_speedBasicDecimal)
     var l_oscillateMin: int = p_oscillateMin
     var l_oscillateMax: int = p_oscillateMax
         BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         XYOscillateVelocityMovement__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         XYOscillateVelocityMovement__uset_oscillateMin(this, l_oscillateMin)
         XYOscillateVelocityMovement__uset_oscillateMax(this, l_oscillateMax)
-    return 0
+    return jr_fret(0)
 }
 fn XYOscillateVelocityMovement__new_3(p_speedBasicDecimal: int, p_oscillateMin: int, p_oscillateMax: int): int {
     XYOscillateVelocityMovement__clinit()
@@ -53,37 +63,39 @@ fn XYOscillateVelocityMovement__new_3(p_speedBasicDecimal: int, p_oscillateMin: 
     return this
 }
 fn XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer(this: int, p_layer: int): int {
-    var l_layer: int = p_layer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_layer: int = jr_lhold(1, p_layer)
         BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer(this, l_layer)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(XYOscillateVelocityMovement__uget_oscillate(this) < XYOscillateVelocityMovement__uget_oscillateMin(this))) {
             XYOscillateVelocityMovement__uset_oscillatePositive(this, 1)
             jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(this)), 3000)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(XYOscillateVelocityMovement__uget_oscillate(this) > XYOscillateVelocityMovement__uget_oscillateMax(this))) {
             XYOscillateVelocityMovement__uset_oscillatePositive(this, 0)
             jm_subtractint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(this)), 3000)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jt(XYOscillateVelocityMovement__uget_oscillatePositive(this)) {
             XYOscillateVelocityMovement__uset_oscillate(this, ji(XYOscillateVelocityMovement__uget_oscillate(this) + 1))
             jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 5000)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             XYOscillateVelocityMovement__uset_oscillate(this, ji(XYOscillateVelocityMovement__uget_oscillate(this) - 1))
             jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 5000)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 

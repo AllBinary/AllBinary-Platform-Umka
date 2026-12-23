@@ -22,16 +22,24 @@ fn BaseImageLoadingProcessor__sget_instance(): int {
 }
 fn BaseImageLoadingProcessor__sset_instance(v: int): int {
     BaseImageLoadingProcessor__clinit()
-    BaseImageLoadingProcessor__sv_instance = v
+    BaseImageLoadingProcessor__sv_instance = jr_swap(BaseImageLoadingProcessor__sv_instance, v)
     return v
 }
 fn BaseImageLoadingProcessor__clinit(): int {
     if (BaseImageLoadingProcessor__sinit != 0) {
+        if (BaseImageLoadingProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_BaseImageLoadingProcessor)
+        }
         return 0
     }
     BaseImageLoadingProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BaseImageLoadingProcessor__sv_instance = BaseImageLoadingProcessor__new_0()
+    BaseImageLoadingProcessor__sv_instance = jr_swap(BaseImageLoadingProcessor__sv_instance, BaseImageLoadingProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BaseImageLoadingProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseImageLoadingProcessor__initFields(this: int): int {

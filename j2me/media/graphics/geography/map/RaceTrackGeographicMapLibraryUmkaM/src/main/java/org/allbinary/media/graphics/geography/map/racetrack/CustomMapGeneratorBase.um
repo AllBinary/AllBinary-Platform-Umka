@@ -17,10 +17,18 @@
 var CustomMapGeneratorBase__sinit: int = 0
 fn CustomMapGeneratorBase__clinit(): int {
     if (CustomMapGeneratorBase__sinit != 0) {
+        if (CustomMapGeneratorBase__sinit == 2) {
+            return jr_noClassDef(jcid_CustomMapGeneratorBase)
+        }
         return 0
     }
     CustomMapGeneratorBase__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CustomMapGeneratorBase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomMapGeneratorBase__initFields(this: int): int {
@@ -46,7 +54,9 @@ fn CustomMapGeneratorBase__m_copyMapIntoCustomMap_0(this: int): int {
     return 0
 }
 fn CustomMapGeneratorBase__m_getCustomMapArray_0(this: int): int {
-        return jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
 }
 fn CustomMapGeneratorBase__m_getCustomType_3__pIII(this: int, p_column: int, p_row: int, p_currentType: int): int {
     var l_column: int = p_column

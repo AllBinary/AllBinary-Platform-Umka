@@ -23,16 +23,24 @@ fn PreLogUtil__sget_LOG_SUCCESS(): int {
 }
 fn PreLogUtil__sset_LOG_SUCCESS(v: int): int {
     PreLogUtil__clinit()
-    PreLogUtil__sv_LOG_SUCCESS = v
+    PreLogUtil__sv_LOG_SUCCESS = jr_swap(PreLogUtil__sv_LOG_SUCCESS, v)
     return v
 }
 fn PreLogUtil__clinit(): int {
     if (PreLogUtil__sinit != 0) {
+        if (PreLogUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PreLogUtil)
+        }
         return 0
     }
     PreLogUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PreLogUtil__sv_LOG_SUCCESS = jr_str("org.allbinary: ")
+    PreLogUtil__sv_LOG_SUCCESS = jr_swap(PreLogUtil__sv_LOG_SUCCESS, jr_str("org.allbinary: "))
+    if (jexc != 0 && jx0 == 0) {
+        PreLogUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PreLogUtil__initFields(this: int): int {
@@ -59,93 +67,97 @@ fn PreLogUtil__new_0(): int {
     return this
 }
 fn PreLogUtil__s_put_3__pSOS(p_specialMessage: int, p_anyType: int, p_functionName: int): int {
+    jr_fenter2(1, 6)
     PreLogUtil__clinit()
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-        var l_className: int = PreLogUtil__s_getClassName_1__hO__xAny(l_anyType)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+        var l_className: int = jr_lset(4, PreLogUtil__s_getClassName_1__hO__xAny(l_anyType))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_className == 0)) {
-            l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0())
+            l_className = jr_lset(4, jgetf_EMPTY(CommonStrings__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        l_className = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_className), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0())), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0(), l_anyType)))
+        l_className = jr_lset(4, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), l_className)), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()))), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0(), l_anyType))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_message: int = jm_getS_3__hSSS(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage)
+        var l_message: int = jr_lset(5, jm_getS_3__hSSS(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_debug_1__hS(PlayN__s_log_0(), jr_concat(PreLogUtil__sget_LOG_SUCCESS(), l_message))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PreLogUtil__s_putOE_4__pSOSO(p_specialMessage: int, p_anyType: int, p_functionName: int, p_exception: int): int {
+    jr_fenter2(1, 7)
     PreLogUtil__clinit()
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
-        var l_className: int = PreLogUtil__s_getClassName_1__hO__xAny(l_anyType)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+    var l_exception: int = jr_lhold(4, p_exception)
+        var l_className: int = jr_lset(5, PreLogUtil__s_getClassName_1__hO__xAny(l_anyType))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_className == 0)) {
-            l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0())
+            l_className = jr_lset(5, jgetf_EMPTY(CommonStrings__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        l_className = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_className), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0())), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0(), l_anyType)))
+        l_className = jr_lset(5, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), l_className)), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()))), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0(), l_anyType))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_message: int = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
+        var l_message: int = jr_lset(6, jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_error_2__hSO__xString_Throwable(PlayN__s_log_0(), jr_concat(PreLogUtil__sget_LOG_SUCCESS(), l_message), l_exception)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PreLogUtil__s_putS_3__pSSS(p_specialMessage: int, p_className: int, p_functionName: int): int {
+    jr_fenter2(0, 4)
     PreLogUtil__clinit()
-    var l_specialMessage: int = p_specialMessage
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-        var l_message: int = jm_getS_3__hSSS(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage)
+    var l_specialMessage: int = jr_lhold(0, p_specialMessage)
+    var l_className: int = jr_lhold(1, p_className)
+    var l_functionName: int = jr_lhold(2, p_functionName)
+        var l_message: int = jr_lset(3, jm_getS_3__hSSS(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_debug_1__hS(PlayN__s_log_0(), jr_concat(PreLogUtil__sget_LOG_SUCCESS(), l_message))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PreLogUtil__s_putSE_4__pSSSO(p_specialMessage: int, p_className: int, p_functionName: int, p_exception: int): int {
+    jr_fenter2(0, 5)
     PreLogUtil__clinit()
-    var l_specialMessage: int = p_specialMessage
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
-        var l_message: int = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
+    var l_specialMessage: int = jr_lhold(0, p_specialMessage)
+    var l_className: int = jr_lhold(1, p_className)
+    var l_functionName: int = jr_lhold(2, p_functionName)
+    var l_exception: int = jr_lhold(3, p_exception)
+        var l_message: int = jr_lset(4, jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_error_2__hSO__xString_Throwable(PlayN__s_log_0(), jr_concat(PreLogUtil__sget_LOG_SUCCESS(), l_message), l_exception)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

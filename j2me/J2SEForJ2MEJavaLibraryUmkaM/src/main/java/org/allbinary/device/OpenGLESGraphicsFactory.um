@@ -5,10 +5,18 @@
 var OpenGLESGraphicsFactory__sinit: int = 0
 fn OpenGLESGraphicsFactory__clinit(): int {
     if (OpenGLESGraphicsFactory__sinit != 0) {
+        if (OpenGLESGraphicsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLESGraphicsFactory)
+        }
         return 0
     }
     OpenGLESGraphicsFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLESGraphicsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLESGraphicsFactory__initFields(this: int): int {
@@ -31,6 +39,8 @@ fn OpenGLESGraphicsFactory__new_0(): int {
     return this
 }
 fn OpenGLESGraphicsFactory__m_getOpenGLESGraphicsInstance_0(this: int): int {
-        return OpenGLESNullGraphicsFactory__s_getInstance_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(OpenGLESNullGraphicsFactory__s_getInstance_0())
 }
 

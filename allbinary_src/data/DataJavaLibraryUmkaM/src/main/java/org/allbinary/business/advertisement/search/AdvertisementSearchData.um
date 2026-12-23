@@ -15,6 +15,7 @@
 
 // jclass AdvertisementSearchData extends Object
 // jfield AdvertisementSearchData TITLE PRICE RELEVANCY POPULARITY
+// jfieldref AdvertisementSearchData TITLE PRICE RELEVANCY POPULARITY
 var AdvertisementSearchData__sinit: int = 0
 var AdvertisementSearchData__sv_instance: int = 0
 fn AdvertisementSearchData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AdvertisementSearchData__sget_instance(): int {
 }
 fn AdvertisementSearchData__sset_instance(v: int): int {
     AdvertisementSearchData__clinit()
-    AdvertisementSearchData__sv_instance = v
+    AdvertisementSearchData__sv_instance = jr_swap(AdvertisementSearchData__sv_instance, v)
     return v
 }
 fn AdvertisementSearchData__clinit(): int {
     if (AdvertisementSearchData__sinit != 0) {
+        if (AdvertisementSearchData__sinit == 2) {
+            return jr_noClassDef(jcid_AdvertisementSearchData)
+        }
         return 0
     }
     AdvertisementSearchData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AdvertisementSearchData__sv_instance = AdvertisementSearchData__new_0()
+    AdvertisementSearchData__sv_instance = jr_swap(AdvertisementSearchData__sv_instance, AdvertisementSearchData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AdvertisementSearchData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AdvertisementSearchData__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass PressGameKeyEventHandler extends BasicEventHandler
 // jfield PressGameKeyEventHandler list
+// jfieldref PressGameKeyEventHandler list
 var PressGameKeyEventHandler__sinit: int = 0
 var PressGameKeyEventHandler__sv_instance: int = 0
 fn PressGameKeyEventHandler__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PressGameKeyEventHandler__sget_instance(): int {
 }
 fn PressGameKeyEventHandler__sset_instance(v: int): int {
     PressGameKeyEventHandler__clinit()
-    PressGameKeyEventHandler__sv_instance = v
+    PressGameKeyEventHandler__sv_instance = jr_swap(PressGameKeyEventHandler__sv_instance, v)
     return v
 }
 fn PressGameKeyEventHandler__clinit(): int {
     if (PressGameKeyEventHandler__sinit != 0) {
+        if (PressGameKeyEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_PressGameKeyEventHandler)
+        }
         return 0
     }
     PressGameKeyEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    PressGameKeyEventHandler__sv_instance = PressGameKeyEventHandler__new_0()
+    PressGameKeyEventHandler__sv_instance = jr_swap(PressGameKeyEventHandler__sv_instance, PressGameKeyEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PressGameKeyEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PressGameKeyEventHandler__initFields(this: int): int {
@@ -67,66 +76,74 @@ fn PressGameKeyEventHandler__new_0(): int {
     return this
 }
 fn PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput(this: int, p_playerGameInput: int): int {
-    var l_playerGameInput: int = p_playerGameInput
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_playerGameInput: int = jr_lhold(1, p_playerGameInput)
         if jt(jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput))) && jexc == 0 {
             jm_add_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list(this), l_playerGameInput)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PressGameKeyEventHandler__m_removeAllListeners_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_clear_0(PressGameKeyEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PressGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xEventListenerInterface(PressGameKeyEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
-    var l_eventObject: int = p_eventObject
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
         {
             var l_index: int = jm_size_0(PressGameKeyEventHandler__uget_list(this))
-            var jfirst_N68949: bool = true
+            var jfirst_N68971: bool = true
             for jexc == 0 {
-                jfirst_N68949 = false
+                jfirst_N68971 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             for true {
-                var l_playerGameInput: int = jr_aget(jgetf_objectArray(PressGameKeyEventHandler__uget_list(this)), l_index)
+                var l_playerGameInput: int = jr_lset(2, jr_cast(jr_aget(jgetf_objectArray(PressGameKeyEventHandler__uget_list(this)), l_index), jccid_PlayerGameInput))
                 if (jexc != 0) {
     break
     }
-                jm_onPressGameKeyEvent_1__hO__xGameKeyEvent(l_playerGameInput, l_eventObject)
+                jm_onPressGameKeyEvent_1__hO__xGameKeyEvent(l_playerGameInput, jr_cast(l_eventObject, jccid_GameKeyEvent))
                 if (jexc != 0) {
     break
     }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                jm_put_4__hSOSU(PressGameKeyEventHandler__uget_logUtil(this), jgetf_EXCEPTION(PressGameKeyEventHandler__uget_commonStrings(this)), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+                var l_e: int = jr_catchTake(3)
+                jm_put_4__hSOSU(jr_tmp(PressGameKeyEventHandler__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(PressGameKeyEventHandler__uget_commonStrings(this))), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
                 if (jexc != 0) {
     break
     }
@@ -137,22 +154,24 @@ fn PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int,
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PressGameKeyEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_pressGameKeyEventListenerInterface: int = (l_eventListenerInterface)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_pressGameKeyEventListenerInterface: int = jr_lset(3, (l_eventListenerInterface))
         jm_onPressGameKeyEvent_1__hO__xGameKeyEvent(l_pressGameKeyEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

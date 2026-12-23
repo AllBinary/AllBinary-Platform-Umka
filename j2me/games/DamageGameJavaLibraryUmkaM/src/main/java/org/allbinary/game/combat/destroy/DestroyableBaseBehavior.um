@@ -22,16 +22,24 @@ fn DestroyableBaseBehavior__sget_instance(): int {
 }
 fn DestroyableBaseBehavior__sset_instance(v: int): int {
     DestroyableBaseBehavior__clinit()
-    DestroyableBaseBehavior__sv_instance = v
+    DestroyableBaseBehavior__sv_instance = jr_swap(DestroyableBaseBehavior__sv_instance, v)
     return v
 }
 fn DestroyableBaseBehavior__clinit(): int {
     if (DestroyableBaseBehavior__sinit != 0) {
+        if (DestroyableBaseBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_DestroyableBaseBehavior)
+        }
         return 0
     }
     DestroyableBaseBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DestroyableBaseBehavior__sv_instance = DestroyableBaseBehavior__new_0()
+    DestroyableBaseBehavior__sv_instance = jr_swap(DestroyableBaseBehavior__sv_instance, DestroyableBaseBehavior__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DestroyableBaseBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DestroyableBaseBehavior__initFields(this: int): int {
@@ -58,14 +66,18 @@ fn DestroyableBaseBehavior__s_getInstance_0(): int {
         return DestroyableBaseBehavior__sget_instance()
 }
 fn DestroyableBaseBehavior__m_getName_0(this: int): int {
-        return jr_classNameOf(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_classNameOf(this))
 }
 fn DestroyableBaseBehavior__m_isDestroyed_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DestroyableBaseBehavior__m_setDestroyed_1__pZ(this: int, p_destroyed: int): int {
     var l_destroyed: int = p_destroyed

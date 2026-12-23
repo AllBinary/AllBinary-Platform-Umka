@@ -22,31 +22,41 @@ fn StaticPagesDbInitInfo__sget_INITFILE(): int {
 }
 fn StaticPagesDbInitInfo__sset_INITFILE(v: int): int {
     StaticPagesDbInitInfo__clinit()
-    StaticPagesDbInitInfo__sv_INITFILE = v
+    StaticPagesDbInitInfo__sv_INITFILE = jr_swap(StaticPagesDbInitInfo__sv_INITFILE, v)
     return v
 }
 fn StaticPagesDbInitInfo__clinit(): int {
     if (StaticPagesDbInitInfo__sinit != 0) {
+        if (StaticPagesDbInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_StaticPagesDbInitInfo)
+        }
         return 0
     }
     StaticPagesDbInitInfo__sinit = 1
+    jx0 := jexc
     DbInitInfo__clinit()
-    StaticPagesDbInitInfo__sv_INITFILE = jr_str("staticpagesbinitdata.dat")
+    StaticPagesDbInitInfo__sv_INITFILE = jr_swap(StaticPagesDbInitInfo__sv_INITFILE, jr_str("staticpagesbinitdata.dat"))
+    if (jexc != 0 && jx0 == 0) {
+        StaticPagesDbInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StaticPagesDbInitInfo__initFields(this: int): int {
     return 0
 }
 fn StaticPagesDbInitInfo__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         DbInitInfo__init_2(this, StaticPagesDbInitInfo__uget_INITFILE(this), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StaticPagesDbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StaticPagesDbInitInfo__new_0(): int {
     StaticPagesDbInitInfo__clinit()
@@ -58,16 +68,18 @@ fn StaticPagesDbInitInfo__new_0(): int {
     return this
 }
 fn StaticPagesDbInitInfo__init_1(this: int, p_read: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_read: int = p_read
         DbInitInfo__init_2(this, StaticPagesDbInitInfo__uget_INITFILE(this), l_read)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StaticPagesDbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StaticPagesDbInitInfo__new_1(p_read: int): int {
     StaticPagesDbInitInfo__clinit()

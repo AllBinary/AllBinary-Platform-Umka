@@ -22,7 +22,7 @@ fn GenericProfileActionData__sget_NAME(): int {
 }
 fn GenericProfileActionData__sset_NAME(v: int): int {
     GenericProfileActionData__clinit()
-    GenericProfileActionData__sv_NAME = v
+    GenericProfileActionData__sv_NAME = jr_swap(GenericProfileActionData__sv_NAME, v)
     return v
 }
 var GenericProfileActionData__sv_SCRIPT: int = 0
@@ -32,17 +32,25 @@ fn GenericProfileActionData__sget_SCRIPT(): int {
 }
 fn GenericProfileActionData__sset_SCRIPT(v: int): int {
     GenericProfileActionData__clinit()
-    GenericProfileActionData__sv_SCRIPT = v
+    GenericProfileActionData__sv_SCRIPT = jr_swap(GenericProfileActionData__sv_SCRIPT, v)
     return v
 }
 fn GenericProfileActionData__clinit(): int {
     if (GenericProfileActionData__sinit != 0) {
+        if (GenericProfileActionData__sinit == 2) {
+            return jr_noClassDef(jcid_GenericProfileActionData)
+        }
         return 0
     }
     GenericProfileActionData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GenericProfileActionData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_NAME")
-    GenericProfileActionData__sv_SCRIPT = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT")
+    GenericProfileActionData__sv_NAME = jr_swap(GenericProfileActionData__sv_NAME, jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_NAME"))
+    GenericProfileActionData__sv_SCRIPT = jr_swap(GenericProfileActionData__sv_SCRIPT, jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT"))
+    if (jexc != 0 && jx0 == 0) {
+        GenericProfileActionData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericProfileActionData__initFields(this: int): int {

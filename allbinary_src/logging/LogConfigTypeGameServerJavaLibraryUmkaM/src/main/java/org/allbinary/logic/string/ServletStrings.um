@@ -15,6 +15,7 @@
 
 // jclass ServletStrings extends Object
 // jfield ServletStrings DOPOST DOGET REQUEST_EXCEPTION
+// jfieldref ServletStrings DOPOST DOGET REQUEST_EXCEPTION
 var ServletStrings__sinit: int = 0
 var ServletStrings__sv_instance: int = 0
 fn ServletStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ServletStrings__sget_instance(): int {
 }
 fn ServletStrings__sset_instance(v: int): int {
     ServletStrings__clinit()
-    ServletStrings__sv_instance = v
+    ServletStrings__sv_instance = jr_swap(ServletStrings__sv_instance, v)
     return v
 }
 fn ServletStrings__clinit(): int {
     if (ServletStrings__sinit != 0) {
+        if (ServletStrings__sinit == 2) {
+            return jr_noClassDef(jcid_ServletStrings)
+        }
         return 0
     }
     ServletStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ServletStrings__sv_instance = ServletStrings__new_0()
+    ServletStrings__sv_instance = jr_swap(ServletStrings__sv_instance, ServletStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ServletStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ServletStrings__initFields(this: int): int {

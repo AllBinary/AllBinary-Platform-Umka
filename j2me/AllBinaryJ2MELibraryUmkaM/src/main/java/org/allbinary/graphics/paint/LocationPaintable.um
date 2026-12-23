@@ -22,16 +22,24 @@ fn LocationPaintable__sget_instance(): int {
 }
 fn LocationPaintable__sset_instance(v: int): int {
     LocationPaintable__clinit()
-    LocationPaintable__sv_instance = v
+    LocationPaintable__sv_instance = jr_swap(LocationPaintable__sv_instance, v)
     return v
 }
 fn LocationPaintable__clinit(): int {
     if (LocationPaintable__sinit != 0) {
+        if (LocationPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_LocationPaintable)
+        }
         return 0
     }
     LocationPaintable__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LocationPaintable__sv_instance = LocationPaintable__new_0()
+    LocationPaintable__sv_instance = jr_swap(LocationPaintable__sv_instance, LocationPaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LocationPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LocationPaintable__initFields(this: int): int {

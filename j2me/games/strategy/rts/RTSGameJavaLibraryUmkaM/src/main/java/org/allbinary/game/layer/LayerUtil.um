@@ -22,16 +22,24 @@ fn LayerUtil__sget_HASHTABLE(): int {
 }
 fn LayerUtil__sset_HASHTABLE(v: int): int {
     LayerUtil__clinit()
-    LayerUtil__sv_HASHTABLE = v
+    LayerUtil__sv_HASHTABLE = jr_swap(LayerUtil__sv_HASHTABLE, v)
     return v
 }
 fn LayerUtil__clinit(): int {
     if (LayerUtil__sinit != 0) {
+        if (LayerUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LayerUtil)
+        }
         return 0
     }
     LayerUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LayerUtil__sv_HASHTABLE = jr_str("Hashtable: ")
+    LayerUtil__sv_HASHTABLE = jr_swap(LayerUtil__sv_HASHTABLE, jr_str("Hashtable: "))
+    if (jexc != 0 && jx0 == 0) {
+        LayerUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LayerUtil__initFields(this: int): int {
@@ -54,67 +62,68 @@ fn LayerUtil__new_0(): int {
     return this
 }
 fn LayerUtil__s_toString_4__pOIII(p_hashtable: int, p_x: int, p_y: int, p_z: int): int {
+    jr_fenter2(1, 4)
     LayerUtil__clinit()
-    var l_hashtable: int = p_hashtable
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
     var l_x: int = p_x
     var l_y: int = p_y
     var l_z: int = p_z
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(2, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_positionStrings: int = PositionStrings__s_getInstance_0()
+        var l_positionStrings: int = jr_lset(3, PositionStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LayerUtil__sget_HASHTABLE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_x)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_z)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

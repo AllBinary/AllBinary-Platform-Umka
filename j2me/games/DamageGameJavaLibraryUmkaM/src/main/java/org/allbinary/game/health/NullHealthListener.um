@@ -22,16 +22,24 @@ fn NullHealthListener__sget_NULL_HEALTH_LISTENER(): int {
 }
 fn NullHealthListener__sset_NULL_HEALTH_LISTENER(v: int): int {
     NullHealthListener__clinit()
-    NullHealthListener__sv_NULL_HEALTH_LISTENER = v
+    NullHealthListener__sv_NULL_HEALTH_LISTENER = jr_swap(NullHealthListener__sv_NULL_HEALTH_LISTENER, v)
     return v
 }
 fn NullHealthListener__clinit(): int {
     if (NullHealthListener__sinit != 0) {
+        if (NullHealthListener__sinit == 2) {
+            return jr_noClassDef(jcid_NullHealthListener)
+        }
         return 0
     }
     NullHealthListener__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullHealthListener__sv_NULL_HEALTH_LISTENER = NullHealthListener__new_0()
+    NullHealthListener__sv_NULL_HEALTH_LISTENER = jr_swap(NullHealthListener__sv_NULL_HEALTH_LISTENER, NullHealthListener__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullHealthListener__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullHealthListener__initFields(this: int): int {

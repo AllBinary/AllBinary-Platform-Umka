@@ -23,16 +23,24 @@ fn OpenGLVersionValidator__sget_instance(): int {
 }
 fn OpenGLVersionValidator__sset_instance(v: int): int {
     OpenGLVersionValidator__clinit()
-    OpenGLVersionValidator__sv_instance = v
+    OpenGLVersionValidator__sv_instance = jr_swap(OpenGLVersionValidator__sv_instance, v)
     return v
 }
 fn OpenGLVersionValidator__clinit(): int {
     if (OpenGLVersionValidator__sinit != 0) {
+        if (OpenGLVersionValidator__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLVersionValidator)
+        }
         return 0
     }
     OpenGLVersionValidator__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLVersionValidator__sv_instance = OpenGLVersionValidator__new_0()
+    OpenGLVersionValidator__sv_instance = jr_swap(OpenGLVersionValidator__sv_instance, OpenGLVersionValidator__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLVersionValidator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLVersionValidator__initFields(this: int): int {

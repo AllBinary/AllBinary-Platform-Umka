@@ -22,16 +22,24 @@ fn InApplicationPurchaseFactory__sget_instance(): int {
 }
 fn InApplicationPurchaseFactory__sset_instance(v: int): int {
     InApplicationPurchaseFactory__clinit()
-    InApplicationPurchaseFactory__sv_instance = v
+    InApplicationPurchaseFactory__sv_instance = jr_swap(InApplicationPurchaseFactory__sv_instance, v)
     return v
 }
 fn InApplicationPurchaseFactory__clinit(): int {
     if (InApplicationPurchaseFactory__sinit != 0) {
+        if (InApplicationPurchaseFactory__sinit == 2) {
+            return jr_noClassDef(jcid_InApplicationPurchaseFactory)
+        }
         return 0
     }
     InApplicationPurchaseFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InApplicationPurchaseFactory__sv_instance = InApplicationPurchaseFactory__new_0()
+    InApplicationPurchaseFactory__sv_instance = jr_swap(InApplicationPurchaseFactory__sv_instance, InApplicationPurchaseFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InApplicationPurchaseFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InApplicationPurchaseFactory__initFields(this: int): int {
@@ -103,7 +111,9 @@ fn InApplicationPurchaseFactory__m_add_1__pO__xLockableFeature(this: int, p_lock
     return 0
 }
 fn InApplicationPurchaseFactory__m_getUserName_0(this: int): int {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn InApplicationPurchaseFactory__m_isEnabled_0(this: int): int {
         return 0

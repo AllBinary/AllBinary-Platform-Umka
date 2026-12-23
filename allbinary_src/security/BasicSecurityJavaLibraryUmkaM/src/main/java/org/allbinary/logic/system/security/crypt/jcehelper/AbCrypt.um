@@ -15,13 +15,22 @@
 
 // jclass AbCrypt extends Object implements CryptInterface
 // jfield AbCrypt tsUtil secretComposite algorithm
+// jfieldref AbCrypt tsUtil secretComposite algorithm
 var AbCrypt__sinit: int = 0
 fn AbCrypt__clinit(): int {
     if (AbCrypt__sinit != 0) {
+        if (AbCrypt__sinit == 2) {
+            return jr_noClassDef(jcid_AbCrypt)
+        }
         return 0
     }
     AbCrypt__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbCrypt__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbCrypt__initFields(this: int): int {
@@ -58,10 +67,12 @@ fn AbCrypt__new_1(p_algorithm: int): int {
     return this
 }
 fn AbCrypt__m_init_1__pS(this: int, p_keyAsString: int): int {
-    var l_keyAsString: int = p_keyAsString
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_keyAsString: int = jr_lhold(1, p_keyAsString)
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
             for true {
@@ -72,8 +83,7 @@ fn AbCrypt__m_init_1__pS(this: int, p_keyAsString: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
+                var l_e: int = jr_catchTake(3)
                 PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jgetf_INIT(l_commonStrings), l_e)
                 if (jexc != 0) {
     break
@@ -82,23 +92,23 @@ fn AbCrypt__m_init_1__pS(this: int, p_keyAsString: int): int {
             if (jexc != 0) {
     break
     }
-            var l_key: int = jm_getByteArray_1__hS(AbCrypt__uget_tsUtil(this), l_keyAsString)
+            var l_key: int = jr_lset(4, jm_getByteArray_1__hS(AbCrypt__uget_tsUtil(this), l_keyAsString))
             if (jexc != 0) {
     break
     }
-            var l_keySpec: int = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbCrypt__uget_algorithm(this), l_key)
+            var l_keySpec: int = jr_lset(5, jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbCrypt__uget_algorithm(this), l_key))
             if (jexc != 0) {
     break
     }
-            var l_keyFactory: int = SecretKeyFactory__s_getInstance_1__hS(AbCrypt__uget_algorithm(this))
+            var l_keyFactory: int = jr_lset(6, SecretKeyFactory__s_getInstance_1__hS(AbCrypt__uget_algorithm(this)))
             if (jexc != 0) {
     break
     }
-            var l_secretKey: int = jm_generateSecret_1__hO__xKeySpec(l_keyFactory, l_keySpec)
+            var l_secretKey: int = jr_lset(7, jm_generateSecret_1__hO__xKeySpec(l_keyFactory, l_keySpec))
             if (jexc != 0) {
     break
     }
-            var l_cipher: int = Cipher__s_getInstance_1__hS(AbCrypt__uget_algorithm(this))
+            var l_cipher: int = jr_lset(8, Cipher__s_getInstance_1__hS(AbCrypt__uget_algorithm(this)))
             if (jexc != 0) {
     break
     }
@@ -109,72 +119,73 @@ fn AbCrypt__m_init_1__pS(this: int, p_keyAsString: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(9)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("init Failed"), this, jgetf_INIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
-        var jret_N68218: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_array: int = jr_lhold(1, p_array)
+        var jret_N68245: int = 0
         for true {
-            jret_N68218 = jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
+            jret_N68245 = jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), this, jr_str("encrypt"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68218
+    return jr_fret(jret_N68245)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
-        var jret_N68445: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_array: int = jr_lhold(1, p_array)
+        var jret_N68479: int = 0
         for true {
-            jret_N68445 = jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
+            jret_N68479 = jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), this, jr_str("decrypt"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68445
+    return jr_fret(jret_N68479)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

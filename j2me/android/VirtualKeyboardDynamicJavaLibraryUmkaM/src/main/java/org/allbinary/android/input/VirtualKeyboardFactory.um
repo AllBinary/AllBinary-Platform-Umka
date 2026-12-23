@@ -22,16 +22,24 @@ fn VirtualKeyboardFactory__sget_virtualKeyboard(): int {
 }
 fn VirtualKeyboardFactory__sset_virtualKeyboard(v: int): int {
     VirtualKeyboardFactory__clinit()
-    VirtualKeyboardFactory__sv_virtualKeyboard = v
+    VirtualKeyboardFactory__sv_virtualKeyboard = jr_swap(VirtualKeyboardFactory__sv_virtualKeyboard, v)
     return v
 }
 fn VirtualKeyboardFactory__clinit(): int {
     if (VirtualKeyboardFactory__sinit != 0) {
+        if (VirtualKeyboardFactory__sinit == 2) {
+            return jr_noClassDef(jcid_VirtualKeyboardFactory)
+        }
         return 0
     }
     VirtualKeyboardFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VirtualKeyboardFactory__sv_virtualKeyboard = VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD()
+    VirtualKeyboardFactory__sv_virtualKeyboard = jr_swap(VirtualKeyboardFactory__sv_virtualKeyboard, VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD())
+    if (jexc != 0 && jx0 == 0) {
+        VirtualKeyboardFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VirtualKeyboardFactory__initFields(this: int): int {
@@ -54,24 +62,25 @@ fn VirtualKeyboardFactory__new_0(): int {
     return this
 }
 fn VirtualKeyboardFactory__s_init_1__pO(p_activity: int): int {
+    jr_fenter2(0, 1)
     VirtualKeyboardFactory__clinit()
-    var l_activity: int = p_activity
+    var l_activity: int = jr_lhold(0, p_activity)
         var l_SDK_VERSION: int = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_SDK_VERSION <= 2)) {
             VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1(l_activity))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1(l_activity))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn VirtualKeyboardFactory__s_getInstance_0(): int {
     VirtualKeyboardFactory__clinit()

@@ -4,10 +4,18 @@
 var AppTest__sinit: int = 0
 fn AppTest__clinit(): int {
     if (AppTest__sinit != 0) {
+        if (AppTest__sinit == 2) {
+            return jr_noClassDef(jcid_AppTest)
+        }
         return 0
     }
     AppTest__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AppTest__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AppTest__initFields(this: int): int {
@@ -30,30 +38,36 @@ fn AppTest__new_0(): int {
     return this
 }
 fn AppTest__m_testAddition_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         Assertions__s_assertEquals_2__hII(2, ji(1 + 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AppTest__m_testStringEquality_0(this: int): int {
-        var l_expected: int = jr_str("Hello World!")
-        var l_actual: int = jr_str("Hello World!")
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_expected: int = jr_lset(1, jr_str("Hello World!"))
+        var l_actual: int = jr_lset(2, jr_str("Hello World!"))
         Assertions__s_assertEquals_2__hSS(l_expected, l_actual)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AppTest__m_testBooleanAssertions_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         Assertions__s_assertTrue_1__hZ(1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         Assertions__s_assertFalse_1__hZ(0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass LogBuffer extends Object
 // jfield LogBuffer logUtil logEntryVector
+// jfieldref LogBuffer logUtil logEntryVector
 var LogBuffer__sinit: int = 0
 fn LogBuffer__clinit(): int {
     if (LogBuffer__sinit != 0) {
+        if (LogBuffer__sinit == 2) {
+            return jr_noClassDef(jcid_LogBuffer)
+        }
         return 0
     }
     LogBuffer__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LogBuffer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogBuffer__initFields(this: int): int {
@@ -32,19 +41,21 @@ fn LogBuffer__initFields(this: int): int {
     return 0
 }
 fn LogBuffer__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LogBuffer__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         LogBuffer__uset_logEntryVector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogBuffer__new_0(): int {
     LogBuffer__clinit()
@@ -56,30 +67,35 @@ fn LogBuffer__new_0(): int {
     return this
 }
 fn LogBuffer__m_add_1__pO__xLog(this: int, p_log: int): int {
-    var l_log: int = p_log
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_log: int = jr_lhold(1, p_log)
         jm_add_1__hO__xLog(LogBuffer__uget_logEntryVector(this), l_log)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogBuffer__m_logAll_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         var l_size: int = jm_size_0(LogBuffer__uget_logEntryVector(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68528: bool = true
+            var jfirst_N68564: bool = true
             for true {
-                if (!jfirst_N68528) {
+                if (!jfirst_N68564) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68528 = false
+                jfirst_N68564 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_log: int = jm_get_1__hI(LogBuffer__uget_logEntryVector(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_log: int = jr_lset(1, jm_get_1__hI(LogBuffer__uget_logEntryVector(this), l_index))
             if (jexc != 0) {
     break
     }
@@ -90,8 +106,8 @@ fn LogBuffer__m_logAll_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

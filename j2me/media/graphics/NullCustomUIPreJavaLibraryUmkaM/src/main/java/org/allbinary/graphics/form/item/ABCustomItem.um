@@ -10,16 +10,24 @@ fn ABCustomItem__sget_NULL_CUSTOM_ITEM(): int {
 }
 fn ABCustomItem__sset_NULL_CUSTOM_ITEM(v: int): int {
     ABCustomItem__clinit()
-    ABCustomItem__sv_NULL_CUSTOM_ITEM = v
+    ABCustomItem__sv_NULL_CUSTOM_ITEM = jr_swap(ABCustomItem__sv_NULL_CUSTOM_ITEM, v)
     return v
 }
 fn ABCustomItem__clinit(): int {
     if (ABCustomItem__sinit != 0) {
+        if (ABCustomItem__sinit == 2) {
+            return jr_noClassDef(jcid_ABCustomItem)
+        }
         return 0
     }
     ABCustomItem__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ABCustomItem__sv_NULL_CUSTOM_ITEM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    ABCustomItem__sv_NULL_CUSTOM_ITEM = jr_swap(ABCustomItem__sv_NULL_CUSTOM_ITEM, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        ABCustomItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABCustomItem__initFields(this: int): int {
@@ -27,8 +35,8 @@ fn ABCustomItem__initFields(this: int): int {
 }
 fn ABCustomItem__s_getNullInstance_0(): int {
     ABCustomItem__clinit()
-        if jt(jb(ABCustomItem__sget_NULL_CUSTOM_ITEM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
-            ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+        if jt(jb(jr_tmp(ABCustomItem__sget_NULL_CUSTOM_ITEM()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+            ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jr_tmp(jgetf_BLACK(BasicColorFactory__s_getInstance_0())), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }
@@ -81,7 +89,9 @@ fn ABCustomItem__m_isFocusable_0(this: int): int {
         return 0
 }
 fn ABCustomItem__m_getLabel_0(this: int): int {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn ABCustomItem__m_setLabel_1__pS(this: int, p_label: int): int {
     var l_label: int = p_label
@@ -97,7 +107,7 @@ fn ABCustomItem__m_setHeight_1__pI(this: int, p_height: int): int {
 fn ABCustomItem__m_getValue_0(this: int): int {
         return jd(0.0)
 }
-fn ABCustomItem__m_setValue_1__pD(this: int, p_value: int): int {
+fn ABCustomItem__m_setValue_1__pF(this: int, p_value: int): int {
     var l_value: int = p_value
     return 0
 }

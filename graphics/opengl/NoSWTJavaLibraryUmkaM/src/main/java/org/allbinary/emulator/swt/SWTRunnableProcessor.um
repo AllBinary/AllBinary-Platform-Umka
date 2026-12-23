@@ -22,16 +22,24 @@ fn SWTRunnableProcessor__sget_instanceR(): int {
 }
 fn SWTRunnableProcessor__sset_instanceR(v: int): int {
     SWTRunnableProcessor__clinit()
-    SWTRunnableProcessor__sv_instanceR = v
+    SWTRunnableProcessor__sv_instanceR = jr_swap(SWTRunnableProcessor__sv_instanceR, v)
     return v
 }
 fn SWTRunnableProcessor__clinit(): int {
     if (SWTRunnableProcessor__sinit != 0) {
+        if (SWTRunnableProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_SWTRunnableProcessor)
+        }
         return 0
     }
     SWTRunnableProcessor__sinit = 1
+    jx0 := jexc
     SWTProcessor__clinit()
-    SWTRunnableProcessor__sv_instanceR = SWTRunnableProcessor__new_0()
+    SWTRunnableProcessor__sv_instanceR = jr_swap(SWTRunnableProcessor__sv_instanceR, SWTRunnableProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SWTRunnableProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SWTRunnableProcessor__initFields(this: int): int {

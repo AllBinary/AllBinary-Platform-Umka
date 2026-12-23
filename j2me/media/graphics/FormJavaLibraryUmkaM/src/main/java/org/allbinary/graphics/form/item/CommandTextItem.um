@@ -15,34 +15,45 @@
 
 // jclass CommandTextItem extends ABTextItem
 // jfield CommandTextItem command
+// jfieldref CommandTextItem command
 var CommandTextItem__sinit: int = 0
 fn CommandTextItem__clinit(): int {
     if (CommandTextItem__sinit != 0) {
+        if (CommandTextItem__sinit == 2) {
+            return jr_noClassDef(jcid_CommandTextItem)
+        }
         return 0
     }
     CommandTextItem__sinit = 1
+    jx0 := jexc
     ABTextItem__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CommandTextItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommandTextItem__initFields(this: int): int {
     return 0
 }
 fn CommandTextItem__init_5(this: int, p_command: int, p_layout: int, p_altText: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_command: int = p_command
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_command: int = jr_lhold(1, p_command)
     var l_layout: int = p_layout
-    var l_altText: int = p_altText
-    var l_backgroundBasicColor: int = p_backgroundBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    var l_altText: int = jr_lhold(2, p_altText)
+    var l_backgroundBasicColor: int = jr_lhold(3, p_backgroundBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(4, p_foregroundBasicColor)
         ABTextItem__init_5(this, jm_getLabel_0(l_command), l_layout, l_altText, l_backgroundBasicColor, l_foregroundBasicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CommandTextItem__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CommandTextItem__uset_command(this, l_command)
-    return 0
+    return jr_fret(0)
 }
 fn CommandTextItem__new_5(p_command: int, p_layout: int, p_altText: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
     CommandTextItem__clinit()

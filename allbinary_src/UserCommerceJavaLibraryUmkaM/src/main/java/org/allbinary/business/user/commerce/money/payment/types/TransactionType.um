@@ -15,13 +15,22 @@
 
 // jclass TransactionType extends Object
 // jfield TransactionType name
+// jfieldref TransactionType name
 var TransactionType__sinit: int = 0
 fn TransactionType__clinit(): int {
     if (TransactionType__sinit != 0) {
+        if (TransactionType__sinit == 2) {
+            return jr_noClassDef(jcid_TransactionType)
+        }
         return 0
     }
     TransactionType__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TransactionType__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransactionType__initFields(this: int): int {
@@ -50,16 +59,18 @@ fn TransactionType__new_1(p_name: int): int {
     return this
 }
 fn TransactionType__m_isEqual_1__pO__xTransactionType(this: int, p_transactionType: int): int {
-    var l_transactionType: int = p_transactionType
-        if jt(jb(jm_compareTo_1__hS(jm_toString_0(this), jm_toString_0(l_transactionType)) == 0)) && jexc == 0 {
-            return 1
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_transactionType: int = jr_lhold(1, p_transactionType)
+        if jt(jb(jm_compareTo_1__hS(jr_tmp(jm_toString_0(this)), jm_toString_0(l_transactionType)) == 0)) && jexc == 0 {
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TransactionType__m_toString_0(this: int): int {
         return TransactionType__uget_name(this)

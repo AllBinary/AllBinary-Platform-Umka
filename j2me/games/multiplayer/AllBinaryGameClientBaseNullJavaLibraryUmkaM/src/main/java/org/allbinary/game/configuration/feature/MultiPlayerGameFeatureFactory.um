@@ -10,16 +10,24 @@ fn MultiPlayerGameFeatureFactory__sget_instance(): int {
 }
 fn MultiPlayerGameFeatureFactory__sset_instance(v: int): int {
     MultiPlayerGameFeatureFactory__clinit()
-    MultiPlayerGameFeatureFactory__sv_instance = v
+    MultiPlayerGameFeatureFactory__sv_instance = jr_swap(MultiPlayerGameFeatureFactory__sv_instance, v)
     return v
 }
 fn MultiPlayerGameFeatureFactory__clinit(): int {
     if (MultiPlayerGameFeatureFactory__sinit != 0) {
+        if (MultiPlayerGameFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MultiPlayerGameFeatureFactory)
+        }
         return 0
     }
     MultiPlayerGameFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MultiPlayerGameFeatureFactory__sv_instance = MultiPlayerGameFeatureFactory__new_0()
+    MultiPlayerGameFeatureFactory__sv_instance = jr_swap(MultiPlayerGameFeatureFactory__sv_instance, MultiPlayerGameFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MultiPlayerGameFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MultiPlayerGameFeatureFactory__initFields(this: int): int {
@@ -50,16 +58,18 @@ fn MultiPlayerGameFeatureFactory__new_0(): int {
     return this
 }
 fn MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
-        var l_gameCommandsFactory: int = GameCommandsFactory__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        var l_gameCommandsFactory: int = jr_lset(2, GameCommandsFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_canvas: int = l_anyType
+        var l_canvas: int = jr_lset(3, l_anyType)
         jm_addCommand_1__hU(l_canvas, jgetf_QUIT_COMMAND(l_gameCommandsFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

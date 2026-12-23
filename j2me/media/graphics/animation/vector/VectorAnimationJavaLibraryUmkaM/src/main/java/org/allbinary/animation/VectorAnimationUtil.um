@@ -22,16 +22,24 @@ fn VectorAnimationUtil__sget_instance(): int {
 }
 fn VectorAnimationUtil__sset_instance(v: int): int {
     VectorAnimationUtil__clinit()
-    VectorAnimationUtil__sv_instance = v
+    VectorAnimationUtil__sv_instance = jr_swap(VectorAnimationUtil__sv_instance, v)
     return v
 }
 fn VectorAnimationUtil__clinit(): int {
     if (VectorAnimationUtil__sinit != 0) {
+        if (VectorAnimationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_VectorAnimationUtil)
+        }
         return 0
     }
     VectorAnimationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VectorAnimationUtil__sv_instance = VectorAnimationUtil__new_0()
+    VectorAnimationUtil__sv_instance = jr_swap(VectorAnimationUtil__sv_instance, VectorAnimationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        VectorAnimationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VectorAnimationUtil__initFields(this: int): int {
@@ -62,48 +70,52 @@ fn VectorAnimationUtil__new_0(): int {
     return this
 }
 fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int(this: int, p_vector: int, p_pointsPerFrame: int): int {
-    var l_vector: int = p_vector
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_vector: int = jr_lhold(1, p_vector)
     var l_pointsPerFrame: int = p_pointsPerFrame
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_points: int = jr_newArray3(l_size, l_pointsPerFrame, 2)
+        var l_points: int = jr_lset(2, jr_newArray3(l_size, l_pointsPerFrame, 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nextBasicArrayList: int = 0
-        var l_framePoints: int = 0
+        var l_nextBasicArrayList: int = jr_lset(3, 0)
+        var l_framePoints: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N66684: bool = true
+            var jfirst_N66692: bool = true
             for true {
-                if (!jfirst_N66684) {
+                if (!jfirst_N66692) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66684 = false
+                jfirst_N66692 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_nextBasicArrayList = jr_lset(3, jr_aget(jgetf_objectArray(l_vector), l_index))
             if (jexc != 0) {
     break
     }
-            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList(this, l_nextBasicArrayList)
+            l_framePoints = jr_lset(4, jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList(this, l_nextBasicArrayList))
             if (jexc != 0) {
     break
     }
             {
                 var l_pointIndex: int = 0
-                var jfirst_N66793: bool = true
+                var jfirst_N66806: bool = true
                 for true {
-                    if (!jfirst_N66793) {
+                    if (!jfirst_N66806) {
                         l_pointIndex = ji(l_pointIndex + 1)
                     }
-                    jfirst_N66793 = false
+                    jfirst_N66806 = false
                     if (!jt(jb(l_pointIndex < jr_alen(l_framePoints))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jr_aset(jr_aget(jr_aget(l_points, l_index), l_pointIndex), 0, jr_aget(jr_aget(l_framePoints, l_pointIndex), 0))
                 if (jexc != 0) {
     break
@@ -120,38 +132,41 @@ fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_points
+        return jr_fret(l_points)
 }
 fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList(this: int, p_vector: int): int {
-    var l_vector: int = p_vector
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_vector: int = jr_lhold(1, p_vector)
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_points: int = jr_newArray3(l_size, 0, 0)
+        var l_points: int = jr_lset(2, jr_newArray3(l_size, 0, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nextBasicArrayList: int = 0
-        var l_framePoints: int = 0
+        var l_nextBasicArrayList: int = jr_lset(3, 0)
+        var l_framePoints: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N67422: bool = true
+            var jfirst_N67444: bool = true
             for true {
-                if (!jfirst_N67422) {
+                if (!jfirst_N67444) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67422 = false
+                jfirst_N67444 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_nextBasicArrayList = jr_lset(3, jr_aget(jgetf_objectArray(l_vector), l_index))
             if (jexc != 0) {
     break
     }
-            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList(this, l_nextBasicArrayList)
+            l_framePoints = jr_lset(4, jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList(this, l_nextBasicArrayList))
             if (jexc != 0) {
     break
     }
@@ -161,15 +176,16 @@ fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArray
     }
             {
                 var l_pointIndex: int = 0
-                var jfirst_N67606: bool = true
+                var jfirst_N67633: bool = true
                 for true {
-                    if (!jfirst_N67606) {
+                    if (!jfirst_N67633) {
                         l_pointIndex = ji(l_pointIndex + 1)
                     }
-                    jfirst_N67606 = false
+                    jfirst_N67633 = false
                     if (!jt(jb(l_pointIndex < jr_alen(l_framePoints))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jr_aset(jr_aget(jr_aget(l_points, l_index), l_pointIndex), 0, jr_aget(jr_aget(l_framePoints, l_pointIndex), 0))
                 if (jexc != 0) {
     break
@@ -186,48 +202,51 @@ fn VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArray
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_points
+        return jr_fret(l_points)
 }
 fn VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
-        var l_points: int = jr_newArray2(jm_size_0(l_list), 2)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
+        var l_points: int = jr_lset(2, jr_newArray2(jm_size_0(l_list), 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68140: bool = true
+            var jfirst_N68175: bool = true
             for true {
-                if (!jfirst_N68140) {
+                if (!jfirst_N68175) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68140 = false
+                jfirst_N68175 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_nextPoint: int = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_nextPoint: int = jr_lset(3, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
-            jr_aset(jr_aget(l_points, l_index), 0, jm_getX_0(l_nextPoint))
+            jr_aset(jr_tmp(jr_aget(l_points, l_index)), 0, jm_getX_0(l_nextPoint))
             if (jexc != 0) {
     break
     }
-            jr_aset(jr_aget(l_points, l_index), 1, jm_getY_0(l_nextPoint))
+            jr_aset(jr_tmp(jr_aget(l_points, l_index)), 1, jm_getY_0(l_nextPoint))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_points
+        return jr_fret(l_points)
 }
 

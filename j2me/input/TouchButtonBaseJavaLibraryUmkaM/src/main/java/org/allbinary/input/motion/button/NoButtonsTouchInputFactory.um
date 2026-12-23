@@ -22,16 +22,24 @@ fn NoButtonsTouchInputFactory__sget_instance(): int {
 }
 fn NoButtonsTouchInputFactory__sset_instance(v: int): int {
     NoButtonsTouchInputFactory__clinit()
-    NoButtonsTouchInputFactory__sv_instance = v
+    NoButtonsTouchInputFactory__sv_instance = jr_swap(NoButtonsTouchInputFactory__sv_instance, v)
     return v
 }
 fn NoButtonsTouchInputFactory__clinit(): int {
     if (NoButtonsTouchInputFactory__sinit != 0) {
+        if (NoButtonsTouchInputFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NoButtonsTouchInputFactory)
+        }
         return 0
     }
     NoButtonsTouchInputFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NoButtonsTouchInputFactory__sv_instance = BaseTouchInput__new_0()
+    NoButtonsTouchInputFactory__sv_instance = jr_swap(NoButtonsTouchInputFactory__sv_instance, BaseTouchInput__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoButtonsTouchInputFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoButtonsTouchInputFactory__initFields(this: int): int {

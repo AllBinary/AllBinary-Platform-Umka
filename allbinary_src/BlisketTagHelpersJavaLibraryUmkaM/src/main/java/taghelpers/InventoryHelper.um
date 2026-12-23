@@ -15,13 +15,22 @@
 
 // jclass InventoryHelper extends TagHelper
 // jfield InventoryHelper logUtil basicItemData weblisketSession response request streetAddress id searchRequest
+// jfieldref InventoryHelper logUtil basicItemData weblisketSession response request streetAddress id searchRequest
 var InventoryHelper__sinit: int = 0
 fn InventoryHelper__clinit(): int {
     if (InventoryHelper__sinit != 0) {
+        if (InventoryHelper__sinit == 2) {
+            return jr_noClassDef(jcid_InventoryHelper)
+        }
         return 0
     }
     InventoryHelper__sinit = 1
+    jx0 := jexc
     TagHelper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InventoryHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventoryHelper__initFields(this: int): int {
@@ -36,55 +45,57 @@ fn InventoryHelper__initFields(this: int): int {
     return 0
 }
 fn InventoryHelper__init_2(this: int, p_propertiesHashMap: int, p_pageContext: int): int {
-    var l_propertiesHashMap: int = p_propertiesHashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 8, 0)
+    jr_lhold(0, this)
+    var l_propertiesHashMap: int = jr_lhold(1, p_propertiesHashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     TagHelper__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InventoryHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         InventoryHelper__uset_response(this, jm_getResponse_0(l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InventoryHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeName: int = jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
+        var l_storeName: int = jr_lset(3, jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_xslFile: int = jm_get_1__hS(l_propertiesHashMap, jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0()))
+        var l_xslFile: int = jr_lset(4, jm_get_1__hS(l_propertiesHashMap, jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_storeName != 0)) {
-            var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(l_storeName)
+            var l_storeFrontInterface: int = jr_lset(5, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_contentType: int = jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0(), InventoryHelper__uget_request(this))
+            var l_contentType: int = jr_lset(6, jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0(), InventoryHelper__uget_request(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_searchParams: int = SearchParams__new_1(InventoryHelper__uget_request(this))
+            var l_searchParams: int = jr_lset(7, SearchParams__new_1(InventoryHelper__uget_request(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             InventoryHelper__uset_searchRequest(this, SearchRequest__new_6(l_storeFrontInterface, l_searchParams, l_xslFile, l_contentType, l_propertiesHashMap, l_pageContext))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_getFormData_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__new_2(p_propertiesHashMap: int, p_pageContext: int): int {
     InventoryHelper__clinit()
@@ -96,24 +107,28 @@ fn InventoryHelper__new_2(p_propertiesHashMap: int, p_pageContext: int): int {
     return this
 }
 fn InventoryHelper__m_getFormData_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         InventoryHelper__uset_id(this, jm_getParameter_1__hS(InventoryHelper__uget_request(this), jgetf_ID(InventoryHelper__uget_basicItemData(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__m_viewSummary_0(this: int): int {
-        var jret_N73178: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N73206: int = 0
         for true {
-            var l_inventoryViewSearchInterface: int = InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this))
+            var l_inventoryViewSearchInterface: int = jr_lset(1, InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this)))
             if (jexc != 0) {
     break
     }
-            var l_result: int = jm_getProduct_1__hS(l_inventoryViewSearchInterface, InventoryHelper__uget_id(this))
+            var l_result: int = jr_lset(2, jm_getProduct_1__hS(l_inventoryViewSearchInterface, InventoryHelper__uget_id(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), jr_str("Successfull Inventory View Summary"), this, jr_str("viewSummary()"))
                 if (jexc != 0) {
     break
@@ -122,49 +137,50 @@ fn InventoryHelper__m_viewSummary_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73178 = l_result
+            jret_N73206 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to View Summary")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to View Summary"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("viewSummary()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73178
+    return jr_fret(jret_N73206)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__m_search_0(this: int): int {
-        var jret_N73691: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var jret_N73732: int = 0
         for true {
-            var l_stringUtil: int = StringUtil__s_getInstance_0()
+            var l_stringUtil: int = jr_lset(1, StringUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_keywords: int = jm_get_1__hS(jm_get_0(jm_getParams_0(InventoryHelper__uget_searchRequest(this))), jgetf_KEYWORDS(InventoryHelper__uget_basicItemData(this)))
+            var l_keywords: int = jr_lset(2, jr_cast(jm_get_1__hS(jm_get_0(jm_getParams_0(InventoryHelper__uget_searchRequest(this))), jgetf_KEYWORDS(InventoryHelper__uget_basicItemData(this))), jccid_String))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_keywords == 0)) || jt(jb(jm_compareTo_1__hS(l_keywords, jgetf_EMPTY_STRING(l_stringUtil)) == 0)))) && jexc == 0 {
-                jret_N73691 = jr_str("Please enter a keyword in the search field above the Search button.")
+                jret_N73732 = jr_str("Please enter a keyword in the search field above the Search button.")
                 if (jexc == 0) {
     jexc = -1
     }
@@ -173,15 +189,15 @@ fn InventoryHelper__m_search_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_inventoryViewSearchInterface: int = InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this))
+            var l_inventoryViewSearchInterface: int = jr_lset(3, InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this)))
             if (jexc != 0) {
     break
     }
-            var l_result: int = jm_searchSingleDynamicPage_0(l_inventoryViewSearchInterface)
+            var l_result: int = jr_lset(4, jm_searchSingleDynamicPage_0(l_inventoryViewSearchInterface))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), jr_str("Successful Inventory Dynamic Search"), this, jr_str("searchSingleDynamicPage()"))
                 if (jexc != 0) {
     break
@@ -190,34 +206,33 @@ fn InventoryHelper__m_search_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73691 = l_result
+            jret_N73732 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to search Inventory by keyword")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            var l_error: int = jr_lset(6, jr_str("Failed to search Inventory by keyword"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("searchSingleDynamicPage()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73691
+    return jr_fret(jret_N73732)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

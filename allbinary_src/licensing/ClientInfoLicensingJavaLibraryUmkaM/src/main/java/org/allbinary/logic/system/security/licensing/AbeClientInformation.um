@@ -15,13 +15,22 @@
 
 // jclass AbeClientInformation extends ClientInformation
 // jfield AbeClientInformation logUtil
+// jfieldref AbeClientInformation logUtil
 var AbeClientInformation__sinit: int = 0
 fn AbeClientInformation__clinit(): int {
     if (AbeClientInformation__sinit != 0) {
+        if (AbeClientInformation__sinit == 2) {
+            return jr_noClassDef(jcid_AbeClientInformation)
+        }
         return 0
     }
     AbeClientInformation__sinit = 1
+    jx0 := jexc
     ClientInformation__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbeClientInformation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeClientInformation__initFields(this: int): int {
@@ -32,19 +41,21 @@ fn AbeClientInformation__initFields(this: int): int {
     return 0
 }
 fn AbeClientInformation__init_4(this: int, p_name: int, p_version: int, p_specialName: int, p_shortName: int): int {
-    var l_name: int = p_name
-    var l_version: int = p_version
-    var l_specialName: int = p_specialName
-    var l_shortName: int = p_shortName
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_version: int = jr_lhold(2, p_version)
+    var l_specialName: int = jr_lhold(3, p_specialName)
+    var l_shortName: int = jr_lhold(4, p_shortName)
         ClientInformation__init_4(this, l_name, l_version, l_specialName, l_shortName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbeClientInformation__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeClientInformation__new_4(p_name: int, p_version: int, p_specialName: int, p_shortName: int): int {
     AbeClientInformation__clinit()
@@ -56,12 +67,14 @@ fn AbeClientInformation__new_4(p_name: int, p_version: int, p_specialName: int, 
     return this
 }
 fn AbeClientInformation__m_init_0(this: int): int {
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
         for true {
             jm_setOperatingSystemInterface_1__hU(this, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_licenseInitInfo: int = jm_read_0(LicenseInitInfoUtil__s_getInstance_0())
+            var l_licenseInitInfo: int = jr_lset(2, jm_read_0(LicenseInitInfoUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -73,12 +86,12 @@ fn AbeClientInformation__m_init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+            var l_stringValidationUtil: int = jr_lset(3, StringValidationUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
             if jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(this))) && jexc == 0 {
-                var l_NONE: int = jr_str("No License Id")
+                var l_NONE: int = jr_lset(4, jr_str("No License Id"))
                 jm_setLicenseId_1__hS(this, l_NONE)
                 if (jexc != 0) {
     break
@@ -87,35 +100,34 @@ fn AbeClientInformation__m_init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Special Name: ")), jm_getSpecialName_0(this))), this, jgetf_CONSTRUCTOR(l_commonStrings))
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Special Name: "))), jm_getSpecialName_0(this))), this, jgetf_CONSTRUCTOR(l_commonStrings))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_logUtil: int = LogUtil__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            var l_logUtil: int = jr_lset(7, LogUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

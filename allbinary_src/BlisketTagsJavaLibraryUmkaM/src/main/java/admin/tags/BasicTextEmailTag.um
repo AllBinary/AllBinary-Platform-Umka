@@ -15,13 +15,22 @@
 
 // jclass BasicTextEmailTag extends CustomTagSupport
 // jfield BasicTextEmailTag logUtil subject body
+// jfieldref BasicTextEmailTag logUtil subject body
 var BasicTextEmailTag__sinit: int = 0
 fn BasicTextEmailTag__clinit(): int {
     if (BasicTextEmailTag__sinit != 0) {
+        if (BasicTextEmailTag__sinit == 2) {
+            return jr_noClassDef(jcid_BasicTextEmailTag)
+        }
         return 0
     }
     BasicTextEmailTag__sinit = 1
+    jx0 := jexc
     CustomTagSupport__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicTextEmailTag__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicTextEmailTag__initFields(this: int): int {
@@ -62,9 +71,11 @@ fn BasicTextEmailTag__m_setBody_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn BasicTextEmailTag__m_send_0(this: int): int {
-        var jret_N70249: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var jret_N70275: int = 0
         for true {
-            var l_propertiesHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_propertiesHashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -76,11 +87,11 @@ fn BasicTextEmailTag__m_send_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_getInstance_2__hOU(BasicTextEmailHelperFactory__new_0(), l_propertiesHashMap, BasicTextEmailTag__uget_pageContext(this))
+            var l_anyType: int = jr_lset(2, jm_getInstance_2__hOU(BasicTextEmailHelperFactory__new_0(), l_propertiesHashMap, BasicTextEmailTag__uget_pageContext(this)))
             if (jexc != 0) {
     break
     }
-            var l_method: int = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str("send"), 0)
+            var l_method: int = jr_lset(3, jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str("send"), 0))
             if (jexc != 0) {
     break
     }
@@ -88,65 +99,65 @@ fn BasicTextEmailTag__m_send_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70249 = jr_str("Email Sent")
+            jret_N70275 = jr_str("Email Sent")
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to Send Email.")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            var l_error: int = jr_lset(5, jr_str("Failed to Send Email."))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasicTextEmailTag__uget_logUtil(this), jgetf_EXCEPTION(BasicTextEmailTag__uget_commonStrings(this)), this, jr_str("send()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70249
+    return jr_fret(jret_N70275)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicTextEmailTag__m_doStartTag_0(this: int): int {
-        var jret_N70790: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N70833: int = 0
         for true {
-            jm_print_1__hS(jm_getOut_0(BasicTextEmailTag__uget_pageContext(this)), jm_send_0(this))
+            jm_print_1__hS(jr_tmp(jm_getOut_0(BasicTextEmailTag__uget_pageContext(this))), jm_send_0(this))
             if (jexc != 0) {
     break
     }
-            jret_N70790 = BasicTextEmailTag__uget_SKIP_BODY(this)
+            jret_N70833 = BasicTextEmailTag__uget_SKIP_BODY(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             AbResponseHandler__s_sendJspTagRedirect_2__hUU(BasicTextEmailTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return BasicTextEmailTag__uget_SKIP_BODY(this)
+            return jr_fret(BasicTextEmailTag__uget_SKIP_BODY(this))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70790
+    return jr_fret(jret_N70833)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass CustomItemUtil extends Object
 // jfield CustomItemUtil CUSTOM_ITEM_ARRAY
+// jfieldref CustomItemUtil CUSTOM_ITEM_ARRAY
 var CustomItemUtil__sinit: int = 0
 var CustomItemUtil__sv_instance: int = 0
 fn CustomItemUtil__sget_instance(): int {
@@ -23,20 +24,28 @@ fn CustomItemUtil__sget_instance(): int {
 }
 fn CustomItemUtil__sset_instance(v: int): int {
     CustomItemUtil__clinit()
-    CustomItemUtil__sv_instance = v
+    CustomItemUtil__sv_instance = jr_swap(CustomItemUtil__sv_instance, v)
     return v
 }
 fn CustomItemUtil__clinit(): int {
     if (CustomItemUtil__sinit != 0) {
+        if (CustomItemUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CustomItemUtil)
+        }
         return 0
     }
     CustomItemUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CustomItemUtil__sv_instance = CustomItemUtil__new_0()
+    CustomItemUtil__sv_instance = jr_swap(CustomItemUtil__sv_instance, CustomItemUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CustomItemUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomItemUtil__initFields(this: int): int {
-    CustomItemUtil__uset_CUSTOM_ITEM_ARRAY(this, jr_newArray(0))
+    CustomItemUtil__uset_CUSTOM_ITEM_ARRAY(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }

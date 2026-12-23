@@ -22,16 +22,24 @@ fn NullParcelable__sget_NULL_PARCELABLE(): int {
 }
 fn NullParcelable__sset_NULL_PARCELABLE(v: int): int {
     NullParcelable__clinit()
-    NullParcelable__sv_NULL_PARCELABLE = v
+    NullParcelable__sv_NULL_PARCELABLE = jr_swap(NullParcelable__sv_NULL_PARCELABLE, v)
     return v
 }
 fn NullParcelable__clinit(): int {
     if (NullParcelable__sinit != 0) {
+        if (NullParcelable__sinit == 2) {
+            return jr_noClassDef(jcid_NullParcelable)
+        }
         return 0
     }
     NullParcelable__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullParcelable__sv_NULL_PARCELABLE = NullParcelable__new_0()
+    NullParcelable__sv_NULL_PARCELABLE = jr_swap(NullParcelable__sv_NULL_PARCELABLE, NullParcelable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullParcelable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullParcelable__initFields(this: int): int {
@@ -54,11 +62,13 @@ fn NullParcelable__new_0(): int {
     return this
 }
 fn NullParcelable__m_describeContents_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullParcelable__m_writeToParcel_2__pOI__xParcel_int(this: int, p_dest: int, p_flags: int): int {
     var l_dest: int = p_dest

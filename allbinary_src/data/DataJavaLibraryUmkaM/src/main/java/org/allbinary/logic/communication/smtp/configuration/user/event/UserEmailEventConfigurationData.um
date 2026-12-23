@@ -22,7 +22,7 @@ fn UserEmailEventConfigurationData__sget_NAME(): int {
 }
 fn UserEmailEventConfigurationData__sset_NAME(v: int): int {
     UserEmailEventConfigurationData__clinit()
-    UserEmailEventConfigurationData__sv_NAME = v
+    UserEmailEventConfigurationData__sv_NAME = jr_swap(UserEmailEventConfigurationData__sv_NAME, v)
     return v
 }
 var UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH: int = 0
@@ -32,17 +32,25 @@ fn UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH(): int {
 }
 fn UserEmailEventConfigurationData__sset_LISTENER_CLASSPATH(v: int): int {
     UserEmailEventConfigurationData__clinit()
-    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = v
+    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_swap(UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH, v)
     return v
 }
 fn UserEmailEventConfigurationData__clinit(): int {
     if (UserEmailEventConfigurationData__sinit != 0) {
+        if (UserEmailEventConfigurationData__sinit == 2) {
+            return jr_noClassDef(jcid_UserEmailEventConfigurationData)
+        }
         return 0
     }
     UserEmailEventConfigurationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UserEmailEventConfigurationData__sv_NAME = jr_str("EMAIL_EVENT_CONFIGURATION_NAME")
-    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_str("EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH")
+    UserEmailEventConfigurationData__sv_NAME = jr_swap(UserEmailEventConfigurationData__sv_NAME, jr_str("EMAIL_EVENT_CONFIGURATION_NAME"))
+    UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_swap(UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH, jr_str("EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH"))
+    if (jexc != 0 && jx0 == 0) {
+        UserEmailEventConfigurationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserEmailEventConfigurationData__initFields(this: int): int {

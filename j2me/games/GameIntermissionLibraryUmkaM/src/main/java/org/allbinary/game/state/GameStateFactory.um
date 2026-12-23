@@ -15,6 +15,7 @@
 
 // jclass GameStateFactory extends Object
 // jfield GameStateFactory index NO_GAME_STATE PLAYING_GAME_STATE SHOW_END_RESULT_GAME_STATE SHOW_HIGH_SCORE_GAME_STATE
+// jfieldref GameStateFactory NO_GAME_STATE PLAYING_GAME_STATE SHOW_END_RESULT_GAME_STATE SHOW_HIGH_SCORE_GAME_STATE
 var GameStateFactory__sinit: int = 0
 var GameStateFactory__sv_instance: int = 0
 fn GameStateFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameStateFactory__sget_instance(): int {
 }
 fn GameStateFactory__sset_instance(v: int): int {
     GameStateFactory__clinit()
-    GameStateFactory__sv_instance = v
+    GameStateFactory__sv_instance = jr_swap(GameStateFactory__sv_instance, v)
     return v
 }
 fn GameStateFactory__clinit(): int {
     if (GameStateFactory__sinit != 0) {
+        if (GameStateFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameStateFactory)
+        }
         return 0
     }
     GameStateFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameStateFactory__sv_instance = jr_swap(GameStateFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameStateFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameStateFactory__initFields(this: int): int {
@@ -60,7 +69,7 @@ fn GameStateFactory__initFields(this: int): int {
 }
 fn GameStateFactory__s_getInstance_0(): int {
     GameStateFactory__clinit()
-        if jt(jb(GameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GameStateFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GameStateFactory__sset_instance(GameStateFactory__new_0())
             if (jexc != 0) {
     return 0
@@ -92,7 +101,9 @@ fn GameStateFactory__new_0(): int {
     return this
 }
 fn GameStateFactory__m_createGameState_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        return GameState__new_2(l_name, ji(GameStateFactory__uset_index(this, ji(GameStateFactory__uget_index(this) + 1)) - 1))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        return jr_fret(GameState__new_2(l_name, ji(GameStateFactory__uset_index(this, ji(GameStateFactory__uget_index(this) + 1)) - 1)))
 }
 

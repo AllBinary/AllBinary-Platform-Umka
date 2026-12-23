@@ -15,6 +15,7 @@
 
 // jclass ComponentFactory extends Object
 // jfield ComponentFactory VGA IDE SCSI BRIDGE ETHERNET USB MULTIMEDIA PCI RAID SMBUS PIC Class UNKNOWN
+// jfieldref ComponentFactory VGA IDE SCSI BRIDGE ETHERNET USB MULTIMEDIA PCI RAID SMBUS PIC Class UNKNOWN
 var ComponentFactory__sinit: int = 0
 var ComponentFactory__sv_instance: int = 0
 fn ComponentFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ComponentFactory__sget_instance(): int {
 }
 fn ComponentFactory__sset_instance(v: int): int {
     ComponentFactory__clinit()
-    ComponentFactory__sv_instance = v
+    ComponentFactory__sv_instance = jr_swap(ComponentFactory__sv_instance, v)
     return v
 }
 fn ComponentFactory__clinit(): int {
     if (ComponentFactory__sinit != 0) {
+        if (ComponentFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ComponentFactory)
+        }
         return 0
     }
     ComponentFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ComponentFactory__sv_instance = ComponentFactory__new_0()
+    ComponentFactory__sv_instance = jr_swap(ComponentFactory__sv_instance, ComponentFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ComponentFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ComponentFactory__initFields(this: int): int {

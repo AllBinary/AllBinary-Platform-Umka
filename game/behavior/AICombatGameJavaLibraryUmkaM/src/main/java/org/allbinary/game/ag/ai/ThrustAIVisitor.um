@@ -15,13 +15,22 @@
 
 // jclass ThrustAIVisitor extends Visitor
 // jfield ThrustAIVisitor logUtil TRUE
+// jfieldref ThrustAIVisitor logUtil TRUE
 var ThrustAIVisitor__sinit: int = 0
 fn ThrustAIVisitor__clinit(): int {
     if (ThrustAIVisitor__sinit != 0) {
+        if (ThrustAIVisitor__sinit == 2) {
+            return jr_noClassDef(jcid_ThrustAIVisitor)
+        }
         return 0
     }
     ThrustAIVisitor__sinit = 1
+    jx0 := jexc
     Visitor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ThrustAIVisitor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThrustAIVisitor__initFields(this: int): int {
@@ -56,9 +65,11 @@ fn ThrustAIVisitor__new_0(): int {
     return this
 }
 fn ThrustAIVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
         for true {
-            var l_basicAI: int = l_anyType
+            var l_basicAI: int = jr_lset(2, jr_cast(l_anyType, jccid_BasicAI))
             jm_processKeyAI_1__hI(l_basicAI, Canvas__sget_UP())
             if (jexc != 0) {
     break
@@ -66,20 +77,19 @@ fn ThrustAIVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(ThrustAIVisitor__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_VISIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ThrustAIVisitor__uget_TRUE(this)
+        return jr_fret(ThrustAIVisitor__uget_TRUE(this))
 }
 

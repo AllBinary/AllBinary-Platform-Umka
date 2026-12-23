@@ -18,10 +18,18 @@
 var LockableFormPaintableFactory__sinit: int = 0
 fn LockableFormPaintableFactory__clinit(): int {
     if (LockableFormPaintableFactory__sinit != 0) {
+        if (LockableFormPaintableFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LockableFormPaintableFactory)
+        }
         return 0
     }
     LockableFormPaintableFactory__sinit = 1
+    jx0 := jexc
     ItemPaintableFactory__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LockableFormPaintableFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LockableFormPaintableFactory__initFields(this: int): int {
@@ -50,7 +58,9 @@ fn LockableFormPaintableFactory__new_1(p_lockedIndex: int): int {
     return this
 }
 fn LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm(this: int, p_paintableForm: int): int {
-    var l_paintableForm: int = p_paintableForm
-        return LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_paintableForm: int = jr_lhold(1, p_paintableForm)
+        return jr_fret(LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex(this)))
 }
 

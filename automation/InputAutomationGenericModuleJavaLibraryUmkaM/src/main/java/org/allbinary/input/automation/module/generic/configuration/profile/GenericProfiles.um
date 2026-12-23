@@ -15,6 +15,7 @@
 
 // jclass GenericProfiles extends Object implements DomNodeInterface DomDocumentMappingInterface
 // jfield GenericProfiles logUtil hashMap profilesDefaultListModelHelper fileName
+// jfieldref GenericProfiles logUtil hashMap profilesDefaultListModelHelper fileName
 var GenericProfiles__sinit: int = 0
 var GenericProfiles__sv_DEFAULT_PROFILES_PATH: int = 0
 fn GenericProfiles__sget_DEFAULT_PROFILES_PATH(): int {
@@ -23,7 +24,7 @@ fn GenericProfiles__sget_DEFAULT_PROFILES_PATH(): int {
 }
 fn GenericProfiles__sset_DEFAULT_PROFILES_PATH(v: int): int {
     GenericProfiles__clinit()
-    GenericProfiles__sv_DEFAULT_PROFILES_PATH = v
+    GenericProfiles__sv_DEFAULT_PROFILES_PATH = jr_swap(GenericProfiles__sv_DEFAULT_PROFILES_PATH, v)
     return v
 }
 var GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH: int = 0
@@ -33,7 +34,7 @@ fn GenericProfiles__sget_DEFAULT_PROFILE_ACTIONS_PATH(): int {
 }
 fn GenericProfiles__sset_DEFAULT_PROFILE_ACTIONS_PATH(v: int): int {
     GenericProfiles__clinit()
-    GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = v
+    GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_swap(GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH, v)
     return v
 }
 var GenericProfiles__sv_DEFAULT_FILE: int = 0
@@ -43,18 +44,26 @@ fn GenericProfiles__sget_DEFAULT_FILE(): int {
 }
 fn GenericProfiles__sset_DEFAULT_FILE(v: int): int {
     GenericProfiles__clinit()
-    GenericProfiles__sv_DEFAULT_FILE = v
+    GenericProfiles__sv_DEFAULT_FILE = jr_swap(GenericProfiles__sv_DEFAULT_FILE, v)
     return v
 }
 fn GenericProfiles__clinit(): int {
     if (GenericProfiles__sinit != 0) {
+        if (GenericProfiles__sinit == 2) {
+            return jr_noClassDef(jcid_GenericProfiles)
+        }
         return 0
     }
     GenericProfiles__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GenericProfiles__sv_DEFAULT_PROFILES_PATH = jr_str("./modules/configs/profiles/")
-    GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("actions/"))
-    GenericProfiles__sv_DEFAULT_FILE = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("profiles.xml"))
+    GenericProfiles__sv_DEFAULT_PROFILES_PATH = jr_swap(GenericProfiles__sv_DEFAULT_PROFILES_PATH, jr_str("./modules/configs/profiles/"))
+    GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_swap(GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH, jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("actions/")))
+    GenericProfiles__sv_DEFAULT_FILE = jr_swap(GenericProfiles__sv_DEFAULT_FILE, jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("profiles.xml")))
+    if (jexc != 0 && jx0 == 0) {
+        GenericProfiles__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericProfiles__initFields(this: int): int {
@@ -65,86 +74,88 @@ fn GenericProfiles__initFields(this: int): int {
     return 0
 }
 fn GenericProfiles__init_1(this: int, p_fileName: int): int {
-    var l_fileName: int = p_fileName
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_fileName: int = jr_lhold(1, p_fileName)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GenericProfiles__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         GenericProfiles__uset_fileName(this, l_fileName)
         GenericProfiles__uset_profilesDefaultListModelHelper(this, DefaultListModelHelper__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GenericProfiles__uset_hashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isFile_0(File__new_1(l_fileName))) && jexc == 0 {
-            var l_bytes: int = jr_newArray(100000)
+            var l_bytes: int = jr_lset(2, jr_newArray(100000))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_idFile: int = FileInputStream__new_1(l_fileName)
+            var l_idFile: int = jr_lset(3, FileInputStream__new_1(l_fileName))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_length: int = jm_read_1__hA(l_idFile, l_bytes)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_data: int = jr_newString1(l_bytes)
+            var l_data: int = jr_lset(4, jr_newString1(l_bytes))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_endIndex: int = String__m_lastIndexOfChar_1(l_data, 62)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_document: int = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji(l_endIndex + 1)))
+            var l_document: int = jr_lset(5, DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji(l_endIndex + 1))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_nodeList: int = jm_getElementsByTagName_1__hS(l_document, GenericProfilesData__sget_NAME())
+            var l_nodeList: int = jr_lset(6, jm_getElementsByTagName_1__hS(l_document, GenericProfilesData__sget_NAME()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this), jr_concat(jr_str("Number Of Profiles Specified: "), jr_strOf(jm_getLength_0(l_nodeList))), this, jr_str("Contructor"))
+            jm_putF_3__hSOS(jr_tmp(GenericProfiles__uget_logUtil(this)), jr_concat(jr_str("Number Of Profiles Specified: "), jr_strOf(jm_getLength_0(l_nodeList))), this, jr_str("Contructor"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_nodeList != 0)) {
                 jm_initProfiles_1__hU(this, jm_item_1__hI(l_nodeList, 0))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else {
                 jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME(), jr_str(" Name Node Node Children"))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
-            jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this), jr_concat(jr_concat(jr_str("Loaded: "), jr_strOfLong(jm_size_0(GenericProfiles__uget_hashMap(this)))), jr_str(" Configuration Profile Actions")), this, jr_str("Contructor"))
+            jm_putF_3__hSOS(jr_tmp(GenericProfiles__uget_logUtil(this)), jr_concatF(jr_concatF(jr_str("Loaded: "), jr_strOfLong(jm_size_0(GenericProfiles__uget_hashMap(this))), 0, 1), jr_str(" Configuration Profile Actions"), 1, 0), this, jr_str("Contructor"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this), jr_concat(jr_str("No Generic Profile: "), l_fileName), this, jr_str("Contructor"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericProfiles__new_1(p_fileName: int): int {
     GenericProfiles__clinit()
@@ -156,36 +167,39 @@ fn GenericProfiles__new_1(p_fileName: int): int {
     return this
 }
 fn GenericProfiles__m_initProfiles_1__pO__xNode(this: int, p_node: int): int {
-    var l_node: int = p_node
-        var l_nodeList: int = jm_getChildNodes_0(l_node)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
+        var l_nodeList: int = jr_lset(2, jm_getChildNodes_0(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N73091: bool = true
+            var jfirst_N73137: bool = true
             for true {
-                if (!jfirst_N73091) {
+                if (!jfirst_N73137) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73091 = false
+                jfirst_N73137 = false
                 if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
-            var l_profileNameNode: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_profileNameNode: int = jr_lset(3, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_profileNameNode), GenericProfileData__sget_NAME()) == 0)) && jexc == 0 {
-                var l_genericProfile: int = GenericProfile__new_1(l_profileNameNode)
+                var l_genericProfile: int = jr_lset(4, GenericProfile__new_1(l_profileNameNode))
                 if (jexc != 0) {
     break
     }
-                jm_put_2__hSO__xString_GenericProfile(GenericProfiles__uget_hashMap(this), jm_getName_0(l_genericProfile), l_genericProfile)
+                jm_put_2__hSO__xString_GenericProfile(jr_tmp(GenericProfiles__uget_hashMap(this)), jm_getName_0(l_genericProfile), l_genericProfile)
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hS(jm_getDefaultListModelHelper_0(this), jm_getName_0(l_genericProfile))
+                jm_add_1__hS(jr_tmp(jm_getDefaultListModelHelper_0(this)), jm_getName_0(l_genericProfile))
                 if (jexc != 0) {
     break
     }
@@ -196,101 +210,110 @@ fn GenericProfiles__m_initProfiles_1__pO__xNode(this: int, p_node: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericProfiles__m_getDefaultListModelHelper_0(this: int): int {
         return GenericProfiles__uget_profilesDefaultListModelHelper(this)
 }
 fn GenericProfiles__m_get_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        var l_genericProfile: int = jm_get_1__hS(GenericProfiles__uget_hashMap(this), l_name)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        var l_genericProfile: int = jr_lset(2, jm_get_1__hS(GenericProfiles__uget_hashMap(this), l_name))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_genericProfile == 0)) {
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("No Generic Profile Named: "), l_name), jr_str(" availability was: ")), jr_strOf(GenericProfiles__uget_hashMap(this))), this, jgetf_GET(l_commonStrings))
+            jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("No Generic Profile Named: "), l_name), jr_str(" availability was: "), 1, 0), jr_strOf(GenericProfiles__uget_hashMap(this)), 1, 0), this, jgetf_GET(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_genericProfile
+        return jr_fret(l_genericProfile)
 }
 fn GenericProfiles__m_add_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        jm_put_2__hSO__xString_GenericProfile(GenericProfiles__uget_hashMap(this), l_name, GenericProfile__new_1(l_name))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        jm_put_2__hSO__xString_GenericProfile(jr_tmp(GenericProfiles__uget_hashMap(this)), l_name, GenericProfile__new_b_1(l_name))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(jm_getDefaultListModelHelper_0(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_save_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericProfiles__m_remove_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
         jm_remove_1__hS(GenericProfiles__uget_hashMap(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_remove_1__hS(jm_getDefaultListModelHelper_0(this), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_save_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericProfiles__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_node: int = jm_createElement_1__hS(l_document, GenericProfilesData__sget_NAME())
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_node: int = jr_lset(2, jm_createElement_1__hS(l_document, GenericProfilesData__sget_NAME()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_set: int = jm_keySet_0(GenericProfiles__uget_hashMap(this))
+        var l_set: int = jr_lset(3, jm_keySet_0(GenericProfiles__uget_hashMap(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nameArray: int = jm_toArray_0(l_set)
+        var l_nameArray: int = jr_lset(4, jm_toArray_0(l_set))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_nameArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N74420: bool = true
+            var jfirst_N74510: bool = true
             for true {
-                if (!jfirst_N74420) {
+                if (!jfirst_N74510) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74420 = false
+                jfirst_N74510 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_genericProfile: int = jm_get_1__hS(GenericProfiles__uget_hashMap(this), jr_aget(l_nameArray, l_index))
+            if jpendN > 0 { jr_safe() }
+            var l_genericProfile: int = jr_lset(5, jm_get_1__hS(GenericProfiles__uget_hashMap(this), jr_aget(l_nameArray, l_index)))
             if (jexc != 0) {
     break
     }
@@ -301,42 +324,46 @@ fn GenericProfiles__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn GenericProfiles__m_toXmlDoc_0(this: int): int {
-        var l_document: int = DomDocumentHelper__s_create_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_document: int = jr_lset(1, DomDocumentHelper__s_create_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_node: int = jm_toXmlNode_1__hO__xDocument(this, l_document)
+        var l_node: int = jr_lset(2, jm_toXmlNode_1__hO__xDocument(this, l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_document, l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_document
+        return jr_fret(l_document)
 }
 fn GenericProfiles__m_save_0(this: int): int {
-        var l_idFile: int = FileOutputStream__new_1(GenericProfiles__uget_fileName(this))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_idFile: int = jr_lset(1, FileOutputStream__new_1(GenericProfiles__uget_fileName(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_idOutData: int = DataOutputStream__new_1(l_idFile)
+        var l_idOutData: int = jr_lset(2, DataOutputStream__new_1(l_idFile))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_documentString: int = XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this))
+        var l_documentString: int = jr_lset(3, XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_writeBytes_1__hS(l_idOutData, l_documentString)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

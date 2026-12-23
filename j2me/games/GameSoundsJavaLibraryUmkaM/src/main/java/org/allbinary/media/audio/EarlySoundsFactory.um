@@ -22,16 +22,24 @@ fn EarlySoundsFactory__sget_instance(): int {
 }
 fn EarlySoundsFactory__sset_instance(v: int): int {
     EarlySoundsFactory__clinit()
-    EarlySoundsFactory__sv_instance = v
+    EarlySoundsFactory__sv_instance = jr_swap(EarlySoundsFactory__sv_instance, v)
     return v
 }
 fn EarlySoundsFactory__clinit(): int {
     if (EarlySoundsFactory__sinit != 0) {
+        if (EarlySoundsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_EarlySoundsFactory)
+        }
         return 0
     }
     EarlySoundsFactory__sinit = 1
+    jx0 := jexc
     BaseSoundsFactory__clinit()
-    EarlySoundsFactory__sv_instance = EarlySoundsFactory__new_0()
+    EarlySoundsFactory__sv_instance = jr_swap(EarlySoundsFactory__sv_instance, EarlySoundsFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        EarlySoundsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EarlySoundsFactory__initFields(this: int): int {
@@ -54,20 +62,22 @@ fn EarlySoundsFactory__new_0(): int {
     return this
 }
 fn EarlySoundsFactory__m_getSoundInterfaceArray_0(this: int): int {
-        var l_soundInterfaceArray: int = jr_newArray(2)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_soundInterfaceArray: int = jr_lset(1, jr_newArrayR(2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = 0
         jr_aset(l_soundInterfaceArray, jr_postinc(&l_index), SelectSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_soundInterfaceArray, jr_postinc(&l_index), ErrorSound__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_soundInterfaceArray
+        return jr_fret(l_soundInterfaceArray)
 }
 fn EarlySoundsFactory__s_getInstance_0(): int {
     EarlySoundsFactory__clinit()

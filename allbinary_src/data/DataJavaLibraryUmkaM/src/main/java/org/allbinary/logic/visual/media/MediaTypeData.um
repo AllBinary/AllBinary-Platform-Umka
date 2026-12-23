@@ -15,6 +15,7 @@
 
 // jclass MediaTypeData extends Object
 // jfield MediaTypeData RESIZABLE_MEDIA NOT_RESIZABLE_MEDIA
+// jfieldref MediaTypeData RESIZABLE_MEDIA NOT_RESIZABLE_MEDIA
 var MediaTypeData__sinit: int = 0
 var MediaTypeData__sv_instance: int = 0
 fn MediaTypeData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MediaTypeData__sget_instance(): int {
 }
 fn MediaTypeData__sset_instance(v: int): int {
     MediaTypeData__clinit()
-    MediaTypeData__sv_instance = v
+    MediaTypeData__sv_instance = jr_swap(MediaTypeData__sv_instance, v)
     return v
 }
 fn MediaTypeData__clinit(): int {
     if (MediaTypeData__sinit != 0) {
+        if (MediaTypeData__sinit == 2) {
+            return jr_noClassDef(jcid_MediaTypeData)
+        }
         return 0
     }
     MediaTypeData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MediaTypeData__sv_instance = MediaTypeData__new_0()
+    MediaTypeData__sv_instance = jr_swap(MediaTypeData__sv_instance, MediaTypeData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MediaTypeData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MediaTypeData__initFields(this: int): int {

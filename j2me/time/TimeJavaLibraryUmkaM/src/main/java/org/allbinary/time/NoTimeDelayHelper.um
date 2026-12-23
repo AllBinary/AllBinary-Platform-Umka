@@ -22,31 +22,41 @@ fn NoTimeDelayHelper__sget_SINGLETON(): int {
 }
 fn NoTimeDelayHelper__sset_SINGLETON(v: int): int {
     NoTimeDelayHelper__clinit()
-    NoTimeDelayHelper__sv_SINGLETON = v
+    NoTimeDelayHelper__sv_SINGLETON = jr_swap(NoTimeDelayHelper__sv_SINGLETON, v)
     return v
 }
 fn NoTimeDelayHelper__clinit(): int {
     if (NoTimeDelayHelper__sinit != 0) {
+        if (NoTimeDelayHelper__sinit == 2) {
+            return jr_noClassDef(jcid_NoTimeDelayHelper)
+        }
         return 0
     }
     NoTimeDelayHelper__sinit = 1
+    jx0 := jexc
     TimeDelayHelper__clinit()
-    NoTimeDelayHelper__sv_SINGLETON = NoTimeDelayHelper__new_0()
+    NoTimeDelayHelper__sv_SINGLETON = jr_swap(NoTimeDelayHelper__sv_SINGLETON, NoTimeDelayHelper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoTimeDelayHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoTimeDelayHelper__initFields(this: int): int {
     return 0
 }
 fn NoTimeDelayHelper__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         TimeDelayHelper__init_1(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NoTimeDelayHelper__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NoTimeDelayHelper__new_0(): int {
     NoTimeDelayHelper__clinit()

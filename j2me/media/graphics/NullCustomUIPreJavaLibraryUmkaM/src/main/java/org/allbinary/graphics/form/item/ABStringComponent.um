@@ -10,23 +10,33 @@ fn ABStringComponent__sget_NULL_STRING_COMPONENT(): int {
 }
 fn ABStringComponent__sset_NULL_STRING_COMPONENT(v: int): int {
     ABStringComponent__clinit()
-    ABStringComponent__sv_NULL_STRING_COMPONENT = v
+    ABStringComponent__sv_NULL_STRING_COMPONENT = jr_swap(ABStringComponent__sv_NULL_STRING_COMPONENT, v)
     return v
 }
 fn ABStringComponent__clinit(): int {
     if (ABStringComponent__sinit != 0) {
+        if (ABStringComponent__sinit == 2) {
+            return jr_noClassDef(jcid_ABStringComponent)
+        }
         return 0
     }
     ABStringComponent__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ABStringComponent__sv_NULL_STRING_COMPONENT = ABStringComponent__new_2(jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    ABStringComponent__sv_NULL_STRING_COMPONENT = jr_swap(ABStringComponent__sv_NULL_STRING_COMPONENT, ABStringComponent__new_2(jr_tmp(jgetf_BLACK(BasicColorFactory__s_getInstance_0())), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        ABStringComponent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABStringComponent__initFields(this: int): int {
     return 0
 }
 fn ABStringComponent__m_getBackgroundBasicColor_0(this: int): int {
-        return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
 }
 fn ABStringComponent__init_2(this: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
     var l_backgroundBasicColor: int = p_backgroundBasicColor
@@ -51,7 +61,9 @@ fn ABStringComponent__new_2(p_backgroundBasicColor: int, p_foregroundBasicColor:
     return this
 }
 fn ABStringComponent__m_getForegroundBasicColor_0(this: int): int {
-        return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
 }
 fn ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor(this: int, p_foregroundBasicColor: int): int {
     var l_foregroundBasicColor: int = p_foregroundBasicColor

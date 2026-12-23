@@ -3,6 +3,7 @@
 
 // jclass OpenGLTextureFactory extends PlatformTextureBaseFactory
 // jfield OpenGLTextureFactory gluUtils
+// jfieldref OpenGLTextureFactory gluUtils
 var OpenGLTextureFactory__sinit: int = 0
 var OpenGLTextureFactory__sv_instance: int = 0
 fn OpenGLTextureFactory__sget_instance(): int {
@@ -11,16 +12,24 @@ fn OpenGLTextureFactory__sget_instance(): int {
 }
 fn OpenGLTextureFactory__sset_instance(v: int): int {
     OpenGLTextureFactory__clinit()
-    OpenGLTextureFactory__sv_instance = v
+    OpenGLTextureFactory__sv_instance = jr_swap(OpenGLTextureFactory__sv_instance, v)
     return v
 }
 fn OpenGLTextureFactory__clinit(): int {
     if (OpenGLTextureFactory__sinit != 0) {
+        if (OpenGLTextureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLTextureFactory)
+        }
         return 0
     }
     OpenGLTextureFactory__sinit = 1
+    jx0 := jexc
     PlatformTextureBaseFactory__clinit()
-    OpenGLTextureFactory__sv_instance = OpenGLTextureFactory__new_0()
+    OpenGLTextureFactory__sv_instance = jr_swap(OpenGLTextureFactory__sv_instance, OpenGLTextureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLTextureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLTextureFactory__initFields(this: int): int {
@@ -55,16 +64,18 @@ fn OpenGLTextureFactory__new_0(): int {
     return this
 }
 fn OpenGLTextureFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean(this: int, p_gl: int, p_target: int, p_level: int, p_image: int, p_border: int, p_flip: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
     var l_target: int = p_target
     var l_level: int = p_level
-    var l_image: int = p_image
+    var l_image: int = jr_lhold(2, p_image)
     var l_border: int = p_border
     var l_flip: int = p_flip
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

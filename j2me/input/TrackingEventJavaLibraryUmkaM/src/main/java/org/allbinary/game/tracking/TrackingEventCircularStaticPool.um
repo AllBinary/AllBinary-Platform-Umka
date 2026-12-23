@@ -15,6 +15,7 @@
 
 // jclass TrackingEventCircularStaticPool extends Object
 // jfield TrackingEventCircularStaticPool EVENT_POOL
+// jfieldref TrackingEventCircularStaticPool EVENT_POOL
 var TrackingEventCircularStaticPool__sinit: int = 0
 var TrackingEventCircularStaticPool__sv_instance: int = 0
 fn TrackingEventCircularStaticPool__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TrackingEventCircularStaticPool__sget_instance(): int {
 }
 fn TrackingEventCircularStaticPool__sset_instance(v: int): int {
     TrackingEventCircularStaticPool__clinit()
-    TrackingEventCircularStaticPool__sv_instance = v
+    TrackingEventCircularStaticPool__sv_instance = jr_swap(TrackingEventCircularStaticPool__sv_instance, v)
     return v
 }
 fn TrackingEventCircularStaticPool__clinit(): int {
     if (TrackingEventCircularStaticPool__sinit != 0) {
+        if (TrackingEventCircularStaticPool__sinit == 2) {
+            return jr_noClassDef(jcid_TrackingEventCircularStaticPool)
+        }
         return 0
     }
     TrackingEventCircularStaticPool__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TrackingEventCircularStaticPool__sv_instance = TrackingEventCircularStaticPool__new_0()
+    TrackingEventCircularStaticPool__sv_instance = jr_swap(TrackingEventCircularStaticPool__sv_instance, TrackingEventCircularStaticPool__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TrackingEventCircularStaticPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TrackingEventCircularStaticPool__initFields(this: int): int {
@@ -63,22 +72,26 @@ fn TrackingEventCircularStaticPool__s_getInstance_0(): int {
         return TrackingEventCircularStaticPool__sget_instance()
 }
 fn TrackingEventCircularStaticPool__m_init_0(this: int): int {
-        jm_initAllBinaryEventCircularPool_1__hO__xTrackingEventFactory(TrackingEventCircularStaticPool__uget_EVENT_POOL(this), TrackingEventFactory__new_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        jm_initAllBinaryEventCircularPool_1__hO__xTrackingEventFactory(jr_tmp(TrackingEventCircularStaticPool__uget_EVENT_POOL(this)), TrackingEventFactory__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrackingEventCircularStaticPool__m_getNextInstance_1__pO__xAllBinaryLayer(this: int, p_layerInterface: int): int {
-    var l_layerInterface: int = p_layerInterface
-        var l_trackingEvent: int = jm_getNextInstance_0(TrackingEventCircularStaticPool__uget_EVENT_POOL(this))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_layerInterface: int = jr_lhold(1, p_layerInterface)
+        var l_trackingEvent: int = jr_lset(2, jm_getNextInstance_0(TrackingEventCircularStaticPool__uget_EVENT_POOL(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setLayerInterfaceForCircularStaticPool_1__hO__xAllBinaryLayer(l_trackingEvent, l_layerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_trackingEvent
+        return jr_fret(l_trackingEvent)
 }
 

@@ -22,16 +22,24 @@ fn PreLoadPlatformImage__sget_instance(): int {
 }
 fn PreLoadPlatformImage__sset_instance(v: int): int {
     PreLoadPlatformImage__clinit()
-    PreLoadPlatformImage__sv_instance = v
+    PreLoadPlatformImage__sv_instance = jr_swap(PreLoadPlatformImage__sv_instance, v)
     return v
 }
 fn PreLoadPlatformImage__clinit(): int {
     if (PreLoadPlatformImage__sinit != 0) {
+        if (PreLoadPlatformImage__sinit == 2) {
+            return jr_noClassDef(jcid_PreLoadPlatformImage)
+        }
         return 0
     }
     PreLoadPlatformImage__sinit = 1
+    jx0 := jexc
     PlatformImage__clinit()
-    PreLoadPlatformImage__sv_instance = PreLoadPlatformImage__new_0()
+    PreLoadPlatformImage__sv_instance = jr_swap(PreLoadPlatformImage__sv_instance, PreLoadPlatformImage__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PreLoadPlatformImage__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PreLoadPlatformImage__initFields(this: int): int {

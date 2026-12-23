@@ -15,6 +15,7 @@
 
 // jclass CommonButtons extends Object
 // jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+// jfieldref CommonButtons NORMAL_BUTTON LARGE_BUTTON
 var CommonButtons__sinit: int = 0
 var CommonButtons__sv_instance: int = 0
 fn CommonButtons__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommonButtons__sget_instance(): int {
 }
 fn CommonButtons__sset_instance(v: int): int {
     CommonButtons__clinit()
-    CommonButtons__sv_instance = v
+    CommonButtons__sv_instance = jr_swap(CommonButtons__sv_instance, v)
     return v
 }
 fn CommonButtons__clinit(): int {
     if (CommonButtons__sinit != 0) {
+        if (CommonButtons__sinit == 2) {
+            return jr_noClassDef(jcid_CommonButtons)
+        }
         return 0
     }
     CommonButtons__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommonButtons__sv_instance = CommonButtons__new_0()
+    CommonButtons__sv_instance = jr_swap(CommonButtons__sv_instance, CommonButtons__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommonButtons__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommonButtons__initFields(this: int): int {
@@ -43,20 +52,23 @@ fn CommonButtons__s_getInstance_0(): int {
         return CommonButtons__sget_instance()
 }
 fn CommonButtons__init_0(this: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     CommonButtons__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_displayInfo: int = DisplayInfoSingleton__s_getInstance_0()
+        var l_displayInfo: int = jr_lset(1, DisplayInfoSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_commonButtonSize: int = 128
         for jt(jb(l_commonButtonSize > 64)) {
+            if jpendN > 0 { jr_safe() }
             var l_totalColumns: int = jidiv(jm_getLastWidth_0(l_displayInfo), l_commonButtonSize)
             if (jexc != 0) {
     break
@@ -75,18 +87,18 @@ fn CommonButtons__init_0(this: int): int {
             l_commonButtonSize = jishr(l_commonButtonSize, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CommonButtons__uset_STANDARD_BUTTON_SIZE(this, l_commonButtonSize)
         CommonButtons__uset_NORMAL_BUTTON(this, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), CommonButtons__uget_STANDARD_BUTTON_SIZE(this), CommonButtons__uget_STANDARD_BUTTON_SIZE(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CommonButtons__uset_LARGE_BUTTON(this, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CommonButtons__new_0(): int {
     CommonButtons__clinit()

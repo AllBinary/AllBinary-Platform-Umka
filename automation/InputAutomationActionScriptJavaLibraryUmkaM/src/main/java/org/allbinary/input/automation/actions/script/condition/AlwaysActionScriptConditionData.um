@@ -22,7 +22,7 @@ fn AlwaysActionScriptConditionData__sget_NAME(): int {
 }
 fn AlwaysActionScriptConditionData__sset_NAME(v: int): int {
     AlwaysActionScriptConditionData__clinit()
-    AlwaysActionScriptConditionData__sv_NAME = v
+    AlwaysActionScriptConditionData__sv_NAME = jr_swap(AlwaysActionScriptConditionData__sv_NAME, v)
     return v
 }
 var AlwaysActionScriptConditionData__sv_IS_ON: int = 0
@@ -32,17 +32,25 @@ fn AlwaysActionScriptConditionData__sget_IS_ON(): int {
 }
 fn AlwaysActionScriptConditionData__sset_IS_ON(v: int): int {
     AlwaysActionScriptConditionData__clinit()
-    AlwaysActionScriptConditionData__sv_IS_ON = v
+    AlwaysActionScriptConditionData__sv_IS_ON = jr_swap(AlwaysActionScriptConditionData__sv_IS_ON, v)
     return v
 }
 fn AlwaysActionScriptConditionData__clinit(): int {
     if (AlwaysActionScriptConditionData__sinit != 0) {
+        if (AlwaysActionScriptConditionData__sinit == 2) {
+            return jr_noClassDef(jcid_AlwaysActionScriptConditionData)
+        }
         return 0
     }
     AlwaysActionScriptConditionData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AlwaysActionScriptConditionData__sv_NAME = jr_str("ALWAYS_ACTION_CONDITION_NAME")
-    AlwaysActionScriptConditionData__sv_IS_ON = jr_str("ALWAYS_ACTION_CONDITION_IS_ON")
+    AlwaysActionScriptConditionData__sv_NAME = jr_swap(AlwaysActionScriptConditionData__sv_NAME, jr_str("ALWAYS_ACTION_CONDITION_NAME"))
+    AlwaysActionScriptConditionData__sv_IS_ON = jr_swap(AlwaysActionScriptConditionData__sv_IS_ON, jr_str("ALWAYS_ACTION_CONDITION_IS_ON"))
+    if (jexc != 0 && jx0 == 0) {
+        AlwaysActionScriptConditionData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AlwaysActionScriptConditionData__initFields(this: int): int {

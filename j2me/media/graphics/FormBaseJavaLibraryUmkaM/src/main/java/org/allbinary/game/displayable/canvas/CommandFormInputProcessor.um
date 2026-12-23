@@ -15,13 +15,22 @@
 
 // jclass CommandFormInputProcessor extends BasicMenuInputProcessor
 // jfield CommandFormInputProcessor MOTION_GESTURE_SOURCE_ID CLICK_DELAY clickTimeHelper DOUBLE_CLICK_DELAY doubleClickTimeHelper isSingleKeyProcessing form hasPressed PROCESS_COMMAND NAME_LABEL
+// jfieldref CommandFormInputProcessor clickTimeHelper doubleClickTimeHelper form PROCESS_COMMAND NAME_LABEL
 var CommandFormInputProcessor__sinit: int = 0
 fn CommandFormInputProcessor__clinit(): int {
     if (CommandFormInputProcessor__sinit != 0) {
+        if (CommandFormInputProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_CommandFormInputProcessor)
+        }
         return 0
     }
     CommandFormInputProcessor__sinit = 1
+    jx0 := jexc
     BasicMenuInputProcessor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CommandFormInputProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommandFormInputProcessor__initFields(this: int): int {
@@ -64,20 +73,22 @@ fn CommandFormInputProcessor__initFields(this: int): int {
     return 0
 }
 fn CommandFormInputProcessor__init_4(this: int, p_gameKeyEventList: int, p_playerInputId: int, p_gameCanvas: int, p_form: int): int {
-    var l_gameKeyEventList: int = p_gameKeyEventList
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_gameKeyEventList: int = jr_lhold(1, p_gameKeyEventList)
     var l_playerInputId: int = p_playerInputId
-    var l_gameCanvas: int = p_gameCanvas
-    var l_form: int = p_form
+    var l_gameCanvas: int = jr_lhold(2, p_gameCanvas)
+    var l_form: int = jr_lhold(3, p_form)
         BasicMenuInputProcessor__init_3(this, l_gameKeyEventList, l_playerInputId, l_gameCanvas)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CommandFormInputProcessor__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CommandFormInputProcessor__uset_form(this, l_form)
-    return 0
+    return jr_fret(0)
 }
 fn CommandFormInputProcessor__new_4(p_gameKeyEventList: int, p_playerInputId: int, p_gameCanvas: int, p_form: int): int {
     CommandFormInputProcessor__clinit()
@@ -89,76 +100,82 @@ fn CommandFormInputProcessor__new_4(p_gameKeyEventList: int, p_playerInputId: in
     return this
 }
 fn CommandFormInputProcessor__m_processInput_1__pI(this: int, p_key: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_key: int = p_key
         if jt(jb(jt(jb(jt(jb(jt(jb(l_key == Canvas__sget_LEFT())) || jt(jb(l_key == Canvas__sget_RIGHT())))) || jt(jb(l_key == Canvas__sget_UP())))) || jt(jb(l_key == Canvas__sget_DOWN())))) {
-            jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
+            jm_add_1__hU(jr_tmp(PrimaryPlayerQueueFactory__s_getInstance_0()), SelectSound__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_processInputKey_1__hI(CommandFormInputProcessor__uget_form(this), l_key)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 1
+            return jr_fret(1)
         } else if jt(jb(l_key == Canvas__sget_FIRE())) {
-            jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
+            jm_add_1__hU(jr_tmp(PrimaryPlayerQueueFactory__s_getInstance_0()), SelectSound__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_processCommand_0(this)
+            return jr_fret(jm_processCommand_0(this))
         }
-        return 0
+        return jr_fret(0)
 }
 fn CommandFormInputProcessor__m_processCommand_0(this: int): int {
-        var l_commandCurrentSelectionForm: int = CommandFormInputProcessor__uget_form(this)
-        var l_command: int = jm_getSelectedCommand_0(l_commandCurrentSelectionForm)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var l_commandCurrentSelectionForm: int = jr_lset(1, CommandFormInputProcessor__uget_form(this))
+        var l_command: int = jr_lset(2, jm_getSelectedCommand_0(l_commandCurrentSelectionForm))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(CommandFormInputProcessor__uget_logUtil(this), jm_toString_0(l_command), this, CommandFormInputProcessor__uget_PROCESS_COMMAND(this))
+        jm_putF_3__hSOS(jr_tmp(CommandFormInputProcessor__uget_logUtil(this)), jm_toString_0(l_command), this, CommandFormInputProcessor__uget_PROCESS_COMMAND(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(3, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_openGLFeatureFactory: int = OpenGLFeatureFactory__s_getInstance_0()
+        var l_openGLFeatureFactory: int = jr_lset(4, OpenGLFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(jt(SWTUtil__sget_isSWT()) && jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory))))) && jt(jb(l_command != jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0()))))) && jexc == 0 {
             jm_run_0(CommandRunnable__new_2(this, l_command))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            jm_runTask_1__hO__xCommandRunnable(PrimaryThreadPool__s_getInstance_0(), CommandRunnable__new_2(this, l_command))
+            jm_runTask_1__hO__xCommandRunnable(jr_tmp(PrimaryThreadPool__s_getInstance_0()), CommandRunnable__new_2(this, l_command))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_command == jgetf_QUIT_COMMAND(GameCommandsFactory__s_getInstance_0()))) && jexc == 0 {
-            return (-1)
+            return jr_fret((-1))
         } else if jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CommandFormInputProcessor__m_processInputList_0(this: int): int {
-        var jret_N83495: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N83555: int = 0
         for true {
             var l_motionInputsIndex: int = jm_processMotionInputs_0(this)
             if (jexc != 0) {
     break
     }
-            var l_list: int = jm_getGameKeyEventList_0(this)
+            var l_list: int = jr_lset(1, jm_getGameKeyEventList_0(this))
             if (jexc != 0) {
     break
     }
@@ -167,19 +184,20 @@ fn CommandFormInputProcessor__m_processInputList_0(this: int): int {
     break
     }
             var l_key: int = 0
-            var l_gameKeyEvent: int = 0
+            var l_gameKeyEvent: int = jr_lset(2, 0)
             {
                 var l_index: int = 0
-                var jfirst_N83695: bool = true
+                var jfirst_N83758: bool = true
                 for true {
-                    if (!jfirst_N83695) {
+                    if (!jfirst_N83758) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N83695 = false
+                    jfirst_N83758 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_gameKeyEvent = jr_keep(jr_aget(jgetf_objectArray(l_list), l_index), l_gameKeyEvent)
+                if jpendN > 0 { jr_safe() }
+                l_gameKeyEvent = jr_lset(2, jr_keep(jr_cast(jr_aget(jgetf_objectArray(l_list), l_index), jccid_GameKeyEvent), l_gameKeyEvent))
                 if (jexc != 0) {
     break
     }
@@ -208,13 +226,13 @@ fn CommandFormInputProcessor__m_processInputList_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(l_size > 0)) || jt(jb(l_motionInputsIndex >= 0)))) {
-                jret_N83495 = 1
+                jret_N83555 = 1
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else {
-                jret_N83495 = (-1)
+                jret_N83555 = (-1)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -223,131 +241,136 @@ fn CommandFormInputProcessor__m_processInputList_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jm_put_4__hSOSU(CommandFormInputProcessor__uget_logUtil(this), jgetf_EXCEPTION(CommandFormInputProcessor__uget_commonStrings(this)), this, jgetf_PROCESS_INPUT(CommandFormInputProcessor__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return (-1)
+            return jr_fret((-1))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N83495
+    return jr_fret(jret_N83555)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CommandFormInputProcessor__m_processMotionInputs_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         var l_lastIndex: int = ji(jm_size_0(CommandFormInputProcessor__uget_motionGestureEventList(this)) - 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_lastIndex >= 0)) {
-            var l_motionGestureEvent: int = jr_aget(jgetf_objectArray(CommandFormInputProcessor__uget_motionGestureEventList(this)), l_lastIndex)
+            var l_motionGestureEvent: int = jr_lset(1, jr_aget(jgetf_objectArray(CommandFormInputProcessor__uget_motionGestureEventList(this)), l_lastIndex))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_processMotionInput_1__hO__xMotionGestureEvent(this, l_motionGestureEvent)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_clear_0(CommandFormInputProcessor__uget_motionGestureEventList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_lastIndex
+        return jr_fret(l_lastIndex)
 }
 fn CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(this: int, p_motionGestureEvent: int): int {
-    var l_motionGestureEvent: int = p_motionGestureEvent
-        var l_touchMotionGestureFactory: int = TouchMotionGestureFactory__s_getInstance_0()
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_motionGestureEvent: int = jr_lhold(1, p_motionGestureEvent)
+        var l_touchMotionGestureFactory: int = jr_lset(2, TouchMotionGestureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_motionGestureInput: int = jm_getMotionGesture_0(l_motionGestureEvent)
+        var l_motionGestureInput: int = jr_lset(3, jm_getMotionGesture_0(l_motionGestureEvent))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory))) && jexc == 0 {
-            var l_point: int = jm_getCurrentPoint_0(l_motionGestureEvent)
+            var l_point: int = jr_lset(4, jm_getCurrentPoint_0(l_motionGestureEvent))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jm_isInForm_1__hO__xGPoint(CommandFormInputProcessor__uget_form(this), l_point)) && jexc == 0 {
                 var l_index: int = jm_getSelectedIndexForPoint_1__hO__xGPoint(CommandFormInputProcessor__uget_form(this), l_point)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 if jt(jb(l_index != (-1))) {
-                    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
+                    jm_add_1__hU(jr_tmp(PrimaryPlayerQueueFactory__s_getInstance_0()), SelectSound__s_getInstance_0())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     if jt(jb(l_index == jm_getSelectedIndex_0(CommandFormInputProcessor__uget_form(this)))) && jexc == 0 {
                         if jt(jm_isTimeTNT_0(CommandFormInputProcessor__uget_clickTimeHelper(this))) && jexc == 0 {
                             jm_processCommand_0(this)
                             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                         }
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     } else if jexc == 0 {
                         jm_setSelectedIndex_1__hI(CommandFormInputProcessor__uget_form(this), l_index)
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     }
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(CommandFormInputProcessor__uget_hasPressed(this)) {
                 if jt(jnot(jm_isTimeTNT_0(CommandFormInputProcessor__uget_doubleClickTimeHelper(this)))) && jexc == 0 {
                     jm_putF_3__hSOS(CommandFormInputProcessor__uget_logUtil(this), jr_str("Double Press"), this, jgetf_PROCESS_MOTION_INPUT(CommandFormInputProcessor__uget_gameInputStrings(this)))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_processCommand_0(this)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jsetf_delay(CommandFormInputProcessor__uget_doubleClickTimeHelper(this), CommandFormInputProcessor__uget_DOUBLE_CLICK_DELAY(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setStartTimeTNT_0(CommandFormInputProcessor__uget_doubleClickTimeHelper(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             CommandFormInputProcessor__uset_hasPressed(this, 0)
         } else if jexc == 0 && jt(jb(l_motionGestureInput == jgetf_PRESSED(l_touchMotionGestureFactory))) && jexc == 0 {
             jsetf_delay(CommandFormInputProcessor__uget_doubleClickTimeHelper(this), 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             CommandFormInputProcessor__uset_hasPressed(this, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CommandFormInputProcessor__m_toString_0(this: int): int {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), BasicMenuInputProcessor__m_toString_0(this)), CommandFormInputProcessor__uget_NAME_LABEL(this)), jm_toString_0(CommandFormInputProcessor__uget_form(this))))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), BasicMenuInputProcessor__m_toString_0(this)), CommandFormInputProcessor__uget_NAME_LABEL(this))), jm_toString_0(CommandFormInputProcessor__uget_form(this)))))
 }
 

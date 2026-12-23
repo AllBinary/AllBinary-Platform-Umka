@@ -22,7 +22,7 @@ fn DocumentToNode__sget_XMLROOT(): int {
 }
 fn DocumentToNode__sset_XMLROOT(v: int): int {
     DocumentToNode__clinit()
-    DocumentToNode__sv_XMLROOT = v
+    DocumentToNode__sv_XMLROOT = jr_swap(DocumentToNode__sv_XMLROOT, v)
     return v
 }
 var DocumentToNode__sv_XMLROOTSTART: int = 0
@@ -32,7 +32,7 @@ fn DocumentToNode__sget_XMLROOTSTART(): int {
 }
 fn DocumentToNode__sset_XMLROOTSTART(v: int): int {
     DocumentToNode__clinit()
-    DocumentToNode__sv_XMLROOTSTART = v
+    DocumentToNode__sv_XMLROOTSTART = jr_swap(DocumentToNode__sv_XMLROOTSTART, v)
     return v
 }
 var DocumentToNode__sv_XMLROOTEND: int = 0
@@ -42,7 +42,7 @@ fn DocumentToNode__sget_XMLROOTEND(): int {
 }
 fn DocumentToNode__sset_XMLROOTEND(v: int): int {
     DocumentToNode__clinit()
-    DocumentToNode__sv_XMLROOTEND = v
+    DocumentToNode__sv_XMLROOTEND = jr_swap(DocumentToNode__sv_XMLROOTEND, v)
     return v
 }
 var DocumentToNode__sv_XMLJSPROOTSTART: int = 0
@@ -52,7 +52,7 @@ fn DocumentToNode__sget_XMLJSPROOTSTART(): int {
 }
 fn DocumentToNode__sset_XMLJSPROOTSTART(v: int): int {
     DocumentToNode__clinit()
-    DocumentToNode__sv_XMLJSPROOTSTART = v
+    DocumentToNode__sv_XMLJSPROOTSTART = jr_swap(DocumentToNode__sv_XMLJSPROOTSTART, v)
     return v
 }
 var DocumentToNode__sv_XMLEND: int = 0
@@ -62,7 +62,7 @@ fn DocumentToNode__sget_XMLEND(): int {
 }
 fn DocumentToNode__sset_XMLEND(v: int): int {
     DocumentToNode__clinit()
-    DocumentToNode__sv_XMLEND = v
+    DocumentToNode__sv_XMLEND = jr_swap(DocumentToNode__sv_XMLEND, v)
     return v
 }
 var DocumentToNode__sv_XMLJSPROOTENDSTART: int = 0
@@ -72,21 +72,29 @@ fn DocumentToNode__sget_XMLJSPROOTENDSTART(): int {
 }
 fn DocumentToNode__sset_XMLJSPROOTENDSTART(v: int): int {
     DocumentToNode__clinit()
-    DocumentToNode__sv_XMLJSPROOTENDSTART = v
+    DocumentToNode__sv_XMLJSPROOTENDSTART = jr_swap(DocumentToNode__sv_XMLJSPROOTENDSTART, v)
     return v
 }
 fn DocumentToNode__clinit(): int {
     if (DocumentToNode__sinit != 0) {
+        if (DocumentToNode__sinit == 2) {
+            return jr_noClassDef(jcid_DocumentToNode)
+        }
         return 0
     }
     DocumentToNode__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DocumentToNode__sv_XMLROOT = jr_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
-    DocumentToNode__sv_XMLROOTSTART = jr_str("<?xml")
-    DocumentToNode__sv_XMLROOTEND = jr_str("?>")
-    DocumentToNode__sv_XMLJSPROOTSTART = jr_str("<jsp:root")
-    DocumentToNode__sv_XMLEND = jr_str(">")
-    DocumentToNode__sv_XMLJSPROOTENDSTART = jr_str("</jsp:root")
+    DocumentToNode__sv_XMLROOT = jr_swap(DocumentToNode__sv_XMLROOT, jr_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"))
+    DocumentToNode__sv_XMLROOTSTART = jr_swap(DocumentToNode__sv_XMLROOTSTART, jr_str("<?xml"))
+    DocumentToNode__sv_XMLROOTEND = jr_swap(DocumentToNode__sv_XMLROOTEND, jr_str("?>"))
+    DocumentToNode__sv_XMLJSPROOTSTART = jr_swap(DocumentToNode__sv_XMLJSPROOTSTART, jr_str("<jsp:root"))
+    DocumentToNode__sv_XMLEND = jr_swap(DocumentToNode__sv_XMLEND, jr_str(">"))
+    DocumentToNode__sv_XMLJSPROOTENDSTART = jr_swap(DocumentToNode__sv_XMLJSPROOTENDSTART, jr_str("</jsp:root"))
+    if (jexc != 0 && jx0 == 0) {
+        DocumentToNode__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DocumentToNode__initFields(this: int): int {
@@ -113,55 +121,59 @@ fn DocumentToNode__new_0(): int {
     return this
 }
 fn DocumentToNode__s_convertDocumentToNodeString_1__pS(p_documentString: int): int {
+    jr_fenter2(0, 2)
     DocumentToNode__clinit()
-    var l_documentString: int = p_documentString
+    var l_documentString: int = jr_lhold(0, p_documentString)
         l_documentString = DocumentToNode__s_remove_3__hSSS(l_documentString, DocumentToNode__sget_XMLJSPROOTSTART(), DocumentToNode__sget_XMLEND())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_documentString = DocumentToNode__s_remove_3__hSSS(l_documentString, DocumentToNode__sget_XMLJSPROOTENDSTART(), DocumentToNode__sget_XMLEND())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_replaceXmlRoot: int = Replace__new_2(DocumentToNode__uget_XMLROOT(0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        var l_replaceXmlRoot: int = jr_lset(1, Replace__new_2(jr_tmp(DocumentToNode__uget_XMLROOT(0)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_all_1__hS(l_replaceXmlRoot, l_documentString)
+        return jr_fret(jm_all_1__hS(l_replaceXmlRoot, l_documentString))
 }
 fn DocumentToNode__s_removeXmlDefinitionFromDocumentString_1__pS(p_documentString: int): int {
+    jr_fenter2(0, 1)
     DocumentToNode__clinit()
-    var l_documentString: int = p_documentString
-        return DocumentToNode__s_remove_3__hSSS(l_documentString, DocumentToNode__uget_XMLROOTSTART(0), DocumentToNode__uget_XMLROOTEND(0))
+    var l_documentString: int = jr_lhold(0, p_documentString)
+        return jr_fret(DocumentToNode__s_remove_3__hSSS(l_documentString, DocumentToNode__uget_XMLROOTSTART(0), DocumentToNode__uget_XMLROOTEND(0)))
 }
 fn DocumentToNode__s_remove_3__pSSS(p_documentString: int, p_start: int, p_end: int): int {
+    jr_fenter2(0, 5)
     DocumentToNode__clinit()
-    var l_documentString: int = p_documentString
-    var l_start: int = p_start
-    var l_end: int = p_end
+    var l_documentString: int = jr_lhold(0, p_documentString)
+    var l_start: int = jr_lhold(1, p_start)
+    var l_end: int = jr_lhold(2, p_end)
         var l_startIndex: int = 0
         for jt(jb((jasg(&l_startIndex, jm_indexOf_1__hS(l_documentString, l_start))) != (-1))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             if jt(jb(l_startIndex >= 0)) {
                 var l_endIndex: int = jm_indexOf_2__hSI(l_documentString, l_end, l_startIndex)
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_endIndex >= 0)) {
-                    var l_startString: int = jm_substring_2__hII(l_documentString, 0, l_startIndex)
+                    var l_startString: int = jr_lset(3, jm_substring_2__hII(l_documentString, 0, l_startIndex))
                     if (jexc != 0) {
     break
     }
-                    var l_resultString: int = jm_substring_1__hI(l_documentString, ji(l_endIndex + 1))
+                    var l_resultString: int = jr_lset(4, jm_substring_1__hI(l_documentString, ji(l_endIndex + 1)))
                     if (jexc != 0) {
     break
     }
-                    return jr_concat(l_startString, l_resultString)
+                    return jr_fret(jr_concat(l_startString, l_resultString))
                 }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_documentString
+        return jr_fret(l_documentString)
 }
 

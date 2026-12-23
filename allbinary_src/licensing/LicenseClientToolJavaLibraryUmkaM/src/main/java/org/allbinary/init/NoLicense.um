@@ -17,10 +17,18 @@
 var NoLicense__sinit: int = 0
 fn NoLicense__clinit(): int {
     if (NoLicense__sinit != 0) {
+        if (NoLicense__sinit == 2) {
+            return jr_noClassDef(jcid_NoLicense)
+        }
         return 0
     }
     NoLicense__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NoLicense__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoLicense__initFields(this: int): int {
@@ -47,13 +55,14 @@ fn NoLicense__new_0(): int {
     return this
 }
 fn NoLicense__s_init_2__pOS(p_classLoader: int, p_pathString: int): int {
+    jr_fenter2(0, 2)
     NoLicense__clinit()
-    var l_classLoader: int = p_classLoader
-    var l_pathString: int = p_pathString
+    var l_classLoader: int = jr_lhold(0, p_classLoader)
+    var l_pathString: int = jr_lhold(1, p_pathString)
         Globals__s_init_2__hOS__xClassLoader_String(l_classLoader, l_pathString)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

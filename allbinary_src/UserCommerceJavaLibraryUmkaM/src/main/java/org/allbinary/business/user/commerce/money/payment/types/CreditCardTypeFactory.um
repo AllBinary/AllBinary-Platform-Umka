@@ -15,6 +15,7 @@
 
 // jclass CreditCardTypeFactory extends Object
 // jfield CreditCardTypeFactory VISA MASTERCARD DISCOVER AMERICANEXPRESS
+// jfieldref CreditCardTypeFactory VISA MASTERCARD DISCOVER AMERICANEXPRESS
 var CreditCardTypeFactory__sinit: int = 0
 var CreditCardTypeFactory__sv_instance: int = 0
 fn CreditCardTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CreditCardTypeFactory__sget_instance(): int {
 }
 fn CreditCardTypeFactory__sset_instance(v: int): int {
     CreditCardTypeFactory__clinit()
-    CreditCardTypeFactory__sv_instance = v
+    CreditCardTypeFactory__sv_instance = jr_swap(CreditCardTypeFactory__sv_instance, v)
     return v
 }
 fn CreditCardTypeFactory__clinit(): int {
     if (CreditCardTypeFactory__sinit != 0) {
+        if (CreditCardTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CreditCardTypeFactory)
+        }
         return 0
     }
     CreditCardTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CreditCardTypeFactory__sv_instance = CreditCardTypeFactory__new_0()
+    CreditCardTypeFactory__sv_instance = jr_swap(CreditCardTypeFactory__sv_instance, CreditCardTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CreditCardTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CreditCardTypeFactory__initFields(this: int): int {

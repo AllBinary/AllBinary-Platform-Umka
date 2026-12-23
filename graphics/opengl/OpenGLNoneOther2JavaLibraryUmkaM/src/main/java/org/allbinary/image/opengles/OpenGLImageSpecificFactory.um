@@ -23,16 +23,24 @@ fn OpenGLImageSpecificFactory__sget_instance(): int {
 }
 fn OpenGLImageSpecificFactory__sset_instance(v: int): int {
     OpenGLImageSpecificFactory__clinit()
-    OpenGLImageSpecificFactory__sv_instance = v
+    OpenGLImageSpecificFactory__sv_instance = jr_swap(OpenGLImageSpecificFactory__sv_instance, v)
     return v
 }
 fn OpenGLImageSpecificFactory__clinit(): int {
     if (OpenGLImageSpecificFactory__sinit != 0) {
+        if (OpenGLImageSpecificFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLImageSpecificFactory)
+        }
         return 0
     }
     OpenGLImageSpecificFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLImageSpecificFactory__sv_instance = OpenGLImageSpecificFactory__new_0()
+    OpenGLImageSpecificFactory__sv_instance = jr_swap(OpenGLImageSpecificFactory__sv_instance, OpenGLImageSpecificFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLImageSpecificFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLImageSpecificFactory__initFields(this: int): int {

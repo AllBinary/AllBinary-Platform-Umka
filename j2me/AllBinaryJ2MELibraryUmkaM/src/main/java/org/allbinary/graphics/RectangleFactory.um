@@ -22,7 +22,7 @@ fn RectangleFactory__sget_SINGLETON(): int {
 }
 fn RectangleFactory__sset_SINGLETON(v: int): int {
     RectangleFactory__clinit()
-    RectangleFactory__sv_SINGLETON = v
+    RectangleFactory__sv_SINGLETON = jr_swap(RectangleFactory__sv_SINGLETON, v)
     return v
 }
 var RectangleFactory__sv_ARRAY_OF_ARRAYS: int = 0
@@ -32,17 +32,25 @@ fn RectangleFactory__sget_ARRAY_OF_ARRAYS(): int {
 }
 fn RectangleFactory__sset_ARRAY_OF_ARRAYS(v: int): int {
     RectangleFactory__clinit()
-    RectangleFactory__sv_ARRAY_OF_ARRAYS = v
+    RectangleFactory__sv_ARRAY_OF_ARRAYS = jr_swap(RectangleFactory__sv_ARRAY_OF_ARRAYS, v)
     return v
 }
 fn RectangleFactory__clinit(): int {
     if (RectangleFactory__sinit != 0) {
+        if (RectangleFactory__sinit == 2) {
+            return jr_noClassDef(jcid_RectangleFactory)
+        }
         return 0
     }
     RectangleFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RectangleFactory__sv_SINGLETON = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0)
-    RectangleFactory__sv_ARRAY_OF_ARRAYS = jr_newArray2(0, 0)
+    RectangleFactory__sv_SINGLETON = jr_swap(RectangleFactory__sv_SINGLETON, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0))
+    RectangleFactory__sv_ARRAY_OF_ARRAYS = jr_swap(RectangleFactory__sv_ARRAY_OF_ARRAYS, jr_newArray2R(0, 0))
+    if (jexc != 0 && jx0 == 0) {
+        RectangleFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RectangleFactory__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass TitleView extends Object implements DomNodeInterface
 // jfield TitleView logUtil commonStrings title
+// jfieldref TitleView logUtil commonStrings title
 var TitleView__sinit: int = 0
 var TitleView__sv_NAME: int = 0
 fn TitleView__sget_NAME(): int {
@@ -23,16 +24,24 @@ fn TitleView__sget_NAME(): int {
 }
 fn TitleView__sset_NAME(v: int): int {
     TitleView__clinit()
-    TitleView__sv_NAME = v
+    TitleView__sv_NAME = jr_swap(TitleView__sv_NAME, v)
     return v
 }
 fn TitleView__clinit(): int {
     if (TitleView__sinit != 0) {
+        if (TitleView__sinit == 2) {
+            return jr_noClassDef(jcid_TitleView)
+        }
         return 0
     }
     TitleView__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TitleView__sv_NAME = jr_str("None")
+    TitleView__sv_NAME = jr_swap(TitleView__sv_NAME, jr_str("None"))
+    if (jexc != 0 && jx0 == 0) {
+        TitleView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TitleView__initFields(this: int): int {
@@ -68,43 +77,45 @@ fn TitleView__new_0(): int {
     return this
 }
 fn TitleView__init_1(this: int, p_node: int): int {
-    var l_node: int = p_node
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     TitleView__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_titleTextNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_TEXT(TitleData__s_getInstance_0()), jm_getChildNodes_0(l_node))
+        var l_titleTextNode: int = jr_lset(2, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_TEXT(TitleData__s_getInstance_0())), jm_getChildNodes_0(l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_valueNode: int = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE(), jm_getChildNodes_0(l_titleTextNode))
+        var l_valueNode: int = jr_lset(3, DomSearchHelper__s_getNode_2__hSU(jr_tmp(DomData__sget_VALUE()), jm_getChildNodes_0(l_titleTextNode)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TitleView__uset_title(this, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_valueNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), TitleView__uget_title(this))) && jexc == 0 {
             TitleView__uset_title(this, TitleView__sget_NAME())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(TitleView__uget_logUtil(this), jr_concat(jr_str("Title: "), jm_getTitle_0(this)), this, jr_str("Consructor()"))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(TitleView__uget_logUtil(this)), jr_concat(jr_str("Title: "), jm_getTitle_0(this)), this, jr_str("Consructor()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TitleView__new_1(p_node: int): int {
     TitleView__clinit()
@@ -116,29 +127,31 @@ fn TitleView__new_1(p_node: int): int {
     return this
 }
 fn TitleView__init_b_1(this: int, p_hashMap: int): int {
-    var l_hashMap: int = p_hashMap
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     TitleView__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(TitleView__uget_logUtil(this), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jgetf_CONSTRUCTOR(TitleView__uget_commonStrings(this)))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(TitleView__uget_logUtil(this)), jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)), this, jgetf_CONSTRUCTOR(TitleView__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getFormData_1__hO__xHashMap(this, l_hashMap)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TitleView__new_b_1(p_hashMap: int): int {
     TitleView__clinit()
@@ -153,45 +166,51 @@ fn TitleView__m_getTitle_0(this: int): int {
         return TitleView__uget_title(this)
 }
 fn TitleView__m_getFormData_1__pO__xHashMap(this: int, p_hashMap: int): int {
-    var l_hashMap: int = p_hashMap
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
         TitleView__uset_title(this, jm_get_1__hS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), TitleView__uget_title(this))) && jexc == 0 {
             TitleView__uset_title(this, TitleView__sget_NAME())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TitleView__m_toHashMap_0(this: int): int {
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_hashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jm_getTitle_0(this))
+        jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_TEXT(TitleData__s_getInstance_0())), jm_getTitle_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn TitleView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_hashMap: int = jm_toHashMap_0(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_hashMap: int = jr_lset(2, jm_toHashMap_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(TitleView__uget_logUtil(this), jr_concat(jr_str("TitleView HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toXmlNode()"))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(TitleView__uget_logUtil(this)), jr_concat(jr_str("TitleView HashMap: "), jm_toString_0(l_hashMap)), this, jr_str("toXmlNode()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(TitleData__s_getInstance_0()), l_hashMap)
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(TitleData__s_getInstance_0()), l_hashMap))
 }
 

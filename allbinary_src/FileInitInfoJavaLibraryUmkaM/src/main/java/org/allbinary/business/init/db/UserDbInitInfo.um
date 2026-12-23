@@ -22,31 +22,41 @@ fn UserDbInitInfo__sget_INITFILE(): int {
 }
 fn UserDbInitInfo__sset_INITFILE(v: int): int {
     UserDbInitInfo__clinit()
-    UserDbInitInfo__sv_INITFILE = v
+    UserDbInitInfo__sv_INITFILE = jr_swap(UserDbInitInfo__sv_INITFILE, v)
     return v
 }
 fn UserDbInitInfo__clinit(): int {
     if (UserDbInitInfo__sinit != 0) {
+        if (UserDbInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_UserDbInitInfo)
+        }
         return 0
     }
     UserDbInitInfo__sinit = 1
+    jx0 := jexc
     DbInitInfo__clinit()
-    UserDbInitInfo__sv_INITFILE = jr_str("userdbinitdata.dat")
+    UserDbInitInfo__sv_INITFILE = jr_swap(UserDbInitInfo__sv_INITFILE, jr_str("userdbinitdata.dat"))
+    if (jexc != 0 && jx0 == 0) {
+        UserDbInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserDbInitInfo__initFields(this: int): int {
     return 0
 }
 fn UserDbInitInfo__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         DbInitInfo__init_2(this, UserDbInitInfo__uget_INITFILE(this), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UserDbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserDbInitInfo__new_0(): int {
     UserDbInitInfo__clinit()
@@ -58,16 +68,18 @@ fn UserDbInitInfo__new_0(): int {
     return this
 }
 fn UserDbInitInfo__init_1(this: int, p_read: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_read: int = p_read
         DbInitInfo__init_2(this, UserDbInitInfo__uget_INITFILE(this), l_read)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UserDbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserDbInitInfo__new_1(p_read: int): int {
     UserDbInitInfo__clinit()

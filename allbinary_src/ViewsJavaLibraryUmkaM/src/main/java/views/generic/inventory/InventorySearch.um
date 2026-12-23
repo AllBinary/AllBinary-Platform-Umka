@@ -15,13 +15,22 @@
 
 // jclass InventorySearch extends Object implements InventoryViewSearchInterface
 // jfield InventorySearch logUtil commonStrings basicItemData searchRequest
+// jfieldref InventorySearch logUtil commonStrings basicItemData searchRequest
 var InventorySearch__sinit: int = 0
 fn InventorySearch__clinit(): int {
     if (InventorySearch__sinit != 0) {
+        if (InventorySearch__sinit == 2) {
+            return jr_noClassDef(jcid_InventorySearch)
+        }
         return 0
     }
     InventorySearch__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InventorySearch__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventorySearch__initFields(this: int): int {
@@ -40,17 +49,19 @@ fn InventorySearch__initFields(this: int): int {
     return 0
 }
 fn InventorySearch__init_1(this: int, p_searchRequest: int): int {
-    var l_searchRequest: int = p_searchRequest
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_searchRequest: int = jr_lhold(1, p_searchRequest)
         Object__init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InventorySearch__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InventorySearch__uset_searchRequest(this, l_searchRequest)
-    return 0
+    return jr_fret(0)
 }
 fn InventorySearch__new_1(p_searchRequest: int): int {
     InventorySearch__clinit()
@@ -62,32 +73,34 @@ fn InventorySearch__new_1(p_searchRequest: int): int {
     return this
 }
 fn InventorySearch__m_searchSingleStaticPage_0(this: int): int {
-        var jret_N74895: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+        var jret_N74905: int = 0
         for true {
-            var l_storeFront: int = jm_getStoreFront_0(InventorySearch__uget_searchRequest(this))
+            var l_storeFront: int = jr_lset(2, jm_getStoreFront_0(InventorySearch__uget_searchRequest(this)))
             if (jexc != 0) {
     break
     }
-            var l_searchParams: int = jm_getParams_0(InventorySearch__uget_searchRequest(this))
+            var l_searchParams: int = jr_lset(3, jm_getParams_0(InventorySearch__uget_searchRequest(this)))
             if (jexc != 0) {
     break
     }
-            var l_columnValueHashMap: int = jm_get_0(l_searchParams)
+            var l_columnValueHashMap: int = jr_lset(4, jm_get_0(l_searchParams))
             if (jexc != 0) {
     break
     }
-            var l_file: int = jm_getFile_2__hSS(StaticPagesEntity__new_0(), jm_getName_0(l_storeFront), jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_get_1__hS(l_columnValueHashMap, jgetf_KEYWORDS(InventorySearch__uget_basicItemData(this)))))
+            var l_file: int = jr_lset(5, jm_getFile_2__hSS(StaticPagesEntity__new_0(), jr_tmp(jm_getName_0(l_storeFront)), jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0())), jr_cast(jm_get_1__hS(l_columnValueHashMap, jgetf_KEYWORDS(InventorySearch__uget_basicItemData(this))), jccid_String))))
             if (jexc != 0) {
     break
     }
             if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_file)) && jexc == 0 {
-                jret_N74895 = 0
+                jret_N74905 = 0
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else if jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
     break
     }
@@ -119,11 +132,11 @@ fn InventorySearch__m_searchSingleStaticPage_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_filePath: int = jm_all_1__hS(Replace__new_2(jgetf_SPACE(CommonSeps__s_getInstance_0()), jr_str("%20")), jm_toString_0(l_stringBuffer))
+                var l_filePath: int = jr_lset(6, jm_all_1__hS(Replace__new_2(jgetf_SPACE(CommonSeps__s_getInstance_0()), jr_str("%20")), jm_toString_0(l_stringBuffer)))
                 if (jexc != 0) {
     break
     }
-                jret_N74895 = l_filePath
+                jret_N74905 = l_filePath
                 if (jexc == 0) {
     jexc = -1
     }
@@ -135,91 +148,95 @@ fn InventorySearch__m_searchSingleStaticPage_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventorySearch__uget_logUtil(this), jgetf_FAILURE(InventorySearch__uget_commonStrings(this)), this, jr_str("searchSingleStaticPage"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Static")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74895
+    return jr_fret(jret_N74905)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventorySearch__m_searchSingleDynamicPage_0(this: int): int {
-        var jret_N75950: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N75992: int = 0
         for true {
-            var l_str: int = jm_search_0(this)
+            var l_str: int = jr_lset(1, jm_search_0(this))
             if (jexc != 0) {
     break
     }
-            jret_N75950 = jr_aget(l_str, jm_intValue_0(jm_getStartPageInt_0(jm_getParams_0(InventorySearch__uget_searchRequest(this)))))
+            jret_N75992 = jr_aget(l_str, jm_intValue_0(jm_getStartPageInt_0(jm_getParams_0(InventorySearch__uget_searchRequest(this)))))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventorySearch__uget_logUtil(this), jgetf_FAILURE(InventorySearch__uget_commonStrings(this)), this, jr_str("searchSingleDynamicPage"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Dynamically")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75950
+    return jr_fret(jret_N75992)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventorySearch__m_search_0(this: int): int {
-        var l_abeClientInformation: int = ServiceClientInformationInterfaceFactory__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_abeClientInformation: int = jr_lset(1, ServiceClientInformationInterfaceFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inventorySearchUtil: int = InventorySearchUtil__s_getInstance_0()
+        var l_inventorySearchUtil: int = jr_lset(2, InventorySearchUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, InventorySearch__uget_searchRequest(this))
+        var l_vector: int = jr_lset(3, jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, InventorySearch__uget_searchRequest(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_vector)
+        return jr_fret(jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_vector))
 }
 fn InventorySearch__m_getProduct_1__pS(this: int, p_product: int): int {
-    var l_product: int = p_product
-        var l_abeClientInformation: int = ServiceClientInformationInterfaceFactory__s_getInstance_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_product: int = jr_lhold(1, p_product)
+        var l_abeClientInformation: int = jr_lset(2, ServiceClientInformationInterfaceFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getProduct_3__hOOS(InventorySearchProductUtil__s_getInstance_0(), l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_product)
+        return jr_fret(jm_getProduct_3__hOOS(InventorySearchProductUtil__s_getInstance_0(), l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_product))
 }
 

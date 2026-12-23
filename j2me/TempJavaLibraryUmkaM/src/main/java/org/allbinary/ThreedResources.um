@@ -22,16 +22,24 @@ fn ThreedResources__sget_threedResources(): int {
 }
 fn ThreedResources__sset_threedResources(v: int): int {
     ThreedResources__clinit()
-    ThreedResources__sv_threedResources = v
+    ThreedResources__sv_threedResources = jr_swap(ThreedResources__sv_threedResources, v)
     return v
 }
 fn ThreedResources__clinit(): int {
     if (ThreedResources__sinit != 0) {
+        if (ThreedResources__sinit == 2) {
+            return jr_noClassDef(jcid_ThreedResources)
+        }
         return 0
     }
     ThreedResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThreedResources__sv_threedResources = ThreedResources__new_0()
+    ThreedResources__sv_threedResources = jr_swap(ThreedResources__sv_threedResources, ThreedResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThreedResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThreedResources__initFields(this: int): int {

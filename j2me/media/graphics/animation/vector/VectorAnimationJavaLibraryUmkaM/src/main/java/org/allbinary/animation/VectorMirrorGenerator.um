@@ -15,6 +15,7 @@
 
 // jclass VectorMirrorGenerator extends Object
 // jfield VectorMirrorGenerator logUtil vectorAnimationUtil
+// jfieldref VectorMirrorGenerator logUtil vectorAnimationUtil
 var VectorMirrorGenerator__sinit: int = 0
 var VectorMirrorGenerator__sv_instance: int = 0
 fn VectorMirrorGenerator__sget_instance(): int {
@@ -23,16 +24,24 @@ fn VectorMirrorGenerator__sget_instance(): int {
 }
 fn VectorMirrorGenerator__sset_instance(v: int): int {
     VectorMirrorGenerator__clinit()
-    VectorMirrorGenerator__sv_instance = v
+    VectorMirrorGenerator__sv_instance = jr_swap(VectorMirrorGenerator__sv_instance, v)
     return v
 }
 fn VectorMirrorGenerator__clinit(): int {
     if (VectorMirrorGenerator__sinit != 0) {
+        if (VectorMirrorGenerator__sinit == 2) {
+            return jr_noClassDef(jcid_VectorMirrorGenerator)
+        }
         return 0
     }
     VectorMirrorGenerator__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VectorMirrorGenerator__sv_instance = VectorMirrorGenerator__new_0()
+    VectorMirrorGenerator__sv_instance = jr_swap(VectorMirrorGenerator__sv_instance, VectorMirrorGenerator__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        VectorMirrorGenerator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VectorMirrorGenerator__initFields(this: int): int {
@@ -71,37 +80,40 @@ fn VectorMirrorGenerator__new_0(): int {
     return this
 }
 fn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int(this: int, p_points: int, p_width: int): int {
-    var l_points: int = p_points
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_points: int = jr_lhold(1, p_points)
     var l_width: int = p_width
-        var jret_N68466: int = 0
+        var jret_N68470: int = 0
         for true {
-            var l_pointFactory: int = PointFactory__s_getInstance_0()
+            var l_pointFactory: int = jr_lset(2, PointFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_pointBasicArrayList: int = 0
-            var l_nextPoints: int = 0
+            var l_pointBasicArrayList: int = jr_lset(3, 0)
+            var l_nextPoints: int = jr_lset(4, 0)
             var l_size2: int = 0
             var l_size: int = jr_alen(l_points)
             if (jexc != 0) {
     break
     }
-            var l_pointsBasicArrayList: int = BasicArrayListS__new_1(l_size)
+            var l_pointsBasicArrayList: int = jr_lset(5, BasicArrayListS__new_1(l_size))
             if (jexc != 0) {
     break
     }
             {
                 var l_frame: int = 0
-                var jfirst_N68713: bool = true
+                var jfirst_N68721: bool = true
                 for true {
-                    if (!jfirst_N68713) {
+                    if (!jfirst_N68721) {
                         l_frame = ji(l_frame + 1)
                     }
-                    jfirst_N68713 = false
+                    jfirst_N68721 = false
                     if (!jt(jb(l_frame < l_size))) {
                         break
                     }
-                l_nextPoints = jr_keep(jr_aget(l_points, l_frame), l_nextPoints)
+                if jpendN > 0 { jr_safe() }
+                l_nextPoints = jr_lset(4, jr_keep(jr_aget(l_points, l_frame), l_nextPoints))
                 if (jexc != 0) {
     break
     }
@@ -109,21 +121,22 @@ fn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int(this: int, p_points:
                 if (jexc != 0) {
     break
     }
-                l_pointBasicArrayList = jr_keep(BasicArrayListS__new_1(l_size2), l_pointBasicArrayList)
+                l_pointBasicArrayList = jr_lset(3, jr_keep(BasicArrayListS__new_1(l_size2), l_pointBasicArrayList))
                 if (jexc != 0) {
     break
     }
                 {
                     var l_index: int = 0
-                    var jfirst_N68841: bool = true
+                    var jfirst_N68852: bool = true
                     for true {
-                        if (!jfirst_N68841) {
+                        if (!jfirst_N68852) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N68841 = false
+                        jfirst_N68852 = false
                         if (!jt(jb(l_index < l_size2))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_nextPoints, l_index), 0), jr_aget(jr_aget(l_nextPoints, l_index), 1)))
                     if (jexc != 0) {
     break
@@ -144,16 +157,17 @@ fn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int(this: int, p_points:
     }
             {
                 var l_index: int = 0
-                var jfirst_N69130: bool = true
+                var jfirst_N69145: bool = true
                 for true {
-                    if (!jfirst_N69130) {
+                    if (!jfirst_N69145) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69130 = false
+                    jfirst_N69145 = false
                     if (!jt(jb(l_index < jr_alen(l_points))) || jexc != 0) {
                         break
                     }
-                jm_add_1__hU(l_pointsBasicArrayList, jm_getInstance_2__hOI__xBasicArrayList_int(this, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_index), l_width))
+                if jpendN > 0 { jr_safe() }
+                jm_add_1__hU(l_pointsBasicArrayList, jm_getInstance_2__hOI__xBasicArrayList_int(this, jr_cast(jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_index), jccid_BasicArrayList), l_width))
                 if (jexc != 0) {
     break
     }
@@ -162,53 +176,54 @@ fn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int(this: int, p_points:
             if (jexc != 0) {
     break
     }
-            var l_newPoints: int = jm_toAnimationArrayFromListOfPointList_1__hO__xBasicArrayList(VectorMirrorGenerator__uget_vectorAnimationUtil(this), l_pointsBasicArrayList)
+            var l_newPoints: int = jr_lset(6, jm_toAnimationArrayFromListOfPointList_1__hO__xBasicArrayList(VectorMirrorGenerator__uget_vectorAnimationUtil(this), l_pointsBasicArrayList))
             if (jexc != 0) {
     break
     }
-            jret_N68466 = l_newPoints
+            jret_N68470 = l_newPoints
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(7)
+            var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(VectorMirrorGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68466
+    return jr_fret(jret_N68470)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int(this: int, p_pointBasicArrayList: int, p_width: int): int {
-    var l_pointBasicArrayList: int = p_pointBasicArrayList
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_pointBasicArrayList: int = jr_lhold(2, p_pointBasicArrayList)
     var l_width: int = p_width
-        var l_graphicsPipe: int = BasicGraphicsPipeline__new_1(l_pointBasicArrayList)
+        var l_graphicsPipe: int = jr_hold(0, BasicGraphicsPipeline__new_1(l_pointBasicArrayList))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_mirror_1__hI(l_graphicsPipe, l_width)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 

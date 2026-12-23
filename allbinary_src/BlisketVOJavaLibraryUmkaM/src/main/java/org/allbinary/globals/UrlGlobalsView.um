@@ -17,10 +17,18 @@
 var UrlGlobalsView__sinit: int = 0
 fn UrlGlobalsView__clinit(): int {
     if (UrlGlobalsView__sinit != 0) {
+        if (UrlGlobalsView__sinit == 2) {
+            return jr_noClassDef(jcid_UrlGlobalsView)
+        }
         return 0
     }
     UrlGlobalsView__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UrlGlobalsView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UrlGlobalsView__initFields(this: int): int {
@@ -47,19 +55,21 @@ fn UrlGlobalsView__new_0(): int {
     return this
 }
 fn UrlGlobalsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_hashMap: int = jr_lset(2, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, UrlGlobalsData__sget_WEBAPPPATH(), jm_getWebappPath_0(UrlGlobalsView__uget_URLGLOBALS(this)))
+        jm_put_2__hSS(l_hashMap, jr_tmp(UrlGlobalsData__sget_WEBAPPPATH()), jm_getWebappPath_0(UrlGlobalsView__uget_URLGLOBALS(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_node: int = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, UrlGlobalsData__sget_NAME(), l_hashMap)
+        var l_node: int = jr_lset(3, ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, UrlGlobalsData__sget_NAME(), l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

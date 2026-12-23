@@ -15,6 +15,7 @@
 
 // jclass ThreadFactoryUtil extends Object
 // jfield ThreadFactoryUtil logUtil
+// jfieldref ThreadFactoryUtil logUtil
 var ThreadFactoryUtil__sinit: int = 0
 var ThreadFactoryUtil__sv_instance: int = 0
 fn ThreadFactoryUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ThreadFactoryUtil__sget_instance(): int {
 }
 fn ThreadFactoryUtil__sset_instance(v: int): int {
     ThreadFactoryUtil__clinit()
-    ThreadFactoryUtil__sv_instance = v
+    ThreadFactoryUtil__sv_instance = jr_swap(ThreadFactoryUtil__sv_instance, v)
     return v
 }
 fn ThreadFactoryUtil__clinit(): int {
     if (ThreadFactoryUtil__sinit != 0) {
+        if (ThreadFactoryUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ThreadFactoryUtil)
+        }
         return 0
     }
     ThreadFactoryUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThreadFactoryUtil__sv_instance = ThreadFactoryUtil__new_0()
+    ThreadFactoryUtil__sv_instance = jr_swap(ThreadFactoryUtil__sv_instance, ThreadFactoryUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThreadFactoryUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThreadFactoryUtil__initFields(this: int): int {
@@ -63,72 +72,80 @@ fn ThreadFactoryUtil__s_getInstance_0(): int {
         return ThreadFactoryUtil__sget_instance()
 }
 fn ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO__xGameCanvasRunnableInterface(this: int, p_runnable: int): int {
-    var l_runnable: int = p_runnable
-        return jm_getInstanceType_2__hOI__xGameCanvasRunnableInterface_int(this, l_runnable, jm_getType_0(l_runnable))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_runnable: int = jr_lhold(1, p_runnable)
+        return jr_fret(jm_getInstanceType_2__hOI__xGameCanvasRunnableInterface_int(this, l_runnable, jm_getType_0(l_runnable)))
 }
 fn ThreadFactoryUtil__m_getInstanceForRunnable_1__pO__xABRunnable(this: int, p_runnable: int): int {
-    var l_runnable: int = p_runnable
-        return jm_getInstanceType_2__hOI__xABRunnable_int(this, l_runnable, jm_getType_0(l_runnable))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_runnable: int = jr_lhold(1, p_runnable)
+        return jr_fret(jm_getInstanceType_2__hOI__xABRunnable_int(this, l_runnable, jm_getType_0(l_runnable)))
 }
 fn ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int(this: int, p_runnable: int, p_type: int): int {
-    var l_runnable: int = p_runnable
+    jr_fenter2(2, 9)
+    jr_lhold(2, this)
+    var l_runnable: int = jr_lhold(3, p_runnable)
     var l_type: int = p_type
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(J2MEUtil__s_isHTML_0()) && jexc == 0 {
             if jt(jb(jt(jb(l_type == DemoCanvas__sget_TYPE())) || jt(jb(l_type == AllBinaryGameCanvas__sget_TYPE())))) {
-                var l_demoGameSingleThreadStartRunnable: int = RunnableCanvasSingleThreadStartRunnable__new_1(l_runnable)
+                var l_demoGameSingleThreadStartRunnable: int = jr_lset(6, RunnableCanvasSingleThreadStartRunnable__new_1(l_runnable))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_runnable))), this, jgetf_CONSTRUCTOR(l_commonStrings))
+                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jr_str("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_runnable))), this, jgetf_CONSTRUCTOR(l_commonStrings))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_primaryThreadPool: int = PrimaryThreadPool__s_getInstance_0()
+                var l_primaryThreadPool: int = jr_lset(7, PrimaryThreadPool__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_runTask_1__hO__xRunnableCanvasSingleThreadStartRunnable(l_primaryThreadPool, l_demoGameSingleThreadStartRunnable)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else {
-                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Using Pseudo Thread for Runnable under PlayN/HTML5: ")), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_runnable))), this, jgetf_CONSTRUCTOR(l_commonStrings))
+                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Using Pseudo Thread for Runnable under PlayN/HTML5: "))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_runnable))), this, jgetf_CONSTRUCTOR(l_commonStrings))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_primaryThreadPool: int = PrimaryThreadPool__s_getInstance_0()
+                var l_primaryThreadPool: int = jr_lset(5, PrimaryThreadPool__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_runTask_1__hO__xRunnable(l_primaryThreadPool, l_runnable)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_thread: int = Thread__new_2(l_runnable, jm_toString_0(l_runnable))
+        var l_thread: int = jr_lset(8, Thread__new_2(l_runnable, jm_toString_0(l_runnable)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(ThreadFactoryUtil__uget_logUtil(this), jm_toString_0(l_thread), this, jgetf_CONSTRUCTOR(l_commonStrings))
+        jm_putF_3__hSOS(jr_tmp(ThreadFactoryUtil__uget_logUtil(this)), jm_toString_0(l_thread), this, jgetf_CONSTRUCTOR(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_thread
+        return jr_fret(l_thread)
 }
 fn ThreadFactoryUtil__m_start_1__pO__xThread(this: int, p_thread: int): int {
-    var l_thread: int = p_thread
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_thread: int = jr_lhold(1, p_thread)
         jm_start_0(l_thread)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

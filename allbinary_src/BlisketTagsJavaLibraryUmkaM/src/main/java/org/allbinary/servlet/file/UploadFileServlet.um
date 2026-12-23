@@ -15,13 +15,22 @@
 
 // jclass UploadFileServlet extends HttpServlet
 // jfield UploadFileServlet logUtil commonStrings requestHashMap fileName
+// jfieldref UploadFileServlet logUtil commonStrings requestHashMap fileName
 var UploadFileServlet__sinit: int = 0
 fn UploadFileServlet__clinit(): int {
     if (UploadFileServlet__sinit != 0) {
+        if (UploadFileServlet__sinit == 2) {
+            return jr_noClassDef(jcid_UploadFileServlet)
+        }
         return 0
     }
     UploadFileServlet__sinit = 1
+    jx0 := jexc
     HttpServlet__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UploadFileServlet__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UploadFileServlet__initFields(this: int): int {
@@ -52,11 +61,13 @@ fn UploadFileServlet__new_0(): int {
     return this
 }
 fn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse(this: int, p_request: int, p_response: int): int {
-    var l_request: int = p_request
-    var l_response: int = p_response
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+    var l_response: int = jr_lhold(2, p_response)
         var l_isError: int = 0
-        var l_inputStream: int = 0
-        var jret_N73499: int = 0
+        var l_inputStream: int = jr_lset(3, 0)
+        var jret_N73526: int = 0
         for true {
             jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0(), l_request)
             if (jexc != 0) {
@@ -66,7 +77,7 @@ fn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRe
             if (jexc != 0) {
     break
     }
-            var l_filePath: int = jm_get_1__hS(UploadFileServlet__uget_requestHashMap(this), jgetf_UPLOAD_TO_FILE_PATH(FileUploadData__s_getInstance_0()))
+            var l_filePath: int = jr_lset(4, jr_cast(jm_get_1__hS(jr_tmp(UploadFileServlet__uget_requestHashMap(this)), jgetf_UPLOAD_TO_FILE_PATH(FileUploadData__s_getInstance_0())), jccid_String))
             if (jexc != 0) {
     break
     }
@@ -81,11 +92,11 @@ fn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRe
     }
                 break
             }
-            var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_hashMap: int = jr_lset(5, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_authenticationHelper: int = jm_getInstance_2__hOO__xHashMap_HttpServletRequest(AuthenticationHelperFactory__new_0(), l_hashMap, l_request)
+            var l_authenticationHelper: int = jr_lset(6, jr_cast(jm_getInstance_2__hOO__xHashMap_HttpServletRequest(AuthenticationHelperFactory__new_0(), l_hashMap, l_request), jccid_AuthenticationHelper))
             if (jexc != 0) {
     break
     }
@@ -99,7 +110,7 @@ fn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRe
                     if (jexc != 0) {
     break
     }
-                    jm_write_1__hU(jm_getOutputStream_0(l_response), jm_getBytes_0(jr_str("OK!")))
+                    jm_write_1__hU(jr_tmp(jm_getOutputStream_0(l_response)), jm_getBytes_0(jr_str("OK!")))
                     if (jexc != 0) {
     break
     }
@@ -126,10 +137,9 @@ fn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRe
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UploadFileServlet__uget_logUtil(this), jgetf_EXCEPTION(UploadFileServlet__uget_commonStrings(this)), this, jr_str("processRequest()"), l_e)
                 if (jexc != 0) {
     break
@@ -147,42 +157,44 @@ fn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRe
             }
         }
         {
-            var jsave_N73499: int = jexc
+            var jsave_N73526: int = jexc
             jexc = 0
             if jt(jnot(l_isError)) {
-                jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
+                jm_close_1__hU(jr_tmp(StreamUtil__s_getInstance_0()), jm_getOutputStream_0(l_response))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if jt(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) && jexc == 0 {
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N73499
+    jexc = jsave_N73526
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73499
+    return jr_fret(jret_N73526)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UploadFileServlet__m_saveFile_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
-        var l_fileOutputStream: int = 0
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_filePath: int = jr_lhold(2, p_filePath)
+        var l_fileOutputStream: int = jr_lset(3, 0)
         for true {
-            var l_fileItem: int = jm_get_1__hS(UploadFileServlet__uget_requestHashMap(this), jgetf_FILE_DATA(FileUploadData__s_getInstance_0()))
+            var l_fileItem: int = jr_lset(4, jm_get_1__hS(jr_tmp(UploadFileServlet__uget_requestHashMap(this)), jgetf_FILE_DATA(FileUploadData__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_fileItem != 0)) && jt(jb(jm_getSize_0(l_fileItem) > 1)))) && jexc == 0 {
-                UploadFileServlet__uset_fileName(this, jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0(), jm_getName_0(l_fileItem)))
+                UploadFileServlet__uset_fileName(this, jm_generateFileName_1__hS(jr_tmp(HttpRequestUtil__s_getInstance_0()), jm_getName_0(l_fileItem)))
                 if (jexc != 0) {
     break
     }
@@ -192,12 +204,12 @@ fn UploadFileServlet__m_saveFile_1__pS(this: int, p_filePath: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_file: int = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_filePath))
+                var l_file: int = jr_lset(5, AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_filePath)))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                     if (jexc != 0) {
     break
     }
@@ -217,7 +229,7 @@ fn UploadFileServlet__m_saveFile_1__pS(this: int, p_filePath: int): int {
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(UploadFileServlet__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("saveFile()"))
+                    jm_putF_3__hSOS(jr_tmp(UploadFileServlet__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("saveFile()"))
                     if (jexc != 0) {
     break
     }
@@ -229,7 +241,7 @@ fn UploadFileServlet__m_saveFile_1__pS(this: int, p_filePath: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_byteArray: int = jm_get_0(l_fileItem)
+                var l_byteArray: int = jr_lset(6, jm_get_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -246,7 +258,7 @@ fn UploadFileServlet__m_saveFile_1__pS(this: int, p_filePath: int): int {
                 if (jexc != 0) {
     break
     }
-                l_fileOutputStream = jr_keep(AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_fileOutputStream)
+                l_fileOutputStream = jr_lset(3, jr_keep(AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_fileOutputStream))
                 if (jexc != 0) {
     break
     }
@@ -261,40 +273,44 @@ fn UploadFileServlet__m_saveFile_1__pS(this: int, p_filePath: int): int {
             break
         }
         {
-            var jsave_N74716: int = jexc
+            var jsave_N74774: int = jexc
             jexc = 0
             if jt(jb(l_fileOutputStream != 0)) {
                 jm_close_0(l_fileOutputStream)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N74716
+    jexc = jsave_N74774
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse(this: int, p_request: int, p_response: int): int {
-    var l_request: int = p_request
-    var l_response: int = p_response
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+    var l_response: int = jr_lhold(2, p_response)
         jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this, l_request, l_response)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse(this: int, p_request: int, p_response: int): int {
-    var l_request: int = p_request
-    var l_response: int = p_response
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+    var l_response: int = jr_lhold(2, p_response)
         jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this, l_request, l_response)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UploadFileServlet__m_getServletInfo_0(this: int): int {
         return jr_str("Upload Cloud Files")

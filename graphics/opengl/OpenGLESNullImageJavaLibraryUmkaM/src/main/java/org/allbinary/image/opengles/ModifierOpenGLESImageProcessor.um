@@ -22,16 +22,24 @@ fn ModifierOpenGLESImageProcessor__sget_instanceC(): int {
 }
 fn ModifierOpenGLESImageProcessor__sset_instanceC(v: int): int {
     ModifierOpenGLESImageProcessor__clinit()
-    ModifierOpenGLESImageProcessor__sv_instanceC = v
+    ModifierOpenGLESImageProcessor__sv_instanceC = jr_swap(ModifierOpenGLESImageProcessor__sv_instanceC, v)
     return v
 }
 fn ModifierOpenGLESImageProcessor__clinit(): int {
     if (ModifierOpenGLESImageProcessor__sinit != 0) {
+        if (ModifierOpenGLESImageProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_ModifierOpenGLESImageProcessor)
+        }
         return 0
     }
     ModifierOpenGLESImageProcessor__sinit = 1
+    jx0 := jexc
     OpenGLESImageProcessor__clinit()
-    ModifierOpenGLESImageProcessor__sv_instanceC = ModifierOpenGLESImageProcessor__new_0()
+    ModifierOpenGLESImageProcessor__sv_instanceC = jr_swap(ModifierOpenGLESImageProcessor__sv_instanceC, ModifierOpenGLESImageProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ModifierOpenGLESImageProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ModifierOpenGLESImageProcessor__initFields(this: int): int {

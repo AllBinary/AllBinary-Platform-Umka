@@ -15,13 +15,22 @@
 
 // jclass SelectExistingView extends PaymentGatewayViewAbstract
 // jfield SelectExistingView logUtil
+// jfieldref SelectExistingView logUtil
 var SelectExistingView__sinit: int = 0
 fn SelectExistingView__clinit(): int {
     if (SelectExistingView__sinit != 0) {
+        if (SelectExistingView__sinit == 2) {
+            return jr_noClassDef(jcid_SelectExistingView)
+        }
         return 0
     }
     SelectExistingView__sinit = 1
+    jx0 := jexc
     PaymentGatewayViewAbstract__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SelectExistingView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SelectExistingView__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn SelectExistingView__initFields(this: int): int {
     return 0
 }
 fn SelectExistingView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         PaymentGatewayViewAbstract__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SelectExistingView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectExistingView__new_1(p_transformInfoInterface: int): int {
     SelectExistingView__clinit()
@@ -53,46 +64,47 @@ fn SelectExistingView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn SelectExistingView__m_view_0(this: int): int {
-        var jret_N71084: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N71094: int = 0
         for true {
-            var l_paymentGatewayEntityInterface: int = PaymentGatewayEntityFactory__s_getInstance_0()
+            var l_paymentGatewayEntityInterface: int = jr_lset(1, PaymentGatewayEntityFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_existingGateways: int = jm_findPaymentTypeVectorByStore_1__hS(l_paymentGatewayEntityInterface, jm_getStoreName_0(jm_getPaymentGatewayPrimaryKey_0(this)))
+            var l_existingGateways: int = jr_lset(2, jm_findPaymentTypeVectorByStore_1__hS(l_paymentGatewayEntityInterface, jm_getStoreName_0(jm_getPaymentGatewayPrimaryKey_0(this))))
             if (jexc != 0) {
     break
     }
-            jret_N71084 = jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0(this), l_existingGateways))
+            jret_N71094 = jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0(this), l_existingGateways))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(SelectExistingView__uget_logUtil(this), jgetf_EXCEPTION(SelectExistingView__uget_commonStrings(this)), this, jr_str("view"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71084
+    return jr_fret(jret_N71094)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

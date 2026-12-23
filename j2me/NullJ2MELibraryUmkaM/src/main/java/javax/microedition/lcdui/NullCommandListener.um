@@ -10,16 +10,24 @@ fn NullCommandListener__sget_NULL_COMMAND_LISTENER(): int {
 }
 fn NullCommandListener__sset_NULL_COMMAND_LISTENER(v: int): int {
     NullCommandListener__clinit()
-    NullCommandListener__sv_NULL_COMMAND_LISTENER = v
+    NullCommandListener__sv_NULL_COMMAND_LISTENER = jr_swap(NullCommandListener__sv_NULL_COMMAND_LISTENER, v)
     return v
 }
 fn NullCommandListener__clinit(): int {
     if (NullCommandListener__sinit != 0) {
+        if (NullCommandListener__sinit == 2) {
+            return jr_noClassDef(jcid_NullCommandListener)
+        }
         return 0
     }
     NullCommandListener__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullCommandListener__sv_NULL_COMMAND_LISTENER = NullCommandListener__new_0()
+    NullCommandListener__sv_NULL_COMMAND_LISTENER = jr_swap(NullCommandListener__sv_NULL_COMMAND_LISTENER, NullCommandListener__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullCommandListener__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullCommandListener__initFields(this: int): int {

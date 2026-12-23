@@ -15,6 +15,7 @@
 
 // jclass ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface
 // jfield ScreenCaptureImagesWorker logUtil commonStrings running screenScavangerRobot
+// jfieldref ScreenCaptureImagesWorker logUtil commonStrings screenScavangerRobot
 var ScreenCaptureImagesWorker__sinit: int = 0
 var ScreenCaptureImagesWorker__sv_index: int = 0
 fn ScreenCaptureImagesWorker__sget_index(): int {
@@ -28,10 +29,18 @@ fn ScreenCaptureImagesWorker__sset_index(v: int): int {
 }
 fn ScreenCaptureImagesWorker__clinit(): int {
     if (ScreenCaptureImagesWorker__sinit != 0) {
+        if (ScreenCaptureImagesWorker__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenCaptureImagesWorker)
+        }
         return 0
     }
     ScreenCaptureImagesWorker__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ScreenCaptureImagesWorker__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenCaptureImagesWorker__initFields(this: int): int {
@@ -46,23 +55,25 @@ fn ScreenCaptureImagesWorker__initFields(this: int): int {
     return 0
 }
 fn ScreenCaptureImagesWorker__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     BasicEventHandler__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ScreenCaptureImagesWorker__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         ScreenCaptureImagesWorker__uset_screenScavangerRobot(this, ScreenScavangerRobot__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ScreenCaptureImagesWorker__sset_index(ProcessingFrameIndexFactory__s_next_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ScreenCaptureImagesWorker__new_0(): int {
     ScreenCaptureImagesWorker__clinit()
@@ -86,6 +97,8 @@ fn ScreenCaptureImagesWorker__m_setThread_1__pO__xThread(this: int, p_thread: in
     return 0
 }
 fn ScreenCaptureImagesWorker__m_run_0(this: int): int {
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
         for true {
             jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this), jgetf_START(ScreenCaptureImagesWorker__uget_commonStrings(this)), this, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -95,29 +108,30 @@ fn ScreenCaptureImagesWorker__m_run_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_timeHelper: int = TimeDelayHelper__new_1(1000)
+            var l_timeHelper: int = jr_lset(1, TimeDelayHelper__new_1(1000))
             if (jexc != 0) {
     break
     }
             for jt(ScreenCaptureImagesWorker__u_isRunning_0(this)) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 jm_setStartTimeTNT_0(l_timeHelper)
                 if (jexc != 0) {
     break
     }
-                var l_bufferedImage: int = jr_aget(jm_getScreenAsBufferedImages_0(ScreenCaptureImagesWorker__uget_screenScavangerRobot(this)), 0)
+                var l_bufferedImage: int = jr_lset(2, jr_aget(jm_getScreenAsBufferedImages_0(ScreenCaptureImagesWorker__uget_screenScavangerRobot(this)), 0))
                 if (jexc != 0) {
     break
     }
-                var l_frame: int = Long__new_1(ScreenCaptureImagesWorker__uget_index(this))
+                var l_frame: int = jr_lset(3, Long__new_1(ScreenCaptureImagesWorker__uget_index(this)))
                 if (jexc != 0) {
     break
     }
                 ScreenCaptureImagesWorker__sset_index(jladd(ScreenCaptureImagesWorker__sget_index(), 1))
-                jm_add_1__hO__xBufferedImageFrameCacheable(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame))
+                jm_add_1__hO__xBufferedImageFrameCacheable(jr_tmp(CapturedBufferedImagesCacheSingleton__s_getInstance_0()), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame))
                 if (jexc != 0) {
     break
     }
-                var l_capturedImageEvent: int = CapturedImageWorkerResultsEvent__new_3(this, l_frame, l_bufferedImage)
+                var l_capturedImageEvent: int = jr_lset(4, CapturedImageWorkerResultsEvent__new_3(this, l_frame, l_bufferedImage))
                 if (jexc != 0) {
     break
     }
@@ -125,7 +139,7 @@ fn ScreenCaptureImagesWorker__m_run_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this)))
+                jm_putF_3__hSOS(jr_tmp(ScreenCaptureImagesWorker__uget_logUtil(this)), jr_concatF(jr_tmp(jgetf_ELAPSED(CommonLabels__s_getInstance_0())), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)), 0, 1), this, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -144,16 +158,15 @@ fn ScreenCaptureImagesWorker__m_run_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jm_put_4__hSOSU(ScreenCaptureImagesWorker__uget_logUtil(this), jgetf_EXCEPTION(ScreenCaptureImagesWorker__uget_commonStrings(this)), this, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

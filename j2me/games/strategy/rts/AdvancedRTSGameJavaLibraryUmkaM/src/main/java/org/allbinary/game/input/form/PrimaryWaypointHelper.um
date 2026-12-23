@@ -15,6 +15,7 @@
 
 // jclass PrimaryWaypointHelper extends Object
 // jfield PrimaryWaypointHelper waypointLayer
+// jfieldref PrimaryWaypointHelper waypointLayer
 var PrimaryWaypointHelper__sinit: int = 0
 var PrimaryWaypointHelper__sv_instance: int = 0
 fn PrimaryWaypointHelper__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PrimaryWaypointHelper__sget_instance(): int {
 }
 fn PrimaryWaypointHelper__sset_instance(v: int): int {
     PrimaryWaypointHelper__clinit()
-    PrimaryWaypointHelper__sv_instance = v
+    PrimaryWaypointHelper__sv_instance = jr_swap(PrimaryWaypointHelper__sv_instance, v)
     return v
 }
 fn PrimaryWaypointHelper__clinit(): int {
     if (PrimaryWaypointHelper__sinit != 0) {
+        if (PrimaryWaypointHelper__sinit == 2) {
+            return jr_noClassDef(jcid_PrimaryWaypointHelper)
+        }
         return 0
     }
     PrimaryWaypointHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PrimaryWaypointHelper__sv_instance = PrimaryWaypointHelper__new_0()
+    PrimaryWaypointHelper__sv_instance = jr_swap(PrimaryWaypointHelper__sv_instance, PrimaryWaypointHelper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PrimaryWaypointHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PrimaryWaypointHelper__initFields(this: int): int {

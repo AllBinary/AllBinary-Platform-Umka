@@ -15,6 +15,7 @@
 
 // jclass Orientation extends Object
 // jfield Orientation yaw pitch roll
+// jfieldref Orientation yaw pitch roll
 var Orientation__sinit: int = 0
 var Orientation__sv_NONE: int = 0
 fn Orientation__sget_NONE(): int {
@@ -23,7 +24,7 @@ fn Orientation__sget_NONE(): int {
 }
 fn Orientation__sset_NONE(v: int): int {
     Orientation__clinit()
-    Orientation__sv_NONE = v
+    Orientation__sv_NONE = jr_swap(Orientation__sv_NONE, v)
     return v
 }
 var Orientation__sv_SINGLETON: int = 0
@@ -33,17 +34,25 @@ fn Orientation__sget_SINGLETON(): int {
 }
 fn Orientation__sset_SINGLETON(v: int): int {
     Orientation__clinit()
-    Orientation__sv_SINGLETON = v
+    Orientation__sv_SINGLETON = jr_swap(Orientation__sv_SINGLETON, v)
     return v
 }
 fn Orientation__clinit(): int {
     if (Orientation__sinit != 0) {
+        if (Orientation__sinit == 2) {
+            return jr_noClassDef(jcid_Orientation)
+        }
         return 0
     }
     Orientation__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Orientation__sv_NONE = Orientation__new_3(0, 0, 0)
-    Orientation__sv_SINGLETON = Orientation__new_3(0, 0, 0)
+    Orientation__sv_NONE = jr_swap(Orientation__sv_NONE, Orientation__new_3(0, 0, 0))
+    Orientation__sv_SINGLETON = jr_swap(Orientation__sv_SINGLETON, Orientation__new_3(0, 0, 0))
+    if (jexc != 0 && jx0 == 0) {
+        Orientation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Orientation__initFields(this: int): int {
@@ -81,30 +90,32 @@ fn Orientation__s_getInstance_3__pIII(p_yaw: int, p_pitch: int, p_roll: int): in
         return Orientation__sget_SINGLETON()
 }
 fn Orientation__init_3(this: int, p_yaw: int, p_pitch: int, p_roll: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_yaw: int = p_yaw
     var l_pitch: int = p_pitch
     var l_roll: int = p_roll
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Orientation__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setint_1__hI(Orientation__uget_yaw(this), l_yaw)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setint_1__hI(Orientation__uget_pitch(this), l_pitch)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setint_1__hI(Orientation__uget_roll(this), l_roll)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Orientation__new_3(p_yaw: int, p_pitch: int, p_roll: int): int {
     Orientation__clinit()
@@ -116,34 +127,36 @@ fn Orientation__new_3(p_yaw: int, p_pitch: int, p_roll: int): int {
     return this
 }
 fn Orientation__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Y: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(Orientation__uget_yaw(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" P: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(Orientation__uget_pitch(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" R: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(Orientation__uget_roll(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

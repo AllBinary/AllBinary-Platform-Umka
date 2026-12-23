@@ -22,16 +22,24 @@ fn NullLocationPaintable__sget_instanceC(): int {
 }
 fn NullLocationPaintable__sset_instanceC(v: int): int {
     NullLocationPaintable__clinit()
-    NullLocationPaintable__sv_instanceC = v
+    NullLocationPaintable__sv_instanceC = jr_swap(NullLocationPaintable__sv_instanceC, v)
     return v
 }
 fn NullLocationPaintable__clinit(): int {
     if (NullLocationPaintable__sinit != 0) {
+        if (NullLocationPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_NullLocationPaintable)
+        }
         return 0
     }
     NullLocationPaintable__sinit = 1
+    jx0 := jexc
     LocationPaintable__clinit()
-    NullLocationPaintable__sv_instanceC = NullLocationPaintable__new_0()
+    NullLocationPaintable__sv_instanceC = jr_swap(NullLocationPaintable__sv_instanceC, NullLocationPaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullLocationPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullLocationPaintable__initFields(this: int): int {

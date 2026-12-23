@@ -22,16 +22,24 @@ fn OpenGLImageCacheFactory__sget_IMAGE_CACHE(): int {
 }
 fn OpenGLImageCacheFactory__sset_IMAGE_CACHE(v: int): int {
     OpenGLImageCacheFactory__clinit()
-    OpenGLImageCacheFactory__sv_IMAGE_CACHE = v
+    OpenGLImageCacheFactory__sv_IMAGE_CACHE = jr_swap(OpenGLImageCacheFactory__sv_IMAGE_CACHE, v)
     return v
 }
 fn OpenGLImageCacheFactory__clinit(): int {
     if (OpenGLImageCacheFactory__sinit != 0) {
+        if (OpenGLImageCacheFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLImageCacheFactory)
+        }
         return 0
     }
     OpenGLImageCacheFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLImageCacheFactory__sv_IMAGE_CACHE = OpenGLImageCache__new_0()
+    OpenGLImageCacheFactory__sv_IMAGE_CACHE = jr_swap(OpenGLImageCacheFactory__sv_IMAGE_CACHE, OpenGLImageCache__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLImageCacheFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLImageCacheFactory__initFields(this: int): int {

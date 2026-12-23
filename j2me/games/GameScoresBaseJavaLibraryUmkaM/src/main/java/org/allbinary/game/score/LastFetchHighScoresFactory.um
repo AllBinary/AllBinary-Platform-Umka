@@ -15,6 +15,7 @@
 
 // jclass LastFetchHighScoresFactory extends Object
 // jfield LastFetchHighScoresFactory highScoresArray
+// jfieldref LastFetchHighScoresFactory highScoresArray
 var LastFetchHighScoresFactory__sinit: int = 0
 var LastFetchHighScoresFactory__sv_instance: int = 0
 fn LastFetchHighScoresFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LastFetchHighScoresFactory__sget_instance(): int {
 }
 fn LastFetchHighScoresFactory__sset_instance(v: int): int {
     LastFetchHighScoresFactory__clinit()
-    LastFetchHighScoresFactory__sv_instance = v
+    LastFetchHighScoresFactory__sv_instance = jr_swap(LastFetchHighScoresFactory__sv_instance, v)
     return v
 }
 fn LastFetchHighScoresFactory__clinit(): int {
     if (LastFetchHighScoresFactory__sinit != 0) {
+        if (LastFetchHighScoresFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LastFetchHighScoresFactory)
+        }
         return 0
     }
     LastFetchHighScoresFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LastFetchHighScoresFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    LastFetchHighScoresFactory__sv_instance = jr_swap(LastFetchHighScoresFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        LastFetchHighScoresFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LastFetchHighScoresFactory__initFields(this: int): int {
@@ -60,7 +69,7 @@ fn LastFetchHighScoresFactory__new_0(): int {
 }
 fn LastFetchHighScoresFactory__s_getInstance_0(): int {
     LastFetchHighScoresFactory__clinit()
-        if jt(jb(LastFetchHighScoresFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(LastFetchHighScoresFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             LastFetchHighScoresFactory__sset_instance(LastFetchHighScoresFactory__new_0())
             if (jexc != 0) {
     return 0

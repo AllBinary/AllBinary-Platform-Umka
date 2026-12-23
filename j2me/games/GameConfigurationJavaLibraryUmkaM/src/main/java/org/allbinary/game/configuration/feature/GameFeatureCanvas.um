@@ -17,10 +17,18 @@
 var GameFeatureCanvas__sinit: int = 0
 fn GameFeatureCanvas__clinit(): int {
     if (GameFeatureCanvas__sinit != 0) {
+        if (GameFeatureCanvas__sinit == 2) {
+            return jr_noClassDef(jcid_GameFeatureCanvas)
+        }
         return 0
     }
     GameFeatureCanvas__sinit = 1
+    jx0 := jexc
     Canvas__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameFeatureCanvas__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameFeatureCanvas__initFields(this: int): int {

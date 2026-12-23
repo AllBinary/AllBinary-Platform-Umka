@@ -15,6 +15,7 @@
 
 // jclass SystemHardwareFactory extends Object
 // jfield SystemHardwareFactory logUtil commonStrings hardwareInterface
+// jfieldref SystemHardwareFactory logUtil commonStrings hardwareInterface
 var SystemHardwareFactory__sinit: int = 0
 var SystemHardwareFactory__sv_instance: int = 0
 fn SystemHardwareFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SystemHardwareFactory__sget_instance(): int {
 }
 fn SystemHardwareFactory__sset_instance(v: int): int {
     SystemHardwareFactory__clinit()
-    SystemHardwareFactory__sv_instance = v
+    SystemHardwareFactory__sv_instance = jr_swap(SystemHardwareFactory__sv_instance, v)
     return v
 }
 fn SystemHardwareFactory__clinit(): int {
     if (SystemHardwareFactory__sinit != 0) {
+        if (SystemHardwareFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SystemHardwareFactory)
+        }
         return 0
     }
     SystemHardwareFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SystemHardwareFactory__sv_instance = SystemHardwareFactory__new_0()
+    SystemHardwareFactory__sv_instance = jr_swap(SystemHardwareFactory__sv_instance, SystemHardwareFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SystemHardwareFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SystemHardwareFactory__initFields(this: int): int {
@@ -75,9 +84,11 @@ fn SystemHardwareFactory__new_0(): int {
     return this
 }
 fn SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: int, p_operatingSystemInterface: int): int {
-    var l_operatingSystemInterface: int = p_operatingSystemInterface
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_operatingSystemInterface: int = jr_lhold(1, p_operatingSystemInterface)
         for true {
-            if jt(jb(SystemHardwareFactory__uget_hardwareInterface(this) == NoHardware__s_getInstance_0())) && jexc == 0 {
+            if jt(jb(jr_tmp(SystemHardwareFactory__uget_hardwareInterface(this)) == NoHardware__s_getInstance_0())) && jexc == 0 {
                 SystemHardwareFactory__uset_hardwareInterface(this, jm_getInstance_1__hO__xGenericOperatingSystem(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface))
                 if (jexc != 0) {
     break
@@ -93,46 +104,46 @@ fn SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: int
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil(this), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return SystemHardwareFactory__uget_hardwareInterface(this)
+        return jr_fret(SystemHardwareFactory__uget_hardwareInterface(this))
 }
 fn SystemHardwareFactory__s_static_toString_0(): int {
+    jr_fenter2(1, 2)
     SystemHardwareFactory__clinit()
-        var l_systemHardwareFactory: int = SystemHardwareFactory__s_getInstance_0()
+        var l_systemHardwareFactory: int = jr_lset(1, SystemHardwareFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_osBuffer: int = StringMaker__new_0()
+        var l_osBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jr_str("Hardware Info: \n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jgetf_hardwareInterface(l_systemHardwareFactory) != 0)) && jexc == 0 {
             jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_osBuffer)
+        return jr_fret(jm_toString_0(l_osBuffer))
 }
 

@@ -23,69 +23,79 @@ fn Life__sget_NO_LIFE(): int {
 }
 fn Life__sset_NO_LIFE(v: int): int {
     Life__clinit()
-    Life__sv_NO_LIFE = v
+    Life__sv_NO_LIFE = jr_swap(Life__sv_NO_LIFE, v)
     return v
 }
 fn Life__clinit(): int {
     if (Life__sinit != 0) {
+        if (Life__sinit == 2) {
+            return jr_noClassDef(jcid_Life)
+        }
         return 0
     }
     Life__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Life__sv_NO_LIFE = Life__s_createLife_0()
+    Life__sv_NO_LIFE = jr_swap(Life__sv_NO_LIFE, Life__s_createLife_0())
+    if (jexc != 0 && jx0 == 0) {
+        Life__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Life__initFields(this: int): int {
     return 0
 }
 fn Life__s_createLife_0(): int {
+    jr_fenter2(0, 1)
     Life__clinit()
-        var jret_N66081: int = 0
+        var jret_N66084: int = 0
         for true {
-            jret_N66081 = Life__new_2(jr_i16(0), jr_i16(0))
+            jret_N66084 = Life__new_2(jr_i16(0), jr_i16(0))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(0)
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N66081
+    return jr_fret(jret_N66084)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Life__init_2(this: int, p_lives: int, p_maxlives: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_lives: int = p_lives
     var l_maxlives: int = p_maxlives
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Life__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Life__uset_maxlives(this, l_maxlives)
         if jt(jb(l_lives > Life__uget_maxlives(this))) {
             jthrow(Exception__new_1(jr_str("To Many Lives")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         Life__uset_lives(this, l_lives)
         Life__uset_startLives(this, l_lives)
-    return 0
+    return jr_fret(0)
 }
 fn Life__new_2(p_lives: int, p_maxlives: int): int {
     Life__clinit()
@@ -109,6 +119,8 @@ fn Life__m_reset_0(this: int): int {
     return 0
 }
 fn Life__m_add_1__pI(this: int, p_lives: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_lives: int = p_lives
         if jt(jnot(jm_reachedLimit_0(this))) && jexc == 0 {
             if jt(jb(ji(Life__uget_lives(this) + l_lives) <= jm_getMaxlives_0(this))) && jexc == 0 {
@@ -116,17 +128,17 @@ fn Life__m_add_1__pI(this: int, p_lives: int): int {
             } else if jexc == 0 {
                 Life__uset_lives(this, jm_getMaxlives_0(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Life__m_isAlive_0(this: int): int {
         if jt(jb(Life__uget_lives(this) <= 0)) {
@@ -148,6 +160,8 @@ fn Life__m_reachedLimit_0(this: int): int {
     return 0
 }
 fn Life__m_deaths_1__pI(this: int, p_lives: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_lives: int = p_lives
         if jt(jnot(jm_reachedLimit_0(this))) && jexc == 0 {
             if jt(jb(ji(Life__uget_lives(this) - l_lives) >= 0)) {
@@ -157,9 +171,9 @@ fn Life__m_deaths_1__pI(this: int, p_lives: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Life__m_getStartLives_0(this: int): int {
         return Life__uget_startLives(this)

@@ -17,10 +17,18 @@
 var GameInputProcessorUtil__sinit: int = 0
 fn GameInputProcessorUtil__clinit(): int {
     if (GameInputProcessorUtil__sinit != 0) {
+        if (GameInputProcessorUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameInputProcessorUtil)
+        }
         return 0
     }
     GameInputProcessorUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameInputProcessorUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInputProcessorUtil__initFields(this: int): int {
@@ -43,28 +51,30 @@ fn GameInputProcessorUtil__new_0(): int {
     return this
 }
 fn GameInputProcessorUtil__s_init_1__pA(p_inputProcessorArray: int): int {
+    jr_fenter2(0, 3)
     GameInputProcessorUtil__clinit()
-    var l_inputProcessorArray: int = p_inputProcessorArray
-        var l_noInputProcessor: int = GameInputProcessor__s_getInstance_0()
+    var l_inputProcessorArray: int = jr_lhold(0, p_inputProcessorArray)
+        var l_noInputProcessor: int = jr_lset(1, GameInputProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_total: int = jgetf_MAX(InputFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N66598: bool = true
+            var jfirst_N66602: bool = true
             for true {
-                if (!jfirst_N66598) {
+                if (!jfirst_N66602) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66598 = false
+                jfirst_N66602 = false
                 if (!jt(jb(l_index < l_total))) {
                     break
                 }
-            var l_inputProcessorCanBeNull: int = jr_aget(l_inputProcessorArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_inputProcessorCanBeNull: int = jr_lset(2, jr_aget(l_inputProcessorArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -77,8 +87,8 @@ fn GameInputProcessorUtil__s_init_1__pA(p_inputProcessorArray: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

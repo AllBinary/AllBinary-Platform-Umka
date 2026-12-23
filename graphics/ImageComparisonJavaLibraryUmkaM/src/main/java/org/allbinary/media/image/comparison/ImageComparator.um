@@ -15,13 +15,22 @@
 
 // jclass ImageComparator extends Object
 // jfield ImageComparator imageComparatorConstraintsInterface
+// jfieldref ImageComparator imageComparatorConstraintsInterface
 var ImageComparator__sinit: int = 0
 fn ImageComparator__clinit(): int {
     if (ImageComparator__sinit != 0) {
+        if (ImageComparator__sinit == 2) {
+            return jr_noClassDef(jcid_ImageComparator)
+        }
         return 0
     }
     ImageComparator__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageComparator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageComparator__initFields(this: int): int {
@@ -50,123 +59,131 @@ fn ImageComparator__new_1(p_imageComparatorConstraintsInterface: int): int {
     return this
 }
 fn ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint(this: int, p_imageComparisonInfo: int, p_point: int): int {
-    var l_imageComparisonInfo: int = p_imageComparisonInfo
-    var l_point: int = p_point
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_imageComparisonInfo: int = jr_lhold(1, p_imageComparisonInfo)
+    var l_point: int = jr_lhold(2, p_point)
         var l_isCollsionWithAvoidRectangles: int = jm_isCollisionWithAvoidRectangles_1__hO__xGPoint(ImageComparator__uget_imageComparatorConstraintsInterface(this), l_point)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(l_isCollsionWithAvoidRectangles)) {
-            var l_rgb1: int = jm_getRGB_2__hII(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0), jm_getX_0(l_point), jm_getY_0(l_point))
+            var l_rgb1: int = jm_getRGB_2__hII(jr_tmp(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0)), jm_getX_0(l_point), jm_getY_0(l_point))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_rgb2: int = jm_getRGB_2__hII(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 1), jm_getX_0(l_point), jm_getY_0(l_point))
+            var l_rgb2: int = jm_getRGB_2__hII(jr_tmp(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 1)), jm_getX_0(l_point), jm_getY_0(l_point))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_automaticCacheInterface: int = ColorCacheFactory__s_getInstance_0()
+            var l_automaticCacheInterface: int = jr_lset(3, ColorCacheFactory__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_colorInteger: int = Integer__s_valueOf_1__hI(l_rgb1)
+            var l_colorInteger: int = jr_lset(4, Integer__s_valueOf_1__hI(l_rgb1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_colorCacheable: int = jm_get_1__hO__xInteger(l_automaticCacheInterface, l_colorInteger)
+            var l_colorCacheable: int = jr_lset(5, jm_get_1__hO__xInteger(l_automaticCacheInterface, l_colorInteger))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_color: int = jm_getColor_0(l_colorCacheable)
+            var l_color: int = jr_lset(6, jm_getColor_0(l_colorCacheable))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_colorInteger2: int = Integer__s_valueOf_1__hI(l_rgb2)
+            var l_colorInteger2: int = jr_lset(7, Integer__s_valueOf_1__hI(l_rgb2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_colorCacheable2: int = jm_get_1__hO__xInteger(l_automaticCacheInterface, l_colorInteger)
+            var l_colorCacheable2: int = jr_lset(8, jm_get_1__hO__xInteger(l_automaticCacheInterface, l_colorInteger))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_color2: int = jm_getColor_0(l_colorCacheable)
+            var l_color2: int = jr_lset(9, jm_getColor_0(l_colorCacheable))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jt(jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface(this), 0, l_point, l_color)) || jt(jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface(this), 1, l_point, l_color2)))) && jexc == 0 {
                 if jt(jb(jr_iabs(ji(l_rgb1 - l_rgb2)) <= jm_getTolerance_0(l_imageComparisonInfo))) && jexc == 0 {
                     jsetf_pixelsThatMatch(l_imageComparisonInfo, ji(jgetf_pixelsThatMatch(l_imageComparisonInfo) + 1))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else if jexc == 0 {
                     jm_add_1__hU(l_imageComparisonInfo, PixelDeltaFactory__s_getInstance_4__hIIII(jm_getX_0(l_point), jm_getY_0(l_point), l_rgb1, l_rgb2))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jsetf_pixelsIgnored(l_imageComparisonInfo, ji(jgetf_pixelsIgnored(l_imageComparisonInfo) + 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn ImageComparator__m_compare_5__pOOOOI__xBufferedImage_BufferedImage_Long_Long_int(this: int, p_bufferedImage1: int, p_bufferedImage2: int, p_frameOne: int, p_frameTwo: int, p_tolerance: int): int {
-    var l_bufferedImage1: int = p_bufferedImage1
-    var l_bufferedImage2: int = p_bufferedImage2
-    var l_frameOne: int = p_frameOne
-    var l_frameTwo: int = p_frameTwo
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_bufferedImage1: int = jr_lhold(1, p_bufferedImage1)
+    var l_bufferedImage2: int = jr_lhold(2, p_bufferedImage2)
+    var l_frameOne: int = jr_lhold(3, p_frameOne)
+    var l_frameTwo: int = jr_lhold(4, p_frameTwo)
     var l_tolerance: int = p_tolerance
-        return jm_compare_6__hOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String(this, l_bufferedImage1, l_bufferedImage2, l_frameOne, l_frameTwo, l_tolerance, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(jm_compare_6__hOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String(this, l_bufferedImage1, l_bufferedImage2, l_frameOne, l_frameTwo, l_tolerance, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String(this: int, p_bufferedImage1: int, p_bufferedImage2: int, p_frameOne: int, p_frameTwo: int, p_tolerance: int, p_name: int): int {
-    var l_bufferedImage1: int = p_bufferedImage1
-    var l_bufferedImage2: int = p_bufferedImage2
-    var l_frameOne: int = p_frameOne
-    var l_frameTwo: int = p_frameTwo
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_bufferedImage1: int = jr_lhold(1, p_bufferedImage1)
+    var l_bufferedImage2: int = jr_lhold(2, p_bufferedImage2)
+    var l_frameOne: int = jr_lhold(3, p_frameOne)
+    var l_frameTwo: int = jr_lhold(4, p_frameTwo)
     var l_tolerance: int = p_tolerance
-    var l_name: int = p_name
+    var l_name: int = jr_lhold(5, p_name)
         if jt(jb(jt(jb(l_bufferedImage1 == 0)) || jt(jb(l_bufferedImage2 == 0)))) {
             jthrow(Exception__new_1(jr_str("Input images must not be null.")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        var l_imageComparisonInfo: int = ImageComparisonResult__new_6(l_name, l_bufferedImage1, l_bufferedImage2, l_frameOne, l_frameTwo, l_tolerance)
+        var l_imageComparisonInfo: int = jr_lset(6, ImageComparisonResult__new_6(l_name, l_bufferedImage1, l_bufferedImage2, l_frameOne, l_frameTwo, l_tolerance))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_indexY: int = 0
-            var jfirst_N70251: bool = true
+            var jfirst_N70314: bool = true
             for true {
-                if (!jfirst_N70251) {
+                if (!jfirst_N70314) {
                     l_indexY = ji(l_indexY + 1)
                 }
-                jfirst_N70251 = false
+                jfirst_N70314 = false
                 if (!jt(jb(l_indexY < jgetf_imageHeight(l_imageComparisonInfo))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_indexX: int = 0
-                var jfirst_N70259: bool = true
+                var jfirst_N70322: bool = true
                 for true {
-                    if (!jfirst_N70259) {
+                    if (!jfirst_N70322) {
                         l_indexX = ji(l_indexX + 1)
                     }
-                    jfirst_N70259 = false
+                    jfirst_N70322 = false
                     if (!jt(jb(l_indexX < jgetf_imageWidth(l_imageComparisonInfo))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_process_2__hOU(this, l_imageComparisonInfo, jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_indexX, l_indexY))
                 if (jexc != 0) {
     break
@@ -185,8 +202,8 @@ fn ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageComparisonInfo
+        return jr_fret(l_imageComparisonInfo)
 }
 

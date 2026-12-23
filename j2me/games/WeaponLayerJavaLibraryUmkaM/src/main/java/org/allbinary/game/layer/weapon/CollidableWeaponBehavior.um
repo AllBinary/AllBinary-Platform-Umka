@@ -15,6 +15,7 @@
 
 // jclass CollidableWeaponBehavior extends CollidableDestroyableDamageableBehavior
 // jfield CollidableWeaponBehavior collided collisionHelper
+// jfieldref CollidableWeaponBehavior collisionHelper
 var CollidableWeaponBehavior__sinit: int = 0
 var CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR: int = 0
 fn CollidableWeaponBehavior__sget_NULL_COLLIDABLE_WEAPON_BEHAVIOR(): int {
@@ -23,16 +24,24 @@ fn CollidableWeaponBehavior__sget_NULL_COLLIDABLE_WEAPON_BEHAVIOR(): int {
 }
 fn CollidableWeaponBehavior__sset_NULL_COLLIDABLE_WEAPON_BEHAVIOR(v: int): int {
     CollidableWeaponBehavior__clinit()
-    CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = v
+    CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = jr_swap(CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR, v)
     return v
 }
 fn CollidableWeaponBehavior__clinit(): int {
     if (CollidableWeaponBehavior__sinit != 0) {
+        if (CollidableWeaponBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_CollidableWeaponBehavior)
+        }
         return 0
     }
     CollidableWeaponBehavior__sinit = 1
+    jx0 := jexc
     CollidableDestroyableDamageableBehavior__clinit()
-    CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = jr_swap(CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        CollidableWeaponBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CollidableWeaponBehavior__initFields(this: int): int {
@@ -40,7 +49,7 @@ fn CollidableWeaponBehavior__initFields(this: int): int {
 }
 fn CollidableWeaponBehavior__s_getNullInstance_0(): int {
     CollidableWeaponBehavior__clinit()
-        if jt(jb(CollidableWeaponBehavior__sget_NULL_COLLIDABLE_WEAPON_BEHAVIOR() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(CollidableWeaponBehavior__sget_NULL_COLLIDABLE_WEAPON_BEHAVIOR()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             CollidableWeaponBehavior__sset_NULL_COLLIDABLE_WEAPON_BEHAVIOR(CollidableWeaponBehavior__new_1(0))
             if (jexc != 0) {
     return 0
@@ -52,28 +61,30 @@ fn CollidableWeaponBehavior__s_getNullInstance_0(): int {
         return CollidableWeaponBehavior__sget_NULL_COLLIDABLE_WEAPON_BEHAVIOR()
 }
 fn CollidableWeaponBehavior__init_1(this: int, p_collidable: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_collidable: int = p_collidable
         CollidableDestroyableDamageableBehavior__init_1(this, l_collidable)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CollidableWeaponBehavior__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCollided_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCollidable_1__hZ(this, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CollidableWeaponBehavior__uset_collisionHelper(this, CollidableHelperFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CollidableWeaponBehavior__new_1(p_collidable: int): int {
     CollidableWeaponBehavior__clinit()
@@ -85,80 +96,92 @@ fn CollidableWeaponBehavior__new_1(p_collidable: int): int {
     return this
 }
 fn CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer(this: int, p_sourceLayerInterface: int): int {
-    var l_sourceLayerInterface: int = p_sourceLayerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_sourceLayerInterface: int = jr_lhold(1, p_sourceLayerInterface)
         jm_setCollided_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setOwnerLayerInterface_1__hO__xAllBinaryLayer(CollidableWeaponBehavior__uget_collisionHelper(this), l_sourceLayerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer(this: int, p_ownerLayer: int, p_collisionLayer: int): int {
-    var l_ownerLayer: int = p_ownerLayer
-    var l_collisionLayer: int = p_collisionLayer
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_ownerLayer: int = jr_lhold(1, p_ownerLayer)
+    var l_collisionLayer: int = jr_lhold(2, p_collisionLayer)
         if jt(jm_isCollidable_1__hO__xCollidableCompositeLayer(CollidableWeaponBehavior__uget_collisionHelper(this), l_collisionLayer)) && jexc == 0 {
-            if jt(jb(jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0))) && jexc == 0 {
-                return CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this, l_ownerLayer, l_collisionLayer)
+            if jt(jb(jr_tmp(jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0)) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0))) && jexc == 0 {
+                return jr_fret(CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this, l_ownerLayer, l_collisionLayer))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer(this: int, p_ownerLayer: int, p_collisionLayer: int): int {
-    var l_ownerLayer: int = p_ownerLayer
-    var l_collisionLayer: int = p_collisionLayer
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_ownerLayer: int = jr_lhold(1, p_ownerLayer)
+    var l_collisionLayer: int = jr_lhold(2, p_collisionLayer)
         CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this, l_ownerLayer, l_collisionLayer)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CollidableWeaponBehavior__uset_collided(this, 1)
-    return 0
+    return jr_fret(0)
 }
 fn CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(this: int, p_ownerLayer: int, p_collidableInterfaceCompositeInterface: int): int {
-    var l_ownerLayer: int = p_ownerLayer
-    var l_collidableInterfaceCompositeInterface: int = p_collidableInterfaceCompositeInterface
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_ownerLayer: int = jr_lhold(1, p_ownerLayer)
+    var l_collidableInterfaceCompositeInterface: int = jr_lhold(2, p_collidableInterfaceCompositeInterface)
         if jt(jm_isCollidable_1__hO__xCollidableCompositeLayer(CollidableWeaponBehavior__uget_collisionHelper(this), l_collidableInterfaceCompositeInterface)) && jexc == 0 {
-            var l_layerInterface: int = l_collidableInterfaceCompositeInterface
-            if jt(jb(jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0) != jr_aget(jm_getGroupInterface_0(l_layerInterface), 0))) && jexc == 0 {
+            var l_layerInterface: int = jr_lset(3, l_collidableInterfaceCompositeInterface)
+            if jt(jb(jr_tmp(jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0)) != jr_aget(jm_getGroupInterface_0(l_layerInterface), 0))) && jexc == 0 {
                 if jt(jm_isCollision_2__hOO__xCollidableCompositeLayer_AllBinaryLayer(CollidableWeaponBehavior__uget_layerCollisionUtil(this), l_ownerLayer, l_layerInterface)) && jexc == 0 {
-                    return 1
+                    return jr_fret(1)
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface(this: int, p_ownerLayer: int, p_collidableInterfaceCompositeInterface: int): int {
-    var l_ownerLayer: int = p_ownerLayer
-    var l_collidableInterfaceCompositeInterface: int = p_collidableInterfaceCompositeInterface
-        var l_ownerDamageableInterface: int = l_ownerLayer
-        var l_damageableInterface: int = l_collidableInterfaceCompositeInterface
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_ownerLayer: int = jr_lhold(1, p_ownerLayer)
+    var l_collidableInterfaceCompositeInterface: int = jr_lhold(2, p_collidableInterfaceCompositeInterface)
+        var l_ownerDamageableInterface: int = jr_lset(3, l_ownerLayer)
+        var l_damageableInterface: int = jr_lset(4, l_collidableInterfaceCompositeInterface)
         jm_process_2__hOO__xDamageableInterface_DamageableInterface(CollidableWeaponBehavior__uget_damageUtil(this), l_ownerDamageableInterface, l_damageableInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CollidableWeaponBehavior__uset_collided(this, 1)
-    return 0
+    return jr_fret(0)
 }
 fn CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer(this: int, p_layerInterface: int): int {
-    var l_layerInterface: int = p_layerInterface
-        return jgetf_COLLISION(CollisionTypeFactory__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_layerInterface: int = jr_lhold(1, p_layerInterface)
+        return jr_fret(jgetf_COLLISION(CollisionTypeFactory__s_getInstance_0()))
 }
 fn CollidableWeaponBehavior__m_isCollided_0(this: int): int {
         return CollidableWeaponBehavior__uget_collided(this)

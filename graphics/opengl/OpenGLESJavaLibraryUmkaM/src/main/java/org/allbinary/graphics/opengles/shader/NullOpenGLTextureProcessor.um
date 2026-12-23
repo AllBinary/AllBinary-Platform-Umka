@@ -22,16 +22,24 @@ fn NullOpenGLTextureProcessor__sget_instance(): int {
 }
 fn NullOpenGLTextureProcessor__sset_instance(v: int): int {
     NullOpenGLTextureProcessor__clinit()
-    NullOpenGLTextureProcessor__sv_instance = v
+    NullOpenGLTextureProcessor__sv_instance = jr_swap(NullOpenGLTextureProcessor__sv_instance, v)
     return v
 }
 fn NullOpenGLTextureProcessor__clinit(): int {
     if (NullOpenGLTextureProcessor__sinit != 0) {
+        if (NullOpenGLTextureProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_NullOpenGLTextureProcessor)
+        }
         return 0
     }
     NullOpenGLTextureProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullOpenGLTextureProcessor__sv_instance = OpenGLObject3dProcessor__new_0()
+    NullOpenGLTextureProcessor__sv_instance = jr_swap(NullOpenGLTextureProcessor__sv_instance, OpenGLObject3dProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullOpenGLTextureProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullOpenGLTextureProcessor__initFields(this: int): int {

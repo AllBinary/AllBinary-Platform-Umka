@@ -17,10 +17,18 @@
 var SolarisOS__sinit: int = 0
 fn SolarisOS__clinit(): int {
     if (SolarisOS__sinit != 0) {
+        if (SolarisOS__sinit == 2) {
+            return jr_noClassDef(jcid_SolarisOS)
+        }
         return 0
     }
     SolarisOS__sinit = 1
+    jx0 := jexc
     GenericOperatingSystem__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SolarisOS__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SolarisOS__initFields(this: int): int {

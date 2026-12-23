@@ -15,6 +15,7 @@
 
 // jclass FormTypeFactory extends Object
 // jfield FormTypeFactory UNK NULL_FORM_TYPE TEMP_HORIZONTAL_FORM HORIZONTAL_FORM VERTICAL_CENTER_FORM
+// jfieldref FormTypeFactory UNK NULL_FORM_TYPE TEMP_HORIZONTAL_FORM HORIZONTAL_FORM VERTICAL_CENTER_FORM
 var FormTypeFactory__sinit: int = 0
 var FormTypeFactory__sv_instance: int = 0
 fn FormTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FormTypeFactory__sget_instance(): int {
 }
 fn FormTypeFactory__sset_instance(v: int): int {
     FormTypeFactory__clinit()
-    FormTypeFactory__sv_instance = v
+    FormTypeFactory__sv_instance = jr_swap(FormTypeFactory__sv_instance, v)
     return v
 }
 fn FormTypeFactory__clinit(): int {
     if (FormTypeFactory__sinit != 0) {
+        if (FormTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_FormTypeFactory)
+        }
         return 0
     }
     FormTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FormTypeFactory__sv_instance = FormTypeFactory__new_0()
+    FormTypeFactory__sv_instance = jr_swap(FormTypeFactory__sv_instance, FormTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FormTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FormTypeFactory__initFields(this: int): int {
@@ -79,19 +88,21 @@ fn FormTypeFactory__s_getInstance_0(): int {
         return FormTypeFactory__sget_instance()
 }
 fn FormTypeFactory__m_getFormType_0(this: int): int {
-        var l_displayInfo: int = DisplayInfoSingleton__s_getInstance_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_displayInfo: int = jr_lset(1, DisplayInfoSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_formType: int = 0
+        var l_formType: int = jr_lset(2, 0)
         if jt(jm_isPortrait_0(l_displayInfo)) && jexc == 0 {
-            l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM(this)
+            l_formType = jr_lset(2, FormTypeFactory__uget_VERTICAL_CENTER_FORM(this))
         } else if jexc == 0 {
-            l_formType = FormTypeFactory__uget_HORIZONTAL_FORM(this)
+            l_formType = jr_lset(2, FormTypeFactory__uget_HORIZONTAL_FORM(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_formType
+        return jr_fret(l_formType)
 }
 

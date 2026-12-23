@@ -9,7 +9,6 @@
 var RemoteInfo__sinit: int = 0
 var RemoteInfo__sv_NEW_PLAYER_ID: int = 0
 fn RemoteInfo__sget_NEW_PLAYER_ID(): int {
-    RemoteInfo__clinit()
     return RemoteInfo__sv_NEW_PLAYER_ID
 }
 fn RemoteInfo__sset_NEW_PLAYER_ID(v: int): int {
@@ -24,17 +23,25 @@ fn RemoteInfo__sget_REMOTE_INFO(): int {
 }
 fn RemoteInfo__sset_REMOTE_INFO(v: int): int {
     RemoteInfo__clinit()
-    RemoteInfo__sv_REMOTE_INFO = v
+    RemoteInfo__sv_REMOTE_INFO = jr_swap(RemoteInfo__sv_REMOTE_INFO, v)
     return v
 }
 fn RemoteInfo__clinit(): int {
     if (RemoteInfo__sinit != 0) {
+        if (RemoteInfo__sinit == 2) {
+            return jr_noClassDef(jcid_RemoteInfo)
+        }
         return 0
     }
     RemoteInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
     RemoteInfo__sv_NEW_PLAYER_ID = 0
-    RemoteInfo__sv_REMOTE_INFO = RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1), RemoteInfo__sget_NEW_PLAYER_ID())
+    RemoteInfo__sv_REMOTE_INFO = jr_swap(RemoteInfo__sv_REMOTE_INFO, RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1), RemoteInfo__sget_NEW_PLAYER_ID()))
+    if (jexc != 0 && jx0 == 0) {
+        RemoteInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RemoteInfo__initFields(this: int): int {

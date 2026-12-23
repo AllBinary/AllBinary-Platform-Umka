@@ -15,6 +15,7 @@
 
 // jclass PartnerIdentifierFileUtil extends Object
 // jfield PartnerIdentifierFileUtil logUtil FILE_NAME
+// jfieldref PartnerIdentifierFileUtil logUtil FILE_NAME
 var PartnerIdentifierFileUtil__sinit: int = 0
 var PartnerIdentifierFileUtil__sv_instance: int = 0
 fn PartnerIdentifierFileUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PartnerIdentifierFileUtil__sget_instance(): int {
 }
 fn PartnerIdentifierFileUtil__sset_instance(v: int): int {
     PartnerIdentifierFileUtil__clinit()
-    PartnerIdentifierFileUtil__sv_instance = v
+    PartnerIdentifierFileUtil__sv_instance = jr_swap(PartnerIdentifierFileUtil__sv_instance, v)
     return v
 }
 fn PartnerIdentifierFileUtil__clinit(): int {
     if (PartnerIdentifierFileUtil__sinit != 0) {
+        if (PartnerIdentifierFileUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PartnerIdentifierFileUtil)
+        }
         return 0
     }
     PartnerIdentifierFileUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PartnerIdentifierFileUtil__sv_instance = PartnerIdentifierFileUtil__new_0()
+    PartnerIdentifierFileUtil__sv_instance = jr_swap(PartnerIdentifierFileUtil__sv_instance, PartnerIdentifierFileUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PartnerIdentifierFileUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PartnerIdentifierFileUtil__initFields(this: int): int {
@@ -67,21 +76,23 @@ fn PartnerIdentifierFileUtil__s_getInstance_0(): int {
         return PartnerIdentifierFileUtil__sget_instance()
 }
 fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
-        var jret_N71267: int = 0
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+        var jret_N71271: int = 0
         for true {
-            var l_resourceUtil: int = ResourceUtil__s_getInstance_0()
+            var l_resourceUtil: int = jr_lset(1, ResourceUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_inputStream: int = jm_getResourceAsStream_1__hS(l_resourceUtil, PartnerIdentifierFileUtil__uget_FILE_NAME(this))
+            var l_inputStream: int = jr_lset(2, jm_getResourceAsStream_1__hS(l_resourceUtil, PartnerIdentifierFileUtil__uget_FILE_NAME(this)))
             if (jexc != 0) {
     break
     }
-            var l_inputStreamReader: int = InputStreamReader__new_1(l_inputStream)
+            var l_inputStreamReader: int = jr_lset(3, InputStreamReader__new_1(l_inputStream))
             if (jexc != 0) {
     break
     }
-            var l_chars: int = jr_newArray(30)
+            var l_chars: int = jr_lset(4, jr_newArray(30))
             if (jexc != 0) {
     break
     }
@@ -89,12 +100,12 @@ fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_partnerString: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            var l_partnerString: int = jr_lset(5, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_size > 0)) {
-                l_partnerString = jr_keep(jr_newString3(l_chars, 0, l_size), l_partnerString)
+                l_partnerString = jr_lset(5, jr_keep(jr_newString3(l_chars, 0, l_size), l_partnerString))
                 if (jexc != 0) {
     break
     }
@@ -103,32 +114,31 @@ fn PartnerIdentifierFileUtil__m_get_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71267 = l_partnerString
+            jret_N71271 = l_partnerString
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(PartnerIdentifierFileUtil__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71267
+    return jr_fret(jret_N71271)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

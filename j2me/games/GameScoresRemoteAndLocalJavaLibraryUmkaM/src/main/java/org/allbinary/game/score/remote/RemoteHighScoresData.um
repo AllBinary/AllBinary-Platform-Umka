@@ -15,6 +15,7 @@
 
 // jclass RemoteHighScoresData extends Object
 // jfield RemoteHighScoresData HIGH_SCORES CUSTOMER_USER_NAME DISPLAY_NAME SCORE GAME_INFO GAME_CONFIGURATION
+// jfieldref RemoteHighScoresData HIGH_SCORES CUSTOMER_USER_NAME DISPLAY_NAME SCORE GAME_INFO GAME_CONFIGURATION
 var RemoteHighScoresData__sinit: int = 0
 var RemoteHighScoresData__sv_SINGLETON: int = 0
 fn RemoteHighScoresData__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn RemoteHighScoresData__sget_SINGLETON(): int {
 }
 fn RemoteHighScoresData__sset_SINGLETON(v: int): int {
     RemoteHighScoresData__clinit()
-    RemoteHighScoresData__sv_SINGLETON = v
+    RemoteHighScoresData__sv_SINGLETON = jr_swap(RemoteHighScoresData__sv_SINGLETON, v)
     return v
 }
 fn RemoteHighScoresData__clinit(): int {
     if (RemoteHighScoresData__sinit != 0) {
+        if (RemoteHighScoresData__sinit == 2) {
+            return jr_noClassDef(jcid_RemoteHighScoresData)
+        }
         return 0
     }
     RemoteHighScoresData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RemoteHighScoresData__sv_SINGLETON = RemoteHighScoresData__new_0()
+    RemoteHighScoresData__sv_SINGLETON = jr_swap(RemoteHighScoresData__sv_SINGLETON, RemoteHighScoresData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RemoteHighScoresData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RemoteHighScoresData__initFields(this: int): int {

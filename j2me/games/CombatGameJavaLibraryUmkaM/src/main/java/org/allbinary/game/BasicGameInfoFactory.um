@@ -11,16 +11,24 @@ fn BasicGameInfoFactory__sget_SINGLETON(): int {
 }
 fn BasicGameInfoFactory__sset_SINGLETON(v: int): int {
     BasicGameInfoFactory__clinit()
-    BasicGameInfoFactory__sv_SINGLETON = v
+    BasicGameInfoFactory__sv_SINGLETON = jr_swap(BasicGameInfoFactory__sv_SINGLETON, v)
     return v
 }
 fn BasicGameInfoFactory__clinit(): int {
     if (BasicGameInfoFactory__sinit != 0) {
+        if (BasicGameInfoFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicGameInfoFactory)
+        }
         return 0
     }
     BasicGameInfoFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicGameInfoFactory__sv_SINGLETON = BasicGameInfoFactory__new_0()
+    BasicGameInfoFactory__sv_SINGLETON = jr_swap(BasicGameInfoFactory__sv_SINGLETON, BasicGameInfoFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicGameInfoFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicGameInfoFactory__initFields(this: int): int {

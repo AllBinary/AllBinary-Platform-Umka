@@ -15,6 +15,7 @@
 
 // jclass TransformInfosData extends Object
 // jfield TransformInfosData NAME GROUP ALL PREVIEW SMALL_PREVIEW
+// jfieldref TransformInfosData NAME GROUP ALL PREVIEW SMALL_PREVIEW
 var TransformInfosData__sinit: int = 0
 var TransformInfosData__sv_instance: int = 0
 fn TransformInfosData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TransformInfosData__sget_instance(): int {
 }
 fn TransformInfosData__sset_instance(v: int): int {
     TransformInfosData__clinit()
-    TransformInfosData__sv_instance = v
+    TransformInfosData__sv_instance = jr_swap(TransformInfosData__sv_instance, v)
     return v
 }
 fn TransformInfosData__clinit(): int {
     if (TransformInfosData__sinit != 0) {
+        if (TransformInfosData__sinit == 2) {
+            return jr_noClassDef(jcid_TransformInfosData)
+        }
         return 0
     }
     TransformInfosData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransformInfosData__sv_instance = TransformInfosData__new_0()
+    TransformInfosData__sv_instance = jr_swap(TransformInfosData__sv_instance, TransformInfosData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TransformInfosData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformInfosData__initFields(this: int): int {

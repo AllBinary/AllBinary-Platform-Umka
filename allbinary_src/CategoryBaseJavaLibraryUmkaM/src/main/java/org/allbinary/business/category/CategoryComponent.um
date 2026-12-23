@@ -18,10 +18,18 @@
 var CategoryComponent__sinit: int = 0
 fn CategoryComponent__clinit(): int {
     if (CategoryComponent__sinit != 0) {
+        if (CategoryComponent__sinit == 2) {
+            return jr_noClassDef(jcid_CategoryComponent)
+        }
         return 0
     }
     CategoryComponent__sinit = 1
+    jx0 := jexc
     CategoryView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CategoryComponent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CategoryComponent__initFields(this: int): int {
@@ -32,16 +40,18 @@ fn CategoryComponent__initFields(this: int): int {
     return 0
 }
 fn CategoryComponent__init_1(this: int, p_categoryInterface: int): int {
-    var l_categoryInterface: int = p_categoryInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_categoryInterface: int = jr_lhold(1, p_categoryInterface)
         CategoryView__init_1(this, l_categoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CategoryComponent__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryComponent__new_1(p_categoryInterface: int): int {
     CategoryComponent__clinit()
@@ -66,15 +76,17 @@ fn CategoryComponent__m_setTransformDocumentInterface_1__pO__xTransformDocumentI
     return 0
 }
 fn CategoryComponent__m_toXmlDoc_0(this: int): int {
-        var l_document: int = DomDocumentHelper__s_create_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_document: int = jr_lset(1, DomDocumentHelper__s_create_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_document, jm_toXmlNode_1__hO__xDocument(CategoryView__new_1(jm_getCategoryInterface_0(this)), l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_document
+        return jr_fret(l_document)
 }
 fn CategoryComponent__m_view_0(this: int): int {
         return 0

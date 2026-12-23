@@ -22,16 +22,24 @@ fn WaypointInfoHudPaintableSingleton__sget_instance(): int {
 }
 fn WaypointInfoHudPaintableSingleton__sset_instance(v: int): int {
     WaypointInfoHudPaintableSingleton__clinit()
-    WaypointInfoHudPaintableSingleton__sv_instance = v
+    WaypointInfoHudPaintableSingleton__sv_instance = jr_swap(WaypointInfoHudPaintableSingleton__sv_instance, v)
     return v
 }
 fn WaypointInfoHudPaintableSingleton__clinit(): int {
     if (WaypointInfoHudPaintableSingleton__sinit != 0) {
+        if (WaypointInfoHudPaintableSingleton__sinit == 2) {
+            return jr_noClassDef(jcid_WaypointInfoHudPaintableSingleton)
+        }
         return 0
     }
     WaypointInfoHudPaintableSingleton__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    WaypointInfoHudPaintableSingleton__sv_instance = WaypointInfoHudPaintable__new_0()
+    WaypointInfoHudPaintableSingleton__sv_instance = jr_swap(WaypointInfoHudPaintableSingleton__sv_instance, WaypointInfoHudPaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        WaypointInfoHudPaintableSingleton__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WaypointInfoHudPaintableSingleton__initFields(this: int): int {

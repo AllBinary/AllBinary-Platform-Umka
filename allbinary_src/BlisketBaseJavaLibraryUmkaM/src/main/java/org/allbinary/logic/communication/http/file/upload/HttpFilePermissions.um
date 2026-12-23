@@ -15,13 +15,22 @@
 
 // jclass HttpFilePermissions extends Object
 // jfield HttpFilePermissions logUtil commonStrings file userRoles
+// jfieldref HttpFilePermissions logUtil commonStrings file userRoles
 var HttpFilePermissions__sinit: int = 0
 fn HttpFilePermissions__clinit(): int {
     if (HttpFilePermissions__sinit != 0) {
+        if (HttpFilePermissions__sinit == 2) {
+            return jr_noClassDef(jcid_HttpFilePermissions)
+        }
         return 0
     }
     HttpFilePermissions__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HttpFilePermissions__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HttpFilePermissions__initFields(this: int): int {
@@ -40,47 +49,49 @@ fn HttpFilePermissions__initFields(this: int): int {
     return 0
 }
 fn HttpFilePermissions__init_1(this: int, p_fullPath: int): int {
-    var l_fullPath: int = p_fullPath
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_fullPath: int = jr_lhold(1, p_fullPath)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     HttpFilePermissions__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        HttpFilePermissions__uset_file(this, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_toFileSystemString_0(l_fullPath), jgetf_FILE(FileUploadData__s_getInstance_0()))))
+        HttpFilePermissions__uset_file(this, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jr_tmp(jm_toFileSystemString_0(l_fullPath)), jgetf_FILE(FileUploadData__s_getInstance_0()))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil(this), jr_concat(jr_str("Loading Privileges: "), jm_toFileSystemString_0(l_fullPath)), this, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this)))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(HttpFilePermissions__uget_logUtil(this)), jr_concat(jr_str("Loading Privileges: "), jm_toFileSystemString_0(l_fullPath)), this, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isFile_0(this)) && jexc == 0 {
-            jm_add_1__hU(HttpFilePermissions__uget_userRoles(this), jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0()))
+            jm_add_1__hU(jr_tmp(HttpFilePermissions__uget_userRoles(this)), jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil(this), jr_concat(jr_str("User Roles: "), jr_strOf(HttpFilePermissions__uget_userRoles(this))), this, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HttpFilePermissions__new_1(p_fullPath: int): int {
     HttpFilePermissions__clinit()
@@ -92,7 +103,9 @@ fn HttpFilePermissions__new_1(p_fullPath: int): int {
     return this
 }
 fn HttpFilePermissions__m_isFile_0(this: int): int {
-        return jm_isFile_0(HttpFilePermissions__uget_file(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_isFile_0(HttpFilePermissions__uget_file(this)))
 }
 fn HttpFilePermissions__m_getUserRoles_0(this: int): int {
         return HttpFilePermissions__uget_userRoles(this)

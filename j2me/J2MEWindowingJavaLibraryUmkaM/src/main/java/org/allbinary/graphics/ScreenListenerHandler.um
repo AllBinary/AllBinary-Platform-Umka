@@ -15,6 +15,7 @@
 
 // jclass ScreenListenerHandler extends Object
 // jfield ScreenListenerHandler screenListenerInterface
+// jfieldref ScreenListenerHandler screenListenerInterface
 var ScreenListenerHandler__sinit: int = 0
 var ScreenListenerHandler__sv_instance: int = 0
 fn ScreenListenerHandler__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ScreenListenerHandler__sget_instance(): int {
 }
 fn ScreenListenerHandler__sset_instance(v: int): int {
     ScreenListenerHandler__clinit()
-    ScreenListenerHandler__sv_instance = v
+    ScreenListenerHandler__sv_instance = jr_swap(ScreenListenerHandler__sv_instance, v)
     return v
 }
 fn ScreenListenerHandler__clinit(): int {
     if (ScreenListenerHandler__sinit != 0) {
+        if (ScreenListenerHandler__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenListenerHandler)
+        }
         return 0
     }
     ScreenListenerHandler__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ScreenListenerHandler__sv_instance = ScreenListenerHandler__new_0()
+    ScreenListenerHandler__sv_instance = jr_swap(ScreenListenerHandler__sv_instance, ScreenListenerHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ScreenListenerHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenListenerHandler__initFields(this: int): int {
@@ -68,18 +77,22 @@ fn ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface(this: in
     return 0
 }
 fn ScreenListenerHandler__m_fireWithState_1__pZ(this: int, p_isFullScreen: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_isFullScreen: int = p_isFullScreen
         jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface(this), l_isFullScreen)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ScreenListenerHandler__m_fire_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

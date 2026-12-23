@@ -22,16 +22,24 @@ fn RemoteErrorHighScoresSingletonFactory__sget_SINGLETON(): int {
 }
 fn RemoteErrorHighScoresSingletonFactory__sset_SINGLETON(v: int): int {
     RemoteErrorHighScoresSingletonFactory__clinit()
-    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = v
+    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = jr_swap(RemoteErrorHighScoresSingletonFactory__sv_SINGLETON, v)
     return v
 }
 fn RemoteErrorHighScoresSingletonFactory__clinit(): int {
     if (RemoteErrorHighScoresSingletonFactory__sinit != 0) {
+        if (RemoteErrorHighScoresSingletonFactory__sinit == 2) {
+            return jr_noClassDef(jcid_RemoteErrorHighScoresSingletonFactory)
+        }
         return 0
     }
     RemoteErrorHighScoresSingletonFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("Remote High Scores Did Not Load"), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON = jr_swap(RemoteErrorHighScoresSingletonFactory__sv_SINGLETON, HighScores__new_3(jr_tmp(jgetf_LOADING(CommonStrings__s_getInstance_0())), jr_str("Remote High Scores Did Not Load"), jgetf_PERIODS(CommonStrings__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        RemoteErrorHighScoresSingletonFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RemoteErrorHighScoresSingletonFactory__initFields(this: int): int {

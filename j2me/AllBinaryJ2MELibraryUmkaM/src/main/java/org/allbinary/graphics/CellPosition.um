@@ -18,10 +18,18 @@
 var CellPosition__sinit: int = 0
 fn CellPosition__clinit(): int {
     if (CellPosition__sinit != 0) {
+        if (CellPosition__sinit == 2) {
+            return jr_noClassDef(jcid_CellPosition)
+        }
         return 0
     }
     CellPosition__sinit = 1
+    jx0 := jexc
     V__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CellPosition__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CellPosition__initFields(this: int): int {
@@ -61,46 +69,50 @@ fn CellPosition__m_getRow_0(this: int): int {
         return CellPosition__uget_row(this)
 }
 fn CellPosition__m_toString_0(this: int): int {
-        return CellPosition__s_toStringColRow_2__hII(jm_getColumn_0(this), jm_getRow_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(CellPosition__s_toStringColRow_2__hII(jm_getColumn_0(this), jm_getRow_0(this)))
 }
 fn CellPosition__s_toStringCellPosition_1__pO(p_basicGeographicMapCellPosition: int): int {
+    jr_fenter2(0, 1)
     CellPosition__clinit()
-    var l_basicGeographicMapCellPosition: int = p_basicGeographicMapCellPosition
-        return CellPosition__s_toStringColRow_2__hII(jm_getColumn_0(l_basicGeographicMapCellPosition), jm_getRow_0(l_basicGeographicMapCellPosition))
+    var l_basicGeographicMapCellPosition: int = jr_lhold(0, p_basicGeographicMapCellPosition)
+        return jr_fret(CellPosition__s_toStringColRow_2__hII(jm_getColumn_0(l_basicGeographicMapCellPosition), jm_getRow_0(l_basicGeographicMapCellPosition)))
 }
 fn CellPosition__s_toStringColRow_2__pII(p_i_column: int, p_i_row: int): int {
+    jr_fenter2(1, 2)
     CellPosition__clinit()
     var l_i_column: int = p_i_column
     var l_i_row: int = p_i_row
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(1, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_PARENTHESIS_OPEN(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_i_column)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COMMA(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_i_row)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_PARENTHESIS_CLOSE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn CellPosition__m_getId_0(this: int): int {
         return CellPosition__uget_id(this)

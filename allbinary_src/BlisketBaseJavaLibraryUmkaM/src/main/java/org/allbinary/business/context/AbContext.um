@@ -15,13 +15,22 @@
 
 // jclass AbContext extends Object
 // jfield AbContext logUtil commonStrings propertiesHashMap pageContext
+// jfieldref AbContext logUtil commonStrings propertiesHashMap pageContext
 var AbContext__sinit: int = 0
 fn AbContext__clinit(): int {
     if (AbContext__sinit != 0) {
+        if (AbContext__sinit == 2) {
+            return jr_noClassDef(jcid_AbContext)
+        }
         return 0
     }
     AbContext__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbContext__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbContext__initFields(this: int): int {
@@ -36,28 +45,30 @@ fn AbContext__initFields(this: int): int {
     return 0
 }
 fn AbContext__init_2(this: int, p_propertiesHashMap: int, p_pageContext: int): int {
-    var l_propertiesHashMap: int = p_propertiesHashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_propertiesHashMap: int = jr_lhold(1, p_propertiesHashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     AbContext__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(AbContext__uget_logUtil(this), jr_concat(jr_str("Properties HashMap: "), jm_toString_0(l_propertiesHashMap)), this, jgetf_CONSTRUCTOR(AbContext__uget_commonStrings(this)))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(AbContext__uget_logUtil(this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0(l_propertiesHashMap)), this, jgetf_CONSTRUCTOR(AbContext__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbContext__uset_propertiesHashMap(this, l_propertiesHashMap)
         AbContext__uset_pageContext(this, l_pageContext)
-    return 0
+    return jr_fret(0)
 }
 fn AbContext__new_2(p_propertiesHashMap: int, p_pageContext: int): int {
     AbContext__clinit()
@@ -69,7 +80,9 @@ fn AbContext__new_2(p_propertiesHashMap: int, p_pageContext: int): int {
     return this
 }
 fn AbContext__m_getWeblisketSession_0(this: int): int {
-        return WeblisketSession__new_2(AbContext__uget_propertiesHashMap(this), AbContext__uget_pageContext(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(WeblisketSession__new_2(AbContext__uget_propertiesHashMap(this), AbContext__uget_pageContext(this)))
 }
 fn AbContext__m_getPageContext_0(this: int): int {
         return AbContext__uget_pageContext(this)

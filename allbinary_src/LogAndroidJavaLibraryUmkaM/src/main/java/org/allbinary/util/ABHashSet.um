@@ -17,10 +17,18 @@
 var ABHashSet__sinit: int = 0
 fn ABHashSet__clinit(): int {
     if (ABHashSet__sinit != 0) {
+        if (ABHashSet__sinit == 2) {
+            return jr_noClassDef(jcid_ABHashSet)
+        }
         return 0
     }
     ABHashSet__sinit = 1
+    jx0 := jexc
     HashSet__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABHashSet__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABHashSet__initFields(this: int): int {

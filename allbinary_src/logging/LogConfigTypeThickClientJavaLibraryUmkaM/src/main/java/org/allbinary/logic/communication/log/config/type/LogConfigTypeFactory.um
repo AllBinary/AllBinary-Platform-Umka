@@ -15,6 +15,7 @@
 
 // jclass LogConfigTypeFactory extends Object
 // jfield LogConfigTypeFactory NO_DESCRIPTION OS FACTORYERROR FILE FILEERROR IDLOGGING REPLACE REPLACE_INFO REPLACEERROR
+// jfieldref LogConfigTypeFactory NO_DESCRIPTION OS FACTORYERROR FILE FILEERROR IDLOGGING REPLACE REPLACE_INFO REPLACEERROR
 var LogConfigTypeFactory__sinit: int = 0
 var LogConfigTypeFactory__sv_instance: int = 0
 fn LogConfigTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LogConfigTypeFactory__sget_instance(): int {
 }
 fn LogConfigTypeFactory__sset_instance(v: int): int {
     LogConfigTypeFactory__clinit()
-    LogConfigTypeFactory__sv_instance = v
+    LogConfigTypeFactory__sv_instance = jr_swap(LogConfigTypeFactory__sv_instance, v)
     return v
 }
 fn LogConfigTypeFactory__clinit(): int {
     if (LogConfigTypeFactory__sinit != 0) {
+        if (LogConfigTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LogConfigTypeFactory)
+        }
         return 0
     }
     LogConfigTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogConfigTypeFactory__sv_instance = LogConfigTypeFactory__new_0()
+    LogConfigTypeFactory__sv_instance = jr_swap(LogConfigTypeFactory__sv_instance, LogConfigTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogConfigTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogConfigTypeFactory__initFields(this: int): int {
@@ -79,23 +88,25 @@ fn LogConfigTypeFactory__s_getInstance_0(): int {
         return LogConfigTypeFactory__sget_instance()
 }
 fn LogConfigTypeFactory__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LogConfigTypeFactory__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_add_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_OS(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_FACTORYERROR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogConfigTypeFactory__new_0(): int {
     LogConfigTypeFactory__clinit()

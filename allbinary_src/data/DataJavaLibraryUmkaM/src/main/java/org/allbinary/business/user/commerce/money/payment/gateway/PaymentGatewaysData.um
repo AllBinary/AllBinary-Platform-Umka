@@ -22,16 +22,24 @@ fn PaymentGatewaysData__sget_NAME(): int {
 }
 fn PaymentGatewaysData__sset_NAME(v: int): int {
     PaymentGatewaysData__clinit()
-    PaymentGatewaysData__sv_NAME = v
+    PaymentGatewaysData__sv_NAME = jr_swap(PaymentGatewaysData__sv_NAME, v)
     return v
 }
 fn PaymentGatewaysData__clinit(): int {
     if (PaymentGatewaysData__sinit != 0) {
+        if (PaymentGatewaysData__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentGatewaysData)
+        }
         return 0
     }
     PaymentGatewaysData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PaymentGatewaysData__sv_NAME = jr_str("PAYMENTGATEWAYS_NAME")
+    PaymentGatewaysData__sv_NAME = jr_swap(PaymentGatewaysData__sv_NAME, jr_str("PAYMENTGATEWAYS_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        PaymentGatewaysData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentGatewaysData__initFields(this: int): int {

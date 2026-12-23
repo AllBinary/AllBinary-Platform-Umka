@@ -6,10 +6,18 @@
 var ABCustomImageItem__sinit: int = 0
 fn ABCustomImageItem__clinit(): int {
     if (ABCustomImageItem__sinit != 0) {
+        if (ABCustomImageItem__sinit == 2) {
+            return jr_noClassDef(jcid_ABCustomImageItem)
+        }
         return 0
     }
     ABCustomImageItem__sinit = 1
+    jx0 := jexc
     ABCustomItem__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABCustomImageItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABCustomImageItem__initFields(this: int): int {
@@ -20,21 +28,23 @@ fn ABCustomImageItem__initFields(this: int): int {
     return 0
 }
 fn ABCustomImageItem__init_6(this: int, p_label: int, p_image: int, p_layout: int, p_altText: int, p_basicColor: int, p_yOffset: int): int {
-    var l_label: int = p_label
-    var l_image: int = p_image
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_label: int = jr_lhold(1, p_label)
+    var l_image: int = jr_lhold(2, p_image)
     var l_layout: int = p_layout
-    var l_altText: int = p_altText
-    var l_basicColor: int = p_basicColor
+    var l_altText: int = jr_lhold(3, p_altText)
+    var l_basicColor: int = jr_lhold(4, p_basicColor)
     var l_yOffset: int = p_yOffset
         ABCustomItem__init_3(this, l_label, l_basicColor, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ABCustomImageItem__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ABCustomImageItem__new_6(p_label: int, p_image: int, p_layout: int, p_altText: int, p_basicColor: int, p_yOffset: int): int {
     ABCustomImageItem__clinit()

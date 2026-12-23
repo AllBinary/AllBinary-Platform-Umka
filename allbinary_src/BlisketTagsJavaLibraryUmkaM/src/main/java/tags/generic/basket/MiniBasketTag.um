@@ -17,10 +17,18 @@
 var MiniBasketTag__sinit: int = 0
 fn MiniBasketTag__clinit(): int {
     if (MiniBasketTag__sinit != 0) {
+        if (MiniBasketTag__sinit == 2) {
+            return jr_noClassDef(jcid_MiniBasketTag)
+        }
         return 0
     }
     MiniBasketTag__sinit = 1
+    jx0 := jexc
     StoreValidationTransformTag__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MiniBasketTag__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MiniBasketTag__initFields(this: int): int {
@@ -47,7 +55,9 @@ fn MiniBasketTag__new_0(): int {
     return this
 }
 fn MiniBasketTag__m_doStartTag_0(this: int): int {
-        var jret_N67436: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N67440: int = 0
         for true {
             jm_setName_1__hS(this, jr_str("Mini Basket View"))
             if (jexc != 0) {
@@ -68,7 +78,7 @@ fn MiniBasketTag__m_doStartTag_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N67436 = StoreValidationTransformTag__m_doStartTag_0(this)
+                jret_N67440 = StoreValidationTransformTag__m_doStartTag_0(this)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -84,29 +94,27 @@ fn MiniBasketTag__m_doStartTag_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(MiniBasketTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return MiniBasketTag__uget_SKIP_BODY(this)
+            return jr_fret(MiniBasketTag__uget_SKIP_BODY(this))
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             AbResponseHandler__s_sendJspTagRedirect_2__hUU(MiniBasketTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return MiniBasketTag__uget_SKIP_BODY(this)
+            return jr_fret(MiniBasketTag__uget_SKIP_BODY(this))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67436
+    return jr_fret(jret_N67440)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

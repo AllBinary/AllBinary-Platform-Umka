@@ -15,6 +15,7 @@
 
 // jclass RaceGameStateFactory extends Object
 // jfield RaceGameStateFactory START_GAME_STATE YELLOW_LIGHT_GAME_STATE RED_LIGHT_GAME_STATE
+// jfieldref RaceGameStateFactory START_GAME_STATE YELLOW_LIGHT_GAME_STATE RED_LIGHT_GAME_STATE
 var RaceGameStateFactory__sinit: int = 0
 var RaceGameStateFactory__sv_instance: int = 0
 fn RaceGameStateFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn RaceGameStateFactory__sget_instance(): int {
 }
 fn RaceGameStateFactory__sset_instance(v: int): int {
     RaceGameStateFactory__clinit()
-    RaceGameStateFactory__sv_instance = v
+    RaceGameStateFactory__sv_instance = jr_swap(RaceGameStateFactory__sv_instance, v)
     return v
 }
 fn RaceGameStateFactory__clinit(): int {
     if (RaceGameStateFactory__sinit != 0) {
+        if (RaceGameStateFactory__sinit == 2) {
+            return jr_noClassDef(jcid_RaceGameStateFactory)
+        }
         return 0
     }
     RaceGameStateFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RaceGameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    RaceGameStateFactory__sv_instance = jr_swap(RaceGameStateFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        RaceGameStateFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RaceGameStateFactory__initFields(this: int): int {
@@ -68,7 +77,7 @@ fn RaceGameStateFactory__new_0(): int {
 }
 fn RaceGameStateFactory__s_getInstance_0(): int {
     RaceGameStateFactory__clinit()
-        if jt(jb(RaceGameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(RaceGameStateFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0())
             if (jexc != 0) {
     return 0

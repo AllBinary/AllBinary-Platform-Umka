@@ -15,6 +15,7 @@
 
 // jclass AndroidOperatingSystemFactory extends Object
 // jfield AndroidOperatingSystemFactory logUtil tsUtil
+// jfieldref AndroidOperatingSystemFactory logUtil tsUtil
 var AndroidOperatingSystemFactory__sinit: int = 0
 var AndroidOperatingSystemFactory__sv_instance: int = 0
 fn AndroidOperatingSystemFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AndroidOperatingSystemFactory__sget_instance(): int {
 }
 fn AndroidOperatingSystemFactory__sset_instance(v: int): int {
     AndroidOperatingSystemFactory__clinit()
-    AndroidOperatingSystemFactory__sv_instance = v
+    AndroidOperatingSystemFactory__sv_instance = jr_swap(AndroidOperatingSystemFactory__sv_instance, v)
     return v
 }
 fn AndroidOperatingSystemFactory__clinit(): int {
     if (AndroidOperatingSystemFactory__sinit != 0) {
+        if (AndroidOperatingSystemFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AndroidOperatingSystemFactory)
+        }
         return 0
     }
     AndroidOperatingSystemFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AndroidOperatingSystemFactory__sv_instance = AndroidOperatingSystemFactory__new_0()
+    AndroidOperatingSystemFactory__sv_instance = jr_swap(AndroidOperatingSystemFactory__sv_instance, AndroidOperatingSystemFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AndroidOperatingSystemFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AndroidOperatingSystemFactory__initFields(this: int): int {
@@ -71,25 +80,27 @@ fn AndroidOperatingSystemFactory__new_0(): int {
     return this
 }
 fn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
-        var jret_N68494: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var jret_N68498: int = 0
         for true {
-            var l_GenericOperatingSystem: int = 0
-            var l_systemProperties: int = SystemProperties__s_getInstance_0()
+            var l_GenericOperatingSystem: int = jr_lset(1, 0)
+            var l_systemProperties: int = jr_lset(2, SystemProperties__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_osName: int = jm_getName_0(l_systemProperties)
+            var l_osName: int = jr_lset(3, jm_getName_0(l_systemProperties))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0)) && jexc == 0 {
-                l_GenericOperatingSystem = jr_keep(AndroidOS__new_0(), l_GenericOperatingSystem)
+            if jt(jb(jm_compareTo_2__hSS(jr_tmp(AndroidOperatingSystemFactory__uget_tsUtil(this)), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0)) && jexc == 0 {
+                l_GenericOperatingSystem = jr_lset(1, jr_keep(AndroidOS__new_0(), l_GenericOperatingSystem))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 {
                 if jt(jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0())) && jexc == 0 {
-                    l_GenericOperatingSystem = jr_keep(AndroidOS__new_0(), l_GenericOperatingSystem)
+                    l_GenericOperatingSystem = jr_lset(1, jr_keep(AndroidOS__new_0(), l_GenericOperatingSystem))
                     if (jexc != 0) {
     break
     }
@@ -106,32 +117,31 @@ fn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int
             if (jexc != 0) {
     break
     }
-            jret_N68494 = l_GenericOperatingSystem
+            jret_N68498 = l_GenericOperatingSystem
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(4)
+            var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(AndroidOperatingSystemFactory__uget_logUtil(this), jr_str("Failed to get OperatingSystem returning NoOperatingSystem"), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
+            return jr_fret(NoOperatingSystem__sget_NO_OPERATING_SYSTEM())
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68494
+    return jr_fret(jret_N68498)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

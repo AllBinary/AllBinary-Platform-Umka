@@ -15,6 +15,7 @@
 
 // jclass GuiLog extends Object
 // jfield GuiLog logFormatUtil commonStrings
+// jfieldref GuiLog logFormatUtil commonStrings
 var GuiLog__sinit: int = 0
 var GuiLog__sv_instance: int = 0
 fn GuiLog__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GuiLog__sget_instance(): int {
 }
 fn GuiLog__sset_instance(v: int): int {
     GuiLog__clinit()
-    GuiLog__sv_instance = v
+    GuiLog__sv_instance = jr_swap(GuiLog__sv_instance, v)
     return v
 }
 fn GuiLog__clinit(): int {
     if (GuiLog__sinit != 0) {
+        if (GuiLog__sinit == 2) {
+            return jr_noClassDef(jcid_GuiLog)
+        }
         return 0
     }
     GuiLog__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GuiLog__sv_instance = GuiLog__new_0()
+    GuiLog__sv_instance = jr_swap(GuiLog__sv_instance, GuiLog__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GuiLog__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GuiLog__initFields(this: int): int {
@@ -71,64 +80,70 @@ fn GuiLog__new_0(): int {
     return this
 }
 fn GuiLog__m_showDialog_1__pS(this: int, p_msg: int): int {
-    var l_msg: int = p_msg
-        var l_error: int = JDialog__new_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_msg: int = jr_lhold(1, p_msg)
+        var l_error: int = jr_lset(2, JDialog__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = ji(jm_length_0(l_msg) * 9)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_x: int = l_size
         if jt(jb(l_x > 550)) {
             l_x = 550
         }
-        jm_setLayout_1__hO__xGridLayout(jm_getContentPane_0(l_error), GridLayout__new_2(1, 1))
+        jm_setLayout_1__hO__xGridLayout(jr_tmp(jm_getContentPane_0(l_error)), GridLayout__new_2(1, 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_size > 255)) {
             var l_y: int = 550
             jm_setSize_2__hII(l_error, l_x, l_y)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_add_1__hO__xJScrollPane(jm_getContentPane_0(l_error), JScrollPane__new_1(JTextArea__new_1(l_msg)))
+            jm_add_1__hO__xJScrollPane(jr_tmp(jm_getContentPane_0(l_error)), JScrollPane__new_1(JTextArea__new_1(l_msg)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(l_size > 0)) {
             var l_y: int = 50
             jm_setSize_2__hII(l_error, l_x, l_y)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_add_1__hO__xJScrollPane(jm_getContentPane_0(l_error), JScrollPane__new_1(JLabel__new_1(l_msg)))
+            jm_add_1__hO__xJScrollPane(jr_tmp(jm_getContentPane_0(l_error)), JScrollPane__new_1(JLabel__new_1(l_msg)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_show_0(l_error)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GuiLog__m_put_3__pSOS__xString_Any_String(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-        return jm_put_4__hSOSN(this, l_specialMessage, l_anyType, l_functionName, 0)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+        return jr_fret(jm_put_4__hSOSN(this, l_specialMessage, l_anyType, l_functionName, 0))
 }
 fn GuiLog__m_put_4__pSOSO__xString_Any_String_Exception(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int, p_exception: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
-        var jret_N68903: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+    var l_exception: int = jr_lhold(4, p_exception)
+        var jret_N68930: int = 0
         for true {
-            var l_data: int = jm_get_4__hSSSO__xString_String_String_Exception(GuiLog__uget_logFormatUtil(this), l_specialMessage, jr_classNameOf(l_anyType), l_functionName, l_exception)
+            var l_data: int = jr_lset(5, jm_get_4__hSSSO__xString_String_String_Exception(jr_tmp(GuiLog__uget_logFormatUtil(this)), l_specialMessage, jr_classNameOf(l_anyType), l_functionName, l_exception))
             if (jexc != 0) {
     break
     }
@@ -140,44 +155,47 @@ fn GuiLog__m_put_4__pSOSO__xString_Any_String_Exception(this: int, p_specialMess
             if (jexc != 0) {
     break
     }
-            jret_N68903 = l_data
+            jret_N68930 = l_data
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)), this, jr_str("put"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Logging Error")
+            return jr_fret(jr_str("Logging Error"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68903
+    return jr_fret(jret_N68930)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GuiLog__m_put_3__pSSS(this: int, p_specialMessage: int, p_className: int, p_functionName: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-        return jm_put_4__hSSSN(this, l_specialMessage, l_className, l_functionName, 0)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_className: int = jr_lhold(2, p_className)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+        return jr_fret(jm_put_4__hSSSN(this, l_specialMessage, l_className, l_functionName, 0))
 }
 fn GuiLog__m_put_4__pSSSO__xString_String_String_Exception(this: int, p_specialMessage: int, p_className: int, p_functionName: int, p_exception: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
-        var jret_N69434: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_className: int = jr_lhold(2, p_className)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+    var l_exception: int = jr_lhold(4, p_exception)
+        var jret_N69482: int = 0
         for true {
-            var l_data: int = jm_get_4__hSSSO__xString_String_String_Exception(GuiLog__uget_logFormatUtil(this), l_specialMessage, l_className, l_functionName, l_exception)
+            var l_data: int = jr_lset(5, jm_get_4__hSSSO__xString_String_String_Exception(GuiLog__uget_logFormatUtil(this), l_specialMessage, l_className, l_functionName, l_exception))
             if (jexc != 0) {
     break
     }
@@ -189,28 +207,27 @@ fn GuiLog__m_put_4__pSSSO__xString_String_String_Exception(this: int, p_specialM
             if (jexc != 0) {
     break
     }
-            jret_N69434 = l_data
+            jret_N69482 = l_data
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)), this, jr_str("put"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Logging Error")
+            return jr_fret(jr_str("Logging Error"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69434
+    return jr_fret(jret_N69482)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

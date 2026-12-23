@@ -17,10 +17,18 @@
 var ABVector__sinit: int = 0
 fn ABVector__clinit(): int {
     if (ABVector__sinit != 0) {
+        if (ABVector__sinit == 2) {
+            return jr_noClassDef(jcid_ABVector)
+        }
         return 0
     }
     ABVector__sinit = 1
+    jx0 := jexc
     Vector__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABVector__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABVector__initFields(this: int): int {

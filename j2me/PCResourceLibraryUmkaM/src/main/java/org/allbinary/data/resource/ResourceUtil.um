@@ -15,6 +15,7 @@
 
 // jclass ResourceUtil extends Object
 // jfield ResourceUtil logUtil path ext
+// jfieldref ResourceUtil logUtil path ext
 var ResourceUtil__sinit: int = 0
 var ResourceUtil__sv_instance: int = 0
 fn ResourceUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ResourceUtil__sget_instance(): int {
 }
 fn ResourceUtil__sset_instance(v: int): int {
     ResourceUtil__clinit()
-    ResourceUtil__sv_instance = v
+    ResourceUtil__sv_instance = jr_swap(ResourceUtil__sv_instance, v)
     return v
 }
 fn ResourceUtil__clinit(): int {
     if (ResourceUtil__sinit != 0) {
+        if (ResourceUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ResourceUtil)
+        }
         return 0
     }
     ResourceUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ResourceUtil__sv_instance = ResourceUtil__new_0()
+    ResourceUtil__sv_instance = jr_swap(ResourceUtil__sv_instance, ResourceUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ResourceUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ResourceUtil__initFields(this: int): int {
@@ -86,44 +95,48 @@ fn ResourceUtil__m_setClassLoader_1__pO__xClassLoader(this: int, p_classLoader: 
     return 0
 }
 fn ResourceUtil__m_getResourceAsStream_1__pS(this: int, p_resource: int): int {
-    var l_resource: int = p_resource
-        var l_inputStream: int = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 2)
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_resource: int = jr_lhold(2, p_resource)
+        var l_inputStream: int = jr_lset(3, jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_inputStream == 0)) {
-            l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 1)
+            l_inputStream = jr_lset(3, jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_inputStream == 0)) {
-                jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Unable to obtain: ")), l_resource))))
+                jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Unable to obtain: ")), l_resource))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return l_inputStream
+        return jr_fret(l_inputStream)
 }
 fn ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: int, p_resource: int, p_startIndex: int): int {
-    var l_resource: int = p_resource
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_resource: int = jr_lhold(2, p_resource)
     var l_startIndex: int = p_startIndex
-        var l_inputStream: int = FileInputStream__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), ResourceUtil__uget_path(this)), l_resource), ResourceUtil__uget_ext(this))))
+        var l_inputStream: int = jr_lset(3, FileInputStream__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), ResourceUtil__uget_path(this)), l_resource), ResourceUtil__uget_ext(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_inputStream != 0)) {
-            var l_byteArray: int = jr_newArray(jm_available_0(l_inputStream))
+            var l_byteArray: int = jr_lset(4, jr_newArray(jm_available_0(l_inputStream)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_getByteArray_3__hOOA(StreamUtil__s_getInstance_0(), l_inputStream, ByteArrayOutputStream__new_0(), l_byteArray)
+            jm_getByteArray_3__hOOA(jr_tmp(StreamUtil__s_getInstance_0()), l_inputStream, ByteArrayOutputStream__new_0(), l_byteArray)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return ByteArrayInputStream__new_1(l_byteArray)
+            return jr_fret(ByteArrayInputStream__new_1(l_byteArray))
         }
-        return l_inputStream
+        return jr_fret(l_inputStream)
 }
 fn ResourceUtil__m_addResource_2__pSO__xString_Integer(this: int, p_resource: int, p_value: int): int {
     var l_resource: int = p_resource

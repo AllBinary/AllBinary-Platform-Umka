@@ -27,9 +27,17 @@
 var InitInfoInterface__sinit: int = 0
 fn InitInfoInterface__clinit(): int {
     if (InitInfoInterface__sinit != 0) {
+        if (InitInfoInterface__sinit == 2) {
+            return jr_noClassDef(jcid_InitInfoInterface)
+        }
         return 0
     }
     InitInfoInterface__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        InitInfoInterface__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

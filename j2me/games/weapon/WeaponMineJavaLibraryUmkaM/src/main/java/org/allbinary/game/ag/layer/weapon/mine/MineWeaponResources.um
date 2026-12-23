@@ -15,6 +15,7 @@
 
 // jclass MineWeaponResources extends BasicGameResources
 // jfield MineWeaponResources DROP_TEXT_RESOURCE DROP_RESOURCE DROP_ICON_RESOURCE
+// jfieldref MineWeaponResources DROP_TEXT_RESOURCE DROP_RESOURCE DROP_ICON_RESOURCE
 var MineWeaponResources__sinit: int = 0
 var MineWeaponResources__sv_instance: int = 0
 fn MineWeaponResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MineWeaponResources__sget_instance(): int {
 }
 fn MineWeaponResources__sset_instance(v: int): int {
     MineWeaponResources__clinit()
-    MineWeaponResources__sv_instance = v
+    MineWeaponResources__sv_instance = jr_swap(MineWeaponResources__sv_instance, v)
     return v
 }
 fn MineWeaponResources__clinit(): int {
     if (MineWeaponResources__sinit != 0) {
+        if (MineWeaponResources__sinit == 2) {
+            return jr_noClassDef(jcid_MineWeaponResources)
+        }
         return 0
     }
     MineWeaponResources__sinit = 1
+    jx0 := jexc
     BasicGameResources__clinit()
-    MineWeaponResources__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    MineWeaponResources__sv_instance = jr_swap(MineWeaponResources__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        MineWeaponResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MineWeaponResources__initFields(this: int): int {
@@ -52,7 +61,7 @@ fn MineWeaponResources__initFields(this: int): int {
 }
 fn MineWeaponResources__s_getInstance_0(): int {
     MineWeaponResources__clinit()
-        if jt(jb(MineWeaponResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(MineWeaponResources__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             MineWeaponResources__sset_instance(MineWeaponResources__new_0())
             if (jexc != 0) {
     return 0
@@ -64,26 +73,28 @@ fn MineWeaponResources__s_getInstance_0(): int {
         return MineWeaponResources__sget_instance()
 }
 fn MineWeaponResources__init_0(this: int): int {
+    jr_fenter3(0, 8, 0)
+    jr_lhold(0, this)
     BasicGameResources__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     MineWeaponResources__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_ROOT: int = jr_str("/mine")
-        var l_SMALL: int = jr_str("_20_by_20.png")
-        var l_MEDIUM: int = l_SMALL
-        var l_SIZE_FOUR: int = l_SMALL
-        var l_SIZE_FIVE: int = l_SMALL
-        var l_SIZE_SIX: int = l_SMALL
-        var l_SIZE: int = jr_arrayOf([]int{l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE, l_SIZE_SIX})
+        var l_ROOT: int = jr_lset(1, jr_str("/mine"))
+        var l_SMALL: int = jr_lset(2, jr_str("_20_by_20.png"))
+        var l_MEDIUM: int = jr_lset(3, l_SMALL)
+        var l_SIZE_FOUR: int = jr_lset(4, l_SMALL)
+        var l_SIZE_FIVE: int = jr_lset(5, l_SMALL)
+        var l_SIZE_SIX: int = jr_lset(6, l_SMALL)
+        var l_SIZE: int = jr_lset(7, jr_arrayOfR([]int{l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE, l_SIZE_SIX}))
         BasicGameResources__m_init_2__hSA(this, l_ROOT, l_SIZE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MineWeaponResources__new_0(): int {
     MineWeaponResources__clinit()

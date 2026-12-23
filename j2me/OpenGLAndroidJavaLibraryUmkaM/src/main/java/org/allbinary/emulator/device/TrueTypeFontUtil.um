@@ -15,6 +15,7 @@
 
 // jclass TrueTypeFontUtil extends TrueTypeFontUtilBase
 // jfield TrueTypeFontUtil logUtil preResourceImageUtil realFontSize fontImage
+// jfieldref TrueTypeFontUtil logUtil preResourceImageUtil fontImage
 var TrueTypeFontUtil__sinit: int = 0
 var TrueTypeFontUtil__sv_instance: int = 0
 fn TrueTypeFontUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TrueTypeFontUtil__sget_instance(): int {
 }
 fn TrueTypeFontUtil__sset_instance(v: int): int {
     TrueTypeFontUtil__clinit()
-    TrueTypeFontUtil__sv_instance = v
+    TrueTypeFontUtil__sv_instance = jr_swap(TrueTypeFontUtil__sv_instance, v)
     return v
 }
 fn TrueTypeFontUtil__clinit(): int {
     if (TrueTypeFontUtil__sinit != 0) {
+        if (TrueTypeFontUtil__sinit == 2) {
+            return jr_noClassDef(jcid_TrueTypeFontUtil)
+        }
         return 0
     }
     TrueTypeFontUtil__sinit = 1
+    jx0 := jexc
     TrueTypeFontUtilBase__clinit()
-    TrueTypeFontUtil__sv_instance = TrueTypeFontUtil__new_0()
+    TrueTypeFontUtil__sv_instance = jr_swap(TrueTypeFontUtil__sv_instance, TrueTypeFontUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TrueTypeFontUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TrueTypeFontUtil__initFields(this: int): int {
@@ -59,15 +68,17 @@ fn TrueTypeFontUtil__s_getInstance_0(): int {
         return TrueTypeFontUtil__sget_instance()
 }
 fn TrueTypeFontUtil__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         TrueTypeFontUtilBase__init_1(this, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TrueTypeFontUtil__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__new_0(): int {
     TrueTypeFontUtil__clinit()
@@ -79,16 +90,18 @@ fn TrueTypeFontUtil__new_0(): int {
     return this
 }
 fn TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: int): int {
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
         for true {
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(1, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_file: int = jm_getFilesDir_0(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+            var l_file: int = jr_lset(2, jm_getFilesDir_0(jm_getContext_0(ResourceUtil__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            var l_path: int = jr_concat(jm_getAbsolutePath_0(l_file), jgetf_FONT_ATLAS(CanvasStrings__s_getInstance_0()))
+            var l_path: int = jr_lset(3, jr_concat(jr_tmp(jm_getAbsolutePath_0(l_file)), jgetf_FONT_ATLAS(CanvasStrings__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
@@ -96,11 +109,11 @@ fn TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_fos: int = FileOutputStream__new_1(l_path)
+            var l_fos: int = jr_lset(4, FileOutputStream__new_1(l_path))
             if (jexc != 0) {
     break
     }
-            var l_bitmap: int = jm_getBitmap_0((jm_getImage_0(jgetf_openGLBitmap(TrueTypeFontUtil__uget_fontImage(this)))))
+            var l_bitmap: int = jr_lset(5, jm_getBitmap_0((jr_cast(jm_getImage_0(jgetf_openGLBitmap(TrueTypeFontUtil__uget_fontImage(this))), jccid_AndroidImageInterface))))
             if (jexc != 0) {
     break
     }
@@ -111,27 +124,28 @@ fn TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jgetf_EXCEPTION(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(this: int, p_gl: int, p_filename: int, p_cellSize: int, p_basicColor: int): int {
-    var l_gl: int = p_gl
-    var l_filename: int = p_filename
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
+    var l_filename: int = jr_lhold(2, p_filename)
     var l_cellSize: int = p_cellSize
-    var l_basicColor: int = p_basicColor
+    var l_basicColor: int = jr_lhold(3, p_basicColor)
         if jt(jb(TrueTypeFontUtil__uget_fontImage(this) == OpenGLESImage__sget_NULL_OPENGL_IMAGE())) {
             var l_cellsPerRow2: int = ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 2)
             var l_cellsPerRow3: int = ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 3)
@@ -139,58 +153,59 @@ fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(thi
             var l_cellsPerRow5: int = ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 5)
             var l_cellsPerRow6: int = ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 6)
             var l_cellsPerRow7: int = ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 7)
-            var l_typeface: int = Typeface__sget_DEFAULT()
+            var l_typeface: int = jr_lset(4, Typeface__sget_DEFAULT())
             var l_textureSize: int = jm_getAsTextureSize_1__hI(this, ji(TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * l_cellSize))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_bitmap: int = Bitmap__s_createBitmap_3__hIIU(l_textureSize, l_textureSize, jgetf_ARGB_8888(Bitmap__sget_Config()))
+            var l_bitmap: int = jr_lset(5, Bitmap__s_createBitmap_3__hIIU(l_textureSize, l_textureSize, jgetf_ARGB_8888(Bitmap__sget_Config())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_canvas: int = Canvas__new_1(l_bitmap)
+            var l_canvas: int = jr_lset(6, Canvas__new_1(l_bitmap))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_paint: int = Paint__new_0()
+            var l_paint: int = jr_lset(7, Paint__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setTypeface_1__hO__xTypeface(l_paint, l_typeface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_setTextSize_1__hD(l_paint, jd2f(jl2d(TrueTypeFontUtil__uget_realFontSize(this))))
+            jm_setTextSize_1__hF(l_paint, jd2f(jl2d(TrueTypeFontUtil__uget_realFontSize(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setAlpha_1__hI(l_paint, jgetf_alpha(l_basicColor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setColor_1__hI(l_paint, jm_intValue_0(l_basicColor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_biggestHeight: int = 0
-            var l_bounds: int = Rect__new_0()
+            var l_bounds: int = jr_lset(8, Rect__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_x: int = 0
             var l_y: int = 0
             {
                 var l_index: int = 0
-                var jfirst_N84863: bool = true
+                var jfirst_N84949: bool = true
                 for true {
-                    if (!jfirst_N84863) {
+                    if (!jfirst_N84949) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N84863 = false
+                    jfirst_N84949 = false
                     if (!jt(jb(l_index < TrueTypeFontUtil__uget_size(this)))) {
                         break
                     }
-                jr_aset(TrueTypeFontUtil__uget_characterArray(this), 0, jm_charAt_1__hI(TrueTypeFontUtil__uget_pattern(this), l_index))
+                if jpendN > 0 { jr_safe() }
+                jr_aset(jr_tmp(TrueTypeFontUtil__uget_characterArray(this)), 0, jm_charAt_1__hI(TrueTypeFontUtil__uget_pattern(this), l_index))
                 if (jexc != 0) {
     break
     }
@@ -244,69 +259,72 @@ fn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor(thi
                 }
                 l_y = ji(l_y + l_cellSize)
                 l_y = ji(l_y - (jishr(l_cellSize, 2)))
-                jm_drawText_6__hUIIDDO(l_canvas, TrueTypeFontUtil__uget_characterArray(this), 0, 1, jd2f(jd(jf(jd2f(jl2d(l_x))) - jf(jd(3.0)))), jd2f(jd(jf(jd2f(jl2d(l_y))) - jf(jd(6.0)))), l_paint)
+                jm_drawText_6__hUIIFFO(l_canvas, TrueTypeFontUtil__uget_characterArray(this), 0, 1, jd2f(jd(jf(jd2f(jl2d(l_x))) - jf(jd(3.0)))), jd2f(jd(jf(jd2f(jl2d(l_y))) - jf(jd(6.0)))), l_paint)
                 if (jexc != 0) {
     break
     }
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_save_0(l_canvas)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_image: int = AndroidImmutableImage__s_create_1__hO__xBitmap(l_bitmap)
+            var l_image: int = jr_lset(9, AndroidImmutableImage__s_create_1__hO__xBitmap(l_bitmap))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             TrueTypeFontUtil__uset_fontImage(this, jm_encapsulate_1__hO__xImage(TrueTypeFontUtil__uget_preResourceImageUtil(this), l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return TrueTypeFontUtil__uget_fontImage(this)
+            return jr_fret(TrueTypeFontUtil__uget_fontImage(this))
         } else {
-            return TrueTypeFontUtil__uget_fontImage(this)
+            return jr_fret(TrueTypeFontUtil__uget_fontImage(this))
         }
-    return 0
+    return jr_fret(0)
 }
 fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: int, p_filename: int, p_fontSize: int): int {
-    var l_filename: int = p_filename
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_filename: int = jr_lhold(1, p_filename)
     var l_fontSize: int = p_fontSize
-        var l_typeface: int = Typeface__sget_DEFAULT()
-        var l_paint: int = Paint__new_0()
+        var l_typeface: int = jr_lset(2, Typeface__sget_DEFAULT())
+        var l_paint: int = jr_lset(3, Paint__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTypeface_1__hO__xTypeface(l_paint, l_typeface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_setTextSize_1__hD(l_paint, jd2f(jl2d(l_fontSize)))
+        jm_setTextSize_1__hF(l_paint, jd2f(jl2d(l_fontSize)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setARGB_4__hIIII(l_paint, 255, 255, 255, 255)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bounds: int = Rect__new_0()
+        var l_bounds: int = jr_lset(4, Rect__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N86592: bool = true
+            var jfirst_N86709: bool = true
             for true {
-                if (!jfirst_N86592) {
+                if (!jfirst_N86709) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N86592 = false
+                jfirst_N86709 = false
                 if (!jt(jb(l_index < TrueTypeFontUtil__uget_size(this)))) {
                     break
                 }
-            jr_aset(TrueTypeFontUtil__uget_characterArray(this), 0, jm_charAt_1__hI(TrueTypeFontUtil__uget_pattern(this), l_index))
+            if jpendN > 0 { jr_safe() }
+            jr_aset(jr_tmp(TrueTypeFontUtil__uget_characterArray(this)), 0, jm_charAt_1__hI(TrueTypeFontUtil__uget_pattern(this), l_index))
             if (jexc != 0) {
     break
     }
@@ -408,12 +426,12 @@ fn TrueTypeFontUtil__m_getFontWidths_2__pSI(this: int, p_filename: int, p_fontSi
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(TrueTypeFontUtil__uget__characterWidth(this), 0, ji((jishr(l_fontSize, 1)) - 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return TrueTypeFontUtil__uget__characterWidth(this)
+        return jr_fret(TrueTypeFontUtil__uget__characterWidth(this))
 }
 

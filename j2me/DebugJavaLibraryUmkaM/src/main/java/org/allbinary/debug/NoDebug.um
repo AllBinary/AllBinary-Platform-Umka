@@ -22,16 +22,24 @@ fn NoDebug__sget_SINGLETON(): int {
 }
 fn NoDebug__sset_SINGLETON(v: int): int {
     NoDebug__clinit()
-    NoDebug__sv_SINGLETON = v
+    NoDebug__sv_SINGLETON = jr_swap(NoDebug__sv_SINGLETON, v)
     return v
 }
 fn NoDebug__clinit(): int {
     if (NoDebug__sinit != 0) {
+        if (NoDebug__sinit == 2) {
+            return jr_noClassDef(jcid_NoDebug)
+        }
         return 0
     }
     NoDebug__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NoDebug__sv_SINGLETON = NoDebug__new_0()
+    NoDebug__sv_SINGLETON = jr_swap(NoDebug__sv_SINGLETON, NoDebug__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoDebug__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoDebug__initFields(this: int): int {

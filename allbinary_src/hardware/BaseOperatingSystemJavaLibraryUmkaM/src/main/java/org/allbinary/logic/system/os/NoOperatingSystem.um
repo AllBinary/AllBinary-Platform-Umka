@@ -22,16 +22,24 @@ fn NoOperatingSystem__sget_NO_OPERATING_SYSTEM(): int {
 }
 fn NoOperatingSystem__sset_NO_OPERATING_SYSTEM(v: int): int {
     NoOperatingSystem__clinit()
-    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = v
+    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = jr_swap(NoOperatingSystem__sv_NO_OPERATING_SYSTEM, v)
     return v
 }
 fn NoOperatingSystem__clinit(): int {
     if (NoOperatingSystem__sinit != 0) {
+        if (NoOperatingSystem__sinit == 2) {
+            return jr_noClassDef(jcid_NoOperatingSystem)
+        }
         return 0
     }
     NoOperatingSystem__sinit = 1
+    jx0 := jexc
     GenericOperatingSystem__clinit()
-    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = GenericOperatingSystem__new_0()
+    NoOperatingSystem__sv_NO_OPERATING_SYSTEM = jr_swap(NoOperatingSystem__sv_NO_OPERATING_SYSTEM, GenericOperatingSystem__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoOperatingSystem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoOperatingSystem__initFields(this: int): int {

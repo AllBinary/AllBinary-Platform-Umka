@@ -22,16 +22,24 @@ fn ActivityFractureUtilAPI1__sget_instance(): int {
 }
 fn ActivityFractureUtilAPI1__sset_instance(v: int): int {
     ActivityFractureUtilAPI1__clinit()
-    ActivityFractureUtilAPI1__sv_instance = v
+    ActivityFractureUtilAPI1__sv_instance = jr_swap(ActivityFractureUtilAPI1__sv_instance, v)
     return v
 }
 fn ActivityFractureUtilAPI1__clinit(): int {
     if (ActivityFractureUtilAPI1__sinit != 0) {
+        if (ActivityFractureUtilAPI1__sinit == 2) {
+            return jr_noClassDef(jcid_ActivityFractureUtilAPI1)
+        }
         return 0
     }
     ActivityFractureUtilAPI1__sinit = 1
+    jx0 := jexc
     ActivityFractureUtil__clinit()
-    ActivityFractureUtilAPI1__sv_instance = ActivityFractureUtilAPI1__new_0()
+    ActivityFractureUtilAPI1__sv_instance = jr_swap(ActivityFractureUtilAPI1__sv_instance, ActivityFractureUtilAPI1__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ActivityFractureUtilAPI1__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ActivityFractureUtilAPI1__initFields(this: int): int {
@@ -62,11 +70,13 @@ fn ActivityFractureUtilAPI1__m_process_1__pO__xActivity(this: int, p_activity: i
     return 0
 }
 fn ActivityFractureUtilAPI1__m_setFullScreen_1__pO__xActivity(this: int, p_activity: int): int {
-    var l_activity: int = p_activity
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_activity: int = jr_lhold(1, p_activity)
         jm_setFlags_2__hUU(jm_getWindow_0(l_activity), jgetf_FLAG_FULLSCREEN(WindowManager__sget_LayoutParams()), jgetf_FLAG_FULLSCREEN(WindowManager__sget_LayoutParams()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

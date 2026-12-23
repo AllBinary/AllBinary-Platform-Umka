@@ -17,10 +17,18 @@
 var IndexedAnimationToImageArrayUtil__sinit: int = 0
 fn IndexedAnimationToImageArrayUtil__clinit(): int {
     if (IndexedAnimationToImageArrayUtil__sinit != 0) {
+        if (IndexedAnimationToImageArrayUtil__sinit == 2) {
+            return jr_noClassDef(jcid_IndexedAnimationToImageArrayUtil)
+        }
         return 0
     }
     IndexedAnimationToImageArrayUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        IndexedAnimationToImageArrayUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn IndexedAnimationToImageArrayUtil__initFields(this: int): int {
@@ -43,29 +51,31 @@ fn IndexedAnimationToImageArrayUtil__new_0(): int {
     return this
 }
 fn IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO(p_width: int, p_height: int, p_sequentialAnimationInterface: int): int {
+    jr_fenter2(0, 2)
     IndexedAnimationToImageArrayUtil__clinit()
     var l_width: int = p_width
     var l_height: int = p_height
-    var l_sequentialAnimationInterface: int = p_sequentialAnimationInterface
+    var l_sequentialAnimationInterface: int = jr_lhold(0, p_sequentialAnimationInterface)
         var l_size: int = jm_getAnimationSize_0(l_sequentialAnimationInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_imageArray: int = jr_newArray(l_size)
+        var l_imageArray: int = jr_lset(1, jr_newArrayR(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71305: bool = true
+            var jfirst_N71310: bool = true
             for true {
-                if (!jfirst_N71305) {
+                if (!jfirst_N71310) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71305 = false
+                jfirst_N71310 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_setFrame_1__hI(l_sequentialAnimationInterface, l_index)
             if (jexc != 0) {
     break
@@ -77,8 +87,8 @@ fn IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO(p_width: int, p_heigh
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageArray
+        return jr_fret(l_imageArray)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass PathAnimation extends Animation
 // jfield PathAnimation logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
+// jfieldref PathAnimation logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
 var PathAnimation__sinit: int = 0
 fn PathAnimation__clinit(): int {
     if (PathAnimation__sinit != 0) {
+        if (PathAnimation__sinit == 2) {
+            return jr_noClassDef(jcid_PathAnimation)
+        }
         return 0
     }
     PathAnimation__sinit = 1
+    jx0 := jexc
     Animation__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PathAnimation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PathAnimation__initFields(this: int): int {
@@ -80,20 +89,22 @@ fn PathAnimation__m_nextFrame_0(this: int): int {
     return 0
 }
 fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: int, p_x: int, p_y: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 12)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
     var l_x: int = p_x
     var l_y: int = p_y
         for true {
-            var l_waypointBehaviorBase: int = jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(this))
+            var l_waypointBehaviorBase: int = jr_lset(2, jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(this)))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_waypointBehaviorBase != 0)) {
-                var l_geographicMapCellHistory: int = jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase)
+                var l_geographicMapCellHistory: int = jr_lset(3, jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase))
                 if (jexc != 0) {
     break
     }
-                var l_list: int = jm_getTracked_0(l_geographicMapCellHistory)
+                var l_list: int = jr_lset(4, jm_getTracked_0(l_geographicMapCellHistory))
                 if (jexc != 0) {
     break
     }
@@ -102,36 +113,37 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
     break
     }
                 if jt(jb(l_size > 0)) {
-                    var l_geographicMapCompositeInterface: int = PathAnimation__uget_allBinaryGameLayerManagerP(this)
-                    var l_geographicMapInterface: int = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+                    var l_geographicMapCompositeInterface: int = jr_lset(5, jr_cast(PathAnimation__uget_allBinaryGameLayerManagerP(this), jccid_GeographicMapCompositeInterface))
+                    var l_geographicMapInterface: int = jr_lset(6, jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0))
                     if (jexc != 0) {
     break
     }
-                    var l_tiledLayer: int = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+                    var l_tiledLayer: int = jr_lset(7, jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
                     if (jexc != 0) {
     break
     }
-                    var l_geographicMapCellPosition: int = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
-                    var l_nextPoint: int = 0
-                    var l_point: int = 0
+                    var l_geographicMapCellPosition: int = jr_lset(8, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+                    var l_nextPoint: int = jr_lset(9, 0)
+                    var l_point: int = jr_lset(10, 0)
                     var l_start: int = ji(l_size - 2)
                     {
                         var l_index: int = 0
-                        var jfirst_N76951: bool = true
+                        var jfirst_N76973: bool = true
                         for true {
-                            if (!jfirst_N76951) {
+                            if (!jfirst_N76973) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N76951 = false
+                            jfirst_N76973 = false
                             if (!jt(jb(l_index < ji(l_size - 1)))) {
                                 break
                             }
+                        if jpendN > 0 { jr_safe() }
                         if jt(jb(l_index == l_start)) {
                             jm_setBasicColorP_1__hO(this, PathAnimation__uget_startColor(this))
                             if (jexc != 0) {
     break
     }
-                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this), l_graphics, jm_getBasicColorP_0(this), jm_getColor_0(this))
+                            jm_setBasicColorP3_3__hOUI(jr_tmp(PathAnimation__uget_basicSetColorUtil(this)), l_graphics, jr_tmp(jm_getBasicColorP_0(this)), jm_getColor_0(this))
                             if (jexc != 0) {
     break
     }
@@ -140,7 +152,7 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
                             if (jexc != 0) {
     break
     }
-                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this), l_graphics, jm_getBasicColorP_0(this), jm_getColor_0(this))
+                            jm_setBasicColorP3_3__hOUI(jr_tmp(PathAnimation__uget_basicSetColorUtil(this)), l_graphics, jr_tmp(jm_getBasicColorP_0(this)), jm_getColor_0(this))
                             if (jexc != 0) {
     break
     }
@@ -149,7 +161,7 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
                             if (jexc != 0) {
     break
     }
-                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this), l_graphics, jm_getBasicColorP_0(this), jm_getColor_0(this))
+                            jm_setBasicColorP3_3__hOUI(jr_tmp(PathAnimation__uget_basicSetColorUtil(this)), l_graphics, jr_tmp(jm_getBasicColorP_0(this)), jm_getColor_0(this))
                             if (jexc != 0) {
     break
     }
@@ -157,19 +169,19 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
                         if (jexc != 0) {
     break
     }
-                        l_geographicMapCellPosition = jr_keep(jm_get_1__hI(l_list, l_index), l_geographicMapCellPosition)
+                        l_geographicMapCellPosition = jr_lset(8, jr_keep(jr_cast(jm_get_1__hI(l_list, l_index), jccid_GeographicMapCellPosition), l_geographicMapCellPosition))
                         if (jexc != 0) {
     break
     }
-                        l_point = jr_keep(jm_getMidPoint_0(l_geographicMapCellPosition), l_point)
+                        l_point = jr_lset(10, jr_keep(jm_getMidPoint_0(l_geographicMapCellPosition), l_point))
                         if (jexc != 0) {
     break
     }
-                        l_geographicMapCellPosition = jr_keep(jm_get_1__hI(l_list, ji(l_index + 1)), l_geographicMapCellPosition)
+                        l_geographicMapCellPosition = jr_lset(8, jr_keep(jr_cast(jm_get_1__hI(l_list, ji(l_index + 1)), jccid_GeographicMapCellPosition), l_geographicMapCellPosition))
                         if (jexc != 0) {
     break
     }
-                        l_nextPoint = jr_keep(jm_getMidPoint_0(l_geographicMapCellPosition), l_nextPoint)
+                        l_nextPoint = jr_lset(9, jr_keep(jm_getMidPoint_0(l_geographicMapCellPosition), l_nextPoint))
                         if (jexc != 0) {
     break
     }
@@ -187,16 +199,15 @@ fn PathAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: in
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            jm_putF_3__hSOS(PathAnimation__uget_logUtil(this), jr_str("Cleared Target"), this, jgetf_PAINT(CanvasStrings__s_getInstance_0()))
+            var l_e: int = jr_catchTake(11)
+            jm_putF_3__hSOS(jr_tmp(PathAnimation__uget_logUtil(this)), jr_str("Cleared Target"), this, jgetf_PAINT(CanvasStrings__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

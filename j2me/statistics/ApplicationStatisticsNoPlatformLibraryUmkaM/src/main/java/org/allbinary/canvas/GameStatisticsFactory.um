@@ -22,16 +22,24 @@ fn GameStatisticsFactory__sget_instance(): int {
 }
 fn GameStatisticsFactory__sset_instance(v: int): int {
     GameStatisticsFactory__clinit()
-    GameStatisticsFactory__sv_instance = v
+    GameStatisticsFactory__sv_instance = jr_swap(GameStatisticsFactory__sv_instance, v)
     return v
 }
 fn GameStatisticsFactory__clinit(): int {
     if (GameStatisticsFactory__sinit != 0) {
+        if (GameStatisticsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameStatisticsFactory)
+        }
         return 0
     }
     GameStatisticsFactory__sinit = 1
+    jx0 := jexc
     BaseGameStatistics__clinit()
-    GameStatisticsFactory__sv_instance = GameStatisticsFactory__new_0()
+    GameStatisticsFactory__sv_instance = jr_swap(GameStatisticsFactory__sv_instance, GameStatisticsFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameStatisticsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameStatisticsFactory__initFields(this: int): int {
@@ -62,10 +70,12 @@ fn GameStatisticsFactory__m_add_1__pS(this: int, p_string: int): int {
     return 0
 }
 fn GameStatisticsFactory__m_toString_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

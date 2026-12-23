@@ -15,9 +15,8 @@
 
 // jclass FrictionData extends Object
 var FrictionData__sinit: int = 0
-var FrictionData__sv_FRICTION_DENOMINATOR: int = 0
+var FrictionData__sv_FRICTION_DENOMINATOR: int = 100
 fn FrictionData__sget_FRICTION_DENOMINATOR(): int {
-    FrictionData__clinit()
     return FrictionData__sv_FRICTION_DENOMINATOR
 }
 fn FrictionData__sset_FRICTION_DENOMINATOR(v: int): int {
@@ -27,11 +26,19 @@ fn FrictionData__sset_FRICTION_DENOMINATOR(v: int): int {
 }
 fn FrictionData__clinit(): int {
     if (FrictionData__sinit != 0) {
+        if (FrictionData__sinit == 2) {
+            return jr_noClassDef(jcid_FrictionData)
+        }
         return 0
     }
     FrictionData__sinit = 1
+    jx0 := jexc
     Object__clinit()
     FrictionData__sv_FRICTION_DENOMINATOR = 100
+    if (jexc != 0 && jx0 == 0) {
+        FrictionData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FrictionData__initFields(this: int): int {

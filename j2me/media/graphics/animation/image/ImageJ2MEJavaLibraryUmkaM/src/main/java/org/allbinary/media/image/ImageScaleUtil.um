@@ -22,16 +22,24 @@ fn ImageScaleUtil__sget_instance(): int {
 }
 fn ImageScaleUtil__sset_instance(v: int): int {
     ImageScaleUtil__clinit()
-    ImageScaleUtil__sv_instance = v
+    ImageScaleUtil__sv_instance = jr_swap(ImageScaleUtil__sv_instance, v)
     return v
 }
 fn ImageScaleUtil__clinit(): int {
     if (ImageScaleUtil__sinit != 0) {
+        if (ImageScaleUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageScaleUtil)
+        }
         return 0
     }
     ImageScaleUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageScaleUtil__sv_instance = ImageScaleUtil__new_0()
+    ImageScaleUtil__sv_instance = jr_swap(ImageScaleUtil__sv_instance, ImageScaleUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageScaleUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageScaleUtil__initFields(this: int): int {
@@ -61,17 +69,19 @@ fn ImageScaleUtil__new_0(): int {
     }
     return this
 }
-fn ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean(this: int, p_imageCache: int, p_originalImage: int, p_scaleNominatorX: int, p_scaleDenominatorX: int, p_scaleNominatorY: int, p_scaleDenominatorY: int, p_cached: int): int {
-    var l_imageCache: int = p_imageCache
-    var l_originalImage: int = p_originalImage
+fn ImageScaleUtil__m_createImage2_7__pOOFFFFZ__xImageCache_Image_float_float_float_float_boolean(this: int, p_imageCache: int, p_originalImage: int, p_scaleNominatorX: int, p_scaleDenominatorX: int, p_scaleNominatorY: int, p_scaleDenominatorY: int, p_cached: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_imageCache: int = jr_lhold(1, p_imageCache)
+    var l_originalImage: int = jr_lhold(2, p_originalImage)
     var l_scaleNominatorX: int = p_scaleNominatorX
     var l_scaleDenominatorX: int = p_scaleDenominatorX
     var l_scaleNominatorY: int = p_scaleNominatorY
     var l_scaleDenominatorY: int = p_scaleDenominatorY
     var l_cached: int = p_cached
-        return jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
+        return jr_fret(jm_createImage3_8__hOOFFFFZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1))
 }
-fn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this: int, p_imageCache: int, p_originalImage: int, p_scaleNominatorX: int, p_scaleDenominatorX: int, p_scaleNominatorY: int, p_scaleDenominatorY: int, p_cached: int, p_mutable: int): int {
+fn ImageScaleUtil__m_createImage3_8__pOOFFFFZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this: int, p_imageCache: int, p_originalImage: int, p_scaleNominatorX: int, p_scaleDenominatorX: int, p_scaleNominatorY: int, p_scaleDenominatorY: int, p_cached: int, p_mutable: int): int {
     var l_imageCache: int = p_imageCache
     var l_originalImage: int = p_originalImage
     var l_scaleNominatorX: int = p_scaleNominatorX

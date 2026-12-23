@@ -22,16 +22,24 @@ fn MESSAGES__sget_CONTACTADMIN(): int {
 }
 fn MESSAGES__sset_CONTACTADMIN(v: int): int {
     MESSAGES__clinit()
-    MESSAGES__sv_CONTACTADMIN = v
+    MESSAGES__sv_CONTACTADMIN = jr_swap(MESSAGES__sv_CONTACTADMIN, v)
     return v
 }
 fn MESSAGES__clinit(): int {
     if (MESSAGES__sinit != 0) {
+        if (MESSAGES__sinit == 2) {
+            return jr_noClassDef(jcid_MESSAGES)
+        }
         return 0
     }
     MESSAGES__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MESSAGES__sv_CONTACTADMIN = jr_str("Please contact the administrator.")
+    MESSAGES__sv_CONTACTADMIN = jr_swap(MESSAGES__sv_CONTACTADMIN, jr_str("Please contact the administrator."))
+    if (jexc != 0 && jx0 == 0) {
+        MESSAGES__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MESSAGES__initFields(this: int): int {

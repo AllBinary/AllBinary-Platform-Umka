@@ -23,16 +23,24 @@ fn AndroidInfoFactory__sget_instance(): int {
 }
 fn AndroidInfoFactory__sset_instance(v: int): int {
     AndroidInfoFactory__clinit()
-    AndroidInfoFactory__sv_instance = v
+    AndroidInfoFactory__sv_instance = jr_swap(AndroidInfoFactory__sv_instance, v)
     return v
 }
 fn AndroidInfoFactory__clinit(): int {
     if (AndroidInfoFactory__sinit != 0) {
+        if (AndroidInfoFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AndroidInfoFactory)
+        }
         return 0
     }
     AndroidInfoFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AndroidInfoFactory__sv_instance = AndroidInfoFactory__new_0()
+    AndroidInfoFactory__sv_instance = jr_swap(AndroidInfoFactory__sv_instance, AndroidInfoFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AndroidInfoFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AndroidInfoFactory__initFields(this: int): int {

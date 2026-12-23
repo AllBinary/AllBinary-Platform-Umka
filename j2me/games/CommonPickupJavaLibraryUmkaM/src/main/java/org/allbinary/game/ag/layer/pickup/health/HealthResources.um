@@ -15,6 +15,7 @@
 
 // jclass HealthResources extends Object
 // jfield HealthResources RESOURCE
+// jfieldref HealthResources RESOURCE
 var HealthResources__sinit: int = 0
 var HealthResources__sv_SINGLETON: int = 0
 fn HealthResources__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn HealthResources__sget_SINGLETON(): int {
 }
 fn HealthResources__sset_SINGLETON(v: int): int {
     HealthResources__clinit()
-    HealthResources__sv_SINGLETON = v
+    HealthResources__sv_SINGLETON = jr_swap(HealthResources__sv_SINGLETON, v)
     return v
 }
 fn HealthResources__clinit(): int {
     if (HealthResources__sinit != 0) {
+        if (HealthResources__sinit == 2) {
+            return jr_noClassDef(jcid_HealthResources)
+        }
         return 0
     }
     HealthResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HealthResources__sv_SINGLETON = HealthResources__new_0()
+    HealthResources__sv_SINGLETON = jr_swap(HealthResources__sv_SINGLETON, HealthResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HealthResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HealthResources__initFields(this: int): int {

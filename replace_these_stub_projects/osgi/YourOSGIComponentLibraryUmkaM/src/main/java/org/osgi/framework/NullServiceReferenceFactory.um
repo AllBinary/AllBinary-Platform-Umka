@@ -15,6 +15,7 @@
 
 // jclass NullServiceReferenceFactory extends Object
 // jfield NullServiceReferenceFactory NULL_SERVICE_REFERENCE
+// jfieldref NullServiceReferenceFactory NULL_SERVICE_REFERENCE
 var NullServiceReferenceFactory__sinit: int = 0
 var NullServiceReferenceFactory__sv_instance: int = 0
 fn NullServiceReferenceFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn NullServiceReferenceFactory__sget_instance(): int {
 }
 fn NullServiceReferenceFactory__sset_instance(v: int): int {
     NullServiceReferenceFactory__clinit()
-    NullServiceReferenceFactory__sv_instance = v
+    NullServiceReferenceFactory__sv_instance = jr_swap(NullServiceReferenceFactory__sv_instance, v)
     return v
 }
 fn NullServiceReferenceFactory__clinit(): int {
     if (NullServiceReferenceFactory__sinit != 0) {
+        if (NullServiceReferenceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NullServiceReferenceFactory)
+        }
         return 0
     }
     NullServiceReferenceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullServiceReferenceFactory__sv_instance = NullServiceReferenceFactory__new_0()
+    NullServiceReferenceFactory__sv_instance = jr_swap(NullServiceReferenceFactory__sv_instance, NullServiceReferenceFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullServiceReferenceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullServiceReferenceFactory__initFields(this: int): int {

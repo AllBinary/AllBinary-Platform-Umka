@@ -15,6 +15,7 @@
 
 // jclass ShaderStrings extends Object
 // jfield ShaderStrings NO_PROGRAM_HANDLE UNIFORM_BLOCK_HANDLE UNIFORM_HANDLE UNIFORM_ATTRIBUTE_HANDLE
+// jfieldref ShaderStrings NO_PROGRAM_HANDLE UNIFORM_BLOCK_HANDLE UNIFORM_HANDLE UNIFORM_ATTRIBUTE_HANDLE
 var ShaderStrings__sinit: int = 0
 var ShaderStrings__sv_instance: int = 0
 fn ShaderStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ShaderStrings__sget_instance(): int {
 }
 fn ShaderStrings__sset_instance(v: int): int {
     ShaderStrings__clinit()
-    ShaderStrings__sv_instance = v
+    ShaderStrings__sv_instance = jr_swap(ShaderStrings__sv_instance, v)
     return v
 }
 fn ShaderStrings__clinit(): int {
     if (ShaderStrings__sinit != 0) {
+        if (ShaderStrings__sinit == 2) {
+            return jr_noClassDef(jcid_ShaderStrings)
+        }
         return 0
     }
     ShaderStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ShaderStrings__sv_instance = ShaderStrings__new_0()
+    ShaderStrings__sv_instance = jr_swap(ShaderStrings__sv_instance, ShaderStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ShaderStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShaderStrings__initFields(this: int): int {

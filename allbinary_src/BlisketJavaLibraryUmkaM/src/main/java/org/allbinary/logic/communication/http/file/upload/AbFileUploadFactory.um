@@ -15,6 +15,7 @@
 
 // jclass AbFileUploadFactory extends Object
 // jfield AbFileUploadFactory logUtil
+// jfieldref AbFileUploadFactory logUtil
 var AbFileUploadFactory__sinit: int = 0
 var AbFileUploadFactory__sv_instance: int = 0
 fn AbFileUploadFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbFileUploadFactory__sget_instance(): int {
 }
 fn AbFileUploadFactory__sset_instance(v: int): int {
     AbFileUploadFactory__clinit()
-    AbFileUploadFactory__sv_instance = v
+    AbFileUploadFactory__sv_instance = jr_swap(AbFileUploadFactory__sv_instance, v)
     return v
 }
 fn AbFileUploadFactory__clinit(): int {
     if (AbFileUploadFactory__sinit != 0) {
+        if (AbFileUploadFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AbFileUploadFactory)
+        }
         return 0
     }
     AbFileUploadFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbFileUploadFactory__sv_instance = AbFileUploadFactory__new_0()
+    AbFileUploadFactory__sv_instance = jr_swap(AbFileUploadFactory__sv_instance, AbFileUploadFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbFileUploadFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbFileUploadFactory__initFields(this: int): int {
@@ -67,23 +76,26 @@ fn AbFileUploadFactory__new_0(): int {
     return this
 }
 fn AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest(this: int, p_httpServletRequest: int): int {
-    var l_httpServletRequest: int = p_httpServletRequest
-        var jret_N77749: int = 0
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_httpServletRequest: int = jr_lhold(1, p_httpServletRequest)
+        var jret_N77753: int = 0
         for true {
-            var l_fileUpload: int = AbFileUpload__new_1(AbFileItemFactory__new_0())
+            var l_fileUpload: int = jr_lset(2, AbFileUpload__new_1(AbFileItemFactory__new_0()))
             if (jexc != 0) {
     break
     }
-            var l_iterator: int = jm_getItemIterator_1__hO__xHttpServletRequest(l_fileUpload, l_httpServletRequest)
+            var l_iterator: int = jr_lset(3, jm_getItemIterator_1__hO__xHttpServletRequest(l_fileUpload, l_httpServletRequest))
             if (jexc != 0) {
     break
     }
-            var l_items: int = ArrayList__new_0()
+            var l_items: int = jr_lset(4, ArrayList__new_0())
             if (jexc != 0) {
     break
     }
             for jt(jm_hasNext_0(l_iterator)) && jexc == 0 {
-                var l_fileItemStream: int = jm_next_0(l_iterator)
+                if jpendN > 0 { jr_safe() }
+                var l_fileItemStream: int = jr_lset(5, jm_next_0(l_iterator))
                 if (jexc != 0) {
     break
     }
@@ -91,7 +103,7 @@ fn AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest(this:
                 if (jexc != 0) {
     break
     }
-                var l_fileItem: int = AbFileItem__new_3(jm_getName_0(l_fileItemStream), jm_getFieldName_0(l_fileItemStream), jm_getBytes_1__hO__xFileItemStream(FileItemUtil__s_getInstance_0(), l_fileItemStream))
+                var l_fileItem: int = jr_lset(6, AbFileItem__new_3(jr_tmp(jm_getName_0(l_fileItemStream)), jr_tmp(jm_getFieldName_0(l_fileItemStream)), jm_getBytes_1__hO__xFileItemStream(FileItemUtil__s_getInstance_0(), l_fileItemStream)))
                 if (jexc != 0) {
     break
     }
@@ -103,84 +115,84 @@ fn AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest(this:
             if (jexc != 0) {
     break
     }
-            jret_N77749 = l_items
+            jret_N77753 = l_items
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(AbFileUploadFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("get()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N77749
+    return jr_fret(jret_N77753)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest(this: int, p_httpServletRequest: int): int {
-    var l_httpServletRequest: int = p_httpServletRequest
-        var jret_N78437: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_httpServletRequest: int = jr_lhold(1, p_httpServletRequest)
+        var jret_N78470: int = 0
         for true {
-            var l_abFileUpload: int = AbFileUpload__new_1(AbFileItemFactory__new_0())
+            var l_abFileUpload: int = jr_lset(2, AbFileUpload__new_1(AbFileItemFactory__new_0()))
             if (jexc != 0) {
     break
     }
-            jret_N78437 = jm_parseRequest_1__hO__xHttpServletRequest(l_abFileUpload, l_httpServletRequest)
+            jret_N78470 = jm_parseRequest_1__hO__xHttpServletRequest(l_abFileUpload, l_httpServletRequest)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbFileUploadFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("get()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N78437
+    return jr_fret(jret_N78470)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

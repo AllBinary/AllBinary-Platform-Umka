@@ -22,16 +22,24 @@ fn PlatformAssetManager__sget_instance(): int {
 }
 fn PlatformAssetManager__sset_instance(v: int): int {
     PlatformAssetManager__clinit()
-    PlatformAssetManager__sv_instance = v
+    PlatformAssetManager__sv_instance = jr_swap(PlatformAssetManager__sv_instance, v)
     return v
 }
 fn PlatformAssetManager__clinit(): int {
     if (PlatformAssetManager__sinit != 0) {
+        if (PlatformAssetManager__sinit == 2) {
+            return jr_noClassDef(jcid_PlatformAssetManager)
+        }
         return 0
     }
     PlatformAssetManager__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlatformAssetManager__sv_instance = PlatformAssetManager__new_0()
+    PlatformAssetManager__sv_instance = jr_swap(PlatformAssetManager__sv_instance, PlatformAssetManager__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlatformAssetManager__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlatformAssetManager__initFields(this: int): int {
@@ -58,15 +66,17 @@ fn PlatformAssetManager__s_getInstance_0(): int {
         return PlatformAssetManager__sget_instance()
 }
 fn PlatformAssetManager__m_getResourceAsStream_1__pS(this: int, p_resource: int): int {
-    var l_resource: int = p_resource
-        var l_resourceUtil: int = ResourceUtil__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_resource: int = jr_lhold(1, p_resource)
+        var l_resourceUtil: int = jr_lset(2, ResourceUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inputStream: int = jm_getResourceAsStream_1__hS(l_resourceUtil, l_resource)
+        var l_inputStream: int = jr_lset(3, jm_getResourceAsStream_1__hS(l_resourceUtil, l_resource))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_inputStream
+        return jr_fret(l_inputStream)
 }
 

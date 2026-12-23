@@ -3,13 +3,22 @@
 
 // jclass StupidTimer extends Object
 // jfield StupidTimer logUtil commonStrings nullUtil threadObjectUtil
+// jfieldref StupidTimer logUtil commonStrings nullUtil threadObjectUtil
 var StupidTimer__sinit: int = 0
 fn StupidTimer__clinit(): int {
     if (StupidTimer__sinit != 0) {
+        if (StupidTimer__sinit == 2) {
+            return jr_noClassDef(jcid_StupidTimer)
+        }
         return 0
     }
     StupidTimer__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StupidTimer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StupidTimer__initFields(this: int): int {
@@ -48,30 +57,35 @@ fn StupidTimer__new_0(): int {
     return this
 }
 fn StupidTimer__m_visitBool_1__pO__xVisitor(this: int, p_visitorInterface: int): int {
-    var l_visitorInterface: int = p_visitorInterface
-        var l_result: int = jm_visit_1__hU(l_visitorInterface, jgetf_NULL_OBJECT(StupidTimer__uget_nullUtil(this)))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_visitorInterface: int = jr_lhold(1, p_visitorInterface)
+        var l_result: int = jr_lset(2, jm_visit_1__hU(l_visitorInterface, jgetf_NULL_OBJECT(StupidTimer__uget_nullUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_result2: int = jm_booleanValue_0(l_result)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_result2
+        return jr_fret(l_result2)
 }
 fn StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper(this: int, p_visitorInterface: int, p_timeDelayHelper: int): int {
-    var l_visitorInterface: int = p_visitorInterface
-    var l_timeDelayHelper: int = p_timeDelayHelper
+    jr_fenter2(3, 7)
+    jr_lhold(3, this)
+    var l_visitorInterface: int = jr_lhold(4, p_visitorInterface)
+    var l_timeDelayHelper: int = jr_lhold(5, p_timeDelayHelper)
         var l_tookTooLong: int = 0
-        var l_WAITING_FOR: int = jr_str("Waiting for: ")
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_WAITING_FOR), jm_toString_1__hO__xVisitor(StringUtil__s_getInstance_0(), l_visitorInterface))), this, jgetf_VISIT(StupidTimer__uget_commonStrings(this)))
+        var l_WAITING_FOR: int = jr_lset(6, jr_str("Waiting for: "))
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), l_WAITING_FOR)), jm_toString_1__hO__xVisitor(StringUtil__s_getInstance_0(), l_visitorInterface))), this, jgetf_VISIT(StupidTimer__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = 0
         for jt(jm_visitBool_1__hO__xVisitor(this, l_visitorInterface)) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             if jt(jb(jirem(l_index, 10) == 0)) {
-                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), l_WAITING_FOR), l_index)), this, jgetf_VISIT(StupidTimer__uget_commonStrings(this)))
+                PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), l_WAITING_FOR), l_index)), this, jgetf_VISIT(StupidTimer__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -92,28 +106,30 @@ fn StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper(this: int, p_visitorInt
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(l_tookTooLong) {
-            jm_put_4__hSOSO(StupidTimer__uget_logUtil(this), jgetf_EXCEPTION(StupidTimer__uget_commonStrings(this)), this, jgetf_VISIT(StupidTimer__uget_commonStrings(this)), Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Took Too Long: ")), jm_toString_1__hO__xVisitor(StringUtil__s_getInstance_0(), l_visitorInterface)))))
+            jm_put_4__hSOSO(jr_tmp(StupidTimer__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(StupidTimer__uget_commonStrings(this))), this, jr_tmp(jgetf_VISIT(StupidTimer__uget_commonStrings(this))), Exception__new_1(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(2, StringMaker__new_0()), jr_str("Took Too Long: "))), jm_toString_1__hO__xVisitor(StringUtil__s_getInstance_0(), l_visitorInterface)))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             PreLogUtil__s_put_3__hSOS(jm_toString_0(l_timeDelayHelper), this, jgetf_VISIT(StupidTimer__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn StupidTimer__m_stopWaiting_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         {
             jm_notifyObject_1__hO(StupidTimer__uget_threadObjectUtil(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 

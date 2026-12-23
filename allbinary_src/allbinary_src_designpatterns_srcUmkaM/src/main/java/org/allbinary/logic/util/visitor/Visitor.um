@@ -15,6 +15,7 @@
 
 // jclass Visitor extends Object implements VisitorInterface
 // jfield Visitor nullUtil
+// jfieldref Visitor nullUtil
 var Visitor__sinit: int = 0
 var Visitor__sv_instance: int = 0
 fn Visitor__sget_instance(): int {
@@ -23,16 +24,24 @@ fn Visitor__sget_instance(): int {
 }
 fn Visitor__sset_instance(v: int): int {
     Visitor__clinit()
-    Visitor__sv_instance = v
+    Visitor__sv_instance = jr_swap(Visitor__sv_instance, v)
     return v
 }
 fn Visitor__clinit(): int {
     if (Visitor__sinit != 0) {
+        if (Visitor__sinit == 2) {
+            return jr_noClassDef(jcid_Visitor)
+        }
         return 0
     }
     Visitor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Visitor__sv_instance = Visitor__new_0()
+    Visitor__sv_instance = jr_swap(Visitor__sv_instance, Visitor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        Visitor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Visitor__initFields(this: int): int {

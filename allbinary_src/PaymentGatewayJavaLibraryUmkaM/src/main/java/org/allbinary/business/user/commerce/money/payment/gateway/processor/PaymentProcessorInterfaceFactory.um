@@ -15,6 +15,7 @@
 
 // jclass PaymentProcessorInterfaceFactory extends Object
 // jfield PaymentProcessorInterfaceFactory logUtil
+// jfieldref PaymentProcessorInterfaceFactory logUtil
 var PaymentProcessorInterfaceFactory__sinit: int = 0
 var PaymentProcessorInterfaceFactory__sv_instance: int = 0
 fn PaymentProcessorInterfaceFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PaymentProcessorInterfaceFactory__sget_instance(): int {
 }
 fn PaymentProcessorInterfaceFactory__sset_instance(v: int): int {
     PaymentProcessorInterfaceFactory__clinit()
-    PaymentProcessorInterfaceFactory__sv_instance = v
+    PaymentProcessorInterfaceFactory__sv_instance = jr_swap(PaymentProcessorInterfaceFactory__sv_instance, v)
     return v
 }
 fn PaymentProcessorInterfaceFactory__clinit(): int {
     if (PaymentProcessorInterfaceFactory__sinit != 0) {
+        if (PaymentProcessorInterfaceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentProcessorInterfaceFactory)
+        }
         return 0
     }
     PaymentProcessorInterfaceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PaymentProcessorInterfaceFactory__sv_instance = PaymentProcessorInterfaceFactory__new_0()
+    PaymentProcessorInterfaceFactory__sv_instance = jr_swap(PaymentProcessorInterfaceFactory__sv_instance, PaymentProcessorInterfaceFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PaymentProcessorInterfaceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentProcessorInterfaceFactory__initFields(this: int): int {
@@ -67,27 +76,29 @@ fn PaymentProcessorInterfaceFactory__new_0(): int {
     return this
 }
 fn PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
-        var jret_N70778: int = 0
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
+        var jret_N70782: int = 0
         for true {
-            var l_paymentTransactionInterface: int = jm_getInstance_1__hO__xTransformInfoInterface(PaymentTransactionInterfaceRequestFactory__s_getInstance_0(), l_transformInfoInterface)
+            var l_paymentTransactionInterface: int = jr_lset(2, jm_getInstance_1__hO__xTransformInfoInterface(PaymentTransactionInterfaceRequestFactory__s_getInstance_0(), l_transformInfoInterface))
             if (jexc != 0) {
     break
     }
-            var l_gatewayName: int = jm_getPaymentMethod_0(jm_getOrderHistory_0(l_paymentTransactionInterface))
+            var l_gatewayName: int = jr_lset(3, jm_getPaymentMethod_0(jm_getOrderHistory_0(l_paymentTransactionInterface)))
             if (jexc != 0) {
     break
     }
             if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName))) && jexc == 0 {
-                var l_paymentType: int = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName)
+                var l_paymentType: int = jr_lset(4, jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName))
                 if (jexc != 0) {
     break
     }
-                var l_paymentProcessorInterfaceFactoryInterface: int = jm_getPaymentProcessorInterfaceFactoryInterface_0(l_paymentType)
+                var l_paymentProcessorInterfaceFactoryInterface: int = jr_lset(5, jm_getPaymentProcessorInterfaceFactoryInterface_0(l_paymentType))
                 if (jexc != 0) {
     break
     }
-                jret_N70778 = jm_getInstance_2__hOO__xTransformInfoInterface_PaymentTransactionInterface(l_paymentProcessorInterfaceFactoryInterface, l_transformInfoInterface, l_paymentTransactionInterface)
+                jret_N70782 = jr_cast(jm_getInstance_2__hOO__xTransformInfoInterface_PaymentTransactionInterface(l_paymentProcessorInterfaceFactoryInterface, l_transformInfoInterface, l_paymentTransactionInterface), jccid_PaymentProcessorInterface)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -103,33 +114,32 @@ fn PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterfac
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(PaymentProcessorInterfaceFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70778
+    return jr_fret(jret_N70782)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

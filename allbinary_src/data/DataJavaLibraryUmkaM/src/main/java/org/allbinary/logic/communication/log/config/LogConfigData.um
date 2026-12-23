@@ -15,6 +15,7 @@
 
 // jclass LogConfigData extends Object
 // jfield LogConfigData NAME DESCRIPTION FILE
+// jfieldref LogConfigData NAME DESCRIPTION FILE
 var LogConfigData__sinit: int = 0
 var LogConfigData__sv_instance: int = 0
 fn LogConfigData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LogConfigData__sget_instance(): int {
 }
 fn LogConfigData__sset_instance(v: int): int {
     LogConfigData__clinit()
-    LogConfigData__sv_instance = v
+    LogConfigData__sv_instance = jr_swap(LogConfigData__sv_instance, v)
     return v
 }
 fn LogConfigData__clinit(): int {
     if (LogConfigData__sinit != 0) {
+        if (LogConfigData__sinit == 2) {
+            return jr_noClassDef(jcid_LogConfigData)
+        }
         return 0
     }
     LogConfigData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogConfigData__sv_instance = LogConfigData__new_0()
+    LogConfigData__sv_instance = jr_swap(LogConfigData__sv_instance, LogConfigData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogConfigData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogConfigData__initFields(this: int): int {

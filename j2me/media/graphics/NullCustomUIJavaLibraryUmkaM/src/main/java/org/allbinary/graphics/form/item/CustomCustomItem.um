@@ -3,13 +3,22 @@
 
 // jclass CustomCustomItem extends ABCustomItem implements UpdateMyFontInterface
 // jfield CustomCustomItem updateMyFontProcessor myFontProcessor
+// jfieldref CustomCustomItem updateMyFontProcessor myFontProcessor
 var CustomCustomItem__sinit: int = 0
 fn CustomCustomItem__clinit(): int {
     if (CustomCustomItem__sinit != 0) {
+        if (CustomCustomItem__sinit == 2) {
+            return jr_noClassDef(jcid_CustomCustomItem)
+        }
         return 0
     }
     CustomCustomItem__sinit = 1
+    jx0 := jexc
     ABCustomItem__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CustomCustomItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomCustomItem__initFields(this: int): int {
@@ -24,18 +33,20 @@ fn CustomCustomItem__initFields(this: int): int {
     return 0
 }
 fn CustomCustomItem__init_3(this: int, p_label: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_label: int = p_label
-    var l_backgroundBasicColor: int = p_backgroundBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_label: int = jr_lhold(1, p_label)
+    var l_backgroundBasicColor: int = jr_lhold(2, p_backgroundBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(3, p_foregroundBasicColor)
         ABCustomItem__init_3(this, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomCustomItem__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomCustomItem__new_3(p_label: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
     CustomCustomItem__clinit()

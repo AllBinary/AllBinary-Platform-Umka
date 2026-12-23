@@ -15,6 +15,7 @@
 
 // jclass ExplosionResources extends Object
 // jfield ExplosionResources EXPLOSION_90_RESOURCE EXPLOSION_60_RESOURCE HALF_EXPLOSION_RESOURCE THIRD_EXPLOSION_RESOURCE
+// jfieldref ExplosionResources EXPLOSION_90_RESOURCE EXPLOSION_60_RESOURCE HALF_EXPLOSION_RESOURCE THIRD_EXPLOSION_RESOURCE
 var ExplosionResources__sinit: int = 0
 var ExplosionResources__sv_instance: int = 0
 fn ExplosionResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ExplosionResources__sget_instance(): int {
 }
 fn ExplosionResources__sset_instance(v: int): int {
     ExplosionResources__clinit()
-    ExplosionResources__sv_instance = v
+    ExplosionResources__sv_instance = jr_swap(ExplosionResources__sv_instance, v)
     return v
 }
 fn ExplosionResources__clinit(): int {
     if (ExplosionResources__sinit != 0) {
+        if (ExplosionResources__sinit == 2) {
+            return jr_noClassDef(jcid_ExplosionResources)
+        }
         return 0
     }
     ExplosionResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ExplosionResources__sv_instance = ExplosionResources__new_0()
+    ExplosionResources__sv_instance = jr_swap(ExplosionResources__sv_instance, ExplosionResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ExplosionResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ExplosionResources__initFields(this: int): int {

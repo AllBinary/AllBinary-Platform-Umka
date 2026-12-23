@@ -22,16 +22,24 @@ fn NullRecordFilter__sget_NULL_RECORD_FILTER(): int {
 }
 fn NullRecordFilter__sset_NULL_RECORD_FILTER(v: int): int {
     NullRecordFilter__clinit()
-    NullRecordFilter__sv_NULL_RECORD_FILTER = v
+    NullRecordFilter__sv_NULL_RECORD_FILTER = jr_swap(NullRecordFilter__sv_NULL_RECORD_FILTER, v)
     return v
 }
 fn NullRecordFilter__clinit(): int {
     if (NullRecordFilter__sinit != 0) {
+        if (NullRecordFilter__sinit == 2) {
+            return jr_noClassDef(jcid_NullRecordFilter)
+        }
         return 0
     }
     NullRecordFilter__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullRecordFilter__sv_NULL_RECORD_FILTER = NullRecordFilter__new_0()
+    NullRecordFilter__sv_NULL_RECORD_FILTER = jr_swap(NullRecordFilter__sv_NULL_RECORD_FILTER, NullRecordFilter__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullRecordFilter__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullRecordFilter__initFields(this: int): int {

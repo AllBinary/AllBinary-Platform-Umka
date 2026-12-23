@@ -15,6 +15,7 @@
 
 // jclass ToolFactory extends Object
 // jfield ToolFactory logUtil commonStrings selectedTool tool SELECTED_LABEL
+// jfieldref ToolFactory logUtil commonStrings selectedTool tool SELECTED_LABEL
 var ToolFactory__sinit: int = 0
 var ToolFactory__sv_instance: int = 0
 fn ToolFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ToolFactory__sget_instance(): int {
 }
 fn ToolFactory__sset_instance(v: int): int {
     ToolFactory__clinit()
-    ToolFactory__sv_instance = v
+    ToolFactory__sv_instance = jr_swap(ToolFactory__sv_instance, v)
     return v
 }
 fn ToolFactory__clinit(): int {
     if (ToolFactory__sinit != 0) {
+        if (ToolFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ToolFactory)
+        }
         return 0
     }
     ToolFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ToolFactory__sv_instance = ToolFactory__new_0()
+    ToolFactory__sv_instance = jr_swap(ToolFactory__sv_instance, ToolFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ToolFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ToolFactory__initFields(this: int): int {
@@ -79,7 +88,9 @@ fn ToolFactory__s_getInstance_0(): int {
         return ToolFactory__sget_instance()
 }
 fn ToolFactory__m_setSelectedTool_1__pS(this: int, p_tool: int): int {
-    var l_tool: int = p_tool
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_tool: int = jr_lhold(1, p_tool)
         for true {
             jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(ToolFactory__uget_SELECTED_LABEL(this), l_tool))
             if (jexc != 0) {
@@ -89,36 +100,37 @@ fn ToolFactory__m_setSelectedTool_1__pS(this: int, p_tool: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(ToolFactory__uget_logUtil(this), jgetf_EXCEPTION(ToolFactory__uget_commonStrings(this)), this, jr_str("setSelectionTool"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ToolFactory__m_getSelectedToolFactory_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(jr_str("Tool In Use: "), ToolFactory__uget_tool(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ToolFactory__uget_tool(this) != 0)) {
             ToolFactory__uset_selectedTool(this, jm_getInstance_1__hS(GraphicItemFactory__s_getInstance_0(), ToolFactory__uget_tool(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_putF_3__hSOS(ToolFactory__uget_logUtil(this), jr_concat(jr_str("New Tool: "), jr_strOf(ToolFactory__uget_selectedTool(this))), this, jr_str("getSelectedToolFactory"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return ToolFactory__uget_selectedTool(this)
+            return jr_fret(ToolFactory__uget_selectedTool(this))
         } else {
-            return 0
+            return jr_fret(0)
         }
-    return 0
+    return jr_fret(0)
 }
 

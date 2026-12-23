@@ -15,6 +15,7 @@
 
 // jclass TouchButtonFactory extends Object
 // jfield TouchButtonFactory LIST list savedList saved
+// jfieldref TouchButtonFactory LIST list savedList
 var TouchButtonFactory__sinit: int = 0
 var TouchButtonFactory__sv_SINGLETON: int = 0
 fn TouchButtonFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn TouchButtonFactory__sget_SINGLETON(): int {
 }
 fn TouchButtonFactory__sset_SINGLETON(v: int): int {
     TouchButtonFactory__clinit()
-    TouchButtonFactory__sv_SINGLETON = v
+    TouchButtonFactory__sv_SINGLETON = jr_swap(TouchButtonFactory__sv_SINGLETON, v)
     return v
 }
 fn TouchButtonFactory__clinit(): int {
     if (TouchButtonFactory__sinit != 0) {
+        if (TouchButtonFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TouchButtonFactory)
+        }
         return 0
     }
     TouchButtonFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TouchButtonFactory__sv_SINGLETON = TouchButtonFactory__new_0()
+    TouchButtonFactory__sv_SINGLETON = jr_swap(TouchButtonFactory__sv_SINGLETON, TouchButtonFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TouchButtonFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TouchButtonFactory__initFields(this: int): int {
@@ -79,16 +88,20 @@ fn TouchButtonFactory__new_0(): int {
     return this
 }
 fn TouchButtonFactory__m_defaultList_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_LIST(this))
         jm_toggle_2__hZO(this, 0, TouchButtonFactory__uget_LIST(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: int, p_save: int, p_list: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_save: int = p_save
-    var l_list: int = p_list
+    var l_list: int = jr_lhold(1, p_list)
         if jt(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))) && jexc == 0 {
             TouchButtonFactory__uset_savedList(this, l_list)
             if jt(jnot(TouchButtonFactory__uget_saved(this))) {
@@ -108,20 +121,22 @@ fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: int, p_sav
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TouchButtonFactory__m_setList_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
         if jt(jb(l_list == 0)) {
             jthrow(Exception__new_1(jr_str("Null List")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         TouchButtonFactory__uset_list(this, l_list)
-    return 0
+    return jr_fret(0)
 }
 fn TouchButtonFactory__m_getList_0(this: int): int {
         return TouchButtonFactory__uget_list(this)

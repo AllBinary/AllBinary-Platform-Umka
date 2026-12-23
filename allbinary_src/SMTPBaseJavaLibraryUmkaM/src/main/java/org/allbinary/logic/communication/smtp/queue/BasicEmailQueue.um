@@ -15,6 +15,7 @@
 
 // jclass BasicEmailQueue extends BasicQueue implements EmailQueueInterface
 // jfield BasicEmailQueue logUtil
+// jfieldref BasicEmailQueue logUtil
 var BasicEmailQueue__sinit: int = 0
 var BasicEmailQueue__sv_instance: int = 0
 fn BasicEmailQueue__sget_instance(): int {
@@ -23,7 +24,7 @@ fn BasicEmailQueue__sget_instance(): int {
 }
 fn BasicEmailQueue__sset_instance(v: int): int {
     BasicEmailQueue__clinit()
-    BasicEmailQueue__sv_instance = v
+    BasicEmailQueue__sv_instance = jr_swap(BasicEmailQueue__sv_instance, v)
     return v
 }
 var BasicEmailQueue__sv_basicEmailQueue: int = 0
@@ -33,16 +34,24 @@ fn BasicEmailQueue__sget_basicEmailQueue(): int {
 }
 fn BasicEmailQueue__sset_basicEmailQueue(v: int): int {
     BasicEmailQueue__clinit()
-    BasicEmailQueue__sv_basicEmailQueue = v
+    BasicEmailQueue__sv_basicEmailQueue = jr_swap(BasicEmailQueue__sv_basicEmailQueue, v)
     return v
 }
 fn BasicEmailQueue__clinit(): int {
     if (BasicEmailQueue__sinit != 0) {
+        if (BasicEmailQueue__sinit == 2) {
+            return jr_noClassDef(jcid_BasicEmailQueue)
+        }
         return 0
     }
     BasicEmailQueue__sinit = 1
+    jx0 := jexc
     BasicQueue__clinit()
-    BasicEmailQueue__sv_instance = BasicEmailQueue__new_0()
+    BasicEmailQueue__sv_instance = jr_swap(BasicEmailQueue__sv_instance, BasicEmailQueue__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicEmailQueue__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicEmailQueue__initFields(this: int): int {
@@ -83,62 +92,71 @@ fn BasicEmailQueue__s_getInstance_0(): int {
         return BasicEmailQueue__sget_basicEmailQueue()
 }
 fn BasicEmailQueue__m_offer_1__pO__xEmailInterface(this: int, p_emailInterface: int): int {
-    var l_emailInterface: int = p_emailInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_emailInterface: int = jr_lhold(1, p_emailInterface)
         jm_offer_1__hO__xAny(this, l_emailInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_post_1__hO__xEmailInterface(this, l_emailInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 1
+        return jr_fret(1)
 }
 fn BasicEmailQueue__m_remove_1__pO__xEmailInterface(this: int, p_emailInterface: int): int {
-    var l_emailInterface: int = p_emailInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_emailInterface: int = jr_lhold(1, p_emailInterface)
         jm_remove_1__hO__xAny(this, l_emailInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEmailQueue__m_remove_0(this: int): int {
         return 0
 }
 fn BasicEmailQueue__m_post_1__pO__xEmailInterface(this: int, p_emailInterface: int): int {
-    var l_emailInterface: int = p_emailInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_emailInterface: int = jr_lhold(1, p_emailInterface)
         if jt(jm_send_1__hO__xEmailInterface(this, l_emailInterface)) && jexc == 0 {
             jm_remove_1__hO__xEmailInterface(this, l_emailInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_processAllUnsent_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEmailQueue__m_processAllUnsent_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         var l_size: int = jm_size_0(BasicEmailQueue__uget_queueVector(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69211: bool = true
+            var jfirst_N69237: bool = true
             for true {
-                if (!jfirst_N69211) {
+                if (!jfirst_N69237) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69211 = false
+                jfirst_N69237 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_emailInterface: int = jm_get_1__hI(BasicEmailQueue__uget_queueVector(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_emailInterface: int = jr_lset(1, jm_get_1__hI(BasicEmailQueue__uget_queueVector(this), l_index))
             if (jexc != 0) {
     break
     }
@@ -158,16 +176,18 @@ fn BasicEmailQueue__m_processAllUnsent_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEmailQueue__m_send_1__pO__xEmailInterface(this: int, p_emailInterface: int): int {
-    var l_emailInterface: int = p_emailInterface
-        var jret_N69476: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_emailInterface: int = jr_lhold(1, p_emailInterface)
+        var jret_N69510: int = 0
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(BasicEmailQueue__uget_logUtil(this), jr_concat(jr_str("Sending: "), jm_log_0(l_emailInterface)), this, jr_str("send"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(BasicEmailQueue__uget_logUtil(this)), jr_concat(jr_str("Sending: "), jm_log_0(l_emailInterface)), this, jr_str("send"))
                 if (jexc != 0) {
     break
     }
@@ -179,8 +199,8 @@ fn BasicEmailQueue__m_send_1__pO__xEmailInterface(this: int, p_emailInterface: i
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(BasicEmailQueue__uget_logUtil(this), jr_concat(jr_str("Email Send Debug: "), jm_getDebugInfo_0(l_emailInterface)), this, jr_str("send"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(BasicEmailQueue__uget_logUtil(this)), jr_concat(jr_str("Email Send Debug: "), jm_getDebugInfo_0(l_emailInterface)), this, jr_str("send"))
                 if (jexc != 0) {
     break
     }
@@ -188,33 +208,32 @@ fn BasicEmailQueue__m_send_1__pO__xEmailInterface(this: int, p_emailInterface: i
             if (jexc != 0) {
     break
     }
-            jret_N69476 = 1
+            jret_N69510 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(BasicEmailQueue__uget_logUtil(this), jr_concat(jr_str("Failed Email Send Debug: "), jm_getDebugInfo_0(l_emailInterface)), this, jr_str("send"), l_e)
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(BasicEmailQueue__uget_logUtil(this)), jr_concat(jr_str("Failed Email Send Debug: "), jm_getDebugInfo_0(l_emailInterface)), this, jr_str("send"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69476
+    return jr_fret(jret_N69510)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

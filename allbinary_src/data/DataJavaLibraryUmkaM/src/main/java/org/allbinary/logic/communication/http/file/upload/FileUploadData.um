@@ -15,6 +15,7 @@
 
 // jclass FileUploadData extends Object
 // jfield FileUploadData FILE UPLOAD_TO_FILE_PATH FILE_DATA
+// jfieldref FileUploadData FILE UPLOAD_TO_FILE_PATH FILE_DATA
 var FileUploadData__sinit: int = 0
 var FileUploadData__sv_instance: int = 0
 fn FileUploadData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FileUploadData__sget_instance(): int {
 }
 fn FileUploadData__sset_instance(v: int): int {
     FileUploadData__clinit()
-    FileUploadData__sv_instance = v
+    FileUploadData__sv_instance = jr_swap(FileUploadData__sv_instance, v)
     return v
 }
 fn FileUploadData__clinit(): int {
     if (FileUploadData__sinit != 0) {
+        if (FileUploadData__sinit == 2) {
+            return jr_noClassDef(jcid_FileUploadData)
+        }
         return 0
     }
     FileUploadData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileUploadData__sv_instance = FileUploadData__new_0()
+    FileUploadData__sv_instance = jr_swap(FileUploadData__sv_instance, FileUploadData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FileUploadData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileUploadData__initFields(this: int): int {

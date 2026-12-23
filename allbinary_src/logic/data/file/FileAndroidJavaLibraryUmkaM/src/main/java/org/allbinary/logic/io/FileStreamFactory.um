@@ -15,6 +15,7 @@
 
 // jclass FileStreamFactory extends Object
 // jfield FileStreamFactory context
+// jfieldref FileStreamFactory context
 var FileStreamFactory__sinit: int = 0
 var FileStreamFactory__sv_SINGLETON: int = 0
 fn FileStreamFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn FileStreamFactory__sget_SINGLETON(): int {
 }
 fn FileStreamFactory__sset_SINGLETON(v: int): int {
     FileStreamFactory__clinit()
-    FileStreamFactory__sv_SINGLETON = v
+    FileStreamFactory__sv_SINGLETON = jr_swap(FileStreamFactory__sv_SINGLETON, v)
     return v
 }
 fn FileStreamFactory__clinit(): int {
     if (FileStreamFactory__sinit != 0) {
+        if (FileStreamFactory__sinit == 2) {
+            return jr_noClassDef(jcid_FileStreamFactory)
+        }
         return 0
     }
     FileStreamFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    FileStreamFactory__sv_SINGLETON = jr_swap(FileStreamFactory__sv_SINGLETON, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        FileStreamFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileStreamFactory__initFields(this: int): int {
@@ -40,7 +49,7 @@ fn FileStreamFactory__initFields(this: int): int {
 }
 fn FileStreamFactory__s_getInstance_0(): int {
     FileStreamFactory__clinit()
-        if jt(jb(FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(FileStreamFactory__sget_SINGLETON()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())))
             if (jexc != 0) {
     return 0
@@ -74,31 +83,37 @@ fn FileStreamFactory__new_1(p_context: int): int {
     return this
 }
 fn FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this: int, p_path: int, p_fileName: int): int {
-    var l_path: int = p_path
-    var l_fileName: int = p_fileName
-        return AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(this), l_fileName))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+    var l_fileName: int = jr_lhold(2, p_fileName)
+        return jr_fret(AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(this), l_fileName)))
 }
 fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: int, p_path: int, p_fileName: int): int {
-    var l_path: int = p_path
-    var l_fileName: int = p_fileName
-        var l_context: int = jm_getContext_0(this)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+    var l_fileName: int = jr_lhold(2, p_fileName)
+        var l_context: int = jr_lset(3, jm_getContext_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_deleteFile_1__hS(l_context, l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0))
+        return jr_fret(AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0)))
 }
 fn FileStreamFactory__m_delete_2__pSS(this: int, p_path: int, p_fileName: int): int {
-    var l_path: int = p_path
-    var l_fileName: int = p_fileName
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+    var l_fileName: int = jr_lhold(2, p_fileName)
         jm_deleteFile_1__hS(jm_getContext_0(this), l_fileName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileStreamFactory__m_getContext_0(this: int): int {
         return FileStreamFactory__uget_context(this)

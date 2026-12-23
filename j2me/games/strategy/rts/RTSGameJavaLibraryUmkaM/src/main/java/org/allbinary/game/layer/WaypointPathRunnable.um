@@ -15,13 +15,22 @@
 
 // jclass WaypointPathRunnable extends WaypointPathRunnableBase
 // jfield WaypointPathRunnable logUtil
+// jfieldref WaypointPathRunnable logUtil
 var WaypointPathRunnable__sinit: int = 0
 fn WaypointPathRunnable__clinit(): int {
     if (WaypointPathRunnable__sinit != 0) {
+        if (WaypointPathRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_WaypointPathRunnable)
+        }
         return 0
     }
     WaypointPathRunnable__sinit = 1
+    jx0 := jexc
     WaypointPathRunnableBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        WaypointPathRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WaypointPathRunnable__initFields(this: int): int {
@@ -52,16 +61,18 @@ fn WaypointPathRunnable__new_0(): int {
     return this
 }
 fn WaypointPathRunnable__m_run_0(this: int): int {
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
         for true {
             jm_start_1__hU(jm_getWaypointRunnableLogHelper_0(WaypointPathRunnable__uget_pathFindingLayer(this)), WaypointPathRunnable__uget_pathFindingLayer(this))
             if (jexc != 0) {
     break
     }
-            var l_waypointBehavior: int = jm_getWaypointBehavior_0(WaypointPathRunnable__uget_pathFindingLayer(this))
+            var l_waypointBehavior: int = jr_lset(1, jm_getWaypointBehavior_0(WaypointPathRunnable__uget_pathFindingLayer(this)))
             if (jexc != 0) {
     break
     }
-            var l_geographicMapCellPosition: int = jm_getCurrentGeographicMapCellPosition_0(WaypointPathRunnable__uget_pathFindingLayer(this))
+            var l_geographicMapCellPosition: int = jr_lset(2, jm_getCurrentGeographicMapCellPosition_0(WaypointPathRunnable__uget_pathFindingLayer(this)))
             if (jexc != 0) {
     break
     }
@@ -86,25 +97,24 @@ fn WaypointPathRunnable__m_run_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(WaypointPathRunnable__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setRunning_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointPathRunnable__m_isDone_0(this: int): int {
         return 1

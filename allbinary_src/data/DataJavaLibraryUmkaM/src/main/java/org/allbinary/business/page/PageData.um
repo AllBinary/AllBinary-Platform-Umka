@@ -15,6 +15,7 @@
 
 // jclass PageData extends Object
 // jfield PageData NAME
+// jfieldref PageData NAME
 var PageData__sinit: int = 0
 var PageData__sv_instance: int = 0
 fn PageData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PageData__sget_instance(): int {
 }
 fn PageData__sset_instance(v: int): int {
     PageData__clinit()
-    PageData__sv_instance = v
+    PageData__sv_instance = jr_swap(PageData__sv_instance, v)
     return v
 }
 fn PageData__clinit(): int {
     if (PageData__sinit != 0) {
+        if (PageData__sinit == 2) {
+            return jr_noClassDef(jcid_PageData)
+        }
         return 0
     }
     PageData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PageData__sv_instance = PageData__new_0()
+    PageData__sv_instance = jr_swap(PageData__sv_instance, PageData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PageData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PageData__initFields(this: int): int {

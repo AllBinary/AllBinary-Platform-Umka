@@ -22,31 +22,41 @@ fn FireworksSound__sget_soundInterface(): int {
 }
 fn FireworksSound__sset_soundInterface(v: int): int {
     FireworksSound__clinit()
-    FireworksSound__sv_soundInterface = v
+    FireworksSound__sv_soundInterface = jr_swap(FireworksSound__sv_soundInterface, v)
     return v
 }
 fn FireworksSound__clinit(): int {
     if (FireworksSound__sinit != 0) {
+        if (FireworksSound__sinit == 2) {
+            return jr_noClassDef(jcid_FireworksSound)
+        }
         return 0
     }
     FireworksSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    FireworksSound__sv_soundInterface = FireworksSound__new_0()
+    FireworksSound__sv_soundInterface = jr_swap(FireworksSound__sv_soundInterface, FireworksSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FireworksSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FireworksSound__initFields(this: int): int {
     return 0
 }
 fn FireworksSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/fireworks.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         FireworksSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FireworksSound__new_0(): int {
     FireworksSound__clinit()

@@ -22,16 +22,24 @@ fn ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN(): int {
 }
 fn ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(v: int): int {
     ProgressCanvasFactory__clinit()
-    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = v
+    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = jr_swap(ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN, v)
     return v
 }
 fn ProgressCanvasFactory__clinit(): int {
     if (ProgressCanvasFactory__sinit != 0) {
+        if (ProgressCanvasFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ProgressCanvasFactory)
+        }
         return 0
     }
     ProgressCanvasFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = jr_swap(ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        ProgressCanvasFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProgressCanvasFactory__initFields(this: int): int {
@@ -55,8 +63,8 @@ fn ProgressCanvasFactory__new_0(): int {
 }
 fn ProgressCanvasFactory__s_getInstance_0(): int {
     ProgressCanvasFactory__clinit()
-        if jt(jb(ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
-            ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(ProgressCanvas__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+        if jt(jb(jr_tmp(ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+            ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(ProgressCanvas__new_3(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jr_tmp(jgetf_BLACK(BasicColorFactory__s_getInstance_0())), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
             if (jexc != 0) {
     return 0
     }

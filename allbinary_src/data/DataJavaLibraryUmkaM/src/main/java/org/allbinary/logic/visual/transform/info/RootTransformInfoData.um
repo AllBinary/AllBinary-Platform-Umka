@@ -22,16 +22,24 @@ fn RootTransformInfoData__sget_NAME(): int {
 }
 fn RootTransformInfoData__sset_NAME(v: int): int {
     RootTransformInfoData__clinit()
-    RootTransformInfoData__sv_NAME = v
+    RootTransformInfoData__sv_NAME = jr_swap(RootTransformInfoData__sv_NAME, v)
     return v
 }
 fn RootTransformInfoData__clinit(): int {
     if (RootTransformInfoData__sinit != 0) {
+        if (RootTransformInfoData__sinit == 2) {
+            return jr_noClassDef(jcid_RootTransformInfoData)
+        }
         return 0
     }
     RootTransformInfoData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RootTransformInfoData__sv_NAME = jr_str("ROOT_TRANSFORM_INFO_NAME")
+    RootTransformInfoData__sv_NAME = jr_swap(RootTransformInfoData__sv_NAME, jr_str("ROOT_TRANSFORM_INFO_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        RootTransformInfoData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RootTransformInfoData__initFields(this: int): int {

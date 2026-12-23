@@ -15,13 +15,22 @@
 
 // jclass StoreFrontsRequestHelper extends ModifyTable
 // jfield StoreFrontsRequestHelper logUtil abeClientInformation pageContext request weblisketSession storeName modifyingStoreFrontInterface portion
+// jfieldref StoreFrontsRequestHelper logUtil abeClientInformation pageContext request weblisketSession storeName modifyingStoreFrontInterface portion
 var StoreFrontsRequestHelper__sinit: int = 0
 fn StoreFrontsRequestHelper__clinit(): int {
     if (StoreFrontsRequestHelper__sinit != 0) {
+        if (StoreFrontsRequestHelper__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontsRequestHelper)
+        }
         return 0
     }
     StoreFrontsRequestHelper__sinit = 1
+    jx0 := jexc
     ModifyTable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontsRequestHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontsRequestHelper__initFields(this: int): int {
@@ -36,34 +45,36 @@ fn StoreFrontsRequestHelper__initFields(this: int): int {
     return 0
 }
 fn StoreFrontsRequestHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     ModifyTable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     StoreFrontsRequestHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         StoreFrontsRequestHelper__uset_pageContext(this, l_pageContext)
         StoreFrontsRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreFrontsRequestHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreFrontsRequestHelper__uset_portion(this, Portion__new_1(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getFormData_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     StoreFrontsRequestHelper__clinit()
@@ -75,21 +86,25 @@ fn StoreFrontsRequestHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn StoreFrontsRequestHelper__m_getFormData_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         StoreFrontsRequestHelper__uset_storeName(this, jm_getStoreName_0(StoreFrontsRequestHelper__uget_weblisketSession(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreFrontsRequestHelper__uset_modifyingStoreFrontInterface(this, StoreFront__new_1(StoreFrontsRequestHelper__uget_request(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_update_0(this: int): int {
-        var jret_N73956: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N73977: int = 0
         for true {
-            var l_success: int = jr_str("Updated Successfully")
-            var l_hashMapData: int = jm_toHashMap_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))
+            var l_success: int = jr_lset(1, jr_str("Updated Successfully"))
+            var l_hashMapData: int = jr_lset(2, jm_toHashMap_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
             if (jexc != 0) {
     break
     }
@@ -97,7 +112,7 @@ fn StoreFrontsRequestHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
                 if (jexc != 0) {
     break
@@ -106,143 +121,146 @@ fn StoreFrontsRequestHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73956 = l_success
+            jret_N73977 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to update storefronts table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to update storefronts table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73956
+    return jr_fret(jret_N73977)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_sendStoreCreatedEmails_0(this: int): int {
-        var l_storeManagerEmailSubject: int = jr_concat(jr_str("Store Manager Nofification For Store: "), jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
+    jr_fenter2(1, 11)
+    jr_lhold(1, this)
+        var l_storeManagerEmailSubject: int = jr_lset(2, jr_concat(jr_str("Store Manager Nofification For Store: "), jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_adminEmailSubject: int = jr_concat(jr_str("Admin Notification For Store: "), jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
+        var l_adminEmailSubject: int = jr_lset(3, jr_concat(jr_str("Admin Notification For Store: "), jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Store Created: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\n\n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Click here for the Admin Interface:\n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCurrentHomeHostName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("/admin/login.jsp\n\n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Goto Your Store:\n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getCurrentHomeHostName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("/index.jsp"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\n\n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("UserName: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getUserName_0(StoreFrontsRequestHelper__uget_weblisketSession(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_adminEmailTextBody: int = jm_toString_0(l_stringBuffer)
+        var l_adminEmailTextBody: int = jr_lset(4, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_adminBasicEmailInfo: int = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
+        var l_adminBasicEmailInfo: int = jr_lset(5, AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeAdminBasicEmailInfo: int = StoreEmailInfo__new_3(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this), l_storeManagerEmailSubject, l_adminEmailTextBody)
+        var l_storeAdminBasicEmailInfo: int = jr_lset(6, StoreEmailInfo__new_3(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this), l_storeManagerEmailSubject, l_adminEmailTextBody))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeAdminEmailInfo: int = EmailInfo__new_1(l_storeAdminBasicEmailInfo)
+        var l_storeAdminEmailInfo: int = jr_lset(7, EmailInfo__new_1(l_storeAdminBasicEmailInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_adminEmailInfo: int = EmailInfo__new_1(l_adminBasicEmailInfo)
+        var l_adminEmailInfo: int = jr_lset(8, EmailInfo__new_1(l_adminBasicEmailInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_adminUserEmailEventHandler: int = jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), StoreFrontsRequestHelper__uget_abeClientInformation(this), UserEmailEventNameData__sget_STORECREATED())
+        var l_adminUserEmailEventHandler: int = jr_lset(9, jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), StoreFrontsRequestHelper__uget_abeClientInformation(this), UserEmailEventNameData__sget_STORECREATED()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeAdminUserEmailEventHandler: int = jm_getInstance_3__hUOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), UserEmailEventNameData__sget_STORECREATED(), StoreFrontsRequestHelper__uget_abeClientInformation(this), StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))
+        var l_storeAdminUserEmailEventHandler: int = jr_lset(10, jm_getInstance_3__hUOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), UserEmailEventNameData__sget_STORECREATED(), StoreFrontsRequestHelper__uget_abeClientInformation(this), StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_receiveEmailInfo_2__hUO(l_storeAdminUserEmailEventHandler, UserEmailEventNameData__sget_STORECREATED(), l_storeAdminEmailInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_STORECREATED(), l_adminEmailInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_install_0(this: int): int {
-        var jret_N75628: int = 0
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+        var jret_N75696: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -262,15 +280,15 @@ fn StoreFrontsRequestHelper__m_install_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jm_toString_0(l_stringBuffer)
+            var l_success: int = jr_lset(2, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            jm_install_2__hII(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this), jm_intValue_0(jm_getCurrent_0(StoreFrontsRequestHelper__uget_portion(this))), jm_intValue_0(jm_getTotal_0(StoreFrontsRequestHelper__uget_portion(this))))
+            jm_install_2__hII(jr_tmp(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)), jm_intValue_0(jm_getCurrent_0(StoreFrontsRequestHelper__uget_portion(this))), jm_intValue_0(jm_getTotal_0(StoreFrontsRequestHelper__uget_portion(this))))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil(this), l_success, this, jr_str("install()"))
                 if (jexc != 0) {
     break
@@ -279,41 +297,42 @@ fn StoreFrontsRequestHelper__m_install_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N75628 = l_success
+            jret_N75696 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to Install storefront")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to Install storefront"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("install()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75628
+    return jr_fret(jret_N75696)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_insert_0(this: int): int {
-        var jret_N76311: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N76397: int = 0
         for true {
-            var l_success: int = jr_str("Added Successfully")
-            var l_values: int = jm_toVector_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this))
+            var l_success: int = jr_lset(1, jr_str("Added Successfully"))
+            var l_values: int = jr_lset(2, jm_toVector_0(StoreFrontsRequestHelper__uget_modifyingStoreFrontInterface(this)))
             if (jexc != 0) {
     break
     }
@@ -321,7 +340,7 @@ fn StoreFrontsRequestHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
                 if (jexc != 0) {
     break
@@ -330,45 +349,46 @@ fn StoreFrontsRequestHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N76311 = l_success
+            jret_N76397 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to add storefront")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to add storefront"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("insert()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76311
+    return jr_fret(jret_N76397)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsRequestHelper__m_delete_0(this: int): int {
-        var jret_N76797: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N76895: int = 0
         for true {
-            var l_success: int = jr_str("Delete Successfully")
+            var l_success: int = jr_lset(1, jr_str("Delete Successfully"))
             jm_delete_1__hS(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()), StoreFrontsRequestHelper__uget_storeName(this))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
                 if (jexc != 0) {
     break
@@ -377,34 +397,33 @@ fn StoreFrontsRequestHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N76797 = l_success
+            jret_N76895 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to delete storefronts table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to delete storefronts table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings(this)), this, jr_str("delete()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76797
+    return jr_fret(jret_N76895)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

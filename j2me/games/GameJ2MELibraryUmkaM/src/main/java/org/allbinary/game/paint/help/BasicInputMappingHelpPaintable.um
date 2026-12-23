@@ -15,13 +15,22 @@
 
 // jclass BasicInputMappingHelpPaintable extends HelpPaintable
 // jfield BasicInputMappingHelpPaintable gameInputMappingArray NONE
+// jfieldref BasicInputMappingHelpPaintable gameInputMappingArray NONE
 var BasicInputMappingHelpPaintable__sinit: int = 0
 fn BasicInputMappingHelpPaintable__clinit(): int {
     if (BasicInputMappingHelpPaintable__sinit != 0) {
+        if (BasicInputMappingHelpPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_BasicInputMappingHelpPaintable)
+        }
         return 0
     }
     BasicInputMappingHelpPaintable__sinit = 1
+    jx0 := jexc
     HelpPaintable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicInputMappingHelpPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicInputMappingHelpPaintable__initFields(this: int): int {
@@ -32,22 +41,24 @@ fn BasicInputMappingHelpPaintable__initFields(this: int): int {
     return 0
 }
 fn BasicInputMappingHelpPaintable__init_2(this: int, p_gameInputMappingArray: int, p_basicColor: int): int {
-    var l_gameInputMappingArray: int = p_gameInputMappingArray
-    var l_basicColor: int = p_basicColor
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_gameInputMappingArray: int = jr_lhold(1, p_gameInputMappingArray)
+    var l_basicColor: int = jr_lhold(2, p_basicColor)
         HelpPaintable__init_3(this, jr_str("Help Screen"), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicInputMappingHelpPaintable__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicInputMappingHelpPaintable__uset_gameInputMappingArray(this, l_gameInputMappingArray)
         jm_update_2__hOO(this, BasicInputMappingHelpPaintable__uget_NONE(this), BasicInputMappingHelpPaintable__uget_NONE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicInputMappingHelpPaintable__new_2(p_gameInputMappingArray: int, p_basicColor: int): int {
     BasicInputMappingHelpPaintable__clinit()
@@ -59,48 +70,51 @@ fn BasicInputMappingHelpPaintable__new_2(p_gameInputMappingArray: int, p_basicCo
     return this
 }
 fn BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(this: int, p_selectedGameKey: int, p_selectedInput: int): int {
-    var l_selectedGameKey: int = p_selectedGameKey
-    var l_selectedInput: int = p_selectedInput
-        var l_gameKeyMapping: int = jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())
+    jr_fenter2(1, 10)
+    jr_lhold(1, this)
+    var l_selectedGameKey: int = jr_lhold(2, p_selectedGameKey)
+    var l_selectedInput: int = jr_lhold(3, p_selectedInput)
+        var l_gameKeyMapping: int = jr_lset(4, jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_EQUAL: int = jr_str(" = ")
-        var l_stringMaker: int = StringMaker__new_0()
+        var l_EQUAL: int = jr_lset(5, jr_str(" = "))
+        var l_stringMaker: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyInfo: int = jr_newArray(l_size)
+        var l_keyInfo: int = jr_lset(6, jr_newArrayR(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameInputMapping: int = 0
-        var l_gameKey: int = 0
-        var l_list: int = 0
+        var l_gameInputMapping: int = jr_lset(7, 0)
+        var l_gameKey: int = jr_lset(8, 0)
+        var l_list: int = jr_lset(9, 0)
         {
             var l_index: int = 0
-            var jfirst_N69672: bool = true
+            var jfirst_N69691: bool = true
             for true {
-                if (!jfirst_N69672) {
+                if (!jfirst_N69691) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69672 = false
+                jfirst_N69691 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_gameInputMapping = jr_aget(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_gameInputMapping = jr_lset(7, jr_aget(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this), l_index))
             if (jexc != 0) {
     break
     }
-            l_gameKey = jm_getGameKey_0(l_gameInputMapping)
+            l_gameKey = jr_lset(8, jm_getGameKey_0(l_gameInputMapping))
             if (jexc != 0) {
     break
     }
-            l_list = jm_getMappedInput_1__hO__xGameKey(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey)
+            l_list = jr_lset(9, jm_getMappedInput_1__hO__xGameKey(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey))
             if (jexc != 0) {
     break
     }
@@ -108,49 +122,52 @@ fn BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input(this: int, p_
             if (jexc != 0) {
     break
     }
-            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL), jm_get_1__hO__xBasicArrayList(this, l_list))))
+            jr_aset(l_keyInfo, l_index, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL)), jm_get_1__hO__xBasicArrayList(this, l_list))))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HelpPaintable__m_setInputInfoP_1__hA(this, l_keyInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(this: int, p_keyList: int): int {
-    var l_keyList: int = p_keyList
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_keyList: int = jr_lhold(2, p_keyList)
+        var l_commonSeps: int = jr_lset(3, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_AND: int = jr_str("and ")
-        var l_key: int = 0
+        var l_AND: int = jr_lset(4, jr_str("and "))
+        var l_key: int = jr_lset(5, 0)
         var l_size: int = jm_size_0(l_keyList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70365: bool = true
+            var jfirst_N70411: bool = true
             for true {
-                if (!jfirst_N70365) {
+                if (!jfirst_N70411) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70365 = false
+                jfirst_N70411 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_key = jr_aget(jgetf_objectArray(l_keyList), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_key = jr_lset(5, jr_aget(jgetf_objectArray(l_keyList), l_index))
             if (jexc != 0) {
     break
     }
@@ -194,8 +211,8 @@ fn BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList(this: int, p_key
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

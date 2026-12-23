@@ -15,6 +15,7 @@
 
 // jclass SensorFeatureFactory extends Object
 // jfield SensorFeatureFactory NO_ORIENTATION ORIENTATION_SENSORS SIMULATED_ORIENTATION_SENSORS YAW YAW_MINUS_RIGHT_PLUS_LEFT YAW_MINUS_LEFT_PLUS_RIGHT PITCH ROLL
+// jfieldref SensorFeatureFactory NO_ORIENTATION ORIENTATION_SENSORS SIMULATED_ORIENTATION_SENSORS YAW YAW_MINUS_RIGHT_PLUS_LEFT YAW_MINUS_LEFT_PLUS_RIGHT PITCH ROLL
 var SensorFeatureFactory__sinit: int = 0
 var SensorFeatureFactory__sv_instance: int = 0
 fn SensorFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SensorFeatureFactory__sget_instance(): int {
 }
 fn SensorFeatureFactory__sset_instance(v: int): int {
     SensorFeatureFactory__clinit()
-    SensorFeatureFactory__sv_instance = v
+    SensorFeatureFactory__sv_instance = jr_swap(SensorFeatureFactory__sv_instance, v)
     return v
 }
 fn SensorFeatureFactory__clinit(): int {
     if (SensorFeatureFactory__sinit != 0) {
+        if (SensorFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SensorFeatureFactory)
+        }
         return 0
     }
     SensorFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SensorFeatureFactory__sv_instance = SensorFeatureFactory__new_0()
+    SensorFeatureFactory__sv_instance = jr_swap(SensorFeatureFactory__sv_instance, SensorFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SensorFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SensorFeatureFactory__initFields(this: int): int {

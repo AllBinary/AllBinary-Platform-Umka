@@ -22,16 +22,24 @@ fn LicenseStupidTimerFactory__sget_instance(): int {
 }
 fn LicenseStupidTimerFactory__sset_instance(v: int): int {
     LicenseStupidTimerFactory__clinit()
-    LicenseStupidTimerFactory__sv_instance = v
+    LicenseStupidTimerFactory__sv_instance = jr_swap(LicenseStupidTimerFactory__sv_instance, v)
     return v
 }
 fn LicenseStupidTimerFactory__clinit(): int {
     if (LicenseStupidTimerFactory__sinit != 0) {
+        if (LicenseStupidTimerFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseStupidTimerFactory)
+        }
         return 0
     }
     LicenseStupidTimerFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LicenseStupidTimerFactory__sv_instance = StupidTimer__new_0()
+    LicenseStupidTimerFactory__sv_instance = jr_swap(LicenseStupidTimerFactory__sv_instance, StupidTimer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LicenseStupidTimerFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseStupidTimerFactory__initFields(this: int): int {

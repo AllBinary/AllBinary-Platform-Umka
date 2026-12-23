@@ -15,6 +15,7 @@
 
 // jclass PATH_GLOBALS extends Object
 // jfield PATH_GLOBALS DATA_PATH INIT_PATH VIEWS_PATH LOG_PATH BACKUP_PATH
+// jfieldref PATH_GLOBALS DATA_PATH INIT_PATH VIEWS_PATH LOG_PATH BACKUP_PATH
 var PATH_GLOBALS__sinit: int = 0
 var PATH_GLOBALS__sv_instance: int = 0
 fn PATH_GLOBALS__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PATH_GLOBALS__sget_instance(): int {
 }
 fn PATH_GLOBALS__sset_instance(v: int): int {
     PATH_GLOBALS__clinit()
-    PATH_GLOBALS__sv_instance = v
+    PATH_GLOBALS__sv_instance = jr_swap(PATH_GLOBALS__sv_instance, v)
     return v
 }
 fn PATH_GLOBALS__clinit(): int {
     if (PATH_GLOBALS__sinit != 0) {
+        if (PATH_GLOBALS__sinit == 2) {
+            return jr_noClassDef(jcid_PATH_GLOBALS)
+        }
         return 0
     }
     PATH_GLOBALS__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PATH_GLOBALS__sv_instance = PATH_GLOBALS__new_0()
+    PATH_GLOBALS__sv_instance = jr_swap(PATH_GLOBALS__sv_instance, PATH_GLOBALS__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PATH_GLOBALS__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PATH_GLOBALS__initFields(this: int): int {
@@ -43,115 +52,117 @@ fn PATH_GLOBALS__s_getInstance_0(): int {
         return PATH_GLOBALS__sget_instance()
 }
 fn PATH_GLOBALS__init_0(this: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PATH_GLOBALS__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_lset(1, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_abPathData: int = AbPathData__s_getInstance_0()
+        var l_abPathData: int = jr_lset(2, AbPathData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("data"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PATH_GLOBALS__uset_DATA_PATH(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, PATH_GLOBALS__uget_DATA_PATH(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INIT(CommonStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PATH_GLOBALS__uset_INIT_PATH(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, PATH_GLOBALS__uget_DATA_PATH(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("log"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PATH_GLOBALS__uset_LOG_PATH(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, PATH_GLOBALS__uget_DATA_PATH(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("backup"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PATH_GLOBALS__uset_BACKUP_PATH(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, PATH_GLOBALS__uget_INIT_PATH(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("views"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PATH_GLOBALS__uset_VIEWS_PATH(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PATH_GLOBALS__new_0(): int {
     PATH_GLOBALS__clinit()

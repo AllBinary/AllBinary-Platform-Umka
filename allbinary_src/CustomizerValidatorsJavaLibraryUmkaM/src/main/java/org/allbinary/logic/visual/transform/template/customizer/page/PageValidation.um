@@ -15,13 +15,22 @@
 
 // jclass PageValidation extends Validation implements DomNodeInterface
 // jfield PageValidation logUtil title
+// jfieldref PageValidation logUtil title
 var PageValidation__sinit: int = 0
 fn PageValidation__clinit(): int {
     if (PageValidation__sinit != 0) {
+        if (PageValidation__sinit == 2) {
+            return jr_noClassDef(jcid_PageValidation)
+        }
         return 0
     }
     PageValidation__sinit = 1
+    jx0 := jexc
     Validation__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PageValidation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PageValidation__initFields(this: int): int {
@@ -32,19 +41,21 @@ fn PageValidation__initFields(this: int): int {
     return 0
 }
 fn PageValidation__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Validation__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PageValidation__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         PageValidation__uset_title(this, TitleValidation__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidation__new_0(): int {
     PageValidation__clinit()
@@ -56,24 +67,26 @@ fn PageValidation__new_0(): int {
     return this
 }
 fn PageValidation__init_1(this: int, p_document: int): int {
-    var l_document: int = p_document
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
     Validation__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PageValidation__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_node: int = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(TitleData__s_getInstance_0()), jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0())))
+        var l_node: int = jr_lset(2, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_NAME(TitleData__s_getInstance_0())), jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0()))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PageValidation__uset_title(this, TitleValidation__new_1(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidation__new_1(p_document: int): int {
     PageValidation__clinit()
@@ -85,20 +98,22 @@ fn PageValidation__new_1(p_document: int): int {
     return this
 }
 fn PageValidation__init_b_1(this: int, p_hashMap: int): int {
-    var l_hashMap: int = p_hashMap
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
     Validation__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PageValidation__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_getFormData_1__hO__xHashMap(this, l_hashMap)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidation__new_b_1(p_hashMap: int): int {
     PageValidation__clinit()
@@ -110,21 +125,25 @@ fn PageValidation__new_b_1(p_hashMap: int): int {
     return this
 }
 fn PageValidation__m_getFormData_1__pO__xHashMap(this: int, p_hashMap: int): int {
-    var l_hashMap: int = p_hashMap
-        PageValidation__uset_title(this, TitleValidation__new_1(l_hashMap))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+        PageValidation__uset_title(this, TitleValidation__new_b_1(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidation__m_isValid_0(this: int): int {
-        var jret_N71119: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71151: int = 0
         for true {
-            var l_valid: int = Boolean__s_valueOf_1__hZ(1)
+            var l_valid: int = jr_lset(1, Boolean__s_valueOf_1__hZ(1))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PageValidation__uget_logUtil(this), jr_str("PageValidation"), this, jgetf_IS_VALID(PageValidation__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -134,7 +153,7 @@ fn PageValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this))))) && jexc == 0 {
-                l_valid = jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid)
+                l_valid = jr_lset(1, jr_keep(Boolean__s_valueOf_1__hZ(0), l_valid))
                 if (jexc != 0) {
     break
     }
@@ -142,7 +161,7 @@ fn PageValidation__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PageValidation__uget_logUtil(this), jr_concat(jr_str("PageValidation: "), jr_strOf(l_valid)), this, jgetf_IS_VALID(PageValidation__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -151,39 +170,40 @@ fn PageValidation__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71119 = l_valid
+            jret_N71151 = l_valid
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PageValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(PageValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71119
+    return jr_fret(jret_N71151)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidation__m_validationInfo_0(this: int): int {
-        var jret_N71714: int = 0
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var jret_N71760: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -196,34 +216,33 @@ fn PageValidation__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71714 = jm_toString_0(l_stringBuffer)
+            jret_N71760 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PageValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71714
+    return jr_fret(jret_N71760)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidation__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -233,15 +252,17 @@ fn PageValidation__m_toValidationInfoNode_1__pO__xDocument(this: int, p_document
         return 0
 }
 fn PageValidation__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_node: int = jm_createElement_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0()))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_node: int = jr_lset(2, jm_createElement_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO__xDocument(PageValidation__uget_title(this), l_document))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

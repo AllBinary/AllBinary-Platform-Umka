@@ -15,6 +15,7 @@
 
 // jclass LinesGraphicItem extends Object implements GraphicItemInterface
 // jfield LinesGraphicItem logUtil commonStrings gameInputStrings treeNode pointTreeNodeVector currentMousePoint fulcrumPoint active theta color points
+// jfieldref LinesGraphicItem logUtil commonStrings gameInputStrings treeNode pointTreeNodeVector currentMousePoint fulcrumPoint color points
 var LinesGraphicItem__sinit: int = 0
 var LinesGraphicItem__sv_RECT: int = 0
 fn LinesGraphicItem__sget_RECT(): int {
@@ -23,7 +24,7 @@ fn LinesGraphicItem__sget_RECT(): int {
 }
 fn LinesGraphicItem__sset_RECT(v: int): int {
     LinesGraphicItem__clinit()
-    LinesGraphicItem__sv_RECT = v
+    LinesGraphicItem__sv_RECT = jr_swap(LinesGraphicItem__sv_RECT, v)
     return v
 }
 var LinesGraphicItem__sv_ARC: int = 0
@@ -33,7 +34,7 @@ fn LinesGraphicItem__sget_ARC(): int {
 }
 fn LinesGraphicItem__sset_ARC(v: int): int {
     LinesGraphicItem__clinit()
-    LinesGraphicItem__sv_ARC = v
+    LinesGraphicItem__sv_ARC = jr_swap(LinesGraphicItem__sv_ARC, v)
     return v
 }
 var LinesGraphicItem__sv_STRING: int = 0
@@ -43,7 +44,7 @@ fn LinesGraphicItem__sget_STRING(): int {
 }
 fn LinesGraphicItem__sset_STRING(v: int): int {
     LinesGraphicItem__clinit()
-    LinesGraphicItem__sv_STRING = v
+    LinesGraphicItem__sv_STRING = jr_swap(LinesGraphicItem__sv_STRING, v)
     return v
 }
 var LinesGraphicItem__sv_CHAR: int = 0
@@ -53,7 +54,7 @@ fn LinesGraphicItem__sget_CHAR(): int {
 }
 fn LinesGraphicItem__sset_CHAR(v: int): int {
     LinesGraphicItem__clinit()
-    LinesGraphicItem__sv_CHAR = v
+    LinesGraphicItem__sv_CHAR = jr_swap(LinesGraphicItem__sv_CHAR, v)
     return v
 }
 var LinesGraphicItem__sv_IMAGE: int = 0
@@ -63,7 +64,7 @@ fn LinesGraphicItem__sget_IMAGE(): int {
 }
 fn LinesGraphicItem__sset_IMAGE(v: int): int {
     LinesGraphicItem__clinit()
-    LinesGraphicItem__sv_IMAGE = v
+    LinesGraphicItem__sv_IMAGE = jr_swap(LinesGraphicItem__sv_IMAGE, v)
     return v
 }
 var LinesGraphicItem__sv_item: int = 0
@@ -83,22 +84,30 @@ fn LinesGraphicItem__sget_NAME(): int {
 }
 fn LinesGraphicItem__sset_NAME(v: int): int {
     LinesGraphicItem__clinit()
-    LinesGraphicItem__sv_NAME = v
+    LinesGraphicItem__sv_NAME = jr_swap(LinesGraphicItem__sv_NAME, v)
     return v
 }
 fn LinesGraphicItem__clinit(): int {
     if (LinesGraphicItem__sinit != 0) {
+        if (LinesGraphicItem__sinit == 2) {
+            return jr_noClassDef(jcid_LinesGraphicItem)
+        }
         return 0
     }
     LinesGraphicItem__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LinesGraphicItem__sv_RECT = jr_str("rect")
-    LinesGraphicItem__sv_ARC = jr_str("arc")
-    LinesGraphicItem__sv_STRING = jr_str("string")
-    LinesGraphicItem__sv_CHAR = jr_str("char")
-    LinesGraphicItem__sv_IMAGE = jr_str("image")
+    LinesGraphicItem__sv_RECT = jr_swap(LinesGraphicItem__sv_RECT, jr_str("rect"))
+    LinesGraphicItem__sv_ARC = jr_swap(LinesGraphicItem__sv_ARC, jr_str("arc"))
+    LinesGraphicItem__sv_STRING = jr_swap(LinesGraphicItem__sv_STRING, jr_str("string"))
+    LinesGraphicItem__sv_CHAR = jr_swap(LinesGraphicItem__sv_CHAR, jr_str("char"))
+    LinesGraphicItem__sv_IMAGE = jr_swap(LinesGraphicItem__sv_IMAGE, jr_str("image"))
     LinesGraphicItem__sv_item = 0
-    LinesGraphicItem__sv_NAME = jr_str("Line Tool")
+    LinesGraphicItem__sv_NAME = jr_swap(LinesGraphicItem__sv_NAME, jr_str("Line Tool"))
+    if (jexc != 0 && jx0 == 0) {
+        LinesGraphicItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LinesGraphicItem__initFields(this: int): int {
@@ -129,17 +138,19 @@ fn LinesGraphicItem__initFields(this: int): int {
     return 0
 }
 fn LinesGraphicItem__init_0(this: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LinesGraphicItem__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         LinesGraphicItem__uset_points(this, Points__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
             jm_init_0(this)
@@ -150,17 +161,16 @@ fn LinesGraphicItem__init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(LinesGraphicItem__uget_logUtil(this), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(LinesGraphicItem__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__new_0(): int {
     LinesGraphicItem__clinit()
@@ -172,52 +182,55 @@ fn LinesGraphicItem__new_0(): int {
     return this
 }
 fn LinesGraphicItem__init_1(this: int, p_linesNode: int): int {
-    var l_linesNode: int = p_linesNode
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_linesNode: int = jr_lhold(1, p_linesNode)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LinesGraphicItem__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         LinesGraphicItem__uset_points(this, Points__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LinesGraphicItem__uset_active(this, 0)
-        var l_lineNodes: int = jm_getWithoutTextNodes_1__hU(DomHelper__s_getInstance_0(), jm_getChildNodes_0(l_linesNode))
+        var l_lineNodes: int = jr_lset(2, jm_getWithoutTextNodes_1__hU(jr_tmp(DomHelper__s_getInstance_0()), jm_getChildNodes_0(l_linesNode)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_numberOfLines: int = jm_size_0(l_lineNodes)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N78894: bool = true
+            var jfirst_N78930: bool = true
             for true {
-                if (!jfirst_N78894) {
+                if (!jfirst_N78930) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N78894 = false
+                jfirst_N78930 = false
                 if (!jt(jb(l_index < l_numberOfLines))) {
                     break
                 }
-            var l_lineNode: int = jm_get_1__hI(l_lineNodes, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_lineNode: int = jr_lset(3, jm_get_1__hI(l_lineNodes, l_index))
             if (jexc != 0) {
     break
     }
-            var l_pointNodes: int = jm_getWithoutTextNodes_1__hU(DomHelper__s_getInstance_0(), jm_getChildNodes_0(l_lineNode))
+            var l_pointNodes: int = jr_lset(4, jm_getWithoutTextNodes_1__hU(jr_tmp(DomHelper__s_getInstance_0()), jm_getChildNodes_0(l_lineNode)))
             if (jexc != 0) {
     break
     }
-            var l_pointOneNode: int = jm_searchNodeList_2__hSO__xString_BasicArrayList(DomHelper__s_getInstance_0(), jgetf_POINTONE(PointsDomUtil__s_getInstance_0()), l_pointNodes)
+            var l_pointOneNode: int = jr_lset(5, jm_searchNodeList_2__hSO__xString_BasicArrayList(jr_tmp(DomHelper__s_getInstance_0()), jgetf_POINTONE(PointsDomUtil__s_getInstance_0()), l_pointNodes))
             if (jexc != 0) {
     break
     }
@@ -226,7 +239,7 @@ fn LinesGraphicItem__init_1(this: int, p_linesNode: int): int {
     break
     }
             if jt(jb(l_index == ji(l_numberOfLines - 1))) {
-                var l_pointTwoNode: int = jm_searchNodeList_2__hSO__xString_BasicArrayList(DomHelper__s_getInstance_0(), jgetf_POINTTWO(PointsDomUtil__s_getInstance_0()), l_pointNodes)
+                var l_pointTwoNode: int = jr_lset(6, jm_searchNodeList_2__hSO__xString_BasicArrayList(jr_tmp(DomHelper__s_getInstance_0()), jgetf_POINTTWO(PointsDomUtil__s_getInstance_0()), l_pointNodes))
                 if (jexc != 0) {
     break
     }
@@ -238,15 +251,15 @@ fn LinesGraphicItem__init_1(this: int, p_linesNode: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_numberOfLines == 0)) {
             jthrow(Exception__new_1(jr_str("Lines node does not contain a line")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__new_1(p_linesNode: int): int {
     LinesGraphicItem__clinit()
@@ -258,49 +271,53 @@ fn LinesGraphicItem__new_1(p_linesNode: int): int {
     return this
 }
 fn LinesGraphicItem__m_init_0(this: int): int {
-        LinesGraphicItem__uset_treeNode(this, DefaultMutableTreeNode__new_1(jr_concat(jgetf_LINES(PointsDomUtil__s_getInstance_0()), jr_strOfLong(LinesGraphicItem__sget_item()))))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        LinesGraphicItem__uset_treeNode(this, DefaultMutableTreeNode__new_1(jr_concatF(jgetf_LINES(PointsDomUtil__s_getInstance_0()), jr_strOfLong(LinesGraphicItem__sget_item()), 0, 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LinesGraphicItem__sset_item(ji(LinesGraphicItem__sget_item() + 1))
         jm_init_0(LinesGraphicItem__uget_points(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LinesGraphicItem__uset_pointTreeNodeVector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LinesGraphicItem__uset_fulcrumPoint(this, jm_createXY_2__hII(PointFactory__s_getInstance_0(), 0, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_translate_2__pII(this: int, p_x: int, p_y: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
     var l_x: int = p_x
     var l_y: int = p_y
-        jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(jr_str("Translating: "), jr_strOf(jm_getPoints_0(LinesGraphicItem__uget_points(this)))))
+        jm_setStatus_1__hS(jr_tmp(StatusFactory__s_getInstance_0()), jr_concat(jr_str("Translating: "), jr_strOf(jm_getPoints_0(LinesGraphicItem__uget_points(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_basicGraphicsPipeline: int = BasicGraphicsPipeline__new_1(jm_getPoints_0(LinesGraphicItem__uget_points(this)))
+        var l_basicGraphicsPipeline: int = jr_hold(0, BasicGraphicsPipeline__new_1(jm_getPoints_0(LinesGraphicItem__uget_points(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_basicGraphicsPipeline, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LinesGraphicItem__uset_points(this, Points__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_addPoints_1__hU(LinesGraphicItem__uget_points(this), jm_getMatrix_0(l_basicGraphicsPipeline))
+        jm_addPoints_1__hU(jr_tmp(LinesGraphicItem__uget_points(this)), jm_getMatrix_0(l_basicGraphicsPipeline))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_setRotate_1__pD(this: int, p_theta: int): int {
     var l_theta: int = p_theta
@@ -314,28 +331,34 @@ fn LinesGraphicItem__m_setRotate_1__pD(this: int, p_theta: int): int {
     return 0
 }
 fn LinesGraphicItem__m_addRotate_1__pD(this: int, p_theta: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_theta: int = p_theta
         jm_setRotate_1__hD(this, jd(jf(LinesGraphicItem__uget_theta(this)) + jf(l_theta)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_setAngle_1__pD(this: int, p_angle: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_angle: int = p_angle
         jm_setRotate_1__hD(this, Math__s_toRadians_1(l_angle))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_addAngle_1__pD(this: int, p_angle: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_angle: int = p_angle
         jm_setRotate_1__hD(this, jd(jf(LinesGraphicItem__uget_theta(this)) + jf(Math__s_toRadians_1(l_angle))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_getTreeNode_0(this: int): int {
         return LinesGraphicItem__uget_treeNode(this)
@@ -348,95 +371,101 @@ fn LinesGraphicItem__s_getStaticName_0(): int {
         return LinesGraphicItem__sget_NAME()
 }
 fn LinesGraphicItem__m_addPoint_1__pO__xNodeList(this: int, p_pointNodes: int): int {
-    var l_pointNodes: int = p_pointNodes
-        var l_list: int = jm_getWithoutTextNodes_1__hO__xNodeList(DomHelper__s_getInstance_0(), l_pointNodes)
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_pointNodes: int = jr_lhold(1, p_pointNodes)
+        var l_list: int = jr_lset(2, jm_getWithoutTextNodes_1__hO__xNodeList(DomHelper__s_getInstance_0(), l_pointNodes))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_xNode: int = jm_searchNodeList_2__hSO__xString_BasicArrayList(DomHelper__s_getInstance_0(), jgetf_X(PositionStrings__s_getInstance_0()), l_list)
+        var l_xNode: int = jr_lset(3, jm_searchNodeList_2__hSO__xString_BasicArrayList(jr_tmp(DomHelper__s_getInstance_0()), jgetf_X(PositionStrings__s_getInstance_0()), l_list))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_xTextNode: int = jm_getFirstChild_0(l_xNode)
+        var l_xTextNode: int = jr_lset(4, jm_getFirstChild_0(l_xNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_xInteger: int = Integer__new_1(jm_getNodeValue_0(l_xTextNode))
+        var l_xInteger: int = jr_lset(5, Integer__new_1(jm_getNodeValue_0(l_xTextNode)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_yNode: int = jm_searchNodeList_2__hSO__xString_BasicArrayList(DomHelper__s_getInstance_0(), jgetf_Y(PositionStrings__s_getInstance_0()), l_list)
+        var l_yNode: int = jr_lset(6, jm_searchNodeList_2__hSO__xString_BasicArrayList(jr_tmp(DomHelper__s_getInstance_0()), jgetf_Y(PositionStrings__s_getInstance_0()), l_list))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_yTextNode: int = jm_getFirstChild_0(l_yNode)
+        var l_yTextNode: int = jr_lset(7, jm_getFirstChild_0(l_yNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_yInteger: int = Integer__new_1(jm_getNodeValue_0(l_yTextNode))
+        var l_yInteger: int = jr_lset(8, Integer__new_1(jm_getNodeValue_0(l_yTextNode)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_point: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_intValue_0(l_xInteger), jm_intValue_0(l_yInteger))
+        var l_point: int = jr_lset(9, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jm_intValue_0(l_xInteger), jm_intValue_0(l_yInteger)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addPoint_1__hO__xGPoint(this, l_point)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_addPoint_1__pO__xGPoint(this: int, p_point: int): int {
-    var l_point: int = p_point
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_point: int = jr_lhold(1, p_point)
         jm_add_1__hO__xGPoint(jm_getPoints_0(LinesGraphicItem__uget_points(this)), l_point)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(LinesGraphicItem__uget_logUtil(this), jm_toString_0(l_point), this, jr_str("addPoint"))
+        jm_putF_3__hSOS(jr_tmp(LinesGraphicItem__uget_logUtil(this)), jm_toString_0(l_point), this, jr_str("addPoint"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_add_1__hO__xDefaultMutableTreeNode(LinesGraphicItem__uget_pointTreeNodeVector(this), DefaultMutableTreeNode__new_1(jm_toString_0(l_point)))
+        jm_add_1__hO__xDefaultMutableTreeNode(jr_tmp(LinesGraphicItem__uget_pointTreeNodeVector(this)), DefaultMutableTreeNode__new_1(jm_toString_0(l_point)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_add_1__hO__xDefaultMutableTreeNode(LinesGraphicItem__uget_treeNode(this), jm_get_1__hI(LinesGraphicItem__uget_pointTreeNodeVector(this), ji(jm_size_0(LinesGraphicItem__uget_pointTreeNodeVector(this)) - 1)))
+        jm_add_1__hO__xDefaultMutableTreeNode(jr_tmp(LinesGraphicItem__uget_treeNode(this)), jm_get_1__hI(jr_tmp(LinesGraphicItem__uget_pointTreeNodeVector(this)), ji(jm_size_0(LinesGraphicItem__uget_pointTreeNodeVector(this)) - 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_removePoint_0(this: int): int {
-        var l_point: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_point: int = jr_lset(1, 0)
         if jt(jb(jm_getSize_0(LinesGraphicItem__uget_points(this)) > 0)) && jexc == 0 {
             var l_lastPoint: int = ji(jm_getSize_0(LinesGraphicItem__uget_points(this)) - 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            l_point = jm_removeAt_1__hI(jm_getPoints_0(LinesGraphicItem__uget_points(this)), l_lastPoint)
+            l_point = jr_lset(1, jm_removeAt_1__hI(jm_getPoints_0(LinesGraphicItem__uget_points(this)), l_lastPoint))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_index: int = ji(jm_size_0(LinesGraphicItem__uget_pointTreeNodeVector(this)) - 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_index > 0)) {
-                jm_remove_1__hO__xDefaultMutableTreeNode(LinesGraphicItem__uget_treeNode(this), jm_get_1__hI(LinesGraphicItem__uget_pointTreeNodeVector(this), l_index))
+                jm_remove_1__hO__xDefaultMutableTreeNode(jr_tmp(LinesGraphicItem__uget_treeNode(this)), jm_get_1__hI(LinesGraphicItem__uget_pointTreeNodeVector(this), l_index))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_remove_1__hO(LinesGraphicItem__uget_pointTreeNodeVector(this), Integer__s_valueOf_1__hI(l_index))
+                jm_remove_1__hO(jr_tmp(LinesGraphicItem__uget_pointTreeNodeVector(this)), Integer__s_valueOf_1__hI(l_index))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_point
+        return jr_fret(l_point)
 }
 fn LinesGraphicItem__m_isActive_0(this: int): int {
         return LinesGraphicItem__uget_active(this)
@@ -450,36 +479,39 @@ fn LinesGraphicItem__m_activate_0(this: int): int {
     return 0
 }
 fn LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N82317: bool = true
+            var jfirst_N82446: bool = true
             for true {
-                if (!jfirst_N82317) {
+                if (!jfirst_N82446) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82317 = false
+                jfirst_N82446 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_point: int = jm_get_1__hI(l_list, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_point: int = jr_lset(2, jm_get_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_point != 0)) {
-                jm_add_1__hU(jm_getPoints_0(LinesGraphicItem__uget_points(this)), jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_point), jm_getY_0(l_point)))
+                jm_add_1__hU(jr_tmp(jm_getPoints_0(LinesGraphicItem__uget_points(this))), jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jm_getX_0(l_point), jm_getY_0(l_point)))
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hO__xDefaultMutableTreeNode(LinesGraphicItem__uget_pointTreeNodeVector(this), DefaultMutableTreeNode__new_1(jm_toString_0(l_point)))
+                jm_add_1__hO__xDefaultMutableTreeNode(jr_tmp(LinesGraphicItem__uget_pointTreeNodeVector(this)), DefaultMutableTreeNode__new_1(jm_toString_0(l_point)))
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hO__xDefaultMutableTreeNode(LinesGraphicItem__uget_treeNode(this), jm_get_1__hI(LinesGraphicItem__uget_pointTreeNodeVector(this), ji(jm_size_0(LinesGraphicItem__uget_pointTreeNodeVector(this)) - 1)))
+                jm_add_1__hO__xDefaultMutableTreeNode(jr_tmp(LinesGraphicItem__uget_treeNode(this)), jm_get_1__hI(jr_tmp(LinesGraphicItem__uget_pointTreeNodeVector(this)), ji(jm_size_0(LinesGraphicItem__uget_pointTreeNodeVector(this)) - 1)))
                 if (jexc != 0) {
     break
     }
@@ -487,27 +519,31 @@ fn LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList(this: int, p_list:
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_duplicate_0(this: int): int {
-        var l_linesGraphicItem: int = LinesGraphicItem__new_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_linesGraphicItem: int = jr_lset(1, LinesGraphicItem__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_duplicatePoints_1__hU(l_linesGraphicItem, jm_getPoints_0(LinesGraphicItem__uget_points(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_deactivate_0(l_linesGraphicItem)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_linesGraphicItem
+        return jr_fret(l_linesGraphicItem)
 }
 fn LinesGraphicItem__m_getAngle_0(this: int): int {
-        return Math__s_toDegrees_1(LinesGraphicItem__uget_theta(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(Math__s_toDegrees_1(LinesGraphicItem__uget_theta(this)))
 }
 fn LinesGraphicItem__m_setFulcrumPoint_1__pO__xGPoint(this: int, p_point: int): int {
     var l_point: int = p_point
@@ -515,13 +551,15 @@ fn LinesGraphicItem__m_setFulcrumPoint_1__pO__xGPoint(this: int, p_point: int): 
     return 0
 }
 fn LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int(this: int, p_g: int, p_canvasAngle: int, p_dimension: int, p_x: int, p_y: int): int {
-    var l_g: int = p_g
-    var l_canvasAngle: int = p_canvasAngle
-    var l_dimension: int = p_dimension
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_g: int = jr_lhold(1, p_g)
+    var l_canvasAngle: int = jr_lhold(2, p_canvasAngle)
+    var l_dimension: int = jr_lhold(3, p_dimension)
     var l_x: int = p_x
     var l_y: int = p_y
         for true {
-            var l_graphics: int = l_g
+            var l_graphics: int = jr_lset(4, jr_cast(l_g, jccid_Graphics2D))
             jm_setColor_1__hO(l_graphics, LinesGraphicItem__u_getColor_0(this))
             if (jexc != 0) {
     break
@@ -539,12 +577,12 @@ fn LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_in
             if (jexc != 0) {
     break
     }
-            var l_tempPointVector: int = jm_doTransforms_3__hUOU(PointsUtil__s_getInstance_0(), jm_getPoints_0(LinesGraphicItem__uget_points(this)), l_canvasAngle, jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getWidth_0(l_dimension), jm_getHeight_0(l_dimension)))
+            var l_tempPointVector: int = jr_lset(5, jm_doTransforms_3__hUOU(jr_tmp(PointsUtil__s_getInstance_0()), jr_tmp(jm_getPoints_0(LinesGraphicItem__uget_points(this))), l_canvasAngle, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jm_getWidth_0(l_dimension), jm_getHeight_0(l_dimension))))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jm_isActive_0(this)) && jt(jb(LinesGraphicItem__uget_currentMousePoint(this) != 0)))) && jexc == 0 {
-                LinesGraphicItem__uset_currentMousePoint(this, jm_removeAt_1__hI(jm_getPoints_0(LinesGraphicItem__uget_points(this)), ji(jm_getSize_0(LinesGraphicItem__uget_points(this)) - 1)))
+                LinesGraphicItem__uset_currentMousePoint(this, jr_cast(jm_removeAt_1__hI(jr_tmp(jm_getPoints_0(LinesGraphicItem__uget_points(this))), ji(jm_getSize_0(LinesGraphicItem__uget_points(this)) - 1)), jccid_GPoint))
                 if (jexc != 0) {
     break
     }
@@ -556,25 +594,26 @@ fn LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_in
             if (jexc != 0) {
     break
     }
-            var l_firstPoint: int = 0
+            var l_firstPoint: int = jr_lset(6, 0)
             if jt(jb(l_size > 0)) {
-                l_firstPoint = jr_keep(jm_get_1__hI(l_tempPointVector, 0), l_firstPoint)
+                l_firstPoint = jr_lset(6, jr_keep(jr_cast(jm_get_1__hI(l_tempPointVector, 0), jccid_GPoint), l_firstPoint))
                 if (jexc != 0) {
     break
     }
             }
             {
                 var l_index: int = 1
-                var jfirst_N83745: bool = true
+                var jfirst_N83920: bool = true
                 for true {
-                    if (!jfirst_N83745) {
+                    if (!jfirst_N83920) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N83745 = false
+                    jfirst_N83920 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_secondPoint: int = jm_get_1__hI(l_tempPointVector, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_secondPoint: int = jr_lset(7, jr_cast(jm_get_1__hI(l_tempPointVector, l_index), jccid_GPoint))
                 if (jexc != 0) {
     break
     }
@@ -582,7 +621,7 @@ fn LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_in
                 if (jexc != 0) {
     break
     }
-                l_firstPoint = l_secondPoint
+                l_firstPoint = jr_lset(6, l_secondPoint)
                 }
             }
             if (jexc != 0) {
@@ -591,24 +630,27 @@ fn LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_in
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             jm_put_4__hSOSU(LinesGraphicItem__uget_logUtil(this), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings(this)), this, jr_str("mouseMoved"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_toDom_1__pO__xCanvasDom(this: int, p_canvasDom: int): int {
-    var l_canvasDom: int = p_canvasDom
-        return jm_toDom_2__hOU(PointsDomUtil__s_getInstance_0(), l_canvasDom, jm_getPoints_0(LinesGraphicItem__uget_points(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_canvasDom: int = jr_lhold(1, p_canvasDom)
+        return jr_fret(jm_toDom_2__hOU(jr_tmp(PointsDomUtil__s_getInstance_0()), l_canvasDom, jm_getPoints_0(LinesGraphicItem__uget_points(this))))
 }
 fn LinesGraphicItem__m_isValid_0(this: int): int {
-        return jm_isValid_0(LinesGraphicItem__uget_points(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_isValid_0(LinesGraphicItem__uget_points(this)))
 }
 fn LinesGraphicItem__m_getPointsInterface_0(this: int): int {
         return LinesGraphicItem__uget_points(this)
@@ -627,20 +669,22 @@ fn LinesGraphicItem__m_setColor_1__pO__xColor(this: int, p_color: int): int {
     return 0
 }
 fn LinesGraphicItem__m_mouseClicked_3__pOII__xMouseEvent_int_int(this: int, p_mouseEvent: int, p_x: int, p_y: int): int {
-    var l_mouseEvent: int = p_mouseEvent
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_mouseEvent: int = jr_lhold(1, p_mouseEvent)
     var l_x: int = p_x
     var l_y: int = p_y
         for true {
-            var l_mousePoint: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), jgetf_x(jm_getPoint_0(l_mouseEvent)), jgetf_y(jm_getPoint_0(l_mouseEvent)))
+            var l_mousePoint: int = jr_lset(2, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jgetf_x(jm_getPoint_0(l_mouseEvent)), jgetf_y(jm_getPoint_0(l_mouseEvent))))
             if (jexc != 0) {
     break
     }
             if jt(jb(((jm_getModifiers_0(l_mouseEvent) & jgetf_BUTTON1_MASK(l_mouseEvent))) == jgetf_BUTTON1_MASK(l_mouseEvent))) && jexc == 0 {
-                var l_point: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), jidiv(jm_getX_0(l_mousePoint), l_x), jidiv(jm_getY_0(l_mousePoint), l_y))
+                var l_point: int = jr_lset(3, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jidiv(jm_getX_0(l_mousePoint), l_x), jidiv(jm_getY_0(l_mousePoint), l_y)))
                 if (jexc != 0) {
     break
     }
-                jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(jr_str("Line Point Added: "), jm_toString_0(l_point)))
+                jm_setStatus_1__hS(jr_tmp(StatusFactory__s_getInstance_0()), jr_concat(jr_str("Line Point Added: "), jm_toString_0(l_point)))
                 if (jexc != 0) {
     break
     }
@@ -665,17 +709,16 @@ fn LinesGraphicItem__m_mouseClicked_3__pOII__xMouseEvent_int_int(this: int, p_mo
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_put_4__hSOSU(LinesGraphicItem__uget_logUtil(this), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings(this)), this, jr_str("mouseMoved"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_mouseEntered_1__pO__xMouseEvent(this: int, p_mouseEvent: int): int {
     var l_mouseEvent: int = p_mouseEvent
@@ -704,15 +747,17 @@ fn LinesGraphicItem__m_mouseDragged_3__pOII__xMouseEvent_int_int(this: int, p_mo
     return 0
 }
 fn LinesGraphicItem__m_mouseMoved_3__pOII__xMouseEvent_int_int(this: int, p_mouseEvent: int, p_x: int, p_y: int): int {
-    var l_mouseEvent: int = p_mouseEvent
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_mouseEvent: int = jr_lhold(1, p_mouseEvent)
     var l_x: int = p_x
     var l_y: int = p_y
         for true {
-            var l_mousePoint: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), jgetf_x(jm_getPoint_0(l_mouseEvent)), jgetf_y(jm_getPoint_0(l_mouseEvent)))
+            var l_mousePoint: int = jr_lset(2, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jgetf_x(jm_getPoint_0(l_mouseEvent)), jgetf_y(jm_getPoint_0(l_mouseEvent))))
             if (jexc != 0) {
     break
     }
-            var l_point: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), jidiv(jm_getX_0(l_mousePoint), l_x), jidiv(jm_getY_0(l_mousePoint), l_y))
+            var l_point: int = jr_lset(3, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jidiv(jm_getX_0(l_mousePoint), l_x), jidiv(jm_getY_0(l_mousePoint), l_y)))
             if (jexc != 0) {
     break
     }
@@ -720,20 +765,21 @@ fn LinesGraphicItem__m_mouseMoved_3__pOII__xMouseEvent_int_int(this: int, p_mous
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_put_4__hSOSU(LinesGraphicItem__uget_logUtil(this), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings(this)), this, jr_str("mouseMoved"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_keyPressed_1__pO__xAwtKeyEvent(this: int, p_keyEvent: int): int {
-    var l_keyEvent: int = p_keyEvent
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_keyEvent: int = jr_lhold(1, p_keyEvent)
         for true {
             var l_keyCode: int = jm_getKeyCode_0(l_keyEvent)
             if (jexc != 0) {
@@ -775,17 +821,16 @@ fn LinesGraphicItem__m_keyPressed_1__pO__xAwtKeyEvent(this: int, p_keyEvent: int
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(LinesGraphicItem__uget_logUtil(this), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings(this)), this, jgetf_KEY_PRESSED(LinesGraphicItem__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LinesGraphicItem__m_keyReleased_1__pO__xAwtKeyEvent(this: int, p_keyEvent: int): int {
     var l_keyEvent: int = p_keyEvent

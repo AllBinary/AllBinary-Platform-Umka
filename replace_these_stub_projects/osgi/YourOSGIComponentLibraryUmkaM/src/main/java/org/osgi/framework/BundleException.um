@@ -5,10 +5,18 @@
 var BundleException__sinit: int = 0
 fn BundleException__clinit(): int {
     if (BundleException__sinit != 0) {
+        if (BundleException__sinit == 2) {
+            return jr_noClassDef(jcid_BundleException)
+        }
         return 0
     }
     BundleException__sinit = 1
+    jx0 := jexc
     Exception__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BundleException__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BundleException__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn TsUtil__sget_instance(): int {
 }
 fn TsUtil__sset_instance(v: int): int {
     TsUtil__clinit()
-    TsUtil__sv_instance = v
+    TsUtil__sv_instance = jr_swap(TsUtil__sv_instance, v)
     return v
 }
 fn TsUtil__clinit(): int {
     if (TsUtil__sinit != 0) {
+        if (TsUtil__sinit == 2) {
+            return jr_noClassDef(jcid_TsUtil)
+        }
         return 0
     }
     TsUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TsUtil__sv_instance = TsUtil__new_0()
+    TsUtil__sv_instance = jr_swap(TsUtil__sv_instance, TsUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TsUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TsUtil__initFields(this: int): int {
@@ -58,18 +66,22 @@ fn TsUtil__s_getInstance_0(): int {
         return TsUtil__sget_instance()
 }
 fn TsUtil__m_hashCode_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
-        return jm_hashCode_0(l_anyType)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        return jr_fret(jm_hashCode_0(l_anyType))
 }
 fn TsUtil__m_waitFor_2__pOL__xAny_long(this: int, p_any: int, p_timeoutMillis: int): int {
-    var l_any: int = p_any
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_any: int = jr_lhold(1, p_any)
     var l_timeoutMillis: int = p_timeoutMillis
-        var l_anyType: int = l_any
+        var l_anyType: int = jr_lset(2, l_any)
         jm_wait_1__hL(l_anyType, l_timeoutMillis)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TsUtil__m_getRecord_2__pOI__xAny_int(this: int, p_anyType: int, p_recordId: int): int {
     var l_anyType: int = p_anyType
@@ -77,19 +89,25 @@ fn TsUtil__m_getRecord_2__pOI__xAny_int(this: int, p_anyType: int, p_recordId: i
         return jr_newArray(0)
 }
 fn TsUtil__m_compareTo_2__pSS(this: int, p_a: int, p_b: int): int {
-    var l_a: int = p_a
-    var l_b: int = p_b
-        return jm_compareTo_1__hS(l_a, l_b)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_a: int = jr_lhold(1, p_a)
+    var l_b: int = jr_lhold(2, p_b)
+        return jr_fret(jm_compareTo_1__hS(l_a, l_b))
 }
 fn TsUtil__m_equalIgnoreCase_2__pSS(this: int, p_a: int, p_b: int): int {
-    var l_a: int = p_a
-    var l_b: int = p_b
-        return jm_equalsIgnoreCase_1__hS(l_a, l_b)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_a: int = jr_lhold(1, p_a)
+    var l_b: int = jr_lhold(2, p_b)
+        return jr_fret(jm_equalsIgnoreCase_1__hS(l_a, l_b))
 }
 fn TsUtil__m_equalsNotstring_2__pOO__xAny_Any(this: int, p_anyType: int, p_object2: int): int {
-    var l_anyType: int = p_anyType
-    var l_object2: int = p_object2
-        return jm_equals_1__hO__xAny(l_anyType, l_object2)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+    var l_object2: int = jr_lhold(2, p_object2)
+        return jr_fret(jm_equals_1__hO__xAny(l_anyType, l_object2))
 }
 fn TsUtil__m_toNumberFromChar_1__pC(this: int, p_value: int): int {
     var l_value: int = p_value
@@ -100,8 +118,10 @@ fn TsUtil__m_toNumber_1__pI(this: int, p_value: int): int {
         return l_value
 }
 fn TsUtil__m_getByteArray_1__pS(this: int, p_string: int): int {
-    var l_string: int = p_string
-        return jm_getBytes_0(l_string)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_string: int = jr_lhold(1, p_string)
+        return jr_fret(jm_getBytes_0(l_string))
 }
 fn TsUtil__m_isItemListener_1__pO__xAny(this: int, p_owner: int): int {
     var l_owner: int = p_owner
@@ -112,10 +132,12 @@ fn TsUtil__m_printAvailableMethods_1__pO__xAny(this: int, p_anyType: int): int {
     return 0
 }
 fn TsUtil__m_gc_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         System__s_gc_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

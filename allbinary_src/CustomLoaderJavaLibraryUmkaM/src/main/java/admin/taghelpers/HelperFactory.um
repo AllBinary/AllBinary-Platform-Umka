@@ -15,13 +15,22 @@
 
 // jclass HelperFactory extends Object
 // jfield HelperFactory logUtil
+// jfieldref HelperFactory logUtil
 var HelperFactory__sinit: int = 0
 fn HelperFactory__clinit(): int {
     if (HelperFactory__sinit != 0) {
+        if (HelperFactory__sinit == 2) {
+            return jr_noClassDef(jcid_HelperFactory)
+        }
         return 0
     }
     HelperFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HelperFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HelperFactory__initFields(this: int): int {
@@ -52,27 +61,28 @@ fn HelperFactory__new_0(): int {
     return this
 }
 fn HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest(p_abeClientInformation: int, p_factoryName: int, p_className: int, p_hashMap: int, p_httpServletRequest: int): int {
+    jr_fenter2(0, 14)
     HelperFactory__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_factoryName: int = p_factoryName
-    var l_className: int = p_className
-    var l_hashMap: int = p_hashMap
-    var l_httpServletRequest: int = p_httpServletRequest
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_factoryName: int = jr_lhold(1, p_factoryName)
+    var l_className: int = jr_lhold(2, p_className)
+    var l_hashMap: int = jr_lhold(3, p_hashMap)
+    var l_httpServletRequest: int = jr_lhold(4, p_httpServletRequest)
+        var l_logUtil: int = jr_lset(5, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N69417: int = 0
+        var jret_N69421: int = 0
         for true {
-            var l_params: int = jr_newArray(2)
+            var l_params: int = jr_lset(6, jr_newArrayR(2))
             if (jexc != 0) {
     break
     }
-            var l_classes: int = jr_newArray(2)
+            var l_classes: int = jr_lset(7, jr_newArrayR(2))
             if (jexc != 0) {
     break
     }
-            var l_abeFactory: int = AbeFactory__s_getInstance_0()
+            var l_abeFactory: int = jr_lset(8, AbeFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -92,82 +102,81 @@ fn HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params)
+            var l_anyType: int = jr_lset(9, jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params))
             if (jexc != 0) {
     break
     }
-            jret_N69417 = l_anyType
+            jret_N69421 = l_anyType
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" HttpServletRequest=")), jr_strOf(l_httpServletRequest))
+            var l_e: int = jr_catchTake(10)
+            var l_error: int = jr_lset(11, jr_concatF(jr_concatF(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" HttpServletRequest="), 1, 0), jr_strOf(l_httpServletRequest), 1, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed To Get Instance")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(12)
+            var l_error: int = jr_lset(13, jr_str("Failed To Get Instance"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69417
+    return jr_fret(jret_N69421)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext(p_abeClientInformation: int, p_factoryName: int, p_className: int, p_hashMap: int, p_pageContext: int): int {
+    jr_fenter2(0, 14)
     HelperFactory__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_factoryName: int = p_factoryName
-    var l_className: int = p_className
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_factoryName: int = jr_lhold(1, p_factoryName)
+    var l_className: int = jr_lhold(2, p_className)
+    var l_hashMap: int = jr_lhold(3, p_hashMap)
+    var l_pageContext: int = jr_lhold(4, p_pageContext)
+        var l_logUtil: int = jr_lset(5, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N70539: int = 0
+        var jret_N70577: int = 0
         for true {
-            var l_params: int = jr_newArray(2)
+            var l_params: int = jr_lset(6, jr_newArrayR(2))
             if (jexc != 0) {
     break
     }
-            var l_classes: int = jr_newArray(2)
+            var l_classes: int = jr_lset(7, jr_newArrayR(2))
             if (jexc != 0) {
     break
     }
-            var l_abeFactory: int = AbeFactory__s_getInstance_0()
+            var l_abeFactory: int = jr_lset(8, AbeFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -187,86 +196,85 @@ fn HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params)
+            var l_anyType: int = jr_lset(9, jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params))
             if (jexc != 0) {
     break
     }
-            jret_N70539 = l_anyType
+            jret_N70577 = l_anyType
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_error: int = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" PageContext=")), jr_strOf(l_pageContext))
+            var l_e: int = jr_catchTake(10)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_error: int = jr_lset(11, jr_concatF(jr_concatF(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" PageContext="), 1, 0), jr_strOf(l_pageContext), 1, 0))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(12)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(13, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70539
+    return jr_fret(jret_N70577)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HelperFactory__s_getInstance_6__pOSSOOO(p_abeClientInformation: int, p_factoryName: int, p_className: int, p_hashMap: int, p_specialhashMap: int, p_pageContext: int): int {
+    jr_fenter2(0, 15)
     HelperFactory__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_factoryName: int = p_factoryName
-    var l_className: int = p_className
-    var l_hashMap: int = p_hashMap
-    var l_specialhashMap: int = p_specialhashMap
-    var l_pageContext: int = p_pageContext
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_factoryName: int = jr_lhold(1, p_factoryName)
+    var l_className: int = jr_lhold(2, p_className)
+    var l_hashMap: int = jr_lhold(3, p_hashMap)
+    var l_specialhashMap: int = jr_lhold(4, p_specialhashMap)
+    var l_pageContext: int = jr_lhold(5, p_pageContext)
+        var l_logUtil: int = jr_lset(6, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N71688: int = 0
+        var jret_N71761: int = 0
         for true {
-            var l_params: int = jr_newArray(3)
+            var l_params: int = jr_lset(7, jr_newArrayR(3))
             if (jexc != 0) {
     break
     }
-            var l_classes: int = jr_newArray(3)
+            var l_classes: int = jr_lset(8, jr_newArrayR(3))
             if (jexc != 0) {
     break
     }
-            var l_abeFactory: int = AbeFactory__s_getInstance_0()
+            var l_abeFactory: int = jr_lset(9, AbeFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -294,129 +302,126 @@ fn HelperFactory__s_getInstance_6__pOSSOOO(p_abeClientInformation: int, p_factor
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params)
+            var l_anyType: int = jr_lset(10, jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params))
             if (jexc != 0) {
     break
     }
-            jret_N71688 = l_anyType
+            jret_N71761 = l_anyType
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_error: int = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" PageContext=")), jr_strOf(l_pageContext))
+            var l_e: int = jr_catchTake(11)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_error: int = jr_lset(12, jr_concatF(jr_concatF(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" PageContext="), 1, 0), jr_strOf(l_pageContext), 1, 0))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(13)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(14, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71688
+    return jr_fret(jret_N71761)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HelperFactory__s_getInstance_3__pOSS(p_abeClientInformation: int, p_factoryName: int, p_className: int): int {
+    jr_fenter2(0, 9)
     HelperFactory__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_factoryName: int = p_factoryName
-    var l_className: int = p_className
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_factoryName: int = jr_lhold(1, p_factoryName)
+    var l_className: int = jr_lhold(2, p_className)
+        var l_logUtil: int = jr_lset(3, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N72949: int = 0
+        var jret_N73060: int = 0
         for true {
-            var l_anyType: int = jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className)
+            var l_anyType: int = jr_lset(4, jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className))
             if (jexc != 0) {
     break
     }
-            jret_N72949 = l_anyType
+            jret_N73060 = l_anyType
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(6, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72949
+    return jr_fret(jret_N73060)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

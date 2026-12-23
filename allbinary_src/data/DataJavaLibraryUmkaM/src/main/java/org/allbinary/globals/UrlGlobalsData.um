@@ -22,7 +22,7 @@ fn UrlGlobalsData__sget_NAME(): int {
 }
 fn UrlGlobalsData__sset_NAME(v: int): int {
     UrlGlobalsData__clinit()
-    UrlGlobalsData__sv_NAME = v
+    UrlGlobalsData__sv_NAME = jr_swap(UrlGlobalsData__sv_NAME, v)
     return v
 }
 var UrlGlobalsData__sv_WEBAPPPATH: int = 0
@@ -32,7 +32,7 @@ fn UrlGlobalsData__sget_WEBAPPPATH(): int {
 }
 fn UrlGlobalsData__sset_WEBAPPPATH(v: int): int {
     UrlGlobalsData__clinit()
-    UrlGlobalsData__sv_WEBAPPPATH = v
+    UrlGlobalsData__sv_WEBAPPPATH = jr_swap(UrlGlobalsData__sv_WEBAPPPATH, v)
     return v
 }
 var UrlGlobalsData__sv_TESTINGMODE: int = 0
@@ -42,7 +42,7 @@ fn UrlGlobalsData__sget_TESTINGMODE(): int {
 }
 fn UrlGlobalsData__sset_TESTINGMODE(v: int): int {
     UrlGlobalsData__clinit()
-    UrlGlobalsData__sv_TESTINGMODE = v
+    UrlGlobalsData__sv_TESTINGMODE = jr_swap(UrlGlobalsData__sv_TESTINGMODE, v)
     return v
 }
 var UrlGlobalsData__sv_TESTINGHTMLPATH: int = 0
@@ -52,7 +52,7 @@ fn UrlGlobalsData__sget_TESTINGHTMLPATH(): int {
 }
 fn UrlGlobalsData__sset_TESTINGHTMLPATH(v: int): int {
     UrlGlobalsData__clinit()
-    UrlGlobalsData__sv_TESTINGHTMLPATH = v
+    UrlGlobalsData__sv_TESTINGHTMLPATH = jr_swap(UrlGlobalsData__sv_TESTINGHTMLPATH, v)
     return v
 }
 var UrlGlobalsData__sv_MAINPATH: int = 0
@@ -62,20 +62,28 @@ fn UrlGlobalsData__sget_MAINPATH(): int {
 }
 fn UrlGlobalsData__sset_MAINPATH(v: int): int {
     UrlGlobalsData__clinit()
-    UrlGlobalsData__sv_MAINPATH = v
+    UrlGlobalsData__sv_MAINPATH = jr_swap(UrlGlobalsData__sv_MAINPATH, v)
     return v
 }
 fn UrlGlobalsData__clinit(): int {
     if (UrlGlobalsData__sinit != 0) {
+        if (UrlGlobalsData__sinit == 2) {
+            return jr_noClassDef(jcid_UrlGlobalsData)
+        }
         return 0
     }
     UrlGlobalsData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UrlGlobalsData__sv_NAME = jr_str("URLGLOBALS_NAME")
-    UrlGlobalsData__sv_WEBAPPPATH = jr_str("URLGLOBALS_WEBAPPPATH")
-    UrlGlobalsData__sv_TESTINGMODE = jr_str("URLGLOBALS_TESTINGMODE")
-    UrlGlobalsData__sv_TESTINGHTMLPATH = jr_str("URLGLOBALS_TESTINGHTMLPATH")
-    UrlGlobalsData__sv_MAINPATH = jr_str("URLGLOBALS_MAINPATH")
+    UrlGlobalsData__sv_NAME = jr_swap(UrlGlobalsData__sv_NAME, jr_str("URLGLOBALS_NAME"))
+    UrlGlobalsData__sv_WEBAPPPATH = jr_swap(UrlGlobalsData__sv_WEBAPPPATH, jr_str("URLGLOBALS_WEBAPPPATH"))
+    UrlGlobalsData__sv_TESTINGMODE = jr_swap(UrlGlobalsData__sv_TESTINGMODE, jr_str("URLGLOBALS_TESTINGMODE"))
+    UrlGlobalsData__sv_TESTINGHTMLPATH = jr_swap(UrlGlobalsData__sv_TESTINGHTMLPATH, jr_str("URLGLOBALS_TESTINGHTMLPATH"))
+    UrlGlobalsData__sv_MAINPATH = jr_swap(UrlGlobalsData__sv_MAINPATH, jr_str("URLGLOBALS_MAINPATH"))
+    if (jexc != 0 && jx0 == 0) {
+        UrlGlobalsData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UrlGlobalsData__initFields(this: int): int {

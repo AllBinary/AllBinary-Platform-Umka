@@ -15,6 +15,7 @@
 
 // jclass ErrorData extends Object
 // jfield ErrorData NAME TEXT
+// jfieldref ErrorData NAME TEXT
 var ErrorData__sinit: int = 0
 var ErrorData__sv_instance: int = 0
 fn ErrorData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ErrorData__sget_instance(): int {
 }
 fn ErrorData__sset_instance(v: int): int {
     ErrorData__clinit()
-    ErrorData__sv_instance = v
+    ErrorData__sv_instance = jr_swap(ErrorData__sv_instance, v)
     return v
 }
 fn ErrorData__clinit(): int {
     if (ErrorData__sinit != 0) {
+        if (ErrorData__sinit == 2) {
+            return jr_noClassDef(jcid_ErrorData)
+        }
         return 0
     }
     ErrorData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ErrorData__sv_instance = ErrorData__new_0()
+    ErrorData__sv_instance = jr_swap(ErrorData__sv_instance, ErrorData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ErrorData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ErrorData__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass StoreWorkFlowWrapper extends WorkFlowWrapper
 // jfield StoreWorkFlowWrapper logUtil
+// jfieldref StoreWorkFlowWrapper logUtil
 var StoreWorkFlowWrapper__sinit: int = 0
 fn StoreWorkFlowWrapper__clinit(): int {
     if (StoreWorkFlowWrapper__sinit != 0) {
+        if (StoreWorkFlowWrapper__sinit == 2) {
+            return jr_noClassDef(jcid_StoreWorkFlowWrapper)
+        }
         return 0
     }
     StoreWorkFlowWrapper__sinit = 1
+    jx0 := jexc
     WorkFlowWrapper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreWorkFlowWrapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreWorkFlowWrapper__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn StoreWorkFlowWrapper__initFields(this: int): int {
     return 0
 }
 fn StoreWorkFlowWrapper__init_1(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
         WorkFlowWrapper__init_1(this, l_anyType)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreWorkFlowWrapper__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreWorkFlowWrapper__new_1(p_anyType: int): int {
     StoreWorkFlowWrapper__clinit()
@@ -53,55 +64,56 @@ fn StoreWorkFlowWrapper__new_1(p_anyType: int): int {
     return this
 }
 fn StoreWorkFlowWrapper__m_getStoreName_0(this: int): int {
-        var jret_N69377: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var jret_N69387: int = 0
         for true {
-            var l_helperClass: int = jr_classNameOf(jm_getWorkFlowObject_0(this))
+            var l_helperClass: int = jr_lset(1, jr_classNameOf(jm_getWorkFlowObject_0(this)))
             if (jexc != 0) {
     break
     }
-            var l_method: int = jm_getMethod_2__hSN(l_helperClass, jr_str("getStoreName"), 0)
+            var l_method: int = jr_lset(2, jm_getMethod_2__hSN(l_helperClass, jr_str("getStoreName"), 0))
             if (jexc != 0) {
     break
     }
-            var l_result: int = jm_invoke_2__hUN(l_method, jm_getWorkFlowObject_0(this), 0)
+            var l_result: int = jr_lset(3, jr_cast(jm_invoke_2__hUN(l_method, jm_getWorkFlowObject_0(this), 0), jccid_String))
             if (jexc != 0) {
     break
     }
-            jret_N69377 = l_result
+            jret_N69387 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Reflection Exception")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(4)
+            var l_error: int = jr_lset(5, jr_str("Reflection Exception"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(6, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(StoreWorkFlowWrapper__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getStoreName()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(l_error))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69377
+    return jr_fret(jret_N69387)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -22,7 +22,7 @@ fn FtpConfigurationData__sget_NAME(): int {
 }
 fn FtpConfigurationData__sset_NAME(v: int): int {
     FtpConfigurationData__clinit()
-    FtpConfigurationData__sv_NAME = v
+    FtpConfigurationData__sv_NAME = jr_swap(FtpConfigurationData__sv_NAME, v)
     return v
 }
 var FtpConfigurationData__sv_SERVER: int = 0
@@ -32,7 +32,7 @@ fn FtpConfigurationData__sget_SERVER(): int {
 }
 fn FtpConfigurationData__sset_SERVER(v: int): int {
     FtpConfigurationData__clinit()
-    FtpConfigurationData__sv_SERVER = v
+    FtpConfigurationData__sv_SERVER = jr_swap(FtpConfigurationData__sv_SERVER, v)
     return v
 }
 var FtpConfigurationData__sv_PATH: int = 0
@@ -42,7 +42,7 @@ fn FtpConfigurationData__sget_PATH(): int {
 }
 fn FtpConfigurationData__sset_PATH(v: int): int {
     FtpConfigurationData__clinit()
-    FtpConfigurationData__sv_PATH = v
+    FtpConfigurationData__sv_PATH = jr_swap(FtpConfigurationData__sv_PATH, v)
     return v
 }
 var FtpConfigurationData__sv_USERNAME: int = 0
@@ -52,7 +52,7 @@ fn FtpConfigurationData__sget_USERNAME(): int {
 }
 fn FtpConfigurationData__sset_USERNAME(v: int): int {
     FtpConfigurationData__clinit()
-    FtpConfigurationData__sv_USERNAME = v
+    FtpConfigurationData__sv_USERNAME = jr_swap(FtpConfigurationData__sv_USERNAME, v)
     return v
 }
 var FtpConfigurationData__sv_PASSWORD: int = 0
@@ -62,20 +62,28 @@ fn FtpConfigurationData__sget_PASSWORD(): int {
 }
 fn FtpConfigurationData__sset_PASSWORD(v: int): int {
     FtpConfigurationData__clinit()
-    FtpConfigurationData__sv_PASSWORD = v
+    FtpConfigurationData__sv_PASSWORD = jr_swap(FtpConfigurationData__sv_PASSWORD, v)
     return v
 }
 fn FtpConfigurationData__clinit(): int {
     if (FtpConfigurationData__sinit != 0) {
+        if (FtpConfigurationData__sinit == 2) {
+            return jr_noClassDef(jcid_FtpConfigurationData)
+        }
         return 0
     }
     FtpConfigurationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FtpConfigurationData__sv_NAME = jr_str("FTP_NAME")
-    FtpConfigurationData__sv_SERVER = jr_str("FTP_SERVER")
-    FtpConfigurationData__sv_PATH = jr_str("FTP_PATH")
-    FtpConfigurationData__sv_USERNAME = jr_str("FTP_USERNAME")
-    FtpConfigurationData__sv_PASSWORD = jr_str("FTP_PASSWORD")
+    FtpConfigurationData__sv_NAME = jr_swap(FtpConfigurationData__sv_NAME, jr_str("FTP_NAME"))
+    FtpConfigurationData__sv_SERVER = jr_swap(FtpConfigurationData__sv_SERVER, jr_str("FTP_SERVER"))
+    FtpConfigurationData__sv_PATH = jr_swap(FtpConfigurationData__sv_PATH, jr_str("FTP_PATH"))
+    FtpConfigurationData__sv_USERNAME = jr_swap(FtpConfigurationData__sv_USERNAME, jr_str("FTP_USERNAME"))
+    FtpConfigurationData__sv_PASSWORD = jr_swap(FtpConfigurationData__sv_PASSWORD, jr_str("FTP_PASSWORD"))
+    if (jexc != 0 && jx0 == 0) {
+        FtpConfigurationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FtpConfigurationData__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass HtmlCell extends HtmlTag
 // jfield HtmlCell END START ENDTAG HEIGHT WIDTH height width before body after
+// jfieldref HtmlCell END START ENDTAG HEIGHT WIDTH height width before body after
 var HtmlCell__sinit: int = 0
 fn HtmlCell__clinit(): int {
     if (HtmlCell__sinit != 0) {
+        if (HtmlCell__sinit == 2) {
+            return jr_noClassDef(jcid_HtmlCell)
+        }
         return 0
     }
     HtmlCell__sinit = 1
+    jx0 := jexc
     HtmlTag__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HtmlCell__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HtmlCell__initFields(this: int): int {
@@ -48,43 +57,45 @@ fn HtmlCell__initFields(this: int): int {
     return 0
 }
 fn HtmlCell__init_4(this: int, p_before: int, p_width: int, p_height: int, p_after: int): int {
-    var l_before: int = p_before
-    var l_width: int = p_width
-    var l_height: int = p_height
-    var l_after: int = p_after
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_before: int = jr_lhold(1, p_before)
+    var l_width: int = jr_lhold(2, p_width)
+    var l_height: int = jr_lhold(3, p_height)
+    var l_after: int = jr_lhold(4, p_after)
     HtmlTag__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     HtmlCell__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         HtmlCell__uset_before(this, jr_newString1(l_before))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlCell__uset_after(this, jr_newString1(l_after))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlCell__uset_height(this, jr_newString1(l_height))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlCell__uset_width(this, jr_newString1(l_width))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlCell__u_addAttribute_2__hSS(this, HtmlCell__uget_HEIGHT(this), HtmlCell__uget_height(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlCell__u_addAttribute_2__hSS(this, HtmlCell__uget_WIDTH(this), HtmlCell__uget_width(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HtmlCell__new_4(p_before: int, p_width: int, p_height: int, p_after: int): int {
     HtmlCell__clinit()
@@ -101,49 +112,52 @@ fn HtmlCell__m_addText_1__pS(this: int, p_body: int): int {
     return 0
 }
 fn HtmlCell__m_toString_0(this: int): int {
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var l_stringUtil: int = jr_lset(1, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_result: int = jgetf_EMPTY_STRING(l_stringUtil)
+        var l_result: int = jr_lset(2, jgetf_EMPTY_STRING(l_stringUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_attributeKeys: int = jm_toArray_0(jm_keySet_0(HtmlCell__uget_otherAttributes(this)))
+        var l_attributeKeys: int = jr_lset(3, jm_toArray_0(jm_keySet_0(HtmlCell__uget_otherAttributes(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_attributeSize: int = jr_alen(l_attributeKeys)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = HtmlCell__uget_before(this)
-        l_result = jr_concat(l_result, HtmlCell__uget_START(this))
-        l_result = jr_concat(l_result, jr_str(" "))
+        l_result = jr_lset(2, HtmlCell__uget_before(this))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlCell__uget_START(this)))
+        l_result = jr_lset(2, jr_concat(l_result, jr_str(" ")))
         {
             var l_i: int = 0
-            var jfirst_N67328: bool = true
+            var jfirst_N67347: bool = true
             for true {
-                if (!jfirst_N67328) {
+                if (!jfirst_N67347) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N67328 = false
+                jfirst_N67347 = false
                 if (!jt(jb(l_i < l_attributeSize))) {
                     break
                 }
-            var l_key: int = jr_aget(l_attributeKeys, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_key: int = jr_lset(4, jr_aget(l_attributeKeys, l_i))
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_get_1__hS(HtmlCell__uget_otherAttributes(this), l_key)
+            var l_value: int = jr_lset(5, jm_get_1__hS(HtmlCell__uget_otherAttributes(this), l_key))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) && jexc == 0 {
-                l_result = jr_concat(l_result, l_key)
-                l_result = jr_concat(l_result, jr_str("=\""))
-                l_result = jr_concat(l_result, l_value)
-                l_result = jr_concat(l_result, jr_str("\" "))
+                l_result = jr_lset(2, jr_concat(l_result, l_key))
+                l_result = jr_lset(2, jr_concat(l_result, jr_str("=\"")))
+                l_result = jr_lset(2, jr_concat(l_result, l_value))
+                l_result = jr_lset(2, jr_concat(l_result, jr_str("\" ")))
             }
             if (jexc != 0) {
     break
@@ -151,12 +165,12 @@ fn HtmlCell__m_toString_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = jr_concat(l_result, HtmlCell__uget_END(this))
-        l_result = jr_concat(l_result, HtmlCell__uget_body(this))
-        l_result = jr_concat(l_result, HtmlCell__uget_ENDTAG(this))
-        l_result = jr_concat(l_result, HtmlCell__uget_after(this))
-        return l_result
+        l_result = jr_lset(2, jr_concat(l_result, HtmlCell__uget_END(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlCell__uget_body(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlCell__uget_ENDTAG(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlCell__uget_after(this)))
+        return jr_fret(l_result)
 }
 

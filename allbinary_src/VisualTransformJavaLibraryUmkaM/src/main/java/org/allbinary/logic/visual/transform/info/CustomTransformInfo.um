@@ -17,10 +17,18 @@
 var CustomTransformInfo__sinit: int = 0
 fn CustomTransformInfo__clinit(): int {
     if (CustomTransformInfo__sinit != 0) {
+        if (CustomTransformInfo__sinit == 2) {
+            return jr_noClassDef(jcid_CustomTransformInfo)
+        }
         return 0
     }
     CustomTransformInfo__sinit = 1
+    jx0 := jexc
     TransformInfo__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CustomTransformInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomTransformInfo__initFields(this: int): int {

@@ -21,31 +21,41 @@ fn AttackSound__sget_soundInterface(): int {
 }
 fn AttackSound__sset_soundInterface(v: int): int {
     AttackSound__clinit()
-    AttackSound__sv_soundInterface = v
+    AttackSound__sv_soundInterface = jr_swap(AttackSound__sv_soundInterface, v)
     return v
 }
 fn AttackSound__clinit(): int {
     if (AttackSound__sinit != 0) {
+        if (AttackSound__sinit == 2) {
+            return jr_noClassDef(jcid_AttackSound)
+        }
         return 0
     }
     AttackSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    AttackSound__sv_soundInterface = AttackSound__new_0()
+    AttackSound__sv_soundInterface = jr_swap(AttackSound__sv_soundInterface, AttackSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AttackSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AttackSound__initFields(this: int): int {
     return 0
 }
 fn AttackSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/attack.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AttackSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AttackSound__new_0(): int {
     AttackSound__clinit()

@@ -15,13 +15,22 @@
 
 // jclass StoreCategoryFactory extends CategoryAbstractFactory implements CategoryFactoryInterface
 // jfield StoreCategoryFactory logUtil transformInfoInterface
+// jfieldref StoreCategoryFactory logUtil transformInfoInterface
 var StoreCategoryFactory__sinit: int = 0
 fn StoreCategoryFactory__clinit(): int {
     if (StoreCategoryFactory__sinit != 0) {
+        if (StoreCategoryFactory__sinit == 2) {
+            return jr_noClassDef(jcid_StoreCategoryFactory)
+        }
         return 0
     }
     StoreCategoryFactory__sinit = 1
+    jx0 := jexc
     CategoryAbstractFactory__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreCategoryFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreCategoryFactory__initFields(this: int): int {
@@ -32,26 +41,28 @@ fn StoreCategoryFactory__initFields(this: int): int {
     return 0
 }
 fn StoreCategoryFactory__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
     CategoryAbstractFactory__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     StoreCategoryFactory__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             jm_putF_3__hSOS(StoreCategoryFactory__uget_logUtil(this), jgetf_START(StoreCategoryFactory__uget_commonStrings(this)), this, jr_str("StoreCategoryFactory(TransformInfoInterface transformInfoInterface)"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreCategoryFactory__uset_transformInfoInterface(this, l_transformInfoInterface)
-    return 0
+    return jr_fret(0)
 }
 fn StoreCategoryFactory__new_1(p_transformInfoInterface: int): int {
     StoreCategoryFactory__clinit()
@@ -63,91 +74,95 @@ fn StoreCategoryFactory__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn StoreCategoryFactory__m_getRootInstance_0(this: int): int {
-        var jret_N72081: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N72092: int = 0
         for true {
-            var l_categoryPropertiesFactoryInterface: int = RootStoreCategoryPropertiesFactory__new_1(StoreCategoryFactory__uget_transformInfoInterface(this))
+            var l_categoryPropertiesFactoryInterface: int = jr_lset(1, jr_cast(RootStoreCategoryPropertiesFactory__new_1(StoreCategoryFactory__uget_transformInfoInterface(this)), jccid_CategoryPropertiesFactoryInterface))
             if (jexc != 0) {
     break
     }
-            jret_N72081 = Category__new_1(l_categoryPropertiesFactoryInterface)
+            jret_N72092 = jr_cast(Category__new_1(l_categoryPropertiesFactoryInterface), jccid_CategoryInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreCategoryFactory__uget_logUtil(this), jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings(this)), this, jr_str("getInstance(String, int)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72081
+    return jr_fret(jret_N72092)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath(this: int, p_categoryPath: int): int {
-    var l_categoryPath: int = p_categoryPath
-        var jret_N72392: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_categoryPath: int = jr_lhold(1, p_categoryPath)
+        var jret_N72412: int = 0
         for true {
             var l_level: int = CategoryUtil__s_getPathLevel_1__hO__xAbPath(l_categoryPath)
             if (jexc != 0) {
     break
     }
-            var l_categoryPropertiesFactoryInterface: int = RootStoreCategoryPropertiesFactory__new_2(StoreCategoryFactory__uget_transformInfoInterface(this), l_categoryPath)
+            var l_categoryPropertiesFactoryInterface: int = jr_lset(2, jr_cast(RootStoreCategoryPropertiesFactory__new_2(StoreCategoryFactory__uget_transformInfoInterface(this), l_categoryPath), jccid_CategoryPropertiesFactoryInterface))
             if (jexc != 0) {
     break
     }
-            jret_N72392 = Category__new_2(l_categoryPropertiesFactoryInterface, l_level)
+            jret_N72412 = jr_cast(Category__new_2(l_categoryPropertiesFactoryInterface, l_level), jccid_CategoryInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreCategoryFactory__uget_logUtil(this), jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings(this)), this, jr_str("getInstance(String, int)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72392
+    return jr_fret(jret_N72412)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode(this: int, p_node: int): int {
-    var l_node: int = p_node
-        var jret_N72788: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
+        var jret_N72822: int = 0
         for true {
-            var l_categoryPropertiesFactoryInterface: int = RootStoreCategoryPropertiesFactory__new_2(StoreCategoryFactory__uget_transformInfoInterface(this), l_node)
+            var l_categoryPropertiesFactoryInterface: int = jr_lset(2, jr_cast(RootStoreCategoryPropertiesFactory__new_b_2(StoreCategoryFactory__uget_transformInfoInterface(this), l_node), jccid_CategoryPropertiesFactoryInterface))
             if (jexc != 0) {
     break
     }
-            var l_categoryPath: int = AbPath__new_2(CategoryUtil__s_getNameFromNode_1__hO__xNode(l_node), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            var l_categoryPath: int = jr_lset(3, AbPath__new_2(jr_tmp(CategoryUtil__s_getNameFromNode_1__hO__xNode(l_node)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
@@ -155,33 +170,32 @@ fn StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode(this: int, p_nod
             if (jexc != 0) {
     break
     }
-            jret_N72788 = Category__new_2(l_categoryPropertiesFactoryInterface, l_level)
+            jret_N72822 = jr_cast(Category__new_2(l_categoryPropertiesFactoryInterface, l_level), jccid_CategoryInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreCategoryFactory__uget_logUtil(this), jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings(this)), this, jr_str("getInstance(String, int)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72788
+    return jr_fret(jret_N72822)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

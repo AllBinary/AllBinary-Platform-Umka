@@ -22,16 +22,24 @@ fn ResizableListenerHandler__sget_instance(): int {
 }
 fn ResizableListenerHandler__sset_instance(v: int): int {
     ResizableListenerHandler__clinit()
-    ResizableListenerHandler__sv_instance = v
+    ResizableListenerHandler__sv_instance = jr_swap(ResizableListenerHandler__sv_instance, v)
     return v
 }
 fn ResizableListenerHandler__clinit(): int {
     if (ResizableListenerHandler__sinit != 0) {
+        if (ResizableListenerHandler__sinit == 2) {
+            return jr_noClassDef(jcid_ResizableListenerHandler)
+        }
         return 0
     }
     ResizableListenerHandler__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ResizableListenerHandler__sv_instance = ResizableListenerHandler__new_0()
+    ResizableListenerHandler__sv_instance = jr_swap(ResizableListenerHandler__sv_instance, ResizableListenerHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ResizableListenerHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ResizableListenerHandler__initFields(this: int): int {

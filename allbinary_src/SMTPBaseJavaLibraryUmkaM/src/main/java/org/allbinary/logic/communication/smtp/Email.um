@@ -15,6 +15,7 @@
 
 // jclass Email extends Object implements EmailInterface
 // jfield Email logUtil commonStrings msg properties bs isDebug
+// jfieldref Email logUtil commonStrings msg properties bs
 var Email__sinit: int = 0
 var Email__sv_DEBUG: int = 0
 fn Email__sget_DEBUG(): int {
@@ -23,7 +24,7 @@ fn Email__sget_DEBUG(): int {
 }
 fn Email__sset_DEBUG(v: int): int {
     Email__clinit()
-    Email__sv_DEBUG = v
+    Email__sv_DEBUG = jr_swap(Email__sv_DEBUG, v)
     return v
 }
 var Email__sv_SMTP_HOST: int = 0
@@ -33,7 +34,7 @@ fn Email__sget_SMTP_HOST(): int {
 }
 fn Email__sset_SMTP_HOST(v: int): int {
     Email__clinit()
-    Email__sv_SMTP_HOST = v
+    Email__sv_SMTP_HOST = jr_swap(Email__sv_SMTP_HOST, v)
     return v
 }
 var Email__sv_SMTP_PORT: int = 0
@@ -43,7 +44,7 @@ fn Email__sget_SMTP_PORT(): int {
 }
 fn Email__sset_SMTP_PORT(v: int): int {
     Email__clinit()
-    Email__sv_SMTP_PORT = v
+    Email__sv_SMTP_PORT = jr_swap(Email__sv_SMTP_PORT, v)
     return v
 }
 var Email__sv_SMTP_USER: int = 0
@@ -53,7 +54,7 @@ fn Email__sget_SMTP_USER(): int {
 }
 fn Email__sset_SMTP_USER(v: int): int {
     Email__clinit()
-    Email__sv_SMTP_USER = v
+    Email__sv_SMTP_USER = jr_swap(Email__sv_SMTP_USER, v)
     return v
 }
 var Email__sv_SMTP_RETURN_ADDRESS: int = 0
@@ -63,7 +64,7 @@ fn Email__sget_SMTP_RETURN_ADDRESS(): int {
 }
 fn Email__sset_SMTP_RETURN_ADDRESS(v: int): int {
     Email__clinit()
-    Email__sv_SMTP_RETURN_ADDRESS = v
+    Email__sv_SMTP_RETURN_ADDRESS = jr_swap(Email__sv_SMTP_RETURN_ADDRESS, v)
     return v
 }
 var Email__sv_SMTP_LOCAL_HOST: int = 0
@@ -73,21 +74,29 @@ fn Email__sget_SMTP_LOCAL_HOST(): int {
 }
 fn Email__sset_SMTP_LOCAL_HOST(v: int): int {
     Email__clinit()
-    Email__sv_SMTP_LOCAL_HOST = v
+    Email__sv_SMTP_LOCAL_HOST = jr_swap(Email__sv_SMTP_LOCAL_HOST, v)
     return v
 }
 fn Email__clinit(): int {
     if (Email__sinit != 0) {
+        if (Email__sinit == 2) {
+            return jr_noClassDef(jcid_Email)
+        }
         return 0
     }
     Email__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Email__sv_DEBUG = jr_str("mail.debug")
-    Email__sv_SMTP_HOST = jr_str("mail.smtp.host")
-    Email__sv_SMTP_PORT = jr_str("mail.smtp.port")
-    Email__sv_SMTP_USER = jr_str("mail.smtp.user")
-    Email__sv_SMTP_RETURN_ADDRESS = jr_str("mail.from")
-    Email__sv_SMTP_LOCAL_HOST = jr_str("mail.smtp.localhost")
+    Email__sv_DEBUG = jr_swap(Email__sv_DEBUG, jr_str("mail.debug"))
+    Email__sv_SMTP_HOST = jr_swap(Email__sv_SMTP_HOST, jr_str("mail.smtp.host"))
+    Email__sv_SMTP_PORT = jr_swap(Email__sv_SMTP_PORT, jr_str("mail.smtp.port"))
+    Email__sv_SMTP_USER = jr_swap(Email__sv_SMTP_USER, jr_str("mail.smtp.user"))
+    Email__sv_SMTP_RETURN_ADDRESS = jr_swap(Email__sv_SMTP_RETURN_ADDRESS, jr_str("mail.from"))
+    Email__sv_SMTP_LOCAL_HOST = jr_swap(Email__sv_SMTP_LOCAL_HOST, jr_str("mail.smtp.localhost"))
+    if (jexc != 0 && jx0 == 0) {
+        Email__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Email__initFields(this: int): int {
@@ -102,27 +111,29 @@ fn Email__initFields(this: int): int {
     return 0
 }
 fn Email__init_7(this: int, p_from: int, p_to: int, p_subject: int, p_server: int, p_textBody: int, p_htmlAttachment: int, p_contentBase: int): int {
-    var l_from: int = p_from
-    var l_to: int = p_to
-    var l_subject: int = p_subject
-    var l_server: int = p_server
-    var l_textBody: int = p_textBody
-    var l_htmlAttachment: int = p_htmlAttachment
-    var l_contentBase: int = p_contentBase
+    jr_fenter3(0, 8, 0)
+    jr_lhold(0, this)
+    var l_from: int = jr_lhold(1, p_from)
+    var l_to: int = jr_lhold(2, p_to)
+    var l_subject: int = jr_lhold(3, p_subject)
+    var l_server: int = jr_lhold(4, p_server)
+    var l_textBody: int = jr_lhold(5, p_textBody)
+    var l_htmlAttachment: int = jr_lhold(6, p_htmlAttachment)
+    var l_contentBase: int = jr_lhold(7, p_contentBase)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Email__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Email__uset_isDebug(this, 0)
         jm_init_7__hSSSSSSS(this, l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Email__new_7(p_from: int, p_to: int, p_subject: int, p_server: int, p_textBody: int, p_htmlAttachment: int, p_contentBase: int): int {
     Email__clinit()
@@ -134,28 +145,30 @@ fn Email__new_7(p_from: int, p_to: int, p_subject: int, p_server: int, p_textBod
     return this
 }
 fn Email__init_8(this: int, p_from: int, p_to: int, p_subject: int, p_server: int, p_textBody: int, p_htmlAttachment: int, p_contentBase: int, p_isDebug: int): int {
-    var l_from: int = p_from
-    var l_to: int = p_to
-    var l_subject: int = p_subject
-    var l_server: int = p_server
-    var l_textBody: int = p_textBody
-    var l_htmlAttachment: int = p_htmlAttachment
-    var l_contentBase: int = p_contentBase
+    jr_fenter3(0, 8, 0)
+    jr_lhold(0, this)
+    var l_from: int = jr_lhold(1, p_from)
+    var l_to: int = jr_lhold(2, p_to)
+    var l_subject: int = jr_lhold(3, p_subject)
+    var l_server: int = jr_lhold(4, p_server)
+    var l_textBody: int = jr_lhold(5, p_textBody)
+    var l_htmlAttachment: int = jr_lhold(6, p_htmlAttachment)
+    var l_contentBase: int = jr_lhold(7, p_contentBase)
     var l_isDebug: int = p_isDebug
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Email__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Email__uset_isDebug(this, l_isDebug)
         jm_init_7__hSSSSSSS(this, l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Email__new_8(p_from: int, p_to: int, p_subject: int, p_server: int, p_textBody: int, p_htmlAttachment: int, p_contentBase: int, p_isDebug: int): int {
     Email__clinit()
@@ -167,19 +180,21 @@ fn Email__new_8(p_from: int, p_to: int, p_subject: int, p_server: int, p_textBod
     return this
 }
 fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, p_server: int, p_textBody: int, p_htmlAttachment: int, p_contentBase: int): int {
-    var l_from: int = p_from
-    var l_to: int = p_to
-    var l_subject: int = p_subject
-    var l_server: int = p_server
-    var l_textBody: int = p_textBody
-    var l_htmlAttachment: int = p_htmlAttachment
-    var l_contentBase: int = p_contentBase
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+    var l_from: int = jr_lhold(1, p_from)
+    var l_to: int = jr_lhold(2, p_to)
+    var l_subject: int = jr_lhold(3, p_subject)
+    var l_server: int = jr_lhold(4, p_server)
+    var l_textBody: int = jr_lhold(5, p_textBody)
+    var l_htmlAttachment: int = jr_lhold(6, p_htmlAttachment)
+    var l_contentBase: int = jr_lhold(7, p_contentBase)
         for true {
-            var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+            var l_stringValidationUtil: int = jr_lset(8, StringValidationUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_mimeBodyParts: int = jr_newArray(((jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment)))) ? 2 : 1))
+            var l_mimeBodyParts: int = jr_lset(9, jr_newArrayR(((jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment)))) ? 2 : 1)))
             if (jexc != 0) {
     break
     }
@@ -192,7 +207,7 @@ fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, 
     break
     }
             if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment))) && jexc == 0 {
-                var l_internetHeaders: int = InternetHeaders__new_0()
+                var l_internetHeaders: int = jr_lset(10, InternetHeaders__new_0())
                 if (jexc != 0) {
     break
     }
@@ -217,62 +232,63 @@ fn Email__m_init_7__pSSSSSSS(this: int, p_from: int, p_to: int, p_subject: int, 
             if (jexc != 0) {
     break
     }
-            jm_init_8__hSOAAAASA(this, l_server, 0, jr_arrayOf([]int{InternetAddress__new_1(l_from)}), jr_arrayOf([]int{InternetAddress__new_1(l_to)}), 0, 0, l_subject, l_mimeBodyParts)
+            jm_init_8__hSOAAAASA(this, l_server, jr_cast(0, jccid_Authenticator), jr_arrayOfR([]int{InternetAddress__new_1(l_from)}), jr_arrayOfR([]int{InternetAddress__new_1(l_to)}), 0, 0, l_subject, l_mimeBodyParts)
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(11)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(12, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(Email__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("emailConstructor"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA(this: int, p_server: int, p_authenticator: int, p_addresses_from: int, p_addresses_to: int, p_addresses_cc: int, p_addresses_bcc: int, p_subject: int, p_mimeBodyParts: int): int {
-    var l_server: int = p_server
-    var l_authenticator: int = p_authenticator
-    var l_addresses_from: int = p_addresses_from
-    var l_addresses_to: int = p_addresses_to
-    var l_addresses_cc: int = p_addresses_cc
-    var l_addresses_bcc: int = p_addresses_bcc
-    var l_subject: int = p_subject
-    var l_mimeBodyParts: int = p_mimeBodyParts
+    jr_fenter2(0, 14)
+    jr_lhold(0, this)
+    var l_server: int = jr_lhold(1, p_server)
+    var l_authenticator: int = jr_lhold(2, p_authenticator)
+    var l_addresses_from: int = jr_lhold(3, p_addresses_from)
+    var l_addresses_to: int = jr_lhold(4, p_addresses_to)
+    var l_addresses_cc: int = jr_lhold(5, p_addresses_cc)
+    var l_addresses_bcc: int = jr_lhold(6, p_addresses_bcc)
+    var l_subject: int = jr_lhold(7, p_subject)
+    var l_mimeBodyParts: int = jr_lhold(8, p_mimeBodyParts)
         Email__uset_properties(this, Properties__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(Email__uget_properties(this), Email__sget_SMTP_HOST(), l_server)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_hostName: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            var l_hostName: int = jr_lset(9, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_hostName)) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(Email__uget_logUtil(this), jr_str("Unable to get HostName so using fake"), this, jr_str("init()"))
                     if (jexc != 0) {
     break
@@ -292,92 +308,92 @@ fn Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAd
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(10)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(Email__uget_logUtil(this), jr_str("Continuing on Exception: Unable to get HostName"), this, jr_str("init()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hSS(Email__uget_properties(this), Email__sget_SMTP_LOCAL_HOST(), jr_str("FakeHostName"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(Email__uget_isDebug(this)) {
             jm_put_2__hSS(Email__uget_properties(this), Email__sget_DEBUG(), jr_str("true"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        var l_session: int = Session__s_getInstance_2__hOO(Email__uget_properties(this), l_authenticator)
+        var l_session: int = jr_lset(11, Session__s_getInstance_2__hOO(Email__uget_properties(this), l_authenticator))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(Email__uget_isDebug(this)) {
             jm_setDebug_1__hZ(l_session, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             Email__uset_bs(this, ByteArrayOutputStream__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_printStream: int = PrintStream__new_1(Email__uget_bs(this))
+            var l_printStream: int = jr_lset(12, PrintStream__new_1(Email__uget_bs(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setDebugOut_1__hO__xPrintStream(l_session, l_printStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         Email__uset_msg(this, MimeMessage__new_1(l_session))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addFrom_1__hA(Email__uget_msg(this), l_addresses_from)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setRecipients_2__hSA(Email__uget_msg(this), jgetf_TO(Message__sget_RecipientType()), l_addresses_to)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setRecipients_2__hSA(Email__uget_msg(this), jgetf_CC(Message__sget_RecipientType()), l_addresses_cc)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setRecipients_2__hSA(Email__uget_msg(this), jgetf_BCC(Message__sget_RecipientType()), l_addresses_bcc)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setSubject_1__hS(Email__uget_msg(this), l_subject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_mimeMultipart: int = MimeMultipart__new_0()
+        var l_mimeMultipart: int = jr_lset(13, MimeMultipart__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N76215: bool = true
+            var jfirst_N76302: bool = true
             for true {
-                if (!jfirst_N76215) {
+                if (!jfirst_N76302) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N76215 = false
+                jfirst_N76302 = false
                 if (!jt(jb(l_i < jr_alen(l_mimeBodyParts))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_addBodyPart_1__hO(l_mimeMultipart, jr_aget(l_mimeBodyParts, l_i))
             if (jexc != 0) {
     break
@@ -385,56 +401,63 @@ fn Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAd
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setContent_1__hO__xMimeMultipart(Email__uget_msg(this), l_mimeMultipart)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Email__m_getMimeMessage_0(this: int): int {
         return Email__uget_msg(this)
 }
 fn Email__m_getDebugInfo_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(Email__uget_isDebug(this)) {
-            return jr_concat(jr_str("More Logging Before This To Standard Out: "), jr_newString1(jm_toString_0(Email__uget_bs(this))))
+            return jr_fret(jr_concat(jr_str("More Logging Before This To Standard Out: "), jr_newString1(jm_toString_0(Email__uget_bs(this)))))
         } else {
-            return jr_str("Debugging Is Off")
+            return jr_fret(jr_str("Debugging Is Off"))
         }
-    return 0
+    return jr_fret(0)
 }
 fn Email__m_log_0(this: int): int {
-        return jr_concat(jr_str("\nHashMap: "), jm_toString_0(jm_toHashMap_0(this)))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_concat(jr_str("\nHashMap: "), jm_toString_0(jm_toHashMap_0(this))))
 }
 fn Email__m_toHashMap_0(this: int): int {
-        var jret_N76824: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var jret_N76933: int = 0
         for true {
-            var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_hashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashMap, EmailData__sget_SERVER(), jm_get_1__hS(Email__uget_properties(this), Email__sget_SMTP_HOST()))
+            jm_put_2__hSS(l_hashMap, jr_tmp(EmailData__sget_SERVER()), jr_cast(jm_get_1__hS(Email__uget_properties(this), Email__sget_SMTP_HOST()), jccid_String))
             if (jexc != 0) {
     break
     }
-            var l_addresses: int = jm_getFrom_0(Email__uget_msg(this))
+            var l_addresses: int = jr_lset(2, jm_getFrom_0(Email__uget_msg(this)))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77052: bool = true
+                    var jfirst_N77165: bool = true
                     for true {
-                        if (!jfirst_N77052) {
+                        if (!jfirst_N77165) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77052 = false
+                        jfirst_N77165 = false
                         if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
-                    jm_put_2__hSS(l_hashMap, EmailData__sget_FROM(), jm_toString_0(jr_aget(l_addresses, l_index)))
+                    if jpendN > 0 { jr_safe() }
+                    jm_put_2__hSS(l_hashMap, jr_tmp(EmailData__sget_FROM()), jm_toString_0(jr_aget(l_addresses, l_index)))
                     if (jexc != 0) {
     break
     }
@@ -444,23 +467,24 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            l_addresses = jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_TO(Message__sget_RecipientType())), l_addresses)
+            l_addresses = jr_lset(2, jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_TO(Message__sget_RecipientType())), l_addresses))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77304: bool = true
+                    var jfirst_N77420: bool = true
                     for true {
-                        if (!jfirst_N77304) {
+                        if (!jfirst_N77420) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77304 = false
+                        jfirst_N77420 = false
                         if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
-                    jm_put_2__hSS(l_hashMap, EmailData__sget_TO(), jm_toString_0(jr_aget(l_addresses, l_index)))
+                    if jpendN > 0 { jr_safe() }
+                    jm_put_2__hSS(l_hashMap, jr_tmp(EmailData__sget_TO()), jm_toString_0(jr_aget(l_addresses, l_index)))
                     if (jexc != 0) {
     break
     }
@@ -470,23 +494,24 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            l_addresses = jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_CC(Message__sget_RecipientType())), l_addresses)
+            l_addresses = jr_lset(2, jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_CC(Message__sget_RecipientType())), l_addresses))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77556: bool = true
+                    var jfirst_N77675: bool = true
                     for true {
-                        if (!jfirst_N77556) {
+                        if (!jfirst_N77675) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77556 = false
+                        jfirst_N77675 = false
                         if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
-                    jm_put_2__hSS(l_hashMap, EmailData__sget_CC(), jm_toString_0(jr_aget(l_addresses, l_index)))
+                    if jpendN > 0 { jr_safe() }
+                    jm_put_2__hSS(l_hashMap, jr_tmp(EmailData__sget_CC()), jm_toString_0(jr_aget(l_addresses, l_index)))
                     if (jexc != 0) {
     break
     }
@@ -496,23 +521,24 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            l_addresses = jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_BCC(Message__sget_RecipientType())), l_addresses)
+            l_addresses = jr_lset(2, jr_keep(jm_getRecipients_1__hS(Email__uget_msg(this), jgetf_BCC(Message__sget_RecipientType())), l_addresses))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_addresses != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N77808: bool = true
+                    var jfirst_N77930: bool = true
                     for true {
-                        if (!jfirst_N77808) {
+                        if (!jfirst_N77930) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77808 = false
+                        jfirst_N77930 = false
                         if (!jt(jb(l_index < jr_alen(l_addresses))) || jexc != 0) {
                             break
                         }
-                    jm_put_2__hSS(l_hashMap, EmailData__sget_BCC(), jm_toString_0(jr_aget(l_addresses, l_index)))
+                    if jpendN > 0 { jr_safe() }
+                    jm_put_2__hSS(l_hashMap, jr_tmp(EmailData__sget_BCC()), jm_toString_0(jr_aget(l_addresses, l_index)))
                     if (jexc != 0) {
     break
     }
@@ -522,27 +548,28 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            jm_put_2__hSU(l_hashMap, EmailData__sget_SUBJECT(), jm_getSubject_0(Email__uget_msg(this)))
+            jm_put_2__hSU(l_hashMap, jr_tmp(EmailData__sget_SUBJECT()), jm_getSubject_0(Email__uget_msg(this)))
             if (jexc != 0) {
     break
     }
-            var l_mimeMultipart: int = jm_getContent_0(Email__uget_msg(this))
+            var l_mimeMultipart: int = jr_lset(3, jr_cast(jm_getContent_0(Email__uget_msg(this)), jccid_MimeMultipart))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_mimeMultipart != 0)) {
                 {
                     var l_index: int = 0
-                    var jfirst_N78108: bool = true
+                    var jfirst_N78237: bool = true
                     for true {
-                        if (!jfirst_N78108) {
+                        if (!jfirst_N78237) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N78108 = false
+                        jfirst_N78237 = false
                         if (!jt(jb(l_index < jm_getCount_0(l_mimeMultipart))) || jexc != 0) {
                             break
                         }
-                    var l_content: int = jm_getContent_0(jm_getBodyPart_1__hI(l_mimeMultipart, l_index))
+                    if jpendN > 0 { jr_safe() }
+                    var l_content: int = jr_lset(4, jr_cast(jm_getContent_0(jm_getBodyPart_1__hI(l_mimeMultipart, l_index)), jccid_String))
                     if (jexc != 0) {
     break
     }
@@ -556,51 +583,54 @@ fn Email__m_toHashMap_0(this: int): int {
     break
     }
             }
-            jret_N76824 = l_hashMap
+            jret_N76933 = l_hashMap
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(Email__uget_logUtil(this), jgetf_EXCEPTION(Email__uget_commonStrings(this)), this, jr_str("toHashMap()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76824
+    return jr_fret(jret_N76933)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Email__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_node: int = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, EmailData__sget_NAME(), jm_toHashMap_0(this))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_node: int = jr_lset(2, ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jr_tmp(EmailData__sget_NAME()), jm_toHashMap_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn Email__m_toXmlDoc_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

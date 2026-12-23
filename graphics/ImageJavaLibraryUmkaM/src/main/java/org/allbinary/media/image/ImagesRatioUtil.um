@@ -15,6 +15,7 @@
 
 // jclass ImagesRatioUtil extends Object
 // jfield ImagesRatioUtil logUtil imageUtil
+// jfieldref ImagesRatioUtil logUtil imageUtil
 var ImagesRatioUtil__sinit: int = 0
 var ImagesRatioUtil__sv_instance: int = 0
 fn ImagesRatioUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImagesRatioUtil__sget_instance(): int {
 }
 fn ImagesRatioUtil__sset_instance(v: int): int {
     ImagesRatioUtil__clinit()
-    ImagesRatioUtil__sv_instance = v
+    ImagesRatioUtil__sv_instance = jr_swap(ImagesRatioUtil__sv_instance, v)
     return v
 }
 fn ImagesRatioUtil__clinit(): int {
     if (ImagesRatioUtil__sinit != 0) {
+        if (ImagesRatioUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImagesRatioUtil)
+        }
         return 0
     }
     ImagesRatioUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImagesRatioUtil__sv_instance = ImagesRatioUtil__new_0()
+    ImagesRatioUtil__sv_instance = jr_swap(ImagesRatioUtil__sv_instance, ImagesRatioUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImagesRatioUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImagesRatioUtil__initFields(this: int): int {
@@ -71,35 +80,38 @@ fn ImagesRatioUtil__new_0(): int {
     return this
 }
 fn ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int(this: int, p_bufferedImageArray: int, p_totalImages: int): int {
-    var l_bufferedImageArray: int = p_bufferedImageArray
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bufferedImageArray: int = jr_lhold(1, p_bufferedImageArray)
     var l_totalImages: int = p_totalImages
         var l_end: int = l_totalImages
         if jt(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) && jexc == 0 {
             l_end = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_ratio: int = (jd(jr_ddiv(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, 0)))), jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, 0)))))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 1
-            var jfirst_N69556: bool = true
+            var jfirst_N69560: bool = true
             for true {
-                if (!jfirst_N69556) {
+                if (!jfirst_N69560) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69556 = false
+                jfirst_N69560 = false
                 if (!jt(jb(l_index < l_end))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             if jt(jb(jf(l_ratio) != jf((jd(jr_ddiv(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))), jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index)))))))))) && jexc == 0 {
-                return 0
+                return jr_fret(0)
             }
             if (jexc != 0) {
     break
@@ -107,35 +119,38 @@ fn ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int(this: int, p_bufferedI
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 1
+        return jr_fret(1)
 }
 fn ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int(this: int, p_bufferedImageArray: int, p_totalImages: int): int {
-    var l_bufferedImageArray: int = p_bufferedImageArray
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bufferedImageArray: int = jr_lhold(1, p_bufferedImageArray)
     var l_totalImages: int = p_totalImages
         var l_ratio: int = jd(0.0)
         var l_end: int = l_totalImages
         if jt(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) && jexc == 0 {
             l_end = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69970: bool = true
+            var jfirst_N69979: bool = true
             for true {
-                if (!jfirst_N69970) {
+                if (!jfirst_N69979) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69970 = false
+                jfirst_N69979 = false
                 if (!jt(jb(l_index < l_end))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_ratio = jd(jf(l_ratio) + jf((jd(jr_ddiv(jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))), jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index)))))))))
             if (jexc != 0) {
     break
@@ -143,88 +158,91 @@ fn ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int(this: int, p_buffer
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return (jd(jr_ddiv(jf(l_ratio), jf(jl2d(l_end)))))
+        return jr_fret((jd(jr_ddiv(jf(l_ratio), jf(jl2d(l_end))))))
 }
 fn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double(this: int, p_bufferedImage: int, p_ratio: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter2(1, 10)
+    jr_lhold(1, this)
+    var l_bufferedImage: int = jr_lhold(2, p_bufferedImage)
     var l_ratio: int = p_ratio
         var l_imageRatio: int = (jd(jr_ddiv(jf(jl2d(jm_getWidth_0(l_bufferedImage))), jf(jl2d(jm_getHeight_0(l_bufferedImage))))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_point: int = Point__new_0()
+        var l_point: int = jr_hold(0, Point__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_newHeight: int = jm_getHeight_0(l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_newWidth: int = jm_getWidth_0(l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jf(l_ratio) > jf(l_imageRatio))) {
             l_newWidth = jr_d2i((jd(jf(jl2d(jm_getHeight_0(l_bufferedImage))) * jf(l_ratio))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jsetf_x(l_point, jidiv((ji(l_newWidth - jm_getWidth_0(l_bufferedImage))), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             l_newHeight = jr_d2i((jd(jr_ddiv(jf(jl2d(jm_getWidth_0(l_bufferedImage))), jf(l_ratio)))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jsetf_y(l_point, jidiv((ji(l_newHeight - jm_getHeight_0(l_bufferedImage))), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        var l_commonLabels: int = CommonLabels__s_getInstance_0()
+        var l_commonLabels: int = jr_lset(3, CommonLabels__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jgetf_WIDTH_LABEL(l_commonLabels), jr_strOfLong(jm_getWidth_0(l_bufferedImage))), jr_str(" newWidth: ")), jr_strOfLong(l_newWidth)), jgetf_HEIGHT_LABEL(l_commonLabels)), jr_strOfLong(jm_getHeight_0(l_bufferedImage))), jr_str(" newHeight: ")), jr_strOfLong(l_newHeight)), jr_str(" needed ratio: ")), jr_strOfDouble((jd(jr_ddiv(jf(jl2d(l_newWidth)), jf(jl2d(l_newHeight))))))), this, jr_str("fudge"))
+        jm_putF_3__hSOS(jr_tmp(ImagesRatioUtil__uget_logUtil(this)), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_tmp(jgetf_WIDTH_LABEL(l_commonLabels)), jr_strOfLong(jm_getWidth_0(l_bufferedImage)), 0, 1), jr_str(" newWidth: "), 1, 0), jr_strOfLong(l_newWidth), 1, 1), jgetf_HEIGHT_LABEL(l_commonLabels), 1, 0), jr_strOfLong(jm_getHeight_0(l_bufferedImage)), 1, 1), jr_str(" newHeight: "), 1, 0), jr_strOfLong(l_newHeight), 1, 1), jr_str(" needed ratio: "), 1, 0), jr_strOfDouble((jd(jr_ddiv(jf(jl2d(l_newWidth)), jf(jl2d(l_newHeight)))))), 1, 1), this, jr_str("fudge"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_newBufferedImage: int = jm_create_2__hII(ImagesRatioUtil__uget_imageUtil(this), l_newWidth, l_newHeight)
+        var l_newBufferedImage: int = jr_lset(4, jm_create_2__hII(ImagesRatioUtil__uget_imageUtil(this), l_newWidth, l_newHeight))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_g: int = jm_createGraphics_0(l_newBufferedImage)
+        var l_g: int = jr_lset(5, jm_createGraphics_0(l_newBufferedImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jgetf_x(l_point) > 0)) && jexc == 0 {
-            var l_firstColumnBufferedImage: int = jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, 1, jm_getHeight_0(l_bufferedImage))
+            var l_firstColumnBufferedImage: int = jr_lset(6, jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, 1, jm_getHeight_0(l_bufferedImage)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_lastColumnBufferedImage: int = jm_getSubimage_4__hIIII(l_bufferedImage, ji(jm_getWidth_0(l_bufferedImage) - 1), 0, 1, jm_getHeight_0(l_bufferedImage))
+            var l_lastColumnBufferedImage: int = jr_lset(7, jm_getSubimage_4__hIIII(l_bufferedImage, ji(jm_getWidth_0(l_bufferedImage) - 1), 0, 1, jm_getHeight_0(l_bufferedImage)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(this), jr_str("Draw some columns to fill in gap"), this, jr_str("fudge"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N71448: bool = true
+                var jfirst_N71492: bool = true
                 for true {
-                    if (!jfirst_N71448) {
+                    if (!jfirst_N71492) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71448 = false
+                    jfirst_N71492 = false
                     if (!jt(jb(l_index < jgetf_x(l_point))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_drawImage_4__hOIIN(l_g, l_firstColumnBufferedImage, l_index, 0, 0)
                 if (jexc != 0) {
     break
@@ -236,36 +254,37 @@ fn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double(this: int, p_bufferedI
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jgetf_y(l_point) > 0)) && jexc == 0 {
-            var l_firstRowBufferedImage: int = jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, jm_getWidth_0(l_bufferedImage), 1)
+            var l_firstRowBufferedImage: int = jr_lset(8, jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, jm_getWidth_0(l_bufferedImage), 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_lastRowBufferedImage: int = jm_getSubimage_4__hIIII(l_bufferedImage, 0, ji(jm_getHeight_0(l_bufferedImage) - 1), jm_getWidth_0(l_bufferedImage), 1)
+            var l_lastRowBufferedImage: int = jr_lset(9, jm_getSubimage_4__hIIII(l_bufferedImage, 0, ji(jm_getHeight_0(l_bufferedImage) - 1), jm_getWidth_0(l_bufferedImage), 1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(this), jr_str("Draw some rows to fill in gap"), this, jr_str("fudge"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N71906: bool = true
+                var jfirst_N71963: bool = true
                 for true {
-                    if (!jfirst_N71906) {
+                    if (!jfirst_N71963) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N71906 = false
+                    jfirst_N71963 = false
                     if (!jt(jb(l_index < jgetf_y(l_point))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_drawImage_4__hOIIN(l_g, l_firstRowBufferedImage, 0, l_index, 0)
                 if (jexc != 0) {
     break
@@ -277,47 +296,50 @@ fn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double(this: int, p_bufferedI
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, jgetf_x(l_point), jgetf_y(l_point), jm_getWidth_0(l_bufferedImage), jm_getHeight_0(l_bufferedImage), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newBufferedImage
+        return jr_fret(l_newBufferedImage)
 }
 fn ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double(this: int, p_bufferedImageArray: int, p_totalImages: int, p_ratio: int): int {
-    var l_bufferedImageArray: int = p_bufferedImageArray
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_bufferedImageArray: int = jr_lhold(1, p_bufferedImageArray)
     var l_totalImages: int = p_totalImages
     var l_ratio: int = p_ratio
         var l_end: int = l_totalImages
         if jt(jb(jr_alen(l_bufferedImageArray) < l_totalImages)) && jexc == 0 {
             l_end = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_fudgedBufferedImageArray: int = jr_newArray(l_end)
+        var l_fudgedBufferedImageArray: int = jr_lset(2, jr_newArrayR(l_end))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N72478: bool = true
+            var jfirst_N72553: bool = true
             for true {
-                if (!jfirst_N72478) {
+                if (!jfirst_N72553) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72478 = false
+                jfirst_N72553 = false
                 if (!jt(jb(l_index < l_end))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_fudgedBufferedImageArray, l_index, ImagesRatioUtil__u_fudge_2__hOD(this, jr_aget(l_bufferedImageArray, l_index), l_ratio))
             if (jexc != 0) {
     break
@@ -325,8 +347,8 @@ fn ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double(this: int, p_buf
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fudgedBufferedImageArray
+        return jr_fret(l_fudgedBufferedImageArray)
 }
 

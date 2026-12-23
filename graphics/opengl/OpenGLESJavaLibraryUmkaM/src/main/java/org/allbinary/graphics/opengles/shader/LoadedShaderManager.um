@@ -22,16 +22,24 @@ fn LoadedShaderManager__sget_instance(): int {
 }
 fn LoadedShaderManager__sset_instance(v: int): int {
     LoadedShaderManager__clinit()
-    LoadedShaderManager__sv_instance = v
+    LoadedShaderManager__sv_instance = jr_swap(LoadedShaderManager__sv_instance, v)
     return v
 }
 fn LoadedShaderManager__clinit(): int {
     if (LoadedShaderManager__sinit != 0) {
+        if (LoadedShaderManager__sinit == 2) {
+            return jr_noClassDef(jcid_LoadedShaderManager)
+        }
         return 0
     }
     LoadedShaderManager__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LoadedShaderManager__sv_instance = ShaderManager__new_2((-1), (-1))
+    LoadedShaderManager__sv_instance = jr_swap(LoadedShaderManager__sv_instance, ShaderManager__new_2((-1), (-1)))
+    if (jexc != 0 && jx0 == 0) {
+        LoadedShaderManager__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LoadedShaderManager__initFields(this: int): int {

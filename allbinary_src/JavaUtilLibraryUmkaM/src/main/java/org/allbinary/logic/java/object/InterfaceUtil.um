@@ -17,10 +17,18 @@
 var InterfaceUtil__sinit: int = 0
 fn InterfaceUtil__clinit(): int {
     if (InterfaceUtil__sinit != 0) {
+        if (InterfaceUtil__sinit == 2) {
+            return jr_noClassDef(jcid_InterfaceUtil)
+        }
         return 0
     }
     InterfaceUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InterfaceUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InterfaceUtil__initFields(this: int): int {
@@ -47,40 +55,42 @@ fn InterfaceUtil__new_0(): int {
     return this
 }
 fn InterfaceUtil__s_viewAll_2__pOS(p_myClass: int, p_lineBreak: int): int {
+    jr_fenter2(1, 4)
     InterfaceUtil__clinit()
-    var l_myClass: int = p_myClass
-    var l_lineBreak: int = p_lineBreak
-        var l_stringBuffer: int = StringMaker__new_0()
+    var l_myClass: int = jr_lhold(1, p_myClass)
+    var l_lineBreak: int = jr_lhold(2, p_lineBreak)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_interfaces: int = jm_getInterfaces_0(l_myClass)
+        var l_interfaces: int = jr_lset(3, jm_getInterfaces_0(l_myClass))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Interfaces: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N66870: bool = true
+            var jfirst_N66880: bool = true
             for true {
-                if (!jfirst_N66870) {
+                if (!jfirst_N66880) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66870 = false
+                jfirst_N66880 = false
                 if (!jt(jb(l_index < jr_alen(l_interfaces))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, jr_str("Interface: "))
             if (jexc != 0) {
     break
@@ -96,28 +106,30 @@ fn InterfaceUtil__s_viewAll_2__pOS(p_myClass: int, p_lineBreak: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn InterfaceUtil__s_getClass_2__pSA(p_interfaceName: int, p_interfaces: int): int {
+    jr_fenter2(0, 2)
     InterfaceUtil__clinit()
-    var l_interfaceName: int = p_interfaceName
-    var l_interfaces: int = p_interfaces
+    var l_interfaceName: int = jr_lhold(0, p_interfaceName)
+    var l_interfaces: int = jr_lhold(1, p_interfaces)
         if jt(jb(jt(jb(jt(jb(l_interfaceName != 0)) && jt(jb(l_interfaces != 0)))) && jt(jb(jr_alen(l_interfaces) > 0)))) && jexc == 0 {
             {
                 var l_index: int = 0
-                var jfirst_N67261: bool = true
+                var jfirst_N67280: bool = true
                 for true {
-                    if (!jfirst_N67261) {
+                    if (!jfirst_N67280) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N67261 = false
+                    jfirst_N67280 = false
                     if (!jt(jb(l_index < jr_alen(l_interfaces))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jb(jm_indexOf_1__hS(jm_getName_0(jr_aget(l_interfaces, l_index)), l_interfaceName) >= 0)) && jexc == 0 {
-                    return jr_aget(l_interfaces, l_index)
+                    return jr_fret(jr_aget(l_interfaces, l_index))
                 }
                 if (jexc != 0) {
     break
@@ -125,35 +137,37 @@ fn InterfaceUtil__s_getClass_2__pSA(p_interfaceName: int, p_interfaces: int): in
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn InterfaceUtil__s_isImplemented_2__pOO(p_clazz: int, p_anyType: int): int {
+    jr_fenter2(0, 3)
     InterfaceUtil__clinit()
-    var l_clazz: int = p_clazz
-    var l_anyType: int = p_anyType
-        var l_classes: int = jm_getInterfaces_0(jr_classNameOf(l_anyType))
+    var l_clazz: int = jr_lhold(0, p_clazz)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        var l_classes: int = jr_lset(2, jm_getInterfaces_0(jr_classNameOf(l_anyType)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67605: bool = true
+            var jfirst_N67631: bool = true
             for true {
-                if (!jfirst_N67605) {
+                if (!jfirst_N67631) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67605 = false
+                jfirst_N67631 = false
                 if (!jt(jb(l_index < jr_alen(l_classes))) || jexc != 0) {
                     break
                 }
-            if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_clazz), jm_getName_0(jr_aget(l_classes, l_index))) == 0)) && jexc == 0 {
-                return 1
+            if jpendN > 0 { jr_safe() }
+            if jt(jb(jm_compareTo_1__hS(jr_tmp(jm_getName_0(l_clazz)), jm_getName_0(jr_aget(l_classes, l_index))) == 0)) && jexc == 0 {
+                return jr_fret(1)
             }
             if (jexc != 0) {
     break
@@ -161,31 +175,33 @@ fn InterfaceUtil__s_isImplemented_2__pOO(p_clazz: int, p_anyType: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn InterfaceUtil__s_isImplemented_2__pSO(p_className: int, p_anyType: int): int {
+    jr_fenter2(0, 3)
     InterfaceUtil__clinit()
-    var l_className: int = p_className
-    var l_anyType: int = p_anyType
-        var l_classes: int = jm_getInterfaces_0(jr_classNameOf(l_anyType))
+    var l_className: int = jr_lhold(0, p_className)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        var l_classes: int = jr_lset(2, jm_getInterfaces_0(jr_classNameOf(l_anyType)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67907: bool = true
+            var jfirst_N67942: bool = true
             for true {
-                if (!jfirst_N67907) {
+                if (!jfirst_N67942) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67907 = false
+                jfirst_N67942 = false
                 if (!jt(jb(l_index < jr_alen(l_classes))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             if jt(jb(jm_indexOf_1__hS(jm_getName_0(jr_aget(l_classes, l_index)), l_className) == 0)) && jexc == 0 {
-                return 1
+                return jr_fret(1)
             }
             if (jexc != 0) {
     break
@@ -193,37 +209,39 @@ fn InterfaceUtil__s_isImplemented_2__pSO(p_className: int, p_anyType: int): int 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn InterfaceUtil__s_isImplementedView_2__pOO(p_clazz: int, p_anyType: int): int {
+    jr_fenter2(1, 4)
     InterfaceUtil__clinit()
-    var l_clazz: int = p_clazz
-    var l_anyType: int = p_anyType
-        var l_stringBuffer: int = StringMaker__new_0()
+    var l_clazz: int = jr_lhold(1, p_clazz)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_classes: int = jm_getInterfaces_0(jr_classNameOf(l_anyType))
+        var l_classes: int = jr_lset(3, jm_getInterfaces_0(jr_classNameOf(l_anyType)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("isImplementedView: \n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68274: bool = true
+            var jfirst_N68319: bool = true
             for true {
-                if (!jfirst_N68274) {
+                if (!jfirst_N68319) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68274 = false
+                jfirst_N68319 = false
                 if (!jt(jb(l_index < jr_alen(l_classes))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, jm_getName_0(l_clazz))
             if (jexc != 0) {
     break
@@ -247,8 +265,8 @@ fn InterfaceUtil__s_isImplementedView_2__pOO(p_clazz: int, p_anyType: int): int 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

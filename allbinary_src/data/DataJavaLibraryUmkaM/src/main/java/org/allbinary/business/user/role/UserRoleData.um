@@ -22,16 +22,24 @@ fn UserRoleData__sget_NAME(): int {
 }
 fn UserRoleData__sset_NAME(v: int): int {
     UserRoleData__clinit()
-    UserRoleData__sv_NAME = v
+    UserRoleData__sv_NAME = jr_swap(UserRoleData__sv_NAME, v)
     return v
 }
 fn UserRoleData__clinit(): int {
     if (UserRoleData__sinit != 0) {
+        if (UserRoleData__sinit == 2) {
+            return jr_noClassDef(jcid_UserRoleData)
+        }
         return 0
     }
     UserRoleData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UserRoleData__sv_NAME = jr_str("ROLE")
+    UserRoleData__sv_NAME = jr_swap(UserRoleData__sv_NAME, jr_str("ROLE"))
+    if (jexc != 0 && jx0 == 0) {
+        UserRoleData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserRoleData__initFields(this: int): int {

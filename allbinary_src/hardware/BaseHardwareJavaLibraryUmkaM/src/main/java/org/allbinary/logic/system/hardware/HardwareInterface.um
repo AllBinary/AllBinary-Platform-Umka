@@ -21,9 +21,17 @@
 var HardwareInterface__sinit: int = 0
 fn HardwareInterface__clinit(): int {
     if (HardwareInterface__sinit != 0) {
+        if (HardwareInterface__sinit == 2) {
+            return jr_noClassDef(jcid_HardwareInterface)
+        }
         return 0
     }
     HardwareInterface__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        HardwareInterface__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

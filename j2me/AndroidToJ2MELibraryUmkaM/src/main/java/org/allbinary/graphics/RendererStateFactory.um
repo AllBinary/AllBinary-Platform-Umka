@@ -23,16 +23,24 @@ fn RendererStateFactory__sget_instance(): int {
 }
 fn RendererStateFactory__sset_instance(v: int): int {
     RendererStateFactory__clinit()
-    RendererStateFactory__sv_instance = v
+    RendererStateFactory__sv_instance = jr_swap(RendererStateFactory__sv_instance, v)
     return v
 }
 fn RendererStateFactory__clinit(): int {
     if (RendererStateFactory__sinit != 0) {
+        if (RendererStateFactory__sinit == 2) {
+            return jr_noClassDef(jcid_RendererStateFactory)
+        }
         return 0
     }
     RendererStateFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RendererStateFactory__sv_instance = RendererStateFactory__new_0()
+    RendererStateFactory__sv_instance = jr_swap(RendererStateFactory__sv_instance, RendererStateFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RendererStateFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RendererStateFactory__initFields(this: int): int {

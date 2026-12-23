@@ -15,6 +15,7 @@
 
 // jclass BasicGroupFactory extends Object
 // jfield BasicGroupFactory NAME NO_SUCH_GROUP GOOD ENEMY ENEMY_ON_LEVEL NONE GOOD_ARRAY ENEMY_ARRAY ENEMY_ON_LEVEL_ARRAY NONE_ARRAY
+// jfieldref BasicGroupFactory NAME NO_SUCH_GROUP GOOD ENEMY ENEMY_ON_LEVEL NONE GOOD_ARRAY ENEMY_ARRAY ENEMY_ON_LEVEL_ARRAY NONE_ARRAY
 var BasicGroupFactory__sinit: int = 0
 var BasicGroupFactory__sv_instance: int = 0
 fn BasicGroupFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicGroupFactory__sget_instance(): int {
 }
 fn BasicGroupFactory__sset_instance(v: int): int {
     BasicGroupFactory__clinit()
-    BasicGroupFactory__sv_instance = v
+    BasicGroupFactory__sv_instance = jr_swap(BasicGroupFactory__sv_instance, v)
     return v
 }
 fn BasicGroupFactory__clinit(): int {
     if (BasicGroupFactory__sinit != 0) {
+        if (BasicGroupFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicGroupFactory)
+        }
         return 0
     }
     BasicGroupFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicGroupFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    BasicGroupFactory__sv_instance = jr_swap(BasicGroupFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        BasicGroupFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicGroupFactory__initFields(this: int): int {
@@ -60,19 +69,19 @@ fn BasicGroupFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    BasicGroupFactory__uset_GOOD_ARRAY(this, jr_arrayOf([]int{BasicGroupFactory__uget_GOOD(this)}))
+    BasicGroupFactory__uset_GOOD_ARRAY(this, jr_arrayOfR([]int{BasicGroupFactory__uget_GOOD(this)}))
     if (jexc != 0) {
         return 0
     }
-    BasicGroupFactory__uset_ENEMY_ARRAY(this, jr_arrayOf([]int{BasicGroupFactory__uget_ENEMY(this)}))
+    BasicGroupFactory__uset_ENEMY_ARRAY(this, jr_arrayOfR([]int{BasicGroupFactory__uget_ENEMY(this)}))
     if (jexc != 0) {
         return 0
     }
-    BasicGroupFactory__uset_ENEMY_ON_LEVEL_ARRAY(this, jr_arrayOf([]int{BasicGroupFactory__uget_ENEMY(this), BasicGroupFactory__uget_ENEMY_ON_LEVEL(this)}))
+    BasicGroupFactory__uset_ENEMY_ON_LEVEL_ARRAY(this, jr_arrayOfR([]int{BasicGroupFactory__uget_ENEMY(this), BasicGroupFactory__uget_ENEMY_ON_LEVEL(this)}))
     if (jexc != 0) {
         return 0
     }
-    BasicGroupFactory__uset_NONE_ARRAY(this, jr_arrayOf([]int{BasicGroupFactory__uget_NONE(this)}))
+    BasicGroupFactory__uset_NONE_ARRAY(this, jr_arrayOfR([]int{BasicGroupFactory__uget_NONE(this)}))
     if (jexc != 0) {
         return 0
     }
@@ -96,7 +105,7 @@ fn BasicGroupFactory__new_0(): int {
 }
 fn BasicGroupFactory__s_getInstance_0(): int {
     BasicGroupFactory__clinit()
-        if jt(jb(BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(BasicGroupFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             BasicGroupFactory__sset_instance(BasicGroupFactory__new_0())
             if (jexc != 0) {
     return 0

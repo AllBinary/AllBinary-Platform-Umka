@@ -22,16 +22,24 @@ fn WaypointRunnableLogHelper__sget_instance(): int {
 }
 fn WaypointRunnableLogHelper__sset_instance(v: int): int {
     WaypointRunnableLogHelper__clinit()
-    WaypointRunnableLogHelper__sv_instance = v
+    WaypointRunnableLogHelper__sv_instance = jr_swap(WaypointRunnableLogHelper__sv_instance, v)
     return v
 }
 fn WaypointRunnableLogHelper__clinit(): int {
     if (WaypointRunnableLogHelper__sinit != 0) {
+        if (WaypointRunnableLogHelper__sinit == 2) {
+            return jr_noClassDef(jcid_WaypointRunnableLogHelper)
+        }
         return 0
     }
     WaypointRunnableLogHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    WaypointRunnableLogHelper__sv_instance = WaypointRunnableLogHelper__new_0()
+    WaypointRunnableLogHelper__sv_instance = jr_swap(WaypointRunnableLogHelper__sv_instance, WaypointRunnableLogHelper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        WaypointRunnableLogHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WaypointRunnableLogHelper__initFields(this: int): int {

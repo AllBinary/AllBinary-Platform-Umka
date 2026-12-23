@@ -15,13 +15,22 @@
 
 // jclass ImageWaitCompleteUtil extends ImageCompleteUtil
 // jfield ImageWaitCompleteUtil logUtil timeDelayHelper allTimeDelayHelper
+// jfieldref ImageWaitCompleteUtil logUtil timeDelayHelper allTimeDelayHelper
 var ImageWaitCompleteUtil__sinit: int = 0
 fn ImageWaitCompleteUtil__clinit(): int {
     if (ImageWaitCompleteUtil__sinit != 0) {
+        if (ImageWaitCompleteUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageWaitCompleteUtil)
+        }
         return 0
     }
     ImageWaitCompleteUtil__sinit = 1
+    jx0 := jexc
     ImageCompleteUtil__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageWaitCompleteUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageWaitCompleteUtil__initFields(this: int): int {
@@ -60,41 +69,48 @@ fn ImageWaitCompleteUtil__new_0(): int {
     return this
 }
 fn ImageWaitCompleteUtil__m_waitForImage_2__pOS__xImage_String(this: int, p_image: int, p_name: int): int {
-    var l_image: int = p_image
-    var l_name: int = p_name
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_name: int = jr_lhold(2, p_name)
         jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_waitForATime_3__hOSO(this, l_image, l_name, ImageWaitCompleteUtil__uget_timeDelayHelper(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageWaitCompleteUtil__m_handleTimeout_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
         if jt(jm_isTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper(this))) && jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), l_name)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(this: int, p_image: int, p_name: int, p_timeDelayHelper: int): int {
-    var l_image: int = p_image
-    var l_name: int = p_name
-    var l_timeDelayHelper: int = p_timeDelayHelper
-        var l_playnImage: int = l_image
-        var l_playnCoreImage: int = jm_getImage_0(l_playnImage)
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_name: int = jr_lhold(2, p_name)
+    var l_timeDelayHelper: int = jr_lhold(3, p_timeDelayHelper)
+        var l_playnImage: int = jr_lset(4, l_image)
+        var l_playnCoreImage: int = jr_lset(5, jm_getImage_0(l_playnImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        for jt(jb(jt(jnot(jm_isReady_0(l_playnCoreImage))) || jt(jb(jladd(jm_width_0(l_playnCoreImage), jm_height_0(l_playnCoreImage)) <= 0)))) && jexc == 0 {
+        for jt(jb(jt(jnot(jm_isReady_0(l_playnCoreImage))) || jt(jb(jladd(jr_tmp(jm_width_0(l_playnCoreImage)), jm_height_0(l_playnCoreImage)) <= 0)))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             if jt(jm_isTimeTNT_0(l_timeDelayHelper)) && jexc == 0 {
                 jthrow(Exception__new_1(jr_concat(jr_str("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), l_name)))
                 if (jexc != 0) {
@@ -106,51 +122,54 @@ fn ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper(
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isReady_0(l_image))) && jexc == 0 {
             jm_init_1__hU(l_image, jm_getImage_0(l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageWaitCompleteUtil__m_waitForAll_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_allTimeDelayHelper(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashtable: int = jm_getHashtableP_0(GameFeatureImageCacheFactory__s_getInstance_0())
+        var l_hashtable: int = jr_lset(1, jm_getHashtableP_0(GameFeatureImageCacheFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_objectArray: int = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable)
+        var l_objectArray: int = jr_lset(2, jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_objectArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Image Total: "), jr_strOfLong(l_size)), this, jr_str("waitForAll"))
+        PreLogUtil__s_put_3__hSOS(jr_concatF(jr_str("Image Total: "), jr_strOfLong(l_size), 0, 1), this, jr_str("waitForAll"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N74034: bool = true
+            var jfirst_N74072: bool = true
             for true {
-                if (!jfirst_N74034) {
+                if (!jfirst_N74072) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74034 = false
+                jfirst_N74072 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_waitForATime_3__hOSO(this, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageWaitCompleteUtil__uget_allTimeDelayHelper(this))
             if (jexc != 0) {
     break
@@ -158,8 +177,8 @@ fn ImageWaitCompleteUtil__m_waitForAll_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

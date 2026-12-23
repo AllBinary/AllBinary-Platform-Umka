@@ -15,13 +15,22 @@
 
 // jclass BasicCrypt extends Object implements CryptInterface
 // jfield BasicCrypt byteUtil key
+// jfieldref BasicCrypt byteUtil key
 var BasicCrypt__sinit: int = 0
 fn BasicCrypt__clinit(): int {
     if (BasicCrypt__sinit != 0) {
+        if (BasicCrypt__sinit == 2) {
+            return jr_noClassDef(jcid_BasicCrypt)
+        }
         return 0
     }
     BasicCrypt__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicCrypt__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicCrypt__initFields(this: int): int {
@@ -32,43 +41,44 @@ fn BasicCrypt__initFields(this: int): int {
     return 0
 }
 fn BasicCrypt__init_1(this: int, p_keyAsString: int): int {
-    var l_keyAsString: int = p_keyAsString
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_keyAsString: int = jr_lhold(1, p_keyAsString)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BasicCrypt__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_key: int = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
+        var l_key: int = jr_lset(2, jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            l_key = jr_keep(jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString), l_key)
+            l_key = jr_lset(2, jr_keep(jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString), l_key))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jr_str("AbCrypt(alg,key)"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicCrypt__uset_key(this, l_key)
-    return 0
+    return jr_fret(0)
 }
 fn BasicCrypt__new_1(p_keyAsString: int): int {
     BasicCrypt__clinit()
@@ -80,75 +90,80 @@ fn BasicCrypt__new_1(p_keyAsString: int): int {
     return this
 }
 fn BasicCrypt__m_encrypt_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
-        var jret_N67314: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_array: int = jr_lhold(1, p_array)
+        var jret_N67329: int = 0
         for true {
-            jret_N67314 = jm_mutilate_1__hA(this, l_array)
+            jret_N67329 = jm_mutilate_1__hA(this, l_array)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), this, jr_str("encrypt"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67314
+    return jr_fret(jret_N67329)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicCrypt__m_decrypt_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
-        var jret_N67533: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_array: int = jr_lhold(1, p_array)
+        var jret_N67555: int = 0
         for true {
-            jret_N67533 = jm_mutilate_1__hA(this, l_array)
+            jret_N67555 = jm_mutilate_1__hA(this, l_array)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), this, jr_str("decrypt"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67533
+    return jr_fret(jret_N67555)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicCrypt__m_mutilate_1__pA__xbyteA(this: int, p_array: int): int {
-    var l_array: int = p_array
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_array: int = jr_lhold(1, p_array)
         var l_value: int = 0
         {
             var l_index: int = 0
-            var jfirst_N67775: bool = true
+            var jfirst_N67804: bool = true
             for true {
-                if (!jfirst_N67775) {
+                if (!jfirst_N67804) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67775 = false
+                jfirst_N67804 = false
                 if (!jt(jb(l_index < jr_alen(BasicCrypt__uget_key(this)))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_value = jr_aget(BasicCrypt__uget_key(this), l_index)
             if (jexc != 0) {
     break
@@ -160,8 +175,8 @@ fn BasicCrypt__m_mutilate_1__pA__xbyteA(this: int, p_array: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_array
+        return jr_fret(l_array)
 }
 

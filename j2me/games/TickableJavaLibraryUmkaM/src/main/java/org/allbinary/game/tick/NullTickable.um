@@ -15,6 +15,7 @@
 
 // jclass NullTickable extends Object implements TickableInterface
 // jfield NullTickable NAME
+// jfieldref NullTickable NAME
 var NullTickable__sinit: int = 0
 var NullTickable__sv_SINGLETON: int = 0
 fn NullTickable__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn NullTickable__sget_SINGLETON(): int {
 }
 fn NullTickable__sset_SINGLETON(v: int): int {
     NullTickable__clinit()
-    NullTickable__sv_SINGLETON = v
+    NullTickable__sv_SINGLETON = jr_swap(NullTickable__sv_SINGLETON, v)
     return v
 }
 fn NullTickable__clinit(): int {
     if (NullTickable__sinit != 0) {
+        if (NullTickable__sinit == 2) {
+            return jr_noClassDef(jcid_NullTickable)
+        }
         return 0
     }
     NullTickable__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullTickable__sv_SINGLETON = NullTickable__new_0()
+    NullTickable__sv_SINGLETON = jr_swap(NullTickable__sv_SINGLETON, NullTickable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullTickable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullTickable__initFields(this: int): int {

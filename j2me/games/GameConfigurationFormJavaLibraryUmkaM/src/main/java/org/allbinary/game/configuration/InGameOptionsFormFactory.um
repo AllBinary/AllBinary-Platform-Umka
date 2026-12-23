@@ -15,6 +15,7 @@
 
 // jclass InGameOptionsFormFactory extends Object
 // jfield InGameOptionsFormFactory logUtil SINGLETON
+// jfieldref InGameOptionsFormFactory logUtil SINGLETON
 var InGameOptionsFormFactory__sinit: int = 0
 var InGameOptionsFormFactory__sv_instance: int = 0
 fn InGameOptionsFormFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InGameOptionsFormFactory__sget_instance(): int {
 }
 fn InGameOptionsFormFactory__sset_instance(v: int): int {
     InGameOptionsFormFactory__clinit()
-    InGameOptionsFormFactory__sv_instance = v
+    InGameOptionsFormFactory__sv_instance = jr_swap(InGameOptionsFormFactory__sv_instance, v)
     return v
 }
 fn InGameOptionsFormFactory__clinit(): int {
     if (InGameOptionsFormFactory__sinit != 0) {
+        if (InGameOptionsFormFactory__sinit == 2) {
+            return jr_noClassDef(jcid_InGameOptionsFormFactory)
+        }
         return 0
     }
     InGameOptionsFormFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InGameOptionsFormFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    InGameOptionsFormFactory__sv_instance = jr_swap(InGameOptionsFormFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        InGameOptionsFormFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InGameOptionsFormFactory__initFields(this: int): int {
@@ -64,7 +73,7 @@ fn InGameOptionsFormFactory__new_0(): int {
 }
 fn InGameOptionsFormFactory__s_getInstance_0(): int {
     InGameOptionsFormFactory__clinit()
-        if jt(jb(InGameOptionsFormFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(InGameOptionsFormFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             InGameOptionsFormFactory__sset_instance(InGameOptionsFormFactory__new_0())
             if (jexc != 0) {
     return 0
@@ -76,13 +85,15 @@ fn InGameOptionsFormFactory__s_getInstance_0(): int {
         return InGameOptionsFormFactory__sget_instance()
 }
 fn InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor(this: int, p_commandListener: int, p_initInterface: int, p_title: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_commandListener: int = p_commandListener
-    var l_initInterface: int = p_initInterface
-    var l_title: int = p_title
-    var l_backgrounBasicColor: int = p_backgrounBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_commandListener: int = jr_lhold(1, p_commandListener)
+    var l_initInterface: int = jr_lhold(2, p_initInterface)
+    var l_title: int = jr_lhold(3, p_title)
+    var l_backgrounBasicColor: int = jr_lhold(4, p_backgrounBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(5, p_foregroundBasicColor)
         for true {
-            if jt(jb(InGameOptionsFormFactory__uget_SINGLETON(this) == CommandForm__s_getNullCommandForm_0())) && jexc == 0 {
+            if jt(jb(jr_tmp(InGameOptionsFormFactory__uget_SINGLETON(this)) == CommandForm__s_getNullCommandForm_0())) && jexc == 0 {
                 jm_init_0(l_initInterface)
                 if (jexc != 0) {
     break
@@ -98,21 +109,20 @@ fn InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_Basi
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(InGameOptionsFormFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_INIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InGameOptionsFormFactory__m_get_0(this: int): int {
         return InGameOptionsFormFactory__uget_SINGLETON(this)

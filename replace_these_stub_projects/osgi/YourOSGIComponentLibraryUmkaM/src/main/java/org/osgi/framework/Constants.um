@@ -10,15 +10,23 @@ fn Constants__sget_BUNDLE_SYMBOLICNAME(): int {
 }
 fn Constants__sset_BUNDLE_SYMBOLICNAME(v: int): int {
     Constants__clinit()
-    Constants__sv_BUNDLE_SYMBOLICNAME = v
+    Constants__sv_BUNDLE_SYMBOLICNAME = jr_swap(Constants__sv_BUNDLE_SYMBOLICNAME, v)
     return v
 }
 fn Constants__clinit(): int {
     if (Constants__sinit != 0) {
+        if (Constants__sinit == 2) {
+            return jr_noClassDef(jcid_Constants)
+        }
         return 0
     }
     Constants__sinit = 1
-    Constants__sv_BUNDLE_SYMBOLICNAME = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jx0 := jexc
+    Constants__sv_BUNDLE_SYMBOLICNAME = jr_swap(Constants__sv_BUNDLE_SYMBOLICNAME, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        Constants__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

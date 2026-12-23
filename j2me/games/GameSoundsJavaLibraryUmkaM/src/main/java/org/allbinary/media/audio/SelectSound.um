@@ -22,31 +22,41 @@ fn SelectSound__sget_soundInterface(): int {
 }
 fn SelectSound__sset_soundInterface(v: int): int {
     SelectSound__clinit()
-    SelectSound__sv_soundInterface = v
+    SelectSound__sv_soundInterface = jr_swap(SelectSound__sv_soundInterface, v)
     return v
 }
 fn SelectSound__clinit(): int {
     if (SelectSound__sinit != 0) {
+        if (SelectSound__sinit == 2) {
+            return jr_noClassDef(jcid_SelectSound)
+        }
         return 0
     }
     SelectSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    SelectSound__sv_soundInterface = SelectSound__new_0()
+    SelectSound__sv_soundInterface = jr_swap(SelectSound__sv_soundInterface, SelectSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SelectSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SelectSound__initFields(this: int): int {
     return 0
 }
 fn SelectSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/select.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SelectSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectSound__new_0(): int {
     SelectSound__clinit()

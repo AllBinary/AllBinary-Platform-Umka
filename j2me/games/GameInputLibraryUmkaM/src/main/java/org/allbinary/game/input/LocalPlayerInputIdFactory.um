@@ -15,6 +15,7 @@
 
 // jclass LocalPlayerInputIdFactory extends Object
 // jfield LocalPlayerInputIdFactory logUtil MAX_NUMBER_OF_PLAYERS MAX_FAST_DEVICEID deviceIdToplayerId playerIdToDeviceId playersInPlay totalDevicesMapped
+// jfieldref LocalPlayerInputIdFactory logUtil deviceIdToplayerId playerIdToDeviceId playersInPlay
 var LocalPlayerInputIdFactory__sinit: int = 0
 var LocalPlayerInputIdFactory__sv_instance: int = 0
 fn LocalPlayerInputIdFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LocalPlayerInputIdFactory__sget_instance(): int {
 }
 fn LocalPlayerInputIdFactory__sset_instance(v: int): int {
     LocalPlayerInputIdFactory__clinit()
-    LocalPlayerInputIdFactory__sv_instance = v
+    LocalPlayerInputIdFactory__sv_instance = jr_swap(LocalPlayerInputIdFactory__sv_instance, v)
     return v
 }
 fn LocalPlayerInputIdFactory__clinit(): int {
     if (LocalPlayerInputIdFactory__sinit != 0) {
+        if (LocalPlayerInputIdFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LocalPlayerInputIdFactory)
+        }
         return 0
     }
     LocalPlayerInputIdFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LocalPlayerInputIdFactory__sv_instance = LocalPlayerInputIdFactory__new_0()
+    LocalPlayerInputIdFactory__sv_instance = jr_swap(LocalPlayerInputIdFactory__sv_instance, LocalPlayerInputIdFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LocalPlayerInputIdFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LocalPlayerInputIdFactory__initFields(this: int): int {
@@ -115,30 +124,33 @@ fn LocalPlayerInputIdFactory__m_getDeviceId_1__pI(this: int, p_playerInputId: in
         return jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_playerInputId)
 }
 fn LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: int, p_deviceId: int): int {
+    jr_fenter2(2, 3)
+    jr_lhold(2, this)
     var l_deviceId: int = p_deviceId
         var l_index: int = 0
         if jt(jb(l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
             var l_playerInputId: int = jr_aget(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_deviceId)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_playerInputId != (-1))) {
-                return l_playerInputId
+                return jr_fret(l_playerInputId)
             }
         } else {
             {
                 l_index = ji(LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1)
-                var jfirst_N68056: bool = true
+                var jfirst_N68060: bool = true
                 for true {
-                    if (!jfirst_N68056) {
+                    if (!jfirst_N68060) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N68056 = false
+                    jfirst_N68060 = false
                     if (!jt(jb(l_index >= 0))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jb(jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index) == l_deviceId)) && jexc == 0 {
-                    return l_index
+                    return jr_fret(l_index)
                 }
                 if (jexc != 0) {
     break
@@ -146,46 +158,46 @@ fn LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: int, p_deviceId: 
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         l_index = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this)
         if jt(jb(l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
             jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_deviceId, l_index)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
-            jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" beyond fast Id list"))), this, jr_str("getPlayerForDevice"))
+            jm_putF_3__hSOS(jr_tmp(LocalPlayerInputIdFactory__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" beyond fast Id list"))), this, jr_str("getPlayerForDevice"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jr_aset(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index, l_deviceId)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addPlayer_1__hI(AnalogLocationInputFactory__s_getInstance_0(), LocalPlayerInputIdFactory__uget_totalDevicesMapped(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LocalPlayerInputIdFactory__uset_totalDevicesMapped(this, ji(LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) + 1))
-        jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" at: ")), l_index), jr_str(" Total: ")), LocalPlayerInputIdFactory__uget_totalDevicesMapped(this))), this, jr_str("getPlayerForDevice"))
+        jm_putF_3__hSOS(jr_tmp(LocalPlayerInputIdFactory__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" at: ")), l_index), jr_str(" Total: ")), LocalPlayerInputIdFactory__uget_totalDevicesMapped(this))), this, jr_str("getPlayerForDevice"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_index
+        return jr_fret(l_index)
 }
 fn LocalPlayerInputIdFactory__m_getTotalDevicesInPlay_0(this: int): int {
         var l_total: int = 0
         {
             var l_index: int = ji(LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1)
-            var jfirst_N68912: bool = true
+            var jfirst_N68924: bool = true
             for true {
-                if (!jfirst_N68912) {
+                if (!jfirst_N68924) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68912 = false
+                jfirst_N68924 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
@@ -207,28 +219,32 @@ fn LocalPlayerInputIdFactory__m_isPlayerInPlay_1__pI(this: int, p_playerInputId:
         return jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_playerInputId)
 }
 fn LocalPlayerInputIdFactory__m_setPlayerInPlay_1__pI(this: int, p_playerInputId: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
     var l_playerInputId: int = p_playerInputId
-        jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Setting PlayerInPlay with playerInputId: ")), l_playerInputId)), this, jr_str("setPlayerInPlay"))
+        jm_putF_3__hSOS(jr_tmp(LocalPlayerInputIdFactory__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Setting PlayerInPlay with playerInputId: ")), l_playerInputId)), this, jr_str("setPlayerInPlay"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_playerInputId, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LocalPlayerInputIdFactory__m_setPlayerOutOfPlay_1__pI(this: int, p_playerInputId: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
     var l_playerInputId: int = p_playerInputId
-        jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Setting PlayerOutOfPlay with playerInputId: ")), l_playerInputId)), this, jr_str("setPlayerOutOfPlay"))
+        jm_putF_3__hSOS(jr_tmp(LocalPlayerInputIdFactory__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Setting PlayerOutOfPlay with playerInputId: ")), l_playerInputId)), this, jr_str("setPlayerOutOfPlay"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_playerInputId, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LocalPlayerInputIdFactory__m_getPlayersInPlay_0(this: int): int {
         return LocalPlayerInputIdFactory__uget_playersInPlay(this)

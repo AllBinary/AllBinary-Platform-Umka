@@ -22,16 +22,24 @@ fn LicenseLevelUtil__sget_instance(): int {
 }
 fn LicenseLevelUtil__sset_instance(v: int): int {
     LicenseLevelUtil__clinit()
-    LicenseLevelUtil__sv_instance = v
+    LicenseLevelUtil__sv_instance = jr_swap(LicenseLevelUtil__sv_instance, v)
     return v
 }
 fn LicenseLevelUtil__clinit(): int {
     if (LicenseLevelUtil__sinit != 0) {
+        if (LicenseLevelUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseLevelUtil)
+        }
         return 0
     }
     LicenseLevelUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LicenseLevelUtil__sv_instance = LicenseLevelUtil__new_0()
+    LicenseLevelUtil__sv_instance = jr_swap(LicenseLevelUtil__sv_instance, LicenseLevelUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LicenseLevelUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseLevelUtil__initFields(this: int): int {

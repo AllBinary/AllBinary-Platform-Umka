@@ -22,16 +22,24 @@ fn FullScreenUtil__sget_instance(): int {
 }
 fn FullScreenUtil__sset_instance(v: int): int {
     FullScreenUtil__clinit()
-    FullScreenUtil__sv_instance = v
+    FullScreenUtil__sv_instance = jr_swap(FullScreenUtil__sv_instance, v)
     return v
 }
 fn FullScreenUtil__clinit(): int {
     if (FullScreenUtil__sinit != 0) {
+        if (FullScreenUtil__sinit == 2) {
+            return jr_noClassDef(jcid_FullScreenUtil)
+        }
         return 0
     }
     FullScreenUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FullScreenUtil__sv_instance = FullScreenUtil__new_0()
+    FullScreenUtil__sv_instance = jr_swap(FullScreenUtil__sv_instance, FullScreenUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FullScreenUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FullScreenUtil__initFields(this: int): int {
@@ -71,7 +79,9 @@ fn FullScreenUtil__m_isScreenChange_1__pZ(this: int, p_isFullScreen: int): int {
         return 0
 }
 fn FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas(this: int, p_fullScreenInterface: int): int {
-    var l_fullScreenInterface: int = p_fullScreenInterface
-        return jm_isScreenChange_1__hZ(this, jm_isFullScreenMode_0(l_fullScreenInterface))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_fullScreenInterface: int = jr_lhold(1, p_fullScreenInterface)
+        return jr_fret(jm_isScreenChange_1__hZ(this, jm_isFullScreenMode_0(l_fullScreenInterface)))
 }
 

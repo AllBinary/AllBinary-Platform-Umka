@@ -15,6 +15,7 @@
 
 // jclass PlayerStateUtil extends Object
 // jfield PlayerStateUtil commonStrings UNREALIZED REALIZED PREFETCHED STARTED CLOSED
+// jfieldref PlayerStateUtil commonStrings UNREALIZED REALIZED PREFETCHED STARTED CLOSED
 var PlayerStateUtil__sinit: int = 0
 var PlayerStateUtil__sv_instance: int = 0
 fn PlayerStateUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PlayerStateUtil__sget_instance(): int {
 }
 fn PlayerStateUtil__sset_instance(v: int): int {
     PlayerStateUtil__clinit()
-    PlayerStateUtil__sv_instance = v
+    PlayerStateUtil__sv_instance = jr_swap(PlayerStateUtil__sv_instance, v)
     return v
 }
 fn PlayerStateUtil__clinit(): int {
     if (PlayerStateUtil__sinit != 0) {
+        if (PlayerStateUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PlayerStateUtil)
+        }
         return 0
     }
     PlayerStateUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlayerStateUtil__sv_instance = PlayerStateUtil__new_0()
+    PlayerStateUtil__sv_instance = jr_swap(PlayerStateUtil__sv_instance, PlayerStateUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlayerStateUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlayerStateUtil__initFields(this: int): int {

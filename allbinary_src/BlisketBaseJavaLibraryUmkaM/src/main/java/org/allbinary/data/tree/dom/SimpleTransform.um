@@ -15,13 +15,22 @@
 
 // jclass SimpleTransform extends Object
 // jfield SimpleTransform xsltFilePath dataFilePath
+// jfieldref SimpleTransform xsltFilePath dataFilePath
 var SimpleTransform__sinit: int = 0
 fn SimpleTransform__clinit(): int {
     if (SimpleTransform__sinit != 0) {
+        if (SimpleTransform__sinit == 2) {
+            return jr_noClassDef(jcid_SimpleTransform)
+        }
         return 0
     }
     SimpleTransform__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SimpleTransform__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SimpleTransform__initFields(this: int): int {
@@ -52,18 +61,20 @@ fn SimpleTransform__new_2(p_xsltFilePath: int, p_dataFilePath: int): int {
     return this
 }
 fn SimpleTransform__m_transform_0(this: int): int {
-        var l_inputStream: int = AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_xsltFilePath(this)))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_inputStream: int = jr_lset(1, AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_xsltFilePath(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_document: int = DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath(this))))
+        var l_document: int = jr_lset(2, DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_result: int = jm_translate_2__hOO__xStreamSource_StreamSource(XslHelper__s_getInstance_0(), StreamSource__new_1(l_inputStream), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument(l_document))))
+        var l_result: int = jr_lset(3, jm_translate_2__hOO__xStreamSource_StreamSource(jr_tmp(XslHelper__s_getInstance_0()), StreamSource__new_1(l_inputStream), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_result
+        return jr_fret(l_result)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass BasicColorCacheFactory extends Object
 // jfield BasicColorCacheFactory hashtable
+// jfieldref BasicColorCacheFactory hashtable
 var BasicColorCacheFactory__sinit: int = 0
 var BasicColorCacheFactory__sv_instance: int = 0
 fn BasicColorCacheFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicColorCacheFactory__sget_instance(): int {
 }
 fn BasicColorCacheFactory__sset_instance(v: int): int {
     BasicColorCacheFactory__clinit()
-    BasicColorCacheFactory__sv_instance = v
+    BasicColorCacheFactory__sv_instance = jr_swap(BasicColorCacheFactory__sv_instance, v)
     return v
 }
 fn BasicColorCacheFactory__clinit(): int {
     if (BasicColorCacheFactory__sinit != 0) {
+        if (BasicColorCacheFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicColorCacheFactory)
+        }
         return 0
     }
     BasicColorCacheFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicColorCacheFactory__sv_instance = BasicColorCacheFactory__new_0()
+    BasicColorCacheFactory__sv_instance = jr_swap(BasicColorCacheFactory__sv_instance, BasicColorCacheFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicColorCacheFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicColorCacheFactory__initFields(this: int): int {
@@ -67,29 +76,33 @@ fn BasicColorCacheFactory__new_0(): int {
     return this
 }
 fn BasicColorCacheFactory__m_add_1__pO__xBasicColor(this: int, p_basicDefaultColor: int): int {
-    var l_basicDefaultColor: int = p_basicDefaultColor
-        jm_put_2__hOO__xInteger_BasicColor(BasicColorCacheFactory__uget_hashtable(this), Integer__new_1(jm_intValue_0(l_basicDefaultColor)), l_basicDefaultColor)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_basicDefaultColor: int = jr_lhold(1, p_basicDefaultColor)
+        jm_put_2__hOO__xInteger_BasicColor(jr_tmp(BasicColorCacheFactory__uget_hashtable(this)), Integer__new_1(jm_intValue_0(l_basicDefaultColor)), l_basicDefaultColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger(this: int, p_integer: int): int {
-    var l_integer: int = p_integer
-        var l_basicColor: int = jm_get_1__hO__xInteger(BasicColorCacheFactory__uget_hashtable(this), l_integer)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_integer: int = jr_lhold(1, p_integer)
+        var l_basicColor: int = jr_lset(2, jm_get_1__hO__xInteger(BasicColorCacheFactory__uget_hashtable(this), l_integer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_basicColor == 0)) {
-            l_basicColor = jm_createInstance_1__hI(BasicColorFactory__s_getInstance_0(), jm_intValue_0(l_integer))
+            l_basicColor = jr_lset(2, jm_createInstance_1__hI(jr_tmp(BasicColorFactory__s_getInstance_0()), jm_intValue_0(l_integer)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hOO__xInteger_BasicColor(BasicColorCacheFactory__uget_hashtable(this), l_integer, l_basicColor)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_basicColor
+        return jr_fret(l_basicColor)
 }
 

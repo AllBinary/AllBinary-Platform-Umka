@@ -17,10 +17,18 @@
 var Paintable__sinit: int = 0
 fn Paintable__clinit(): int {
     if (Paintable__sinit != 0) {
+        if (Paintable__sinit == 2) {
+            return jr_noClassDef(jcid_Paintable)
+        }
         return 0
     }
     Paintable__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Paintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Paintable__initFields(this: int): int {

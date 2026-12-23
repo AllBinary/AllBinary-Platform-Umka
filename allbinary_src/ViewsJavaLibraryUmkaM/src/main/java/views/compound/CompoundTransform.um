@@ -15,13 +15,22 @@
 
 // jclass CompoundTransform extends AbTransformer
 // jfield CompoundTransform logUtil abeClientInformation
+// jfieldref CompoundTransform logUtil abeClientInformation
 var CompoundTransform__sinit: int = 0
 fn CompoundTransform__clinit(): int {
     if (CompoundTransform__sinit != 0) {
+        if (CompoundTransform__sinit == 2) {
+            return jr_noClassDef(jcid_CompoundTransform)
+        }
         return 0
     }
     CompoundTransform__sinit = 1
+    jx0 := jexc
     AbTransformer__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CompoundTransform__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CompoundTransform__initFields(this: int): int {
@@ -36,41 +45,43 @@ fn CompoundTransform__initFields(this: int): int {
     return 0
 }
 fn CompoundTransform__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         AbTransformer__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CompoundTransform__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_setURIResolver_1__hO__xURIResolver(this, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(this), jm_getURIResolver_0(this)))
+        jm_setURIResolver_1__hO__xURIResolver(this, StoreUriResolver__new_2(jr_tmp(jm_getTransformInfoInterface_0(this)), jm_getURIResolver_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_objectConfig: int = CompoundContextTransformInfoObjectConfig__new_3(CompoundTransform__uget_abeClientInformation(this), jm_getTransformInfoInterface_0(this), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this))))
+        var l_objectConfig: int = jr_lset(2, CompoundContextTransformInfoObjectConfig__new_3(jr_tmp(CompoundTransform__uget_abeClientInformation(this)), jr_tmp(jm_getTransformInfoInterface_0(this)), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(CompoundTransform__uget_logUtil(this), jr_concat(jr_str("\nObjectConfig: \n"), jm_toString_0(l_objectConfig)), this, jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(this)))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(CompoundTransform__uget_logUtil(this)), jr_concat(jr_str("\nObjectConfig: \n"), jm_toString_0(l_objectConfig)), this, jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_templateInputStream: int = jm_createInputStream_0(l_objectConfig)
+        var l_templateInputStream: int = jr_lset(3, jm_createInputStream_0(l_objectConfig))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setInputStream_1__hO__xInputStream(this, l_templateInputStream)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CompoundTransform__new_1(p_transformInfoInterface: int): int {
     CompoundTransform__clinit()

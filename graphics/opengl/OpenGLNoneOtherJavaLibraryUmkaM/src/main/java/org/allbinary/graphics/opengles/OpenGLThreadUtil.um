@@ -10,16 +10,24 @@ fn OpenGLThreadUtil__sget_instance(): int {
 }
 fn OpenGLThreadUtil__sset_instance(v: int): int {
     OpenGLThreadUtil__clinit()
-    OpenGLThreadUtil__sv_instance = v
+    OpenGLThreadUtil__sv_instance = jr_swap(OpenGLThreadUtil__sv_instance, v)
     return v
 }
 fn OpenGLThreadUtil__clinit(): int {
     if (OpenGLThreadUtil__sinit != 0) {
+        if (OpenGLThreadUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLThreadUtil)
+        }
         return 0
     }
     OpenGLThreadUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLThreadUtil__sv_instance = OpenGLThreadUtil__new_0()
+    OpenGLThreadUtil__sv_instance = jr_swap(OpenGLThreadUtil__sv_instance, OpenGLThreadUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLThreadUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLThreadUtil__initFields(this: int): int {

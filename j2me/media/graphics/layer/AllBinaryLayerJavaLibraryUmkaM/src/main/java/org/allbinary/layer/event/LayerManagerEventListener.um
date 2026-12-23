@@ -17,10 +17,18 @@
 var LayerManagerEventListener__sinit: int = 0
 fn LayerManagerEventListener__clinit(): int {
     if (LayerManagerEventListener__sinit != 0) {
+        if (LayerManagerEventListener__sinit == 2) {
+            return jr_noClassDef(jcid_LayerManagerEventListener)
+        }
         return 0
     }
     LayerManagerEventListener__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LayerManagerEventListener__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LayerManagerEventListener__initFields(this: int): int {

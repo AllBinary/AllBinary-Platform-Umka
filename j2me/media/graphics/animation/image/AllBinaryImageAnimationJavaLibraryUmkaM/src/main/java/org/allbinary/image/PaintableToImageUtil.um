@@ -22,16 +22,24 @@ fn PaintableToImageUtil__sget_instance(): int {
 }
 fn PaintableToImageUtil__sset_instance(v: int): int {
     PaintableToImageUtil__clinit()
-    PaintableToImageUtil__sv_instance = v
+    PaintableToImageUtil__sv_instance = jr_swap(PaintableToImageUtil__sv_instance, v)
     return v
 }
 fn PaintableToImageUtil__clinit(): int {
     if (PaintableToImageUtil__sinit != 0) {
+        if (PaintableToImageUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PaintableToImageUtil)
+        }
         return 0
     }
     PaintableToImageUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PaintableToImageUtil__sv_instance = PaintableToImageUtil__new_0()
+    PaintableToImageUtil__sv_instance = jr_swap(PaintableToImageUtil__sv_instance, PaintableToImageUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PaintableToImageUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaintableToImageUtil__initFields(this: int): int {
@@ -54,22 +62,23 @@ fn PaintableToImageUtil__new_0(): int {
     return this
 }
 fn PaintableToImageUtil__s_getImage_3__pOII(p_paintableInterface: int, p_width: int, p_height: int): int {
+    jr_fenter2(0, 3)
     PaintableToImageUtil__clinit()
-    var l_paintableInterface: int = p_paintableInterface
+    var l_paintableInterface: int = jr_lhold(0, p_paintableInterface)
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_image: int = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(PaintableToImageUtil__sget_instance()), l_width, l_height)
+        var l_image: int = jr_lset(1, jm_get_3__hSII(jr_tmp(GameFeatureImageCacheFactory__s_getInstance_0()), jr_classNameOf(PaintableToImageUtil__sget_instance()), l_width, l_height))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphics: int = jm_getGraphics_0(l_image)
+        var l_graphics: int = jr_lset(2, jm_getGraphics_0(l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_paint_1__hO__xGraphics(l_paintableInterface, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_image
+        return jr_fret(l_image)
 }
 

@@ -22,16 +22,24 @@ fn NullThread__sget_NULL_THREAD(): int {
 }
 fn NullThread__sset_NULL_THREAD(v: int): int {
     NullThread__clinit()
-    NullThread__sv_NULL_THREAD = v
+    NullThread__sv_NULL_THREAD = jr_swap(NullThread__sv_NULL_THREAD, v)
     return v
 }
 fn NullThread__clinit(): int {
     if (NullThread__sinit != 0) {
+        if (NullThread__sinit == 2) {
+            return jr_noClassDef(jcid_NullThread)
+        }
         return 0
     }
     NullThread__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullThread__sv_NULL_THREAD = Thread__new_2(NullRunnable__s_getInstance_0(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    NullThread__sv_NULL_THREAD = jr_swap(NullThread__sv_NULL_THREAD, Thread__new_2(jr_tmp(NullRunnable__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        NullThread__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullThread__initFields(this: int): int {

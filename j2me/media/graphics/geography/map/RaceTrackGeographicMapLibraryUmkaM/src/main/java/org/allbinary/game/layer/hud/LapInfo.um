@@ -23,16 +23,24 @@ fn LapInfo__sget_NULL_LAP_INFO(): int {
 }
 fn LapInfo__sset_NULL_LAP_INFO(v: int): int {
     LapInfo__clinit()
-    LapInfo__sv_NULL_LAP_INFO = v
+    LapInfo__sv_NULL_LAP_INFO = jr_swap(LapInfo__sv_NULL_LAP_INFO, v)
     return v
 }
 fn LapInfo__clinit(): int {
     if (LapInfo__sinit != 0) {
+        if (LapInfo__sinit == 2) {
+            return jr_noClassDef(jcid_LapInfo)
+        }
         return 0
     }
     LapInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LapInfo__sv_NULL_LAP_INFO = LapInfo__new_1((-1))
+    LapInfo__sv_NULL_LAP_INFO = jr_swap(LapInfo__sv_NULL_LAP_INFO, LapInfo__new_1((-1)))
+    if (jexc != 0 && jx0 == 0) {
+        LapInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LapInfo__initFields(this: int): int {
@@ -78,34 +86,36 @@ fn LapInfo__m_isDone_0(this: int): int {
         return 0
 }
 fn LapInfo__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("isDone: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isDone_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" CurrentLap: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getCurrentLap_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Total Laps: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getTotalLaps_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

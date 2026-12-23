@@ -15,6 +15,7 @@
 
 // jclass MediaPlayerUtil extends Object
 // jfield MediaPlayerUtil logUtil
+// jfieldref MediaPlayerUtil logUtil
 var MediaPlayerUtil__sinit: int = 0
 var MediaPlayerUtil__sv_instance: int = 0
 fn MediaPlayerUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MediaPlayerUtil__sget_instance(): int {
 }
 fn MediaPlayerUtil__sset_instance(v: int): int {
     MediaPlayerUtil__clinit()
-    MediaPlayerUtil__sv_instance = v
+    MediaPlayerUtil__sv_instance = jr_swap(MediaPlayerUtil__sv_instance, v)
     return v
 }
 fn MediaPlayerUtil__clinit(): int {
     if (MediaPlayerUtil__sinit != 0) {
+        if (MediaPlayerUtil__sinit == 2) {
+            return jr_noClassDef(jcid_MediaPlayerUtil)
+        }
         return 0
     }
     MediaPlayerUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MediaPlayerUtil__sv_instance = MediaPlayerUtil__new_0()
+    MediaPlayerUtil__sv_instance = jr_swap(MediaPlayerUtil__sv_instance, MediaPlayerUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MediaPlayerUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MediaPlayerUtil__initFields(this: int): int {
@@ -63,11 +72,14 @@ fn MediaPlayerUtil__s_getInstance_0(): int {
         return MediaPlayerUtil__sget_instance()
 }
 fn MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer(this: int, p_mediaPlayer: int): int {
-    var l_mediaPlayer: int = p_mediaPlayer
-        var l_MESSAGE: int = jr_str("Not Stopped Waiting")
-        var l_METHOD_NAME: int = jr_str("wait")
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_mediaPlayer: int = jr_lhold(1, p_mediaPlayer)
+        var l_MESSAGE: int = jr_lset(2, jr_str("Not Stopped Waiting"))
+        var l_METHOD_NAME: int = jr_lset(3, jr_str("wait"))
         var l_index: int = 0
         for jt(jb(jt(jm_isPlaying_0(l_mediaPlayer)) && jt(jb(l_index < 50)))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil(this), l_MESSAGE, this, l_METHOD_NAME)
             if (jexc != 0) {
     break
@@ -79,8 +91,8 @@ fn MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer(this: int, p_mediaP
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

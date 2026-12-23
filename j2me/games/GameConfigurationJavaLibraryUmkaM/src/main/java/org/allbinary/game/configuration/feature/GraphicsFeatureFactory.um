@@ -15,6 +15,7 @@
 
 // jclass GraphicsFeatureFactory extends Object
 // jfield GraphicsFeatureFactory NONE TRANSPARENT_IMAGE_CREATION IMAGE_GRAPHICS IMAGE_ROTATION_ON_THE_FLY IMAGE_TO_ARRAY_GRAPHICS SPRITE_QUARTER_ROTATION_GRAPHICS SPRITE_FULL_GRAPHICS VECTOR_GRAPHICS VECTOR_TO_IMAGE_GRAPHICS
+// jfieldref GraphicsFeatureFactory NONE TRANSPARENT_IMAGE_CREATION IMAGE_GRAPHICS IMAGE_ROTATION_ON_THE_FLY IMAGE_TO_ARRAY_GRAPHICS SPRITE_QUARTER_ROTATION_GRAPHICS SPRITE_FULL_GRAPHICS VECTOR_GRAPHICS VECTOR_TO_IMAGE_GRAPHICS
 var GraphicsFeatureFactory__sinit: int = 0
 var GraphicsFeatureFactory__sv_instance: int = 0
 fn GraphicsFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GraphicsFeatureFactory__sget_instance(): int {
 }
 fn GraphicsFeatureFactory__sset_instance(v: int): int {
     GraphicsFeatureFactory__clinit()
-    GraphicsFeatureFactory__sv_instance = v
+    GraphicsFeatureFactory__sv_instance = jr_swap(GraphicsFeatureFactory__sv_instance, v)
     return v
 }
 fn GraphicsFeatureFactory__clinit(): int {
     if (GraphicsFeatureFactory__sinit != 0) {
+        if (GraphicsFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GraphicsFeatureFactory)
+        }
         return 0
     }
     GraphicsFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GraphicsFeatureFactory__sv_instance = GraphicsFeatureFactory__new_0()
+    GraphicsFeatureFactory__sv_instance = jr_swap(GraphicsFeatureFactory__sv_instance, GraphicsFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GraphicsFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GraphicsFeatureFactory__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn MovedMotionGesturesHandler__sget_SINGLETON(): int {
 }
 fn MovedMotionGesturesHandler__sset_SINGLETON(v: int): int {
     MovedMotionGesturesHandler__clinit()
-    MovedMotionGesturesHandler__sv_SINGLETON = v
+    MovedMotionGesturesHandler__sv_SINGLETON = jr_swap(MovedMotionGesturesHandler__sv_SINGLETON, v)
     return v
 }
 fn MovedMotionGesturesHandler__clinit(): int {
     if (MovedMotionGesturesHandler__sinit != 0) {
+        if (MovedMotionGesturesHandler__sinit == 2) {
+            return jr_noClassDef(jcid_MovedMotionGesturesHandler)
+        }
         return 0
     }
     MovedMotionGesturesHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    MovedMotionGesturesHandler__sv_SINGLETON = MovedMotionGesturesHandler__new_0()
+    MovedMotionGesturesHandler__sv_SINGLETON = jr_swap(MovedMotionGesturesHandler__sv_SINGLETON, MovedMotionGesturesHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MovedMotionGesturesHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MovedMotionGesturesHandler__initFields(this: int): int {
@@ -62,13 +70,15 @@ fn MovedMotionGesturesHandler__new_0(): int {
     return this
 }
 fn MovedMotionGesturesHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_baseMotionGestureEventListener: int = l_eventListenerInterface
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_baseMotionGestureEventListener: int = jr_lset(3, l_eventListenerInterface)
         jm_onMotionGestureEvent_1__hO__xMotionGestureEvent(l_baseMotionGestureEventListener, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

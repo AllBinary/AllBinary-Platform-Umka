@@ -5,9 +5,17 @@
 var GL10__sinit: int = 0
 fn GL10__clinit(): int {
     if (GL10__sinit != 0) {
+        if (GL10__sinit == 2) {
+            return jr_noClassDef(jcid_GL10)
+        }
         return 0
     }
     GL10__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        GL10__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

@@ -22,16 +22,24 @@ fn GroupData__sget_NAME(): int {
 }
 fn GroupData__sset_NAME(v: int): int {
     GroupData__clinit()
-    GroupData__sv_NAME = v
+    GroupData__sv_NAME = jr_swap(GroupData__sv_NAME, v)
     return v
 }
 fn GroupData__clinit(): int {
     if (GroupData__sinit != 0) {
+        if (GroupData__sinit == 2) {
+            return jr_noClassDef(jcid_GroupData)
+        }
         return 0
     }
     GroupData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GroupData__sv_NAME = jr_str("GROUP_NAME")
+    GroupData__sv_NAME = jr_swap(GroupData__sv_NAME, jr_str("GROUP_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        GroupData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GroupData__initFields(this: int): int {

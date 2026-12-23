@@ -15,6 +15,7 @@
 
 // jclass AssignWaypointsUtil extends Object
 // jfield AssignWaypointsUtil logUtil WAYPOINT_EVENT
+// jfieldref AssignWaypointsUtil logUtil WAYPOINT_EVENT
 var AssignWaypointsUtil__sinit: int = 0
 var AssignWaypointsUtil__sv_instance: int = 0
 fn AssignWaypointsUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AssignWaypointsUtil__sget_instance(): int {
 }
 fn AssignWaypointsUtil__sset_instance(v: int): int {
     AssignWaypointsUtil__clinit()
-    AssignWaypointsUtil__sv_instance = v
+    AssignWaypointsUtil__sv_instance = jr_swap(AssignWaypointsUtil__sv_instance, v)
     return v
 }
 fn AssignWaypointsUtil__clinit(): int {
     if (AssignWaypointsUtil__sinit != 0) {
+        if (AssignWaypointsUtil__sinit == 2) {
+            return jr_noClassDef(jcid_AssignWaypointsUtil)
+        }
         return 0
     }
     AssignWaypointsUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AssignWaypointsUtil__sv_instance = AssignWaypointsUtil__new_0()
+    AssignWaypointsUtil__sv_instance = jr_swap(AssignWaypointsUtil__sv_instance, AssignWaypointsUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AssignWaypointsUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AssignWaypointsUtil__initFields(this: int): int {
@@ -67,29 +76,32 @@ fn AssignWaypointsUtil__s_getInstance_0(): int {
         return AssignWaypointsUtil__sget_instance()
 }
 fn AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer(this: int, p_unitLayer: int, p_ownerAdvancedRTSGameLayer: int): int {
-    var l_unitLayer: int = p_unitLayer
-    var l_ownerAdvancedRTSGameLayer: int = p_ownerAdvancedRTSGameLayer
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_unitLayer: int = jr_lhold(1, p_unitLayer)
+    var l_ownerAdvancedRTSGameLayer: int = jr_lhold(2, p_ownerAdvancedRTSGameLayer)
         for true {
-            var l_list: int = jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(l_ownerAdvancedRTSGameLayer))
+            var l_list: int = jr_lset(3, jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(l_ownerAdvancedRTSGameLayer)))
             if (jexc != 0) {
     break
     }
-            var l_unitWaypointBehavior: int = jm_getWaypointBehavior_0(l_unitLayer)
+            var l_unitWaypointBehavior: int = jr_lset(4, jr_cast(jm_getWaypointBehavior_0(l_unitLayer), jccid_UnitWaypointBehavior))
             if (jexc != 0) {
     break
     }
             {
                 var l_index: int = ji(jm_size_0(l_list) - 1)
-                var jfirst_N79164: bool = true
+                var jfirst_N79172: bool = true
                 for jexc == 0 {
-                    if (!jfirst_N79164) {
+                    if (!jfirst_N79172) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N79164 = false
+                    jfirst_N79172 = false
                     if (!jt(jb(l_index >= 0))) {
                         break
                     }
-                var l_ownedWaypointLayer: int = jm_get_1__hI(l_list, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_ownedWaypointLayer: int = jr_lset(5, jr_cast(jm_get_1__hI(l_list, l_index), jccid_RTSLayer))
                 if (jexc != 0) {
     break
     }
@@ -106,7 +118,7 @@ fn AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer(this: int,
             if (jexc != 0) {
     break
     }
-            var l_waypointLayer: int = jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0())
+            var l_waypointLayer: int = jr_lset(6, jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -123,20 +135,19 @@ fn AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer(this: int,
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(7)
+            var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(AssignWaypointsUtil__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("set"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

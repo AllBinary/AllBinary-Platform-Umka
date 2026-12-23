@@ -15,13 +15,22 @@
 
 // jclass QuoteRequestIdGenerator extends UniqueIdGenerator
 // jfield QuoteRequestIdGenerator IDFILE
+// jfieldref QuoteRequestIdGenerator IDFILE
 var QuoteRequestIdGenerator__sinit: int = 0
 fn QuoteRequestIdGenerator__clinit(): int {
     if (QuoteRequestIdGenerator__sinit != 0) {
+        if (QuoteRequestIdGenerator__sinit == 2) {
+            return jr_noClassDef(jcid_QuoteRequestIdGenerator)
+        }
         return 0
     }
     QuoteRequestIdGenerator__sinit = 1
+    jx0 := jexc
     UniqueIdGenerator__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        QuoteRequestIdGenerator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn QuoteRequestIdGenerator__initFields(this: int): int {
@@ -32,39 +41,41 @@ fn QuoteRequestIdGenerator__initFields(this: int): int {
     return 0
 }
 fn QuoteRequestIdGenerator__init_0(this: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     UniqueIdGenerator__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     QuoteRequestIdGenerator__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_lset(1, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, QuoteRequestIdGenerator__uget_IDFILE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, UniqueIdGenerator__sget_EXT())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UniqueIdGenerator__m_setFile_2__hSS(this, jm_toString_0(l_stringBuffer), QuoteRequestIdGenerator__uget_IDFILE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn QuoteRequestIdGenerator__new_0(): int {
     QuoteRequestIdGenerator__clinit()

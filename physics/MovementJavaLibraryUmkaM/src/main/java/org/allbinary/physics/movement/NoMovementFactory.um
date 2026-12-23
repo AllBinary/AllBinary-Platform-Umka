@@ -15,6 +15,7 @@
 
 // jclass NoMovementFactory extends Object
 // jfield NoMovementFactory movement
+// jfieldref NoMovementFactory movement
 var NoMovementFactory__sinit: int = 0
 var NoMovementFactory__sv_instance: int = 0
 fn NoMovementFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn NoMovementFactory__sget_instance(): int {
 }
 fn NoMovementFactory__sset_instance(v: int): int {
     NoMovementFactory__clinit()
-    NoMovementFactory__sv_instance = v
+    NoMovementFactory__sv_instance = jr_swap(NoMovementFactory__sv_instance, v)
     return v
 }
 fn NoMovementFactory__clinit(): int {
     if (NoMovementFactory__sinit != 0) {
+        if (NoMovementFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NoMovementFactory)
+        }
         return 0
     }
     NoMovementFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NoMovementFactory__sv_instance = NoMovementFactory__new_0()
+    NoMovementFactory__sv_instance = jr_swap(NoMovementFactory__sv_instance, NoMovementFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoMovementFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoMovementFactory__initFields(this: int): int {

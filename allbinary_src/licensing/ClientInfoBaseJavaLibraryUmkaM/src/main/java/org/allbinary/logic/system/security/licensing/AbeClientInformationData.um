@@ -15,6 +15,7 @@
 
 // jclass AbeClientInformationData extends Object
 // jfield AbeClientInformationData KEY NAME VERSION SPECIALNAME LICENSEID LICENSE_TYPE PREVIOUSLICENSEID OSNAME OSARCH OSVERSION OS HARDWARE LICENSESERVERS NEWLICENSE ISNEW SPECIAL
+// jfieldref AbeClientInformationData KEY NAME VERSION SPECIALNAME LICENSEID LICENSE_TYPE PREVIOUSLICENSEID OSNAME OSARCH OSVERSION OS HARDWARE LICENSESERVERS NEWLICENSE ISNEW SPECIAL
 var AbeClientInformationData__sinit: int = 0
 var AbeClientInformationData__sv_instance: int = 0
 fn AbeClientInformationData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbeClientInformationData__sget_instance(): int {
 }
 fn AbeClientInformationData__sset_instance(v: int): int {
     AbeClientInformationData__clinit()
-    AbeClientInformationData__sv_instance = v
+    AbeClientInformationData__sv_instance = jr_swap(AbeClientInformationData__sv_instance, v)
     return v
 }
 fn AbeClientInformationData__clinit(): int {
     if (AbeClientInformationData__sinit != 0) {
+        if (AbeClientInformationData__sinit == 2) {
+            return jr_noClassDef(jcid_AbeClientInformationData)
+        }
         return 0
     }
     AbeClientInformationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbeClientInformationData__sv_instance = AbeClientInformationData__new_0()
+    AbeClientInformationData__sv_instance = jr_swap(AbeClientInformationData__sv_instance, AbeClientInformationData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbeClientInformationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeClientInformationData__initFields(this: int): int {

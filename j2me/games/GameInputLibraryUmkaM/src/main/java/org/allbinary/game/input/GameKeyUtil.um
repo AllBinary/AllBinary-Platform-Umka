@@ -22,16 +22,24 @@ fn GameKeyUtil__sget_instance(): int {
 }
 fn GameKeyUtil__sset_instance(v: int): int {
     GameKeyUtil__clinit()
-    GameKeyUtil__sv_instance = v
+    GameKeyUtil__sv_instance = jr_swap(GameKeyUtil__sv_instance, v)
     return v
 }
 fn GameKeyUtil__clinit(): int {
     if (GameKeyUtil__sinit != 0) {
+        if (GameKeyUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameKeyUtil)
+        }
         return 0
     }
     GameKeyUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameKeyUtil__sv_instance = GameKeyUtil__new_0()
+    GameKeyUtil__sv_instance = jr_swap(GameKeyUtil__sv_instance, GameKeyUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameKeyUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameKeyUtil__initFields(this: int): int {

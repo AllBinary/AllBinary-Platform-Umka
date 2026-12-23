@@ -15,13 +15,22 @@
 
 // jclass ScoreComparator extends Object implements RecordComparator
 // jfield ScoreComparator logUtil isHighestBest
+// jfieldref ScoreComparator logUtil
 var ScoreComparator__sinit: int = 0
 fn ScoreComparator__clinit(): int {
     if (ScoreComparator__sinit != 0) {
+        if (ScoreComparator__sinit == 2) {
+            return jr_noClassDef(jcid_ScoreComparator)
+        }
         return 0
     }
     ScoreComparator__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ScoreComparator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScoreComparator__initFields(this: int): int {
@@ -57,23 +66,25 @@ fn ScoreComparator__m_getBestScore_0(this: int): int {
         return ((jt(ScoreComparator__uget_isHighestBest(this))) ? Long__sget_MAX_VALUE() : 0)
 }
 fn ScoreComparator__m_compare_2__pAA__xbyteA_byteA(this: int, p_recordOne: int, p_recordTwo: int): int {
-    var l_recordOne: int = p_recordOne
-    var l_recordTwo: int = p_recordTwo
-        var l_byteArrayInputStreamOne: int = ByteArrayInputStream__new_1(l_recordOne)
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+    var l_recordOne: int = jr_lhold(1, p_recordOne)
+    var l_recordTwo: int = jr_lhold(2, p_recordTwo)
+        var l_byteArrayInputStreamOne: int = jr_lset(3, ByteArrayInputStream__new_1(l_recordOne))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inputStreamOne: int = DataInputStream__new_1(l_byteArrayInputStreamOne)
+        var l_inputStreamOne: int = jr_lset(4, DataInputStream__new_1(l_byteArrayInputStreamOne))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_byteArrayInputStreamTwo: int = ByteArrayInputStream__new_1(l_recordTwo)
+        var l_byteArrayInputStreamTwo: int = jr_lset(5, ByteArrayInputStream__new_1(l_recordTwo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inputStreamTwo: int = DataInputStream__new_1(l_byteArrayInputStreamTwo)
+        var l_inputStreamTwo: int = jr_lset(6, DataInputStream__new_1(l_byteArrayInputStreamTwo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_scoreOne: int = 0
         var l_scoreTwo: int = 0
@@ -97,48 +108,45 @@ fn ScoreComparator__m_compare_2__pAA__xbyteA_byteA(this: int, p_recordOne: int, 
             break
         }
         if (jexc != 0 && (jr_catch(jcid_EOFException))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(7)
+            var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("compare"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_IOException))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(9)
+            var l_commonStrings: int = jr_lset(10, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("compare"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(11)
+            var l_commonStrings: int = jr_lset(12, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("compare"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(ScoreComparator__uget_isHighestBest(this)) {
-            return jm_getHighTooLow_2__hLL(this, l_scoreOne, l_scoreTwo)
+            return jr_fret(jm_getHighTooLow_2__hLL(this, l_scoreOne, l_scoreTwo))
         } else {
-            return jm_getLowTooHigh_2__hLL(this, l_scoreOne, l_scoreTwo)
+            return jr_fret(jm_getLowTooHigh_2__hLL(this, l_scoreOne, l_scoreTwo))
         }
-    return 0
+    return jr_fret(0)
 }
 fn ScoreComparator__m_getHighTooLow_2__pLL(this: int, p_scoreOne: int, p_scoreTwo: int): int {
     var l_scoreOne: int = p_scoreOne

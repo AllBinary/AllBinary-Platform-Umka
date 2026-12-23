@@ -22,16 +22,24 @@ fn CaptionAnimationHelperBase__sget_INSTANCE(): int {
 }
 fn CaptionAnimationHelperBase__sset_INSTANCE(v: int): int {
     CaptionAnimationHelperBase__clinit()
-    CaptionAnimationHelperBase__sv_INSTANCE = v
+    CaptionAnimationHelperBase__sv_INSTANCE = jr_swap(CaptionAnimationHelperBase__sv_INSTANCE, v)
     return v
 }
 fn CaptionAnimationHelperBase__clinit(): int {
     if (CaptionAnimationHelperBase__sinit != 0) {
+        if (CaptionAnimationHelperBase__sinit == 2) {
+            return jr_noClassDef(jcid_CaptionAnimationHelperBase)
+        }
         return 0
     }
     CaptionAnimationHelperBase__sinit = 1
+    jx0 := jexc
     Animation__clinit()
-    CaptionAnimationHelperBase__sv_INSTANCE = CaptionAnimationHelperBase__new_0()
+    CaptionAnimationHelperBase__sv_INSTANCE = jr_swap(CaptionAnimationHelperBase__sv_INSTANCE, CaptionAnimationHelperBase__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CaptionAnimationHelperBase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CaptionAnimationHelperBase__initFields(this: int): int {

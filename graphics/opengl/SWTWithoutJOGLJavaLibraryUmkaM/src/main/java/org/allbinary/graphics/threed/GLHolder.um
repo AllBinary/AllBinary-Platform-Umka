@@ -18,10 +18,18 @@
 var GLHolder__sinit: int = 0
 fn GLHolder__clinit(): int {
     if (GLHolder__sinit != 0) {
+        if (GLHolder__sinit == 2) {
+            return jr_noClassDef(jcid_GLHolder)
+        }
         return 0
     }
     GLHolder__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GLHolder__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GLHolder__initFields(this: int): int {

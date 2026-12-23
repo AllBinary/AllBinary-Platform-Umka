@@ -15,6 +15,7 @@
 
 // jclass InstallerInfo extends Object
 // jfield InstallerInfo logUtil
+// jfieldref InstallerInfo logUtil
 var InstallerInfo__sinit: int = 0
 var InstallerInfo__sv_instance: int = 0
 fn InstallerInfo__sget_instance(): int {
@@ -23,7 +24,7 @@ fn InstallerInfo__sget_instance(): int {
 }
 fn InstallerInfo__sset_instance(v: int): int {
     InstallerInfo__clinit()
-    InstallerInfo__sv_instance = v
+    InstallerInfo__sv_instance = jr_swap(InstallerInfo__sv_instance, v)
     return v
 }
 var InstallerInfo__sv_INITFILENAME: int = 0
@@ -33,7 +34,7 @@ fn InstallerInfo__sget_INITFILENAME(): int {
 }
 fn InstallerInfo__sset_INITFILENAME(v: int): int {
     InstallerInfo__clinit()
-    InstallerInfo__sv_INITFILENAME = v
+    InstallerInfo__sv_INITFILENAME = jr_swap(InstallerInfo__sv_INITFILENAME, v)
     return v
 }
 var InstallerInfo__sv_PACKAGE: int = 0
@@ -43,7 +44,7 @@ fn InstallerInfo__sget_PACKAGE(): int {
 }
 fn InstallerInfo__sset_PACKAGE(v: int): int {
     InstallerInfo__clinit()
-    InstallerInfo__sv_PACKAGE = v
+    InstallerInfo__sv_PACKAGE = jr_swap(InstallerInfo__sv_PACKAGE, v)
     return v
 }
 var InstallerInfo__sv_userName: int = 0
@@ -53,7 +54,7 @@ fn InstallerInfo__sget_userName(): int {
 }
 fn InstallerInfo__sset_userName(v: int): int {
     InstallerInfo__clinit()
-    InstallerInfo__sv_userName = v
+    InstallerInfo__sv_userName = jr_swap(InstallerInfo__sv_userName, v)
     return v
 }
 var InstallerInfo__sv_password: int = 0
@@ -63,7 +64,7 @@ fn InstallerInfo__sget_password(): int {
 }
 fn InstallerInfo__sset_password(v: int): int {
     InstallerInfo__clinit()
-    InstallerInfo__sv_password = v
+    InstallerInfo__sv_password = jr_swap(InstallerInfo__sv_password, v)
     return v
 }
 var InstallerInfo__sv_hasRead: int = 0
@@ -78,16 +79,24 @@ fn InstallerInfo__sset_hasRead(v: int): int {
 }
 fn InstallerInfo__clinit(): int {
     if (InstallerInfo__sinit != 0) {
+        if (InstallerInfo__sinit == 2) {
+            return jr_noClassDef(jcid_InstallerInfo)
+        }
         return 0
     }
     InstallerInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InstallerInfo__sv_instance = InstallerInfo__new_0()
-    InstallerInfo__sv_INITFILENAME = jr_str("installerdata.dat")
-    InstallerInfo__sv_PACKAGE = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())
-    InstallerInfo__sv_userName = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    InstallerInfo__sv_password = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    InstallerInfo__sv_instance = jr_swap(InstallerInfo__sv_instance, InstallerInfo__new_0())
+    InstallerInfo__sv_INITFILENAME = jr_swap(InstallerInfo__sv_INITFILENAME, jr_str("installerdata.dat"))
+    InstallerInfo__sv_PACKAGE = jr_swap(InstallerInfo__sv_PACKAGE, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
+    InstallerInfo__sv_userName = jr_swap(InstallerInfo__sv_userName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    InstallerInfo__sv_password = jr_swap(InstallerInfo__sv_password, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     InstallerInfo__sv_hasRead = 0
+    if (jexc != 0 && jx0 == 0) {
+        InstallerInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InstallerInfo__initFields(this: int): int {
@@ -118,12 +127,14 @@ fn InstallerInfo__new_0(): int {
     return this
 }
 fn InstallerInfo__m_write_0(this: int): int {
-        var l_FILEABPATH: int = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME())
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var l_FILEABPATH: int = jr_lset(1, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_newFile: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            var l_newFile: int = jr_lset(2, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
             if (jexc != 0) {
     break
     }
@@ -131,15 +142,15 @@ fn InstallerInfo__m_write_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_dataOutputStream: int = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
+            var l_dataOutputStream: int = jr_lset(3, jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile))
             if (jexc != 0) {
     break
     }
-            var l_cryptedUserName: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getUserName_0(this)))
+            var l_cryptedUserName: int = jr_lset(4, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getUserName_0(this))))
             if (jexc != 0) {
     break
     }
-            var l_cryptedPassword: int = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getPassword_0(this)))
+            var l_cryptedPassword: int = jr_lset(5, jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getPassword_0(this))))
             if (jexc != 0) {
     break
     }
@@ -155,51 +166,52 @@ fn InstallerInfo__m_write_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(6)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_str("Failed"), this, jr_str("write"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InstallerInfo__m_read_0(this: int): int {
-        var l_FILEABPATH: int = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME())
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+        var l_FILEABPATH: int = jr_lset(1, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            var l_file: int = jr_lset(2, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
             if (jexc != 0) {
     break
     }
             if jt(jm_isFile_0(l_file)) && jexc == 0 {
-                var l_iFile: int = AbFileLocalInputStream__new_1(l_file)
+                var l_iFile: int = jr_lset(3, AbFileLocalInputStream__new_1(l_file))
                 if (jexc != 0) {
     break
     }
-                var l_iData: int = AbDataInputStream__new_1(l_iFile)
+                var l_iData: int = jr_lset(4, AbDataInputStream__new_1(l_iFile))
                 if (jexc != 0) {
     break
     }
-                var l_decryptedUserName: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                var l_decryptedUserName: int = jr_lset(5, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                 if (jexc != 0) {
     break
     }
-                var l_decryptedPassword: int = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                var l_decryptedPassword: int = jr_lset(6, jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))))
                 if (jexc != 0) {
     break
     }
@@ -212,8 +224,8 @@ fn InstallerInfo__m_read_0(this: int): int {
     break
     }
             } else if jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0(l_FILEABPATH)), this, jr_str("read"))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(InstallerInfo__uget_logUtil(this)), jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0(l_FILEABPATH)), this, jr_str("read"))
                     if (jexc != 0) {
     break
     }
@@ -228,22 +240,21 @@ fn InstallerInfo__m_read_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_str("Failed"), this, jr_str("read"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InstallerInfo__s_setHasRead_1__pZ(p_value: int): int {
     InstallerInfo__clinit()
@@ -262,53 +273,61 @@ fn InstallerInfo__m_setPassword_1__pS(this: int, p_password: int): int {
     return 0
 }
 fn InstallerInfo__m_updateIfNeeded_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jnot(InstallerInfo__sget_hasRead())) {
             InstallerInfo__sset_hasRead(1)
             jm_read_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jt(jb(InstallerInfo__sget_userName() == 0)) || jt(jb(InstallerInfo__sget_password() == 0)))) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_str("Failed"), this, jr_str("updateIfNeeded"))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-    return 0
+    return jr_fret(0)
 }
 fn InstallerInfo__m_getUserName_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return InstallerInfo__sget_userName()
+        return jr_fret(InstallerInfo__sget_userName())
 }
 fn InstallerInfo__m_getPassword_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return InstallerInfo__sget_password()
+        return jr_fret(InstallerInfo__sget_password())
 }
 fn InstallerInfo__m_isValid_2__pSS(this: int, p_userName: int, p_password: int): int {
-    var l_userName: int = p_userName
-    var l_password: int = p_password
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_userName: int = jr_lhold(1, p_userName)
+    var l_password: int = jr_lhold(2, p_password)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(jt(jb(jt(jb(InstallerInfo__uget_userName(this) != 0)) && jt(jb(jm_compareTo_1__hS(InstallerInfo__uget_userName(this), l_userName) == 0)))) && jt(jb(InstallerInfo__uget_password(this) != 0)))) && jt(jb(jm_compareTo_1__hS(InstallerInfo__uget_password(this), l_password) == 0)))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 

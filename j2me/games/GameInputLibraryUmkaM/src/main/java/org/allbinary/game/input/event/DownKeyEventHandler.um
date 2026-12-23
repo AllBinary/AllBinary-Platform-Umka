@@ -15,6 +15,7 @@
 
 // jclass DownKeyEventHandler extends DownKeyEventHandlerBase
 // jfield DownKeyEventHandler playerInputIdFactory
+// jfieldref DownKeyEventHandler playerInputIdFactory
 var DownKeyEventHandler__sinit: int = 0
 var DownKeyEventHandler__sv_instance: int = 0
 fn DownKeyEventHandler__sget_instance(): int {
@@ -23,7 +24,7 @@ fn DownKeyEventHandler__sget_instance(): int {
 }
 fn DownKeyEventHandler__sset_instance(v: int): int {
     DownKeyEventHandler__clinit()
-    DownKeyEventHandler__sv_instance = v
+    DownKeyEventHandler__sv_instance = jr_swap(DownKeyEventHandler__sv_instance, v)
     return v
 }
 var DownKeyEventHandler__sv_instanceArray: int = 0
@@ -33,17 +34,25 @@ fn DownKeyEventHandler__sget_instanceArray(): int {
 }
 fn DownKeyEventHandler__sset_instanceArray(v: int): int {
     DownKeyEventHandler__clinit()
-    DownKeyEventHandler__sv_instanceArray = v
+    DownKeyEventHandler__sv_instanceArray = jr_swap(DownKeyEventHandler__sv_instanceArray, v)
     return v
 }
 fn DownKeyEventHandler__clinit(): int {
     if (DownKeyEventHandler__sinit != 0) {
+        if (DownKeyEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_DownKeyEventHandler)
+        }
         return 0
     }
     DownKeyEventHandler__sinit = 1
+    jx0 := jexc
     DownKeyEventHandlerBase__clinit()
-    DownKeyEventHandler__sv_instance = DownKeyEventHandler__new_0()
-    DownKeyEventHandler__sv_instanceArray = jr_arrayOf([]int{DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0()})
+    DownKeyEventHandler__sv_instance = jr_swap(DownKeyEventHandler__sv_instance, DownKeyEventHandler__new_0())
+    DownKeyEventHandler__sv_instanceArray = jr_swap(DownKeyEventHandler__sv_instanceArray, jr_arrayOfR([]int{DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0(), DownKeyEventHandlerBase__new_0()}))
+    if (jexc != 0 && jx0 == 0) {
+        DownKeyEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DownKeyEventHandler__initFields(this: int): int {
@@ -58,12 +67,14 @@ fn DownKeyEventHandler__s_getInstance_0(): int {
         return DownKeyEventHandler__sget_instance()
 }
 fn DownKeyEventHandler__m_getInstanceForDevice_1__pI(this: int, p_deviceId: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_deviceId: int = p_deviceId
         var l_playerInputId: int = jm_getPlayerForDevice_1__hI(DownKeyEventHandler__uget_playerInputIdFactory(this), l_deviceId)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(DownKeyEventHandler__sget_instanceArray(), l_playerInputId)
+        return jr_fret(jr_aget(DownKeyEventHandler__sget_instanceArray(), l_playerInputId))
 }
 fn DownKeyEventHandler__m_getInstanceForPlayer_1__pI(this: int, p_playerInputId: int): int {
     var l_playerInputId: int = p_playerInputId
@@ -90,21 +101,24 @@ fn DownKeyEventHandler__new_0(): int {
     return this
 }
 fn DownKeyEventHandler__m_removeAllListeners_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         DownKeyEventHandlerBase__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jr_alen(DownKeyEventHandler__sget_instanceArray()) - 1)
-            var jfirst_N67457: bool = true
+            var jfirst_N67465: bool = true
             for jexc == 0 {
-                if (!jfirst_N67457) {
+                if (!jfirst_N67465) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67457 = false
+                jfirst_N67465 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_removeAllListeners_0(jr_aget(DownKeyEventHandler__sget_instanceArray(), l_index))
             if (jexc != 0) {
     break
@@ -112,27 +126,30 @@ fn DownKeyEventHandler__m_removeAllListeners_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DownKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         DownKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jr_alen(DownKeyEventHandler__sget_instanceArray()) - 1)
-            var jfirst_N67667: bool = true
+            var jfirst_N67680: bool = true
             for jexc == 0 {
-                if (!jfirst_N67667) {
+                if (!jfirst_N67680) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67667 = false
+                jfirst_N67680 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface(jr_aget(DownKeyEventHandler__sget_instanceArray(), l_index), l_eventListenerInterface)
             if (jexc != 0) {
     break
@@ -140,27 +157,30 @@ fn DownKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInte
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DownKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         DownKeyEventHandlerBase__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jr_alen(DownKeyEventHandler__sget_instanceArray()) - 1)
-            var jfirst_N67908: bool = true
+            var jfirst_N67928: bool = true
             for jexc == 0 {
-                if (!jfirst_N67908) {
+                if (!jfirst_N67928) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67908 = false
+                jfirst_N67928 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_removeListener_1__hO__xEventListenerInterface(jr_aget(DownKeyEventHandler__sget_instanceArray(), l_index), l_eventListenerInterface)
             if (jexc != 0) {
     break
@@ -168,8 +188,8 @@ fn DownKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,10 +15,10 @@
 
 // jclass BufferedGameCanvasPaintHelper extends ProcessPaintable
 // jfield BufferedGameCanvasPaintHelper gameCanvas offScreenImage previousImage circularIndexUtil drawCircularIndexUtil anchor
+// jfieldref BufferedGameCanvasPaintHelper gameCanvas offScreenImage previousImage circularIndexUtil drawCircularIndexUtil
 var BufferedGameCanvasPaintHelper__sinit: int = 0
-var BufferedGameCanvasPaintHelper__sv_MAX_IMAGES: int = 0
+var BufferedGameCanvasPaintHelper__sv_MAX_IMAGES: int = 4
 fn BufferedGameCanvasPaintHelper__sget_MAX_IMAGES(): int {
-    BufferedGameCanvasPaintHelper__clinit()
     return BufferedGameCanvasPaintHelper__sv_MAX_IMAGES
 }
 fn BufferedGameCanvasPaintHelper__sset_MAX_IMAGES(v: int): int {
@@ -28,11 +28,19 @@ fn BufferedGameCanvasPaintHelper__sset_MAX_IMAGES(v: int): int {
 }
 fn BufferedGameCanvasPaintHelper__clinit(): int {
     if (BufferedGameCanvasPaintHelper__sinit != 0) {
+        if (BufferedGameCanvasPaintHelper__sinit == 2) {
+            return jr_noClassDef(jcid_BufferedGameCanvasPaintHelper)
+        }
         return 0
     }
     BufferedGameCanvasPaintHelper__sinit = 1
+    jx0 := jexc
     ProcessPaintable__clinit()
     BufferedGameCanvasPaintHelper__sv_MAX_IMAGES = 4
+    if (jexc != 0 && jx0 == 0) {
+        BufferedGameCanvasPaintHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BufferedGameCanvasPaintHelper__initFields(this: int): int {
@@ -40,7 +48,7 @@ fn BufferedGameCanvasPaintHelper__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    BufferedGameCanvasPaintHelper__uset_offScreenImage(this, jr_newArray(BufferedGameCanvasPaintHelper__sget_MAX_IMAGES()))
+    BufferedGameCanvasPaintHelper__uset_offScreenImage(this, jr_newArrayR(BufferedGameCanvasPaintHelper__sget_MAX_IMAGES()))
     if (jexc != 0) {
         return 0
     }
@@ -63,20 +71,22 @@ fn BufferedGameCanvasPaintHelper__initFields(this: int): int {
     return 0
 }
 fn BufferedGameCanvasPaintHelper__init_1(this: int, p_gameCanvas: int): int {
-    var l_gameCanvas: int = p_gameCanvas
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_gameCanvas: int = jr_lhold(1, p_gameCanvas)
     ProcessPaintable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BufferedGameCanvasPaintHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("No Longer Used")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BufferedGameCanvasPaintHelper__new_1(p_gameCanvas: int): int {
     BufferedGameCanvasPaintHelper__clinit()
@@ -88,31 +98,35 @@ fn BufferedGameCanvasPaintHelper__new_1(p_gameCanvas: int): int {
     return this
 }
 fn BufferedGameCanvasPaintHelper__m_process_0(this: int): int {
-        var l_myCanvas: int = (BufferedGameCanvasPaintHelper__uget_gameCanvas(this))
-        jm_draw_1__hU(l_myCanvas, jm_getGraphics_0(jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage(this), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(this)))))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_myCanvas: int = jr_lset(1, (BufferedGameCanvasPaintHelper__uget_gameCanvas(this)))
+        jm_draw_1__hU(l_myCanvas, jm_getGraphics_0(jr_aget(jr_tmp(BufferedGameCanvasPaintHelper__uget_offScreenImage(this)), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(this)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_next_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_next_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BufferedGameCanvasPaintHelper__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
-        BufferedGameCanvasPaintHelper__uset_previousImage(this, jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage(this), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(this))))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+        BufferedGameCanvasPaintHelper__uset_previousImage(this, jr_aget(jr_tmp(BufferedGameCanvasPaintHelper__uget_offScreenImage(this)), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawImage_4__hOIII(l_graphics, BufferedGameCanvasPaintHelper__uget_previousImage(this), 0, 0, BufferedGameCanvasPaintHelper__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

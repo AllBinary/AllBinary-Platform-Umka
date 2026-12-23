@@ -22,16 +22,24 @@ fn FileStreamFactory__sget_SINGLETON(): int {
 }
 fn FileStreamFactory__sset_SINGLETON(v: int): int {
     FileStreamFactory__clinit()
-    FileStreamFactory__sv_SINGLETON = v
+    FileStreamFactory__sv_SINGLETON = jr_swap(FileStreamFactory__sv_SINGLETON, v)
     return v
 }
 fn FileStreamFactory__clinit(): int {
     if (FileStreamFactory__sinit != 0) {
+        if (FileStreamFactory__sinit == 2) {
+            return jr_noClassDef(jcid_FileStreamFactory)
+        }
         return 0
     }
     FileStreamFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    FileStreamFactory__sv_SINGLETON = jr_swap(FileStreamFactory__sv_SINGLETON, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        FileStreamFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileStreamFactory__initFields(this: int): int {
@@ -39,7 +47,7 @@ fn FileStreamFactory__initFields(this: int): int {
 }
 fn FileStreamFactory__s_getInstance_0(): int {
     FileStreamFactory__clinit()
-        if jt(jb(FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(FileStreamFactory__sget_SINGLETON()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_0())
             if (jexc != 0) {
     return 0
@@ -71,59 +79,65 @@ fn FileStreamFactory__new_0(): int {
     return this
 }
 fn FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this: int, p_path: int, p_fileName: int): int {
-    var l_path: int = p_path
-    var l_fileName: int = p_fileName
-        var l_FILEABPATH: int = AbPath__new_2(l_path, l_fileName)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+    var l_fileName: int = jr_lhold(2, p_fileName)
+        var l_FILEABPATH: int = jr_lset(3, AbPath__new_2(l_path, l_fileName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+        var l_file: int = jr_lset(4, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+        return jr_fret(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
 }
 fn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: int, p_path: int, p_fileName: int): int {
-    var l_path: int = p_path
-    var l_fileName: int = p_fileName
-        var l_FILEABPATH: int = AbPath__new_2(l_path, l_fileName)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+    var l_fileName: int = jr_lhold(2, p_fileName)
+        var l_FILEABPATH: int = jr_lset(3, AbPath__new_2(l_path, l_fileName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+        var l_file: int = jr_lset(4, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_exists_0(l_file)) && jexc == 0 {
             jm_delete_0(l_file)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_createNewFile_0(l_file)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+        return jr_fret(AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
 }
 fn FileStreamFactory__m_delete_2__pSS(this: int, p_path: int, p_fileName: int): int {
-    var l_path: int = p_path
-    var l_fileName: int = p_fileName
-        var l_FILEABPATH: int = AbPath__new_2(l_path, l_fileName)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+    var l_fileName: int = jr_lhold(2, p_fileName)
+        var l_FILEABPATH: int = jr_lset(3, AbPath__new_2(l_path, l_fileName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_file: int = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+        var l_file: int = jr_lset(4, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_0(l_file)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

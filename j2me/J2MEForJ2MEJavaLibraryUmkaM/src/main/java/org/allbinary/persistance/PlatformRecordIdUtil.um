@@ -15,6 +15,7 @@
 
 // jclass PlatformRecordIdUtil extends Object
 // jfield PlatformRecordIdUtil PLATFORM_SHORT_NAME
+// jfieldref PlatformRecordIdUtil PLATFORM_SHORT_NAME
 var PlatformRecordIdUtil__sinit: int = 0
 var PlatformRecordIdUtil__sv_instance: int = 0
 fn PlatformRecordIdUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PlatformRecordIdUtil__sget_instance(): int {
 }
 fn PlatformRecordIdUtil__sset_instance(v: int): int {
     PlatformRecordIdUtil__clinit()
-    PlatformRecordIdUtil__sv_instance = v
+    PlatformRecordIdUtil__sv_instance = jr_swap(PlatformRecordIdUtil__sv_instance, v)
     return v
 }
 fn PlatformRecordIdUtil__clinit(): int {
     if (PlatformRecordIdUtil__sinit != 0) {
+        if (PlatformRecordIdUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PlatformRecordIdUtil)
+        }
         return 0
     }
     PlatformRecordIdUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlatformRecordIdUtil__sv_instance = PlatformRecordIdUtil__new_0()
+    PlatformRecordIdUtil__sv_instance = jr_swap(PlatformRecordIdUtil__sv_instance, PlatformRecordIdUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlatformRecordIdUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlatformRecordIdUtil__initFields(this: int): int {
@@ -63,8 +72,10 @@ fn PlatformRecordIdUtil__s_getInstance_0(): int {
         return PlatformRecordIdUtil__sget_instance()
 }
 fn PlatformRecordIdUtil__m_getRecordId_2__pOS__xAbeClientInformationInterface_String(this: int, p_abeClientInformation: int, p_baseRecordId: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_baseRecordId: int = p_baseRecordId
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_toShortString_0(l_abeClientInformation)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(this)), l_baseRecordId))
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_baseRecordId: int = jr_lhold(3, p_baseRecordId)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_toShortString_0(l_abeClientInformation))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(this)), l_baseRecordId)))
 }
 

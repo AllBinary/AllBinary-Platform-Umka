@@ -22,16 +22,24 @@ fn NullHighScoresSingletonFactory__sget_SINGLETON(): int {
 }
 fn NullHighScoresSingletonFactory__sset_SINGLETON(v: int): int {
     NullHighScoresSingletonFactory__clinit()
-    NullHighScoresSingletonFactory__sv_SINGLETON = v
+    NullHighScoresSingletonFactory__sv_SINGLETON = jr_swap(NullHighScoresSingletonFactory__sv_SINGLETON, v)
     return v
 }
 fn NullHighScoresSingletonFactory__clinit(): int {
     if (NullHighScoresSingletonFactory__sinit != 0) {
+        if (NullHighScoresSingletonFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NullHighScoresSingletonFactory)
+        }
         return 0
     }
     NullHighScoresSingletonFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullHighScoresSingletonFactory__sv_SINGLETON = HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str("High Scores Not Loaded"), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+    NullHighScoresSingletonFactory__sv_SINGLETON = jr_swap(NullHighScoresSingletonFactory__sv_SINGLETON, HighScores__new_3(jr_tmp(jgetf_LOADING(CommonStrings__s_getInstance_0())), jr_str("High Scores Not Loaded"), jgetf_PERIODS(CommonStrings__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        NullHighScoresSingletonFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullHighScoresSingletonFactory__initFields(this: int): int {

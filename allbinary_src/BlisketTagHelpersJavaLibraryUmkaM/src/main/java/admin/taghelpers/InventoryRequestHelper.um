@@ -15,13 +15,22 @@
 
 // jclass InventoryRequestHelper extends ModifyTable
 // jfield InventoryRequestHelper logUtil basicItemData itemInterface
+// jfieldref InventoryRequestHelper logUtil basicItemData itemInterface
 var InventoryRequestHelper__sinit: int = 0
 fn InventoryRequestHelper__clinit(): int {
     if (InventoryRequestHelper__sinit != 0) {
+        if (InventoryRequestHelper__sinit == 2) {
+            return jr_noClassDef(jcid_InventoryRequestHelper)
+        }
         return 0
     }
     InventoryRequestHelper__sinit = 1
+    jx0 := jexc
     ModifyTable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InventoryRequestHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventoryRequestHelper__initFields(this: int): int {
@@ -36,29 +45,31 @@ fn InventoryRequestHelper__initFields(this: int): int {
     return 0
 }
 fn InventoryRequestHelper__init_2(this: int, p_propertiesHashMap: int, p_pageContext: int): int {
-    var l_propertiesHashMap: int = p_propertiesHashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_propertiesHashMap: int = jr_lhold(1, p_propertiesHashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     ModifyTable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InventoryRequestHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_inventoryTag: int = jm_get_1__hS(l_propertiesHashMap, AbTagData__sget_PARENT())
+        var l_inventoryTag: int = jr_lset(3, jm_get_1__hS(l_propertiesHashMap, AbTagData__sget_PARENT()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_itemView: int = jm_getInventoryItemView_1__hO__xHelperTag(InventoryItemViewParentTagHelper__s_getInstance_0(), l_inventoryTag)
+        var l_itemView: int = jr_lset(4, jm_getInventoryItemView_1__hO__xHelperTag(InventoryItemViewParentTagHelper__s_getInstance_0(), l_inventoryTag))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InventoryRequestHelper__uset_itemInterface(this, jm_getItemInterface_0(l_itemView))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__new_2(p_propertiesHashMap: int, p_pageContext: int): int {
     InventoryRequestHelper__clinit()
@@ -70,13 +81,15 @@ fn InventoryRequestHelper__new_2(p_propertiesHashMap: int, p_pageContext: int): 
     return this
 }
 fn InventoryRequestHelper__m_insert_0(this: int): int {
-        var jret_N72046: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var jret_N72061: int = 0
         for true {
-            var l_dataMappingInterface: int = jm_getItemInterface_0(this)
+            var l_dataMappingInterface: int = jr_lset(1, jr_cast(jm_getItemInterface_0(this), jccid_TableMappingInterface))
             if (jexc != 0) {
     break
     }
-            var l_values: int = jm_toVector_0(l_dataMappingInterface)
+            var l_values: int = jr_lset(2, jm_toVector_0(l_dataMappingInterface))
             if (jexc != 0) {
     break
     }
@@ -84,8 +97,8 @@ fn InventoryRequestHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_str("Successfully Added Product")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(3, jr_str("Successfully Added Product"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
                 if (jexc != 0) {
     break
@@ -94,44 +107,45 @@ fn InventoryRequestHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72046 = l_success
+            jret_N72061 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to add item to Inventory")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            var l_error: int = jr_lset(5, jr_str("Failed to add item to Inventory"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings(this)), this, jr_str("insert()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72046
+    return jr_fret(jret_N72061)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__m_delete_0(this: int): int {
-        var jret_N72586: int = 0
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+        var jret_N72615: int = 0
         for true {
-            var l_dataMappingInterface: int = jm_getItemInterface_0(this)
+            var l_dataMappingInterface: int = jr_lset(2, jr_cast(jm_getItemInterface_0(this), jccid_TableMappingInterface))
             if (jexc != 0) {
     break
     }
-            var l_id: int = jm_getKey_0(l_dataMappingInterface)
+            var l_id: int = jr_lset(3, jr_cast(jm_getKey_0(l_dataMappingInterface), jccid_String))
             if (jexc != 0) {
     break
     }
@@ -139,7 +153,7 @@ fn InventoryRequestHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -163,11 +177,11 @@ fn InventoryRequestHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jm_toString_0(l_stringBuffer)
+            var l_success: int = jr_lset(4, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil(this), l_success, this, jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings(this)))
                 if (jexc != 0) {
     break
@@ -176,38 +190,39 @@ fn InventoryRequestHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72586 = l_success
+            jret_N72615 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to remove item with from Inventory")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            var l_error: int = jr_lset(6, jr_str("Failed to remove item with from Inventory"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings(this)), this, jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72586
+    return jr_fret(jret_N72615)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__m_update_0(this: int): int {
-        var jret_N73377: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N73431: int = 0
         for true {
             jm_delete_0(this)
             if (jexc != 0) {
@@ -217,8 +232,8 @@ fn InventoryRequestHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_str("Item Successfully Updated")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(1, jr_str("Item Successfully Updated"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
                 if (jexc != 0) {
     break
@@ -227,35 +242,34 @@ fn InventoryRequestHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73377 = l_success
+            jret_N73431 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed To Update Item")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed To Update Item"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73377
+    return jr_fret(jret_N73431)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryRequestHelper__m_getItemInterface_0(this: int): int {
         return InventoryRequestHelper__uget_itemInterface(this)

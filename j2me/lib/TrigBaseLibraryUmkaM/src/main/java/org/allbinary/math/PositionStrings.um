@@ -15,6 +15,7 @@
 
 // jclass PositionStrings extends Object
 // jfield PositionStrings X Y X_LABEL Y_LABEL Z_LABEL DX_LABEL DY_LABEL DZ_LABEL
+// jfieldref PositionStrings X Y X_LABEL Y_LABEL Z_LABEL DX_LABEL DY_LABEL DZ_LABEL
 var PositionStrings__sinit: int = 0
 var PositionStrings__sv_instance: int = 0
 fn PositionStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PositionStrings__sget_instance(): int {
 }
 fn PositionStrings__sset_instance(v: int): int {
     PositionStrings__clinit()
-    PositionStrings__sv_instance = v
+    PositionStrings__sv_instance = jr_swap(PositionStrings__sv_instance, v)
     return v
 }
 fn PositionStrings__clinit(): int {
     if (PositionStrings__sinit != 0) {
+        if (PositionStrings__sinit == 2) {
+            return jr_noClassDef(jcid_PositionStrings)
+        }
         return 0
     }
     PositionStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PositionStrings__sv_instance = PositionStrings__new_0()
+    PositionStrings__sv_instance = jr_swap(PositionStrings__sv_instance, PositionStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PositionStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PositionStrings__initFields(this: int): int {

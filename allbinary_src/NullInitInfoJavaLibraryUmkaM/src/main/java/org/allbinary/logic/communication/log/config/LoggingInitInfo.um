@@ -22,7 +22,7 @@ fn LoggingInitInfo__sget_logConfigInfoList(): int {
 }
 fn LoggingInitInfo__sset_logConfigInfoList(v: int): int {
     LoggingInitInfo__clinit()
-    LoggingInitInfo__sv_logConfigInfoList = v
+    LoggingInitInfo__sv_logConfigInfoList = jr_swap(LoggingInitInfo__sv_logConfigInfoList, v)
     return v
 }
 var LoggingInitInfo__sv_hasRead: int = 0
@@ -37,12 +37,20 @@ fn LoggingInitInfo__sset_hasRead(v: int): int {
 }
 fn LoggingInitInfo__clinit(): int {
     if (LoggingInitInfo__sinit != 0) {
+        if (LoggingInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_LoggingInitInfo)
+        }
         return 0
     }
     LoggingInitInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LoggingInitInfo__sv_logConfigInfoList = 0
+    LoggingInitInfo__sv_logConfigInfoList = jr_swap(LoggingInitInfo__sv_logConfigInfoList, 0)
     LoggingInitInfo__sv_hasRead = 0
+    if (jexc != 0 && jx0 == 0) {
+        LoggingInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LoggingInitInfo__initFields(this: int): int {
@@ -76,7 +84,7 @@ fn LoggingInitInfo__s_write_0(): int {
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
-            jexc = 0
+            jr_exc0()
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -94,7 +102,7 @@ fn LoggingInitInfo__s_read_0(): int {
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
-            jexc = 0
+            jr_exc0()
             jthrow(l_e)
             if (jexc != 0) {
     return 0
@@ -129,9 +137,9 @@ fn LoggingInitInfo__s_updateIfNeeded_0(): int {
     return 0
 }
 fn LoggingInitInfo__m_isValid_0(this: int): int {
-        var jret_N67438: int = 0
+        var jret_N67440: int = 0
         for true {
-            jret_N67438 = 1
+            jret_N67440 = 1
             if (jexc == 0) {
     jexc = -1
     }
@@ -139,12 +147,12 @@ fn LoggingInitInfo__m_isValid_0(this: int): int {
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
-            jexc = 0
+            jr_exc0()
             return 0
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67438
+    return jret_N67440
     }
     return 0
 }
@@ -163,35 +171,37 @@ fn LoggingInitInfo__s_get_0(): int {
         return LoggingInitInfo__sget_logConfigInfoList()
 }
 fn LoggingInitInfo__s_getTypeList_0(): int {
+    jr_fenter2(0, 3)
     LoggingInitInfo__clinit()
         LoggingInitInfo__s_updateIfNeeded_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_allLogTypeVector: int = BasicArrayListD__new_0()
+        var l_allLogTypeVector: int = jr_lset(0, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(LoggingInitInfo__sget_logConfigInfoList())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67814: bool = true
+            var jfirst_N67821: bool = true
             for true {
-                if (!jfirst_N67814) {
+                if (!jfirst_N67821) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67814 = false
+                jfirst_N67821 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_logConfigInfo: int = jr_aget(jgetf_objectArray(LoggingInitInfo__sget_logConfigInfoList()), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_logConfigInfo: int = jr_lset(1, jr_aget(jgetf_objectArray(LoggingInitInfo__sget_logConfigInfoList()), l_index))
             if (jexc != 0) {
     break
     }
-            var l_logTypeVector: int = jm_getTypeVector_0(l_logConfigInfo)
+            var l_logTypeVector: int = jr_lset(2, jm_getTypeVector_0(l_logConfigInfo))
             if (jexc != 0) {
     break
     }
@@ -207,17 +217,19 @@ fn LoggingInitInfo__s_getTypeList_0(): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_allLogTypeVector
+        return jr_fret(l_allLogTypeVector)
 }
 fn LoggingInitInfo__m_getNumberOfLogConfigs_0(this: int): int {
-        return jm_size_0(LoggingInitInfo__sget_logConfigInfoList())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_size_0(LoggingInitInfo__sget_logConfigInfoList()))
 }
 fn LoggingInitInfo__m_toString_0(this: int): int {
-        var jret_N68214: int = 0
+        var jret_N68232: int = 0
         for true {
-            jret_N68214 = 0
+            jret_N68232 = 0
             if (jexc == 0) {
     jexc = -1
     }
@@ -225,12 +237,12 @@ fn LoggingInitInfo__m_toString_0(this: int): int {
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
-            jexc = 0
+            jr_exc0()
             return jr_str("Error")
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68214
+    return jret_N68232
     }
     return 0
 }

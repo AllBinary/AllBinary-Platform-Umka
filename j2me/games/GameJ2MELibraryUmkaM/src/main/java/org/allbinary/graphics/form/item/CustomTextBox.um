@@ -15,13 +15,22 @@
 
 // jclass CustomTextBox extends GameCommandCanvas implements RawKeyEventListener
 // jfield CustomTextBox textFieldItem inputFactory
+// jfieldref CustomTextBox textFieldItem inputFactory
 var CustomTextBox__sinit: int = 0
 fn CustomTextBox__clinit(): int {
     if (CustomTextBox__sinit != 0) {
+        if (CustomTextBox__sinit == 2) {
+            return jr_noClassDef(jcid_CustomTextBox)
+        }
         return 0
     }
     CustomTextBox__sinit = 1
+    jx0 := jexc
     GameCommandCanvas__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CustomTextBox__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomTextBox__initFields(this: int): int {
@@ -32,40 +41,42 @@ fn CustomTextBox__initFields(this: int): int {
     return 0
 }
 fn CustomTextBox__init_8(this: int, p_cmdListener: int, p_label: int, p_text: int, p_maxSize: int, p_constraints: int, p_font: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_cmdListener: int = p_cmdListener
-    var l_label: int = p_label
-    var l_text: int = p_text
+    jr_fenter3(0, 9, 0)
+    jr_lhold(0, this)
+    var l_cmdListener: int = jr_lhold(1, p_cmdListener)
+    var l_label: int = jr_lhold(2, p_label)
+    var l_text: int = jr_lhold(3, p_text)
     var l_maxSize: int = p_maxSize
     var l_constraints: int = p_constraints
-    var l_font: int = p_font
-    var l_backgroundBasicColor: int = p_backgroundBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    var l_font: int = jr_lhold(4, p_font)
+    var l_backgroundBasicColor: int = jr_lhold(5, p_backgroundBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(6, p_foregroundBasicColor)
         GameCommandCanvas__init_4(this, l_cmdListener, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomTextBox__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+        var l_stringUtil: int = jr_lset(7, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_textFieldItem: int = ABTextFieldItem__new_10(this, TextItemVisitor__new_0(), jgetf_EMPTY_STRING(l_stringUtil), jgetf_EMPTY_STRING(l_stringUtil), l_maxSize, 0, jgetf_EMPTY_STRING(l_stringUtil), l_font, l_backgroundBasicColor, l_foregroundBasicColor)
+        var l_textFieldItem: int = jr_lset(8, ABTextFieldItem__new_10(this, TextItemVisitor__new_0(), jgetf_EMPTY_STRING(l_stringUtil), jgetf_EMPTY_STRING(l_stringUtil), l_maxSize, 0, jgetf_EMPTY_STRING(l_stringUtil), l_font, l_backgroundBasicColor, l_foregroundBasicColor))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setString_1__hS(l_textFieldItem, l_text)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CustomTextBox__uset_textFieldItem(this, l_textFieldItem)
         jm_setTitle_1__hS(this, l_label)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__new_8(p_cmdListener: int, p_label: int, p_text: int, p_maxSize: int, p_constraints: int, p_font: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
     CustomTextBox__clinit()
@@ -80,56 +91,66 @@ fn CustomTextBox__m_submit_0(this: int): int {
     return 0
 }
 fn CustomTextBox__m_onEventRaw_3__pIIZ(this: int, p_keyCode: int, p_deviceId: int, p_repeated: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
     var l_keyCode: int = p_keyCode
     var l_deviceId: int = p_deviceId
     var l_repeated: int = p_repeated
-        jm_putF_3__hSOS(CustomTextBox__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START(CustomTextBox__uget_commonStrings(this))), l_keyCode)), this, jr_str("onEvent"))
+        jm_putF_3__hSOS(jr_tmp(CustomTextBox__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START(CustomTextBox__uget_commonStrings(this))), l_keyCode)), this, jr_str("onEvent"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_keyPressedByDevice_2__hII(this, l_keyCode, l_deviceId)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_keyPressed_1__pI(this: int, p_keyCode: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_keyCode: int = p_keyCode
         jm_keyPressedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_keyReleased_1__pI(this: int, p_keyCode: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_keyCode: int = p_keyCode
         jm_keyReleasedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_keyRepeated_1__pI(this: int, p_keyCode: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_keyCode: int = p_keyCode
         jm_keyRepeatedByDevice_2__hII(this, l_keyCode, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_keyPressedByDevice_2__pII(this: int, p_keyCode: int, p_deviceId: int): int {
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
     var l_keyCode: int = p_keyCode
     var l_deviceId: int = p_deviceId
         for true {
-            jm_putF_3__hSOS(CustomTextBox__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_keyCode)), this, jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(CustomTextBox__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_keyCode)), this, jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings(this)))
             if (jexc != 0) {
     break
     }
-            var l_platformKeyFactory: int = PlatformKeyFactory__s_getInstance_0()
+            var l_platformKeyFactory: int = jr_lset(2, PlatformKeyFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_input: int = jm_getInstanceById_1__hI(CustomTextBox__uget_inputFactory(this), l_keyCode)
+            var l_input: int = jr_lset(3, jm_getInstanceById_1__hI(CustomTextBox__uget_inputFactory(this), l_keyCode))
             if (jexc != 0) {
     break
     }
@@ -150,17 +171,16 @@ fn CustomTextBox__m_keyPressedByDevice_2__pII(this: int, p_keyCode: int, p_devic
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_put_4__hSOSU(CustomTextBox__uget_logUtil(this), jgetf_EXCEPTION(CustomTextBox__uget_commonStrings(this)), this, jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_keyReleasedByDevice_2__pII(this: int, p_keyCode: int, p_deviceId: int): int {
     var l_keyCode: int = p_keyCode
@@ -168,47 +188,51 @@ fn CustomTextBox__m_keyReleasedByDevice_2__pII(this: int, p_keyCode: int, p_devi
     return 0
 }
 fn CustomTextBox__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         jm_setColor_1__hI(l_graphics, CustomTextBox__uget_backgroundColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_fillRect_4__hIIII(l_graphics, 0, 0, jm_getLastWidth_0(CustomTextBox__uget_displayInfo(this)), jm_getLastHeight_0(CustomTextBox__uget_displayInfo(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setColor_1__hI(l_graphics, CustomTextBox__uget_foregroundColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(J2MEUtil__s_isJ2ME_0())) && jexc == 0 {
             jm_drawString_4__hSIII(l_graphics, jm_getTitle_0(this), 8, 1, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_paintXY_3__hOII__xGraphics_int_int(this, l_graphics, 8, ji(jm_getHeight_0(jm_getFont_0(l_graphics)) + 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameCommandCanvas__m_paint_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_paintXY_3__pOII__xGraphics_int_int(this: int, p_graphics: int, p_x: int, p_y: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
     var l_x: int = p_x
     var l_y: int = p_y
         jm_paintXY_3__hOII__xGraphics_int_int(CustomTextBox__uget_textFieldItem(this), l_graphics, l_x, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomTextBox__m_getTextFieldItem_0(this: int): int {
         return CustomTextBox__uget_textFieldItem(this)

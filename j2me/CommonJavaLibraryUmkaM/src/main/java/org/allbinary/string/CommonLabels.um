@@ -15,6 +15,7 @@
 
 // jclass CommonLabels extends Object
 // jfield CommonLabels WIDTH_LABEL HEIGHT_LABEL END_LABEL TOTAL_LABEL INDEX_LABEL START_LABEL COMMAND_LABEL NAME_LABEL START ELAPSED CURRENT NEXT ITEM_LABEL RESULT_ COLON_SEP
+// jfieldref CommonLabels WIDTH_LABEL HEIGHT_LABEL END_LABEL TOTAL_LABEL INDEX_LABEL START_LABEL COMMAND_LABEL NAME_LABEL START ELAPSED CURRENT NEXT ITEM_LABEL RESULT_ COLON_SEP
 var CommonLabels__sinit: int = 0
 var CommonLabels__sv_instance: int = 0
 fn CommonLabels__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommonLabels__sget_instance(): int {
 }
 fn CommonLabels__sset_instance(v: int): int {
     CommonLabels__clinit()
-    CommonLabels__sv_instance = v
+    CommonLabels__sv_instance = jr_swap(CommonLabels__sv_instance, v)
     return v
 }
 fn CommonLabels__clinit(): int {
     if (CommonLabels__sinit != 0) {
+        if (CommonLabels__sinit == 2) {
+            return jr_noClassDef(jcid_CommonLabels)
+        }
         return 0
     }
     CommonLabels__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommonLabels__sv_instance = CommonLabels__new_0()
+    CommonLabels__sv_instance = jr_swap(CommonLabels__sv_instance, CommonLabels__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommonLabels__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommonLabels__initFields(this: int): int {

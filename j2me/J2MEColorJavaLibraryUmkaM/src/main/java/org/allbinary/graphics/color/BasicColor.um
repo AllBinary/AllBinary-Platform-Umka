@@ -15,35 +15,46 @@
 
 // jclass BasicColor extends Object
 // jfield BasicColor name value redComponent greenComponent blueComponent alphaComponent red green blue alpha
+// jfieldref BasicColor name
 var BasicColor__sinit: int = 0
 fn BasicColor__clinit(): int {
     if (BasicColor__sinit != 0) {
+        if (BasicColor__sinit == 2) {
+            return jr_noClassDef(jcid_BasicColor)
+        }
         return 0
     }
     BasicColor__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicColor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicColor__initFields(this: int): int {
     return 0
 }
 fn BasicColor__init_3(this: int, p_alphaValue: int, p_value: int, p_name: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     var l_alphaValue: int = p_alphaValue
     var l_value: int = p_value
-    var l_name: int = p_name
+    var l_name: int = jr_lhold(1, p_name)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BasicColor__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         BasicColor__uset_name(this, l_name)
         var l_tempValue: int = 0
-        var l_basicColorUtil: int = BasicColorUtil__s_getInstance_0()
+        var l_basicColorUtil: int = jr_lset(2, BasicColorUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jgetf_isAlpha(l_basicColorUtil)) && jexc == 0 {
             if jt(jgetf_ffOpaque(l_basicColorUtil)) && jexc == 0 {
@@ -52,13 +63,13 @@ fn BasicColor__init_3(this: int, p_alphaValue: int, p_value: int, p_name: int): 
                 l_tempValue = (0x00000000 | l_value)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             l_tempValue = l_value
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_alphaInt: int = (((jishr(l_tempValue, 24)) & 255))
         BasicColor__uset_alpha(this, jr_i16(l_alphaInt))
@@ -73,7 +84,7 @@ fn BasicColor__init_3(this: int, p_alphaValue: int, p_value: int, p_name: int): 
         BasicColor__uset_blue(this, jr_i16(l_blueInt))
         BasicColor__uset_blueComponent(this, jd2f(jd(jr_ddiv(jf((jd2f(jl2d(l_blueInt)))), jf(jd(255.0))))))
         BasicColor__uset_value(this, l_tempValue)
-    return 0
+    return jr_fret(0)
 }
 fn BasicColor__new_3(p_alphaValue: int, p_value: int, p_name: int): int {
     BasicColor__clinit()
@@ -91,55 +102,57 @@ fn BasicColor__m_toInt_0(this: int): int {
         return BasicColor__uget_value(this)
 }
 fn BasicColor__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("BasicColor: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Alpha: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_alpha(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Red: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_red(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Green: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_green(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Blue: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_blue(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Value: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, BasicColor__uget_value(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicColor__m_getName_0(this: int): int {
         return BasicColor__uget_name(this)

@@ -22,7 +22,7 @@ fn NullAndroidCanvas__sget_NULL_CANVAS(): int {
 }
 fn NullAndroidCanvas__sset_NULL_CANVAS(v: int): int {
     NullAndroidCanvas__clinit()
-    NullAndroidCanvas__sv_NULL_CANVAS = v
+    NullAndroidCanvas__sv_NULL_CANVAS = jr_swap(NullAndroidCanvas__sv_NULL_CANVAS, v)
     return v
 }
 var NullAndroidCanvas__sv_NULL_MEDIA_PLAYER: int = 0
@@ -32,17 +32,25 @@ fn NullAndroidCanvas__sget_NULL_MEDIA_PLAYER(): int {
 }
 fn NullAndroidCanvas__sset_NULL_MEDIA_PLAYER(v: int): int {
     NullAndroidCanvas__clinit()
-    NullAndroidCanvas__sv_NULL_MEDIA_PLAYER = v
+    NullAndroidCanvas__sv_NULL_MEDIA_PLAYER = jr_swap(NullAndroidCanvas__sv_NULL_MEDIA_PLAYER, v)
     return v
 }
 fn NullAndroidCanvas__clinit(): int {
     if (NullAndroidCanvas__sinit != 0) {
+        if (NullAndroidCanvas__sinit == 2) {
+            return jr_noClassDef(jcid_NullAndroidCanvas)
+        }
         return 0
     }
     NullAndroidCanvas__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullAndroidCanvas__sv_NULL_CANVAS = Canvas__new_0()
-    NullAndroidCanvas__sv_NULL_MEDIA_PLAYER = MediaPlayer__new_0()
+    NullAndroidCanvas__sv_NULL_CANVAS = jr_swap(NullAndroidCanvas__sv_NULL_CANVAS, Canvas__new_0())
+    NullAndroidCanvas__sv_NULL_MEDIA_PLAYER = jr_swap(NullAndroidCanvas__sv_NULL_MEDIA_PLAYER, MediaPlayer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullAndroidCanvas__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullAndroidCanvas__initFields(this: int): int {

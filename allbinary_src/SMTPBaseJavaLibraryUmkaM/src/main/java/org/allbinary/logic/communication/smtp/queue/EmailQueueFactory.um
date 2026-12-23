@@ -22,16 +22,24 @@ fn EmailQueueFactory__sget_emailQueueInterface(): int {
 }
 fn EmailQueueFactory__sset_emailQueueInterface(v: int): int {
     EmailQueueFactory__clinit()
-    EmailQueueFactory__sv_emailQueueInterface = v
+    EmailQueueFactory__sv_emailQueueInterface = jr_swap(EmailQueueFactory__sv_emailQueueInterface, v)
     return v
 }
 fn EmailQueueFactory__clinit(): int {
     if (EmailQueueFactory__sinit != 0) {
+        if (EmailQueueFactory__sinit == 2) {
+            return jr_noClassDef(jcid_EmailQueueFactory)
+        }
         return 0
     }
     EmailQueueFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EmailQueueFactory__sv_emailQueueInterface = BasicEmailQueue__s_getInstance_0()
+    EmailQueueFactory__sv_emailQueueInterface = jr_swap(EmailQueueFactory__sv_emailQueueInterface, BasicEmailQueue__s_getInstance_0())
+    if (jexc != 0 && jx0 == 0) {
+        EmailQueueFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EmailQueueFactory__initFields(this: int): int {

@@ -21,16 +21,24 @@ fn LocalPlayerBuildingEventHandler__sget_eventHandler(): int {
 }
 fn LocalPlayerBuildingEventHandler__sset_eventHandler(v: int): int {
     LocalPlayerBuildingEventHandler__clinit()
-    LocalPlayerBuildingEventHandler__sv_eventHandler = v
+    LocalPlayerBuildingEventHandler__sv_eventHandler = jr_swap(LocalPlayerBuildingEventHandler__sv_eventHandler, v)
     return v
 }
 fn LocalPlayerBuildingEventHandler__clinit(): int {
     if (LocalPlayerBuildingEventHandler__sinit != 0) {
+        if (LocalPlayerBuildingEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_LocalPlayerBuildingEventHandler)
+        }
         return 0
     }
     LocalPlayerBuildingEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    LocalPlayerBuildingEventHandler__sv_eventHandler = LocalPlayerBuildingEventHandler__new_0()
+    LocalPlayerBuildingEventHandler__sv_eventHandler = jr_swap(LocalPlayerBuildingEventHandler__sv_eventHandler, LocalPlayerBuildingEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LocalPlayerBuildingEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LocalPlayerBuildingEventHandler__initFields(this: int): int {
@@ -61,13 +69,15 @@ fn LocalPlayerBuildingEventHandler__s_getInstance_0(): int {
         return LocalPlayerBuildingEventHandler__sget_eventHandler()
 }
 fn LocalPlayerBuildingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_buildingEventListenerInterface: int = (l_eventListenerInterface)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_buildingEventListenerInterface: int = jr_lset(3, (l_eventListenerInterface))
         jm_onBuildingEvent_1__hO__xRTSLayerEvent(l_buildingEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

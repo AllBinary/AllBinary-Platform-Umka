@@ -17,10 +17,18 @@
 var ModDomHelper__sinit: int = 0
 fn ModDomHelper__clinit(): int {
     if (ModDomHelper__sinit != 0) {
+        if (ModDomHelper__sinit == 2) {
+            return jr_noClassDef(jcid_ModDomHelper)
+        }
         return 0
     }
     ModDomHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ModDomHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ModDomHelper__initFields(this: int): int {
@@ -47,143 +55,153 @@ fn ModDomHelper__new_0(): int {
     return this
 }
 fn ModDomHelper__s_createTextNode_3__pOSS(p_document: int, p_name: int, p_text: int): int {
+    jr_fenter2(0, 5)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_name: int = p_name
-    var l_text: int = p_text
-        var l_newValueNode: int = jm_createElement_1__hS(l_document, l_name)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_text: int = jr_lhold(2, p_text)
+        var l_newValueNode: int = jr_lset(3, jm_createElement_1__hS(l_document, l_name))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_newValueTextNode: int = jm_createTextNode_1__hS(l_document, l_text)
+        var l_newValueTextNode: int = jr_lset(4, jm_createTextNode_1__hS(l_document, l_text))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_newValueNode, l_newValueTextNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newValueNode
+        return jr_fret(l_newValueNode)
 }
 fn ModDomHelper__s_createValueNode_2__pOS(p_document: int, p_text: int): int {
+    jr_fenter2(0, 2)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_text: int = p_text
-        return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_VALUE(), l_text)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_text: int = jr_lhold(1, p_text)
+        return jr_fret(ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_VALUE(), l_text))
 }
 fn ModDomHelper__s_createNameNode_2__pOS(p_document: int, p_text: int): int {
+    jr_fenter2(0, 2)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_text: int = p_text
-        return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_NAME(), l_text)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_text: int = jr_lhold(1, p_text)
+        return jr_fret(ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_NAME(), l_text))
 }
 fn ModDomHelper__s_createIndexNode_2__pOI(p_document: int, p_index: int): int {
+    jr_fenter2(0, 1)
     ModDomHelper__clinit()
-    var l_document: int = p_document
+    var l_document: int = jr_lhold(0, p_document)
     var l_index: int = p_index
-        return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, DomData__sget_INDEX(), jm_toString_0(Integer__new_1(l_index)))
+        return jr_fret(ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, jr_tmp(DomData__sget_INDEX()), jm_toString_0(Integer__new_1(l_index))))
 }
 fn ModDomHelper__s_createNameValueNodes_4__pOSSS(p_document: int, p_elementName: int, p_nameText: int, p_valueText: int): int {
+    jr_fenter2(0, 5)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_elementName: int = p_elementName
-    var l_nameText: int = p_nameText
-    var l_valueText: int = p_valueText
-        var l_newNode: int = jm_createElement_1__hS(l_document, l_elementName)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_elementName: int = jr_lhold(1, p_elementName)
+    var l_nameText: int = jr_lhold(2, p_nameText)
+    var l_valueText: int = jr_lhold(3, p_valueText)
+        var l_newNode: int = jr_lset(4, jm_createElement_1__hS(l_document, l_elementName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createNameNode_2__hOS__xDocument_String(l_document, l_nameText))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createValueNode_2__hOS__xDocument_String(l_document, l_valueText))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ModDomHelper__s_createNameValueNodes_3__pOSS(p_document: int, p_elementNameAndNameText: int, p_valueText: int): int {
+    jr_fenter2(0, 4)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_elementNameAndNameText: int = p_elementNameAndNameText
-    var l_valueText: int = p_valueText
-        var l_newNode: int = ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_document, l_elementNameAndNameText, l_elementNameAndNameText, l_valueText)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_elementNameAndNameText: int = jr_lhold(1, p_elementNameAndNameText)
+    var l_valueText: int = jr_lhold(2, p_valueText)
+        var l_newNode: int = jr_lset(3, ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_document, l_elementNameAndNameText, l_elementNameAndNameText, l_valueText))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ModDomHelper__s_createNameValueIndexNodes_4__pOSIS(p_document: int, p_elementNameAndNameText: int, p_index: int, p_valueText: int): int {
+    jr_fenter2(0, 4)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_elementNameAndNameText: int = p_elementNameAndNameText
+    var l_document: int = jr_lhold(0, p_document)
+    var l_elementNameAndNameText: int = jr_lhold(1, p_elementNameAndNameText)
     var l_index: int = p_index
-    var l_valueText: int = p_valueText
-        var l_newNode: int = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, l_elementNameAndNameText, l_valueText)
+    var l_valueText: int = jr_lhold(2, p_valueText)
+        var l_newNode: int = jr_lset(3, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, l_elementNameAndNameText, l_valueText))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createIndexNode_2__hOI__xDocument_int(l_document, l_index))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ModDomHelper__s_createNameValueNodes_3__pOSO(p_document: int, p_rootNode: int, p_hashMap: int): int {
+    jr_fenter2(0, 4)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_rootNode: int = p_rootNode
-    var l_hashMap: int = p_hashMap
-        var l_node: int = jm_createElement_1__hS(l_document, l_rootNode)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_rootNode: int = jr_lhold(1, p_rootNode)
+    var l_hashMap: int = jr_lhold(2, p_hashMap)
+        var l_node: int = jr_lset(3, jm_createElement_1__hS(l_document, l_rootNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNameValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap)
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap))
 }
 fn ModDomHelper__s_createNameValueNodes_3__pOOO(p_document: int, p_node: int, p_hashMap: int): int {
+    jr_fenter2(0, 11)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_node: int = p_node
-    var l_hashMap: int = p_hashMap
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    var l_document: int = jr_lhold(0, p_document)
+    var l_node: int = jr_lhold(1, p_node)
+    var l_hashMap: int = jr_lhold(2, p_hashMap)
+        var l_stringUtil: int = jr_lset(3, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keySet: int = jm_keySet_0(l_hashMap)
+        var l_keySet: int = jr_lset(4, jm_keySet_0(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyArray: int = jm_toArray_0(l_keySet)
+        var l_keyArray: int = jr_lset(5, jm_toArray_0(l_keySet))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_keyArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N70750: bool = true
+            var jfirst_N70835: bool = true
             for true {
-                if (!jfirst_N70750) {
+                if (!jfirst_N70835) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N70750 = false
+                jfirst_N70835 = false
                 if (!jt(jb(l_i < l_size))) {
                     break
                 }
-            var l_objectKey: int = jr_aget(l_keyArray, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_objectKey: int = jr_lset(6, jr_aget(l_keyArray, l_i))
             if (jexc != 0) {
     break
     }
-            var l_name: int = l_objectKey
-            var l_anyType: int = jm_get_1__hO__xAny(l_hashMap, l_objectKey)
+            var l_name: int = jr_lset(7, l_objectKey)
+            var l_anyType: int = jr_lset(8, jm_get_1__hO__xAny(l_hashMap, l_objectKey))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_anyType == 0)) {
-                var l_value: int = jgetf_EMPTY_STRING(l_stringUtil)
+                var l_value: int = jr_lset(10, jgetf_EMPTY_STRING(l_stringUtil))
                 if (jexc != 0) {
     break
     }
@@ -192,7 +210,7 @@ fn ModDomHelper__s_createNameValueNodes_3__pOOO(p_document: int, p_node: int, p_
     break
     }
             } else if jt(jb(jisa(jclass(l_anyType), jcid_String))) {
-                var l_value: int = jm_getNonNull_1__hS(l_stringUtil, l_anyType)
+                var l_value: int = jr_lset(9, jm_getNonNull_1__hS(l_stringUtil, l_anyType))
                 if (jexc != 0) {
     break
     }
@@ -214,40 +232,42 @@ fn ModDomHelper__s_createNameValueNodes_3__pOOO(p_document: int, p_node: int, p_
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ModDomHelper__s_createNameValueNodes_4__pOSSO(p_document: int, p_rootNodeName: int, p_duplicateNodeName: int, p_valueVector: int): int {
+    jr_fenter2(0, 7)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_rootNodeName: int = p_rootNodeName
-    var l_duplicateNodeName: int = p_duplicateNodeName
-    var l_valueVector: int = p_valueVector
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    var l_document: int = jr_lhold(0, p_document)
+    var l_rootNodeName: int = jr_lhold(1, p_rootNodeName)
+    var l_duplicateNodeName: int = jr_lhold(2, p_duplicateNodeName)
+    var l_valueVector: int = jr_lhold(3, p_valueVector)
+        var l_stringUtil: int = jr_lset(4, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_node: int = jm_createElement_1__hS(l_document, l_rootNodeName)
+        var l_node: int = jr_lset(5, jm_createElement_1__hS(l_document, l_rootNodeName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_valueVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N71753: bool = true
+            var jfirst_N71872: bool = true
             for true {
-                if (!jfirst_N71753) {
+                if (!jfirst_N71872) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N71753 = false
+                jfirst_N71872 = false
                 if (!jt(jb(l_i < l_size))) {
                     break
                 }
-            var l_value: int = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hI(l_valueVector, l_i))
+            if jpendN > 0 { jr_safe() }
+            var l_value: int = jr_lset(6, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hI(l_valueVector, l_i)))
             if (jexc != 0) {
     break
     }
@@ -258,40 +278,42 @@ fn ModDomHelper__s_createNameValueNodes_4__pOSSO(p_document: int, p_rootNodeName
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ModDomHelper__s_createNameValueIndexNodes_4__pOSSO(p_document: int, p_rootNodeName: int, p_duplicateNodeName: int, p_valueVector: int): int {
+    jr_fenter2(0, 7)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_rootNodeName: int = p_rootNodeName
-    var l_duplicateNodeName: int = p_duplicateNodeName
-    var l_valueVector: int = p_valueVector
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    var l_document: int = jr_lhold(0, p_document)
+    var l_rootNodeName: int = jr_lhold(1, p_rootNodeName)
+    var l_duplicateNodeName: int = jr_lhold(2, p_duplicateNodeName)
+    var l_valueVector: int = jr_lhold(3, p_valueVector)
+        var l_stringUtil: int = jr_lset(4, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_node: int = jm_createElement_1__hS(l_document, l_rootNodeName)
+        var l_node: int = jr_lset(5, jm_createElement_1__hS(l_document, l_rootNodeName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_valueVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N72258: bool = true
+            var jfirst_N72394: bool = true
             for true {
-                if (!jfirst_N72258) {
+                if (!jfirst_N72394) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72258 = false
+                jfirst_N72394 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_value: int = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hI(l_valueVector, l_index))
+            if jpendN > 0 { jr_safe() }
+            var l_value: int = jr_lset(6, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hI(l_valueVector, l_index)))
             if (jexc != 0) {
     break
     }
@@ -302,62 +324,65 @@ fn ModDomHelper__s_createNameValueIndexNodes_4__pOSSO(p_document: int, p_rootNod
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 fn ModDomHelper__s_createNodeWithValueNodes_3__pOSO(p_document: int, p_rootNode: int, p_hashMap: int): int {
+    jr_fenter2(0, 4)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_rootNode: int = p_rootNode
-    var l_hashMap: int = p_hashMap
-        var l_node: int = jm_createElement_1__hS(l_document, l_rootNode)
+    var l_document: int = jr_lhold(0, p_document)
+    var l_rootNode: int = jr_lhold(1, p_rootNode)
+    var l_hashMap: int = jr_lhold(2, p_hashMap)
+        var l_node: int = jr_lset(3, jm_createElement_1__hS(l_document, l_rootNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNodeWithValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap)
+        return jr_fret(ModDomHelper__s_createNodeWithValueNodes_3__hOOO__xDocument_Node_HashMap(l_document, l_node, l_hashMap))
 }
 fn ModDomHelper__s_createNodeWithValueNodes_3__pOOO(p_document: int, p_node: int, p_hashMap: int): int {
+    jr_fenter2(0, 9)
     ModDomHelper__clinit()
-    var l_document: int = p_document
-    var l_node: int = p_node
-    var l_hashMap: int = p_hashMap
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    var l_document: int = jr_lhold(0, p_document)
+    var l_node: int = jr_lhold(1, p_node)
+    var l_hashMap: int = jr_lhold(2, p_hashMap)
+        var l_stringUtil: int = jr_lset(3, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keySet: int = jm_keySet_0(l_hashMap)
+        var l_keySet: int = jr_lset(4, jm_keySet_0(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyArray: int = jm_toArray_0(l_keySet)
+        var l_keyArray: int = jr_lset(5, jm_toArray_0(l_keySet))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_keyArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N73011: bool = true
+            var jfirst_N73176: bool = true
             for true {
-                if (!jfirst_N73011) {
+                if (!jfirst_N73176) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N73011 = false
+                jfirst_N73176 = false
                 if (!jt(jb(l_i < l_size))) {
                     break
                 }
-            var l_name: int = jr_aget(l_keyArray, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_name: int = jr_lset(6, jr_aget(l_keyArray, l_i))
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_get_1__hS(l_hashMap, l_name)
+            var l_anyType: int = jr_lset(7, jm_get_1__hS(l_hashMap, l_name))
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_getNonNull_1__hS(l_stringUtil, l_anyType)
+            var l_value: int = jr_lset(8, jm_getNonNull_1__hS(l_stringUtil, l_anyType))
             if (jexc != 0) {
     break
     }
@@ -368,8 +393,8 @@ fn ModDomHelper__s_createNodeWithValueNodes_3__pOOO(p_document: int, p_node: int
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

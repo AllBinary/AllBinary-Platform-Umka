@@ -22,16 +22,24 @@ fn NullPaintable__sget_SINGLETON(): int {
 }
 fn NullPaintable__sset_SINGLETON(v: int): int {
     NullPaintable__clinit()
-    NullPaintable__sv_SINGLETON = v
+    NullPaintable__sv_SINGLETON = jr_swap(NullPaintable__sv_SINGLETON, v)
     return v
 }
 fn NullPaintable__clinit(): int {
     if (NullPaintable__sinit != 0) {
+        if (NullPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_NullPaintable)
+        }
         return 0
     }
     NullPaintable__sinit = 1
+    jx0 := jexc
     Paintable__clinit()
-    NullPaintable__sv_SINGLETON = NullPaintable__new_0()
+    NullPaintable__sv_SINGLETON = jr_swap(NullPaintable__sv_SINGLETON, NullPaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullPaintable__initFields(this: int): int {

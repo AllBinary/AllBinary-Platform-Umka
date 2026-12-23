@@ -15,6 +15,7 @@
 
 // jclass SmallLongFactory extends Object
 // jfield SmallLongFactory NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY STRING_ARRAY MIN lastMin lastNegativeMin
+// jfieldref SmallLongFactory INTEGER_ARRAY STRING_ARRAY
 var SmallLongFactory__sinit: int = 0
 var SmallLongFactory__sv_instance: int = 0
 fn SmallLongFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SmallLongFactory__sget_instance(): int {
 }
 fn SmallLongFactory__sset_instance(v: int): int {
     SmallLongFactory__clinit()
-    SmallLongFactory__sv_instance = v
+    SmallLongFactory__sv_instance = jr_swap(SmallLongFactory__sv_instance, v)
     return v
 }
 fn SmallLongFactory__clinit(): int {
     if (SmallLongFactory__sinit != 0) {
+        if (SmallLongFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SmallLongFactory)
+        }
         return 0
     }
     SmallLongFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SmallLongFactory__sv_instance = SmallLongFactory__new_0()
+    SmallLongFactory__sv_instance = jr_swap(SmallLongFactory__sv_instance, SmallLongFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SmallLongFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SmallLongFactory__initFields(this: int): int {
@@ -44,11 +53,11 @@ fn SmallLongFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    SmallLongFactory__uset_INTEGER_ARRAY(this, jr_newArray(ji(SmallLongFactory__uget_NEGATIVE_MAX(this) + SmallLongFactory__uget_POSITIVE_MAX(this))))
+    SmallLongFactory__uset_INTEGER_ARRAY(this, jr_newArrayR(ji(SmallLongFactory__uget_NEGATIVE_MAX(this) + SmallLongFactory__uget_POSITIVE_MAX(this))))
     if (jexc != 0) {
         return 0
     }
-    SmallLongFactory__uset_STRING_ARRAY(this, jr_newArray(ji(SmallLongFactory__uget_NEGATIVE_MAX(this) + SmallLongFactory__uget_POSITIVE_MAX(this))))
+    SmallLongFactory__uset_STRING_ARRAY(this, jr_newArrayR(ji(SmallLongFactory__uget_NEGATIVE_MAX(this) + SmallLongFactory__uget_POSITIVE_MAX(this))))
     if (jexc != 0) {
         return 0
     }
@@ -71,47 +80,51 @@ fn SmallLongFactory__s_getInstance_0(): int {
         return SmallLongFactory__sget_instance()
 }
 fn SmallLongFactory__m_initWithRange_2__pII(this: int, p_value: int, p_negativeValue: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
     var l_negativeValue: int = p_negativeValue
         {
             var l_index: int = ji(l_value - 1)
-            var jfirst_N66462: bool = true
+            var jfirst_N66466: bool = true
             for true {
-                if (!jfirst_N66462) {
+                if (!jfirst_N66466) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N66462 = false
+                jfirst_N66466 = false
                 if (!jt(jb(l_index >= SmallLongFactory__uget_lastMin(this)))) {
                     break
                 }
-            jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(this), ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(this)), Long__new_1(l_index))
+            if jpendN > 0 { jr_safe() }
+            jr_aset(jr_tmp(SmallLongFactory__uget_INTEGER_ARRAY(this)), ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(this)), Long__new_1(l_index))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(l_negativeValue - 1)
-            var jfirst_N66635: bool = true
+            var jfirst_N66640: bool = true
             for true {
-                if (!jfirst_N66635) {
+                if (!jfirst_N66640) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N66635 = false
+                jfirst_N66640 = false
                 if (!jt(jb(l_index >= SmallLongFactory__uget_lastNegativeMin(this)))) {
                     break
                 }
-            jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(this), l_index, Long__new_1(ji(0 - l_index)))
+            if jpendN > 0 { jr_safe() }
+            jr_aset(jr_tmp(SmallLongFactory__uget_INTEGER_ARRAY(this)), l_index, Long__new_1(ji(0 - l_index)))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(SmallLongFactory__uget_lastMin(this) < l_value)) {
             SmallLongFactory__uset_lastMin(this, l_value)
@@ -120,59 +133,63 @@ fn SmallLongFactory__m_initWithRange_2__pII(this: int, p_value: int, p_negativeV
         if jt(jb(SmallLongFactory__uget_lastNegativeMin(this) < l_negativeValue)) {
             SmallLongFactory__uset_lastNegativeMin(this, l_negativeValue)
         }
-    return 0
+    return jr_fret(0)
 }
 fn SmallLongFactory__m_init_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(this), 0) == 0)) && jexc == 0 {
             if jt(jb(jt(jb(SmallLongFactory__uget_lastMin(this) < SmallLongFactory__uget_POSITIVE_MAX(this))) || jt(jb(SmallLongFactory__uget_lastNegativeMin(this) < SmallLongFactory__uget_NEGATIVE_MAX(this))))) {
                 {
                     var l_index: int = ji(SmallLongFactory__uget_POSITIVE_MAX(this) - 1)
-                    var jfirst_N67130: bool = true
+                    var jfirst_N67140: bool = true
                     for true {
-                        if (!jfirst_N67130) {
+                        if (!jfirst_N67140) {
                             l_index = ji(l_index - 1)
                         }
-                        jfirst_N67130 = false
+                        jfirst_N67140 = false
                         if (!jt(jb(l_index >= SmallLongFactory__uget_lastMin(this)))) {
                             break
                         }
-                    jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(this), ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(this)), Long__new_1(l_index))
+                    if jpendN > 0 { jr_safe() }
+                    jr_aset(jr_tmp(SmallLongFactory__uget_INTEGER_ARRAY(this)), ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(this)), Long__new_1(l_index))
                     if (jexc != 0) {
     break
     }
                     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 {
                     var l_index: int = ji(SmallLongFactory__uget_NEGATIVE_MAX(this) - 1)
-                    var jfirst_N67306: bool = true
+                    var jfirst_N67317: bool = true
                     for true {
-                        if (!jfirst_N67306) {
+                        if (!jfirst_N67317) {
                             l_index = ji(l_index - 1)
                         }
-                        jfirst_N67306 = false
+                        jfirst_N67317 = false
                         if (!jt(jb(l_index >= SmallLongFactory__uget_lastNegativeMin(this)))) {
                             break
                         }
-                    jr_aset(SmallLongFactory__uget_INTEGER_ARRAY(this), l_index, Long__new_1(ji(0 - l_index)))
+                    if jpendN > 0 { jr_safe() }
+                    jr_aset(jr_tmp(SmallLongFactory__uget_INTEGER_ARRAY(this)), l_index, Long__new_1(ji(0 - l_index)))
                     if (jexc != 0) {
     break
     }
                     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 SmallLongFactory__uset_lastMin(this, SmallLongFactory__uget_POSITIVE_MAX(this))
                 SmallLongFactory__uset_lastNegativeMin(this, SmallLongFactory__uget_NEGATIVE_MAX(this))
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SmallLongFactory__init_0(this: int): int {
     Object__init_0(this)
@@ -202,17 +219,19 @@ fn SmallLongFactory__m_getInstanceNoThrow_1__pL(this: int, p_index: int): int {
         return jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(this), ji((ji(l_index)) + SmallLongFactory__uget_NEGATIVE_MAX(this)))
 }
 fn SmallLongFactory__m_getString_1__pI(this: int, p_index: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_index: int = p_index
         var l_i: int = ji(l_index + SmallLongFactory__uget_NEGATIVE_MAX(this))
         if jt(jb(jr_aget(SmallLongFactory__uget_STRING_ARRAY(this), l_i) == 0)) && jexc == 0 {
-            jr_aset(SmallLongFactory__uget_STRING_ARRAY(this), l_i, jm_toString_0(jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(this), l_i)))
+            jr_aset(jr_tmp(SmallLongFactory__uget_STRING_ARRAY(this)), l_i, jm_toString_0(jr_aget(SmallLongFactory__uget_INTEGER_ARRAY(this), l_i)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(SmallLongFactory__uget_STRING_ARRAY(this), l_i)
+        return jr_fret(jr_aget(SmallLongFactory__uget_STRING_ARRAY(this), l_i))
 }
 

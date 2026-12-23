@@ -15,10 +15,10 @@
 
 // jclass CategoryProperties extends Object implements CategoryPropertiesInterface
 // jfield CategoryProperties logUtil category
+// jfieldref CategoryProperties logUtil category
 var CategoryProperties__sinit: int = 0
-var CategoryProperties__sv_MAXDEPTH: int = 0
+var CategoryProperties__sv_MAXDEPTH: int = 100
 fn CategoryProperties__sget_MAXDEPTH(): int {
-    CategoryProperties__clinit()
     return CategoryProperties__sv_MAXDEPTH
 }
 fn CategoryProperties__sset_MAXDEPTH(v: int): int {
@@ -28,11 +28,19 @@ fn CategoryProperties__sset_MAXDEPTH(v: int): int {
 }
 fn CategoryProperties__clinit(): int {
     if (CategoryProperties__sinit != 0) {
+        if (CategoryProperties__sinit == 2) {
+            return jr_noClassDef(jcid_CategoryProperties)
+        }
         return 0
     }
     CategoryProperties__sinit = 1
+    jx0 := jexc
     Object__clinit()
     CategoryProperties__sv_MAXDEPTH = 100
+    if (jexc != 0 && jx0 == 0) {
+        CategoryProperties__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CategoryProperties__initFields(this: int): int {
@@ -65,20 +73,22 @@ fn CategoryProperties__new_1(p_name: int): int {
     return this
 }
 fn CategoryProperties__init_b_1(this: int, p_node: int): int {
-    var l_node: int = p_node
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     CategoryProperties__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         CategoryProperties__uset_category(this, CategoryUtil__s_getNameFromNode_1__hO__xNode(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryProperties__new_b_1(p_node: int): int {
     CategoryProperties__clinit()
@@ -90,20 +100,22 @@ fn CategoryProperties__new_b_1(p_node: int): int {
     return this
 }
 fn CategoryProperties__init_c_1(this: int, p_categoryPropertiesHashMap: int): int {
-    var l_categoryPropertiesHashMap: int = p_categoryPropertiesHashMap
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_categoryPropertiesHashMap: int = jr_lhold(1, p_categoryPropertiesHashMap)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     CategoryProperties__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         CategoryProperties__uset_category(this, jr_newString1(jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_NAME(CategoryData__s_getInstance_0()))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryProperties__new_c_1(p_categoryPropertiesHashMap: int): int {
     CategoryProperties__clinit()
@@ -121,32 +133,37 @@ fn CategoryProperties__m_isRoot_0(this: int): int {
         return 0
 }
 fn CategoryProperties__m_getKey_0(this: int): int {
-        return jm_getValue_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getValue_0(this))
 }
 fn CategoryProperties__m_getValue_0(this: int): int {
         return CategoryProperties__uget_category(this)
 }
 fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: int, p_categoryHierarchyInterface: int): int {
-    var l_categoryHierarchyInterface: int = p_categoryHierarchyInterface
-        var l_abPathData: int = AbPathData__s_getInstance_0()
+    jr_fenter2(2, 6)
+    jr_lhold(2, this)
+    var l_categoryHierarchyInterface: int = jr_lhold(3, p_categoryHierarchyInterface)
+        var l_abPathData: int = jr_lset(4, AbPathData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pathStringBuffer: int = StringMaker__new_0()
+        var l_pathStringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = BasicArrayListD__new_0()
+        var l_list: int = jr_hold(1, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nextParentCategoryInterface: int = jm_getParent_0(l_categoryHierarchyInterface)
+        var l_nextParentCategoryInterface: int = jr_lset(5, jm_getParent_0(l_categoryHierarchyInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(this != jm_getProperties_0(l_nextParentCategoryInterface))) && jexc == 0 {
             var l_depthIndex: int = 0
             for jt(jb(l_nextParentCategoryInterface != 0)) {
+                if jpendN > 0 { jr_safe() }
                 if jt(jm_isRealRoot_0(jm_getProperties_0(l_nextParentCategoryInterface))) && jexc == 0 {
                     break
                 }
@@ -163,7 +180,7 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: int, p
                     if (jexc != 0) {
     break
     }
-                    jm_addAt_2__hIS(l_list, 0, jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(jm_getProperties_0(l_nextParentCategoryInterface)))))
+                    jm_addAt_2__hIS(l_list, 0, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData))), jm_getValue_0(jm_getProperties_0(l_nextParentCategoryInterface)))))
                     if (jexc != 0) {
     break
     }
@@ -177,7 +194,7 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: int, p
                 if (jexc != 0) {
     break
     }
-                l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface))
+                l_nextParentCategoryInterface = jr_lset(5, jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface)))
                 if (jexc != 0) {
     break
     }
@@ -190,35 +207,36 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: int, p
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_pathStringBuffer, 0, jm_length_0(l_pathStringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData))), jm_getValue_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N73787: bool = true
+            var jfirst_N73860: bool = true
             for true {
-                if (!jfirst_N73787) {
+                if (!jfirst_N73860) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73787 = false
+                jfirst_N73860 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_pathStringBuffer, jm_get_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
@@ -226,32 +244,36 @@ fn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface(this: int, p
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(CategoryProperties__uget_logUtil(this), jr_concat(jr_str("path = "), jm_toString_0(l_pathStringBuffer)), this, jr_str("getPath"))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(CategoryProperties__uget_logUtil(this)), jr_concat(jr_str("path = "), jm_toString_0(l_pathStringBuffer)), this, jr_str("getPath"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return AbPath__new_2(jm_toString_0(l_pathStringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        return jr_fret(AbPath__new_2(jr_tmp(jm_toString_0(l_pathStringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn CategoryProperties__m_getFileName_0(this: int): int {
-        return jr_concat(jr_concat(jm_getValue_0(this), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_concatF(jr_concat(jr_tmp(jm_getValue_0(this)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), 1, 0))
 }
 fn CategoryProperties__m_getWebAppPath_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(Exception__new_1(jr_str("Not Root")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryProperties__m_setValue_1__pS(this: int, p_value: int): int {
     var l_value: int = p_value
@@ -259,42 +281,48 @@ fn CategoryProperties__m_setValue_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn CategoryProperties__m_isValid_0(this: int): int {
-        var l_returnBoolean: int = Boolean__s_valueOf_1__hZ(0)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_returnBoolean: int = jr_lset(1, Boolean__s_valueOf_1__hZ(0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this), 1, AbSqlData__sget_MAXSTRING())) && jexc == 0 {
-            l_returnBoolean = Boolean__s_valueOf_1__hZ(1)
+            l_returnBoolean = jr_lset(1, Boolean__s_valueOf_1__hZ(1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_returnBoolean
+        return jr_fret(l_returnBoolean)
 }
 fn CategoryProperties__m_toHashMap_0(this: int): int {
-        var l_categoryHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_categoryHashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), CategoryProperties__uget_category(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryHashMap
+        return jr_fret(l_categoryHashMap)
 }
 fn CategoryProperties__m_toVector_0(this: int): int {
-        var l_categoryVector: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_categoryVector: int = jr_lset(1, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_categoryVector, CategoryProperties__uget_category(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_categoryVector
+        return jr_fret(l_categoryVector)
 }
 fn CategoryProperties__m_toValidationInfoDoc_0(this: int): int {
         return 0

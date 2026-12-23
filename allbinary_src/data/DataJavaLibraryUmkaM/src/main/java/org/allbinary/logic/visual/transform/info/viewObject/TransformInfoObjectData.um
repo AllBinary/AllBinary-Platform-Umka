@@ -15,6 +15,7 @@
 
 // jclass TransformInfoObjectData extends Object
 // jfield TransformInfoObjectData UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+// jfieldref TransformInfoObjectData UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
 var TransformInfoObjectData__sinit: int = 0
 var TransformInfoObjectData__sv_instance: int = 0
 fn TransformInfoObjectData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TransformInfoObjectData__sget_instance(): int {
 }
 fn TransformInfoObjectData__sset_instance(v: int): int {
     TransformInfoObjectData__clinit()
-    TransformInfoObjectData__sv_instance = v
+    TransformInfoObjectData__sv_instance = jr_swap(TransformInfoObjectData__sv_instance, v)
     return v
 }
 fn TransformInfoObjectData__clinit(): int {
     if (TransformInfoObjectData__sinit != 0) {
+        if (TransformInfoObjectData__sinit == 2) {
+            return jr_noClassDef(jcid_TransformInfoObjectData)
+        }
         return 0
     }
     TransformInfoObjectData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransformInfoObjectData__sv_instance = TransformInfoObjectData__new_0()
+    TransformInfoObjectData__sv_instance = jr_swap(TransformInfoObjectData__sv_instance, TransformInfoObjectData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TransformInfoObjectData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformInfoObjectData__initFields(this: int): int {

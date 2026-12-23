@@ -15,6 +15,7 @@
 
 // jclass CellPositionsUtil extends Object
 // jfield CellPositionsUtil reusableSingleThreadedSurroundingList surroundArray
+// jfieldref CellPositionsUtil reusableSingleThreadedSurroundingList surroundArray
 var CellPositionsUtil__sinit: int = 0
 var CellPositionsUtil__sv_instance: int = 0
 fn CellPositionsUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CellPositionsUtil__sget_instance(): int {
 }
 fn CellPositionsUtil__sset_instance(v: int): int {
     CellPositionsUtil__clinit()
-    CellPositionsUtil__sv_instance = v
+    CellPositionsUtil__sv_instance = jr_swap(CellPositionsUtil__sv_instance, v)
     return v
 }
 fn CellPositionsUtil__clinit(): int {
     if (CellPositionsUtil__sinit != 0) {
+        if (CellPositionsUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CellPositionsUtil)
+        }
         return 0
     }
     CellPositionsUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CellPositionsUtil__sv_instance = CellPositionsUtil__new_0()
+    CellPositionsUtil__sv_instance = jr_swap(CellPositionsUtil__sv_instance, CellPositionsUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CellPositionsUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CellPositionsUtil__initFields(this: int): int {
@@ -40,7 +49,7 @@ fn CellPositionsUtil__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    CellPositionsUtil__uset_surroundArray(this, jr_arrayOf([]int{jr_arrayOf([]int{(-1), (-1)}), jr_arrayOf([]int{0, (-1)}), jr_arrayOf([]int{1, (-1)}), jr_arrayOf([]int{(-1), 1}), jr_arrayOf([]int{0, 1}), jr_arrayOf([]int{1, 1}), jr_arrayOf([]int{1, 0}), jr_arrayOf([]int{(-1), 0})}))
+    CellPositionsUtil__uset_surroundArray(this, jr_arrayOfR([]int{jr_arrayOf([]int{(-1), (-1)}), jr_arrayOf([]int{0, (-1)}), jr_arrayOf([]int{1, (-1)}), jr_arrayOf([]int{(-1), 1}), jr_arrayOf([]int{0, 1}), jr_arrayOf([]int{1, 1}), jr_arrayOf([]int{1, 0}), jr_arrayOf([]int{(-1), 0})}))
     if (jexc != 0) {
         return 0
     }
@@ -67,56 +76,60 @@ fn CellPositionsUtil__s_getInstance_0(): int {
         return CellPositionsUtil__sget_instance()
 }
 fn CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList(this: int, p_geographicMapInterface: int, p_topRightGeographicMapCellPosition: int, p_columns: int, p_rows: int, p_reusableList: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_topRightGeographicMapCellPosition: int = p_topRightGeographicMapCellPosition
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_topRightGeographicMapCellPosition: int = jr_lhold(2, p_topRightGeographicMapCellPosition)
     var l_columns: int = p_columns
     var l_rows: int = p_rows
-    var l_reusableList: int = p_reusableList
+    var l_reusableList: int = jr_lhold(3, p_reusableList)
         jm_clear_0(l_reusableList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_geographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface)
+        var l_geographicMapCellPositionFactory: int = jr_lset(4, jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_lastColumn: int = ji(jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columns)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_lastRow: int = ji(jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rows)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt((jb(jt(jb(l_columns > 1)) && jt(jb(l_lastColumn > jm_getColumns_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))) || jt((jb(jt(jb(l_rows > 1)) && jt(jb(l_lastRow > jm_getRows_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))))))) && jexc == 0 {
-            return l_reusableList
+            return jr_fret(l_reusableList)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_rowIndex: int = 0
-            var jfirst_N69438: bool = true
+            var jfirst_N69450: bool = true
             for true {
-                if (!jfirst_N69438) {
+                if (!jfirst_N69450) {
                     l_rowIndex = ji(l_rowIndex + 1)
                 }
-                jfirst_N69438 = false
+                jfirst_N69450 = false
                 if (!jt(jb(l_rowIndex < l_rows))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_columnIndex: int = 0
-                var jfirst_N69446: bool = true
+                var jfirst_N69458: bool = true
                 for true {
-                    if (!jfirst_N69446) {
+                    if (!jfirst_N69458) {
                         l_columnIndex = ji(l_columnIndex + 1)
                     }
-                    jfirst_N69446 = false
+                    jfirst_N69458 = false
                     if (!jt(jb(l_columnIndex < l_columns))) {
                         break
                     }
-                var l_geographicMapCellPosition: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columnIndex), ji(jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rowIndex))
+                if jpendN > 0 { jr_safe() }
+                var l_geographicMapCellPosition: int = jr_lset(5, jm_getAt_2__hII(l_geographicMapCellPositionFactory, ji(jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columnIndex), ji(jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rowIndex)))
                 if (jexc != 0) {
     break
     }
@@ -132,49 +145,53 @@ fn CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellP
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_reusableList
+        return jr_fret(l_reusableList)
 }
 fn CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList(this: int, p_geographicMapInterface: int, p_occupyList: int, p_reusableList: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_occupyList: int = p_occupyList
-    var l_reusableList: int = p_reusableList
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_occupyList: int = jr_lhold(2, p_occupyList)
+    var l_reusableList: int = jr_lhold(3, p_reusableList)
         jm_clear_0(l_reusableList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(jm_size_0(l_occupyList) - 1)
-            var jfirst_N69995: bool = true
+            var jfirst_N70022: bool = true
             for jexc == 0 {
-                if (!jfirst_N69995) {
+                if (!jfirst_N70022) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69995 = false
+                jfirst_N70022 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            var l_layerGeographicMapCellPosition: int = jm_get_1__hI(l_occupyList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_layerGeographicMapCellPosition: int = jr_lset(4, jm_get_1__hI(l_occupyList, l_index))
             if (jexc != 0) {
     break
     }
-            var l_surroundingGeographicMapCellPositionList: int = jm_getAllSurroundingAt_3__hOOO(this, l_geographicMapInterface, l_layerGeographicMapCellPosition, CellPositionsUtil__uget_reusableSingleThreadedSurroundingList(this))
+            var l_surroundingGeographicMapCellPositionList: int = jr_lset(5, jm_getAllSurroundingAt_3__hOOO(this, l_geographicMapInterface, l_layerGeographicMapCellPosition, CellPositionsUtil__uget_reusableSingleThreadedSurroundingList(this)))
             if (jexc != 0) {
     break
     }
             {
                 var l_index2: int = ji(jm_size_0(l_surroundingGeographicMapCellPositionList) - 1)
-                var jfirst_N70152: bool = true
+                var jfirst_N70184: bool = true
                 for jexc == 0 {
-                    if (!jfirst_N70152) {
+                    if (!jfirst_N70184) {
                         l_index2 = ji(l_index2 - 1)
                     }
-                    jfirst_N70152 = false
+                    jfirst_N70184 = false
                     if (!jt(jb(l_index2 >= 0))) {
                         break
                     }
-                var l_geographicMapCellPosition: int = jm_get_1__hI(l_surroundingGeographicMapCellPositionList, l_index2)
+                if jpendN > 0 { jr_safe() }
+                var l_geographicMapCellPosition: int = jr_lset(6, jm_get_1__hI(l_surroundingGeographicMapCellPositionList, l_index2))
                 if (jexc != 0) {
     break
     }
@@ -195,39 +212,42 @@ fn CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArra
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_reusableList
+        return jr_fret(l_reusableList)
 }
 fn CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList(this: int, p_geographicMapInterface: int, p_layerGeographicMapCellPosition: int, p_reusableSurroundingList: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_layerGeographicMapCellPosition: int = p_layerGeographicMapCellPosition
-    var l_reusableSurroundingList: int = p_reusableSurroundingList
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_layerGeographicMapCellPosition: int = jr_lhold(2, p_layerGeographicMapCellPosition)
+    var l_reusableSurroundingList: int = jr_lhold(3, p_reusableSurroundingList)
         jm_clear_0(l_reusableSurroundingList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_geographicMapCellPositionFactory: int = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface)
+        var l_geographicMapCellPositionFactory: int = jr_lset(4, jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tiledLayer: int = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+        var l_tiledLayer: int = jr_lset(5, jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_row: int = 0
         var l_column: int = 0
         {
             var l_index: int = 0
-            var jfirst_N71031: bool = true
+            var jfirst_N71086: bool = true
             for true {
-                if (!jfirst_N71031) {
+                if (!jfirst_N71086) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71031 = false
+                jfirst_N71086 = false
                 if (!jt(jb(l_index < 8))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_column = ji(jm_getColumn_0(l_layerGeographicMapCellPosition) + jr_aget(jr_aget(CellPositionsUtil__uget_surroundArray(this), l_index), 0))
             if (jexc != 0) {
     break
@@ -237,7 +257,7 @@ fn CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_Geograp
     break
     }
             if jt(jm_isOnTileLayer_2__hII(l_tiledLayer, l_column, l_row)) && jexc == 0 {
-                var l_geographicMapCellPosition: int = jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row)
+                var l_geographicMapCellPosition: int = jr_lset(6, jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row))
                 if (jexc != 0) {
     break
     }
@@ -252,8 +272,8 @@ fn CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_Geograp
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_reusableSurroundingList
+        return jr_fret(l_reusableSurroundingList)
 }
 

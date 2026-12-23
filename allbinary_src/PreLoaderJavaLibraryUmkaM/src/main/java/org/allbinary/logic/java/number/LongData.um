@@ -27,11 +27,19 @@ fn LongData__sset_MAX_LONG_LENGTH(v: int): int {
 }
 fn LongData__clinit(): int {
     if (LongData__sinit != 0) {
+        if (LongData__sinit == 2) {
+            return jr_noClassDef(jcid_LongData)
+        }
         return 0
     }
     LongData__sinit = 1
+    jx0 := jexc
     Object__clinit()
     LongData__sv_MAX_LONG_LENGTH = jm_length_0(jm_toString_0(Long__new_1(Long__sget_MAX_VALUE())))
+    if (jexc != 0 && jx0 == 0) {
+        LongData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LongData__initFields(this: int): int {

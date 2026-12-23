@@ -23,16 +23,24 @@ fn ItemColorFactory__sget_instance(): int {
 }
 fn ItemColorFactory__sset_instance(v: int): int {
     ItemColorFactory__clinit()
-    ItemColorFactory__sv_instance = v
+    ItemColorFactory__sv_instance = jr_swap(ItemColorFactory__sv_instance, v)
     return v
 }
 fn ItemColorFactory__clinit(): int {
     if (ItemColorFactory__sinit != 0) {
+        if (ItemColorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ItemColorFactory)
+        }
         return 0
     }
     ItemColorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ItemColorFactory__sv_instance = ItemColorFactory__new_0()
+    ItemColorFactory__sv_instance = jr_swap(ItemColorFactory__sv_instance, ItemColorFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ItemColorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ItemColorFactory__initFields(this: int): int {

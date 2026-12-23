@@ -15,6 +15,7 @@
 
 // jclass MainFeatureFactory extends Object
 // jfield MainFeatureFactory FULL_SCREEN TITLE_BAR STATIC LOAD_ONDEMAND LOAD_ALL
+// jfieldref MainFeatureFactory FULL_SCREEN TITLE_BAR STATIC LOAD_ONDEMAND LOAD_ALL
 var MainFeatureFactory__sinit: int = 0
 var MainFeatureFactory__sv_instance: int = 0
 fn MainFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MainFeatureFactory__sget_instance(): int {
 }
 fn MainFeatureFactory__sset_instance(v: int): int {
     MainFeatureFactory__clinit()
-    MainFeatureFactory__sv_instance = v
+    MainFeatureFactory__sv_instance = jr_swap(MainFeatureFactory__sv_instance, v)
     return v
 }
 fn MainFeatureFactory__clinit(): int {
     if (MainFeatureFactory__sinit != 0) {
+        if (MainFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MainFeatureFactory)
+        }
         return 0
     }
     MainFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MainFeatureFactory__sv_instance = MainFeatureFactory__new_0()
+    MainFeatureFactory__sv_instance = jr_swap(MainFeatureFactory__sv_instance, MainFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MainFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MainFeatureFactory__initFields(this: int): int {

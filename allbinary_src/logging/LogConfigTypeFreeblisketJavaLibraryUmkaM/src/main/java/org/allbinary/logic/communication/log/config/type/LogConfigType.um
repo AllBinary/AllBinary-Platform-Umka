@@ -15,6 +15,7 @@
 
 // jclass LogConfigType extends Object
 // jfield LogConfigType logUtil name description
+// jfieldref LogConfigType logUtil name description
 var LogConfigType__sinit: int = 0
 var LogConfigType__sv_availableLogConfigTypes: int = 0
 fn LogConfigType__sget_availableLogConfigTypes(): int {
@@ -23,16 +24,24 @@ fn LogConfigType__sget_availableLogConfigTypes(): int {
 }
 fn LogConfigType__sset_availableLogConfigTypes(v: int): int {
     LogConfigType__clinit()
-    LogConfigType__sv_availableLogConfigTypes = v
+    LogConfigType__sv_availableLogConfigTypes = jr_swap(LogConfigType__sv_availableLogConfigTypes, v)
     return v
 }
 fn LogConfigType__clinit(): int {
     if (LogConfigType__sinit != 0) {
+        if (LogConfigType__sinit == 2) {
+            return jr_noClassDef(jcid_LogConfigType)
+        }
         return 0
     }
     LogConfigType__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogConfigType__sv_availableLogConfigTypes = BasicArrayListD__new_0()
+    LogConfigType__sv_availableLogConfigTypes = jr_swap(LogConfigType__sv_availableLogConfigTypes, BasicArrayListD__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogConfigType__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogConfigType__initFields(this: int): int {
@@ -43,23 +52,25 @@ fn LogConfigType__initFields(this: int): int {
     return 0
 }
 fn LogConfigType__init_2(this: int, p_name: int, p_description: int): int {
-    var l_name: int = p_name
-    var l_description: int = p_description
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_description: int = jr_lhold(2, p_description)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LogConfigType__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         LogConfigType__uset_name(this, l_name)
         LogConfigType__uset_description(this, l_description)
         jm_add_1__hO(LogConfigType__sget_availableLogConfigTypes(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogConfigType__new_2(p_name: int, p_description: int): int {
     LogConfigType__clinit()

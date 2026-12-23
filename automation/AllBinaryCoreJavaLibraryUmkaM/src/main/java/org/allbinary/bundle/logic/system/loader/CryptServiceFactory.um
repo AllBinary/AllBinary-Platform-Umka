@@ -15,13 +15,22 @@
 
 // jclass CryptServiceFactory extends Object implements ServiceFactory
 // jfield CryptServiceFactory logUtil commonStrings cryptService
+// jfieldref CryptServiceFactory logUtil commonStrings cryptService
 var CryptServiceFactory__sinit: int = 0
 fn CryptServiceFactory__clinit(): int {
     if (CryptServiceFactory__sinit != 0) {
+        if (CryptServiceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CryptServiceFactory)
+        }
         return 0
     }
     CryptServiceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CryptServiceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CryptServiceFactory__initFields(this: int): int {
@@ -60,13 +69,15 @@ fn CryptServiceFactory__new_0(): int {
     return this
 }
 fn CryptServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration(this: int, p_bundle: int, p_registration: int): int {
-    var l_bundle: int = p_bundle
-    var l_registration: int = p_registration
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_bundle: int = jr_lhold(1, p_bundle)
+    var l_registration: int = jr_lhold(2, p_registration)
         jm_putF_3__hSOS(CryptServiceFactory__uget_logUtil(this), jgetf_START(CryptServiceFactory__uget_commonStrings(this)), this, jr_str("getService"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return CryptServiceFactory__uget_cryptService(this)
+        return jr_fret(CryptServiceFactory__uget_cryptService(this))
 }
 fn CryptServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any(this: int, p_bundle: int, p_registration: int, p_service: int): int {
     var l_bundle: int = p_bundle

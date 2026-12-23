@@ -17,26 +17,36 @@
 var MultitouchReleaseHelper__sinit: int = 0
 fn MultitouchReleaseHelper__clinit(): int {
     if (MultitouchReleaseHelper__sinit != 0) {
+        if (MultitouchReleaseHelper__sinit == 2) {
+            return jr_noClassDef(jcid_MultitouchReleaseHelper)
+        }
         return 0
     }
     MultitouchReleaseHelper__sinit = 1
+    jx0 := jexc
     ReleaseHelper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MultitouchReleaseHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MultitouchReleaseHelper__initFields(this: int): int {
     return 0
 }
 fn MultitouchReleaseHelper__init_1(this: int, p_touchButtonRecognizer: int): int {
-    var l_touchButtonRecognizer: int = p_touchButtonRecognizer
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_touchButtonRecognizer: int = jr_lhold(1, p_touchButtonRecognizer)
         ReleaseHelper__init_1(this, l_touchButtonRecognizer)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         MultitouchReleaseHelper__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MultitouchReleaseHelper__new_1(p_touchButtonRecognizer: int): int {
     MultitouchReleaseHelper__clinit()
@@ -48,31 +58,34 @@ fn MultitouchReleaseHelper__new_1(p_touchButtonRecognizer: int): int {
     return this
 }
 fn MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int(this: int, p_touchButtonInput: int, p_deviceId: int): int {
-    var l_touchButtonInput: int = p_touchButtonInput
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_touchButtonInput: int = jr_lhold(1, p_touchButtonInput)
     var l_deviceId: int = p_deviceId
-        var l_cancelTouchButtonInput: int = jm_getCancel_1__hO__xTouchButtonInput(CancelTouchButtonInputFactory__s_getInstance_0(), l_touchButtonInput)
+        var l_cancelTouchButtonInput: int = jr_lset(2, jm_getCancel_1__hO__xTouchButtonInput(CancelTouchButtonInputFactory__s_getInstance_0(), l_touchButtonInput))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nextTouchButtonInput: int = 0
-        var l_gameKeyEvent: int = 0
+        var l_nextTouchButtonInput: int = jr_lset(3, 0)
+        var l_gameKeyEvent: int = jr_lset(4, 0)
         {
             var l_index: int = ji(jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this))) - 1)
-            var jfirst_N67291: bool = true
+            var jfirst_N67305: bool = true
             for jexc == 0 {
-                if (!jfirst_N67291) {
+                if (!jfirst_N67305) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67291 = false
+                jfirst_N67305 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this)), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_nextTouchButtonInput = jr_lset(3, jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this)), l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_cancelTouchButtonInput == l_nextTouchButtonInput)) {
-                l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput)
+                l_gameKeyEvent = jr_lset(4, jm_getGameKeyEvent_0(l_nextTouchButtonInput))
                 if (jexc != 0) {
     break
     }
@@ -92,8 +105,8 @@ fn MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int(this: int, p
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass LayerPlacer extends Object
 // jfield LayerPlacer enumerationUtil layerInterfaceVisitor dimension
+// jfieldref LayerPlacer enumerationUtil layerInterfaceVisitor dimension
 var LayerPlacer__sinit: int = 0
 fn LayerPlacer__clinit(): int {
     if (LayerPlacer__sinit != 0) {
+        if (LayerPlacer__sinit == 2) {
+            return jr_noClassDef(jcid_LayerPlacer)
+        }
         return 0
     }
     LayerPlacer__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LayerPlacer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LayerPlacer__initFields(this: int): int {
@@ -56,24 +65,27 @@ fn LayerPlacer__new_2(p_layerInterfaceVisitor: int, p_dimension: int): int {
     return this
 }
 fn LayerPlacer__m_processList_1__pO__xBasicArrayList(this: int, p_list: int): int {
-    var l_list: int = p_list
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_layerPlacementInterface: int = 0
+        var l_layerPlacementInterface: int = jr_lset(2, 0)
         {
             var l_index: int = 0
-            var jfirst_N70073: bool = true
+            var jfirst_N70081: bool = true
             for true {
-                if (!jfirst_N70073) {
+                if (!jfirst_N70081) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70073 = false
+                jfirst_N70081 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_layerPlacementInterface = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_layerPlacementInterface = jr_lset(2, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
@@ -84,40 +96,43 @@ fn LayerPlacer__m_processList_1__pO__xBasicArrayList(this: int, p_list: int): in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: int, p_layerPlacementInterface: int): int {
-    var l_layerPlacementInterface: int = p_layerPlacementInterface
-        var l_relativePoint: int = jm_getPoint_1__hO__xLayerPlacementInterface(this, l_layerPlacementInterface)
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_layerPlacementInterface: int = jr_lhold(1, p_layerPlacementInterface)
+        var l_relativePoint: int = jr_lset(2, jm_getPoint_1__hO__xLayerPlacementInterface(this, l_layerPlacementInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_layerInterfaceFactory: int = LayerInterfaceFactory__s_getInstance_0()
+        var l_layerInterfaceFactory: int = jr_lset(3, LayerInterfaceFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashtable: int = jm_getInstance_0(l_layerPlacementInterface)
+        var l_hashtable: int = jr_lset(4, jm_getInstance_0(l_layerPlacementInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_enumeration: int = jm_keys_0(l_hashtable)
+        var l_enumeration: int = jr_lset(5, jm_keys_0(l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_point: int = 0
-        var l_layerHashtable: int = 0
+        var l_point: int = jr_lset(6, 0)
+        var l_layerHashtable: int = jr_lset(7, 0)
         var l_x: int = 0
         var l_y: int = 0
         var l_z: int = 0
-        var l_layerInterface: int = 0
+        var l_layerInterface: int = jr_lset(8, 0)
         for jt(jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
-            l_point = jm_nextElement_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration)
+            if jpendN > 0 { jr_safe() }
+            l_point = jr_lset(6, jm_nextElement_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil(this), l_enumeration))
             if (jexc != 0) {
     break
     }
-            l_layerHashtable = jm_get_1__hO__xGPoint(l_hashtable, l_point)
+            l_layerHashtable = jr_lset(7, jm_get_1__hO__xGPoint(l_hashtable, l_point))
             if (jexc != 0) {
     break
     }
@@ -133,7 +148,7 @@ fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: int, p_layerPlac
             if (jexc != 0) {
     break
     }
-            l_layerInterface = jm_getNexInstance_4__hOIII__xABHashtable_int_int_int(l_layerInterfaceFactory, l_layerHashtable, l_x, l_y, l_z)
+            l_layerInterface = jr_lset(8, jm_getNexInstance_4__hOIII__xABHashtable_int_int_int(l_layerInterfaceFactory, l_layerHashtable, l_x, l_y, l_z))
             if (jexc != 0) {
     break
     }
@@ -143,62 +158,64 @@ fn LayerPlacer__m_process_1__pO__xLayerPlacementInterface(this: int, p_layerPlac
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface(this: int, p_layerPlacementInterface: int): int {
-    var l_layerPlacementInterface: int = p_layerPlacementInterface
-        var l_pointFactory: int = PointFactory__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_layerPlacementInterface: int = jr_lhold(1, p_layerPlacementInterface)
+        var l_pointFactory: int = jr_lset(2, PointFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_layerPlacementType: int = jm_getLayerType_0(l_layerPlacementInterface)
+        var l_layerPlacementType: int = jr_lset(3, jm_getLayerType_0(l_layerPlacementInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0()))) && jexc == 0 {
             var l_width: int = jm_getWidth_0(l_layerPlacementInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_height: int = jm_getHeight_0(l_layerPlacementInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_x: int = (jidiv((ji(jm_getX_0(LayerPlacer__uget_dimension(this)) - l_width)), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_y: int = (jidiv((ji(jm_getY_0(LayerPlacer__uget_dimension(this)) - l_height)), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
+            return jr_fret(jm_createXY_2__hII(l_pointFactory, l_x, l_y))
         } else if jexc == 0 && jt(jb(l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0()))) && jexc == 0 {
             var l_width: int = jm_getWidth_0(l_layerPlacementInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_height: int = jm_getHeight_0(l_layerPlacementInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_x: int = (jidiv((ji(jm_getX_0(LayerPlacer__uget_dimension(this)) - l_width)), 2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_y: int = ji(0 - l_height)
-            return jm_createXY_2__hII(l_pointFactory, l_x, l_y)
+            return jr_fret(jm_createXY_2__hII(l_pointFactory, l_x, l_y))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("PlacementType Not Recognized")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

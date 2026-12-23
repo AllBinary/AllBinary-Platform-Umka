@@ -22,16 +22,24 @@ fn ModelViewProjection__sget_instance(): int {
 }
 fn ModelViewProjection__sset_instance(v: int): int {
     ModelViewProjection__clinit()
-    ModelViewProjection__sv_instance = v
+    ModelViewProjection__sv_instance = jr_swap(ModelViewProjection__sv_instance, v)
     return v
 }
 fn ModelViewProjection__clinit(): int {
     if (ModelViewProjection__sinit != 0) {
+        if (ModelViewProjection__sinit == 2) {
+            return jr_noClassDef(jcid_ModelViewProjection)
+        }
         return 0
     }
     ModelViewProjection__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ModelViewProjection__sv_instance = ModelViewProjection__new_0()
+    ModelViewProjection__sv_instance = jr_swap(ModelViewProjection__sv_instance, ModelViewProjection__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ModelViewProjection__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ModelViewProjection__initFields(this: int): int {

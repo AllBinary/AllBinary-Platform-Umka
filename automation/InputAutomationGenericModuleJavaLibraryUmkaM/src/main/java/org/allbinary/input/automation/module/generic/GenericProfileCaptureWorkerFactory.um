@@ -17,10 +17,18 @@
 var GenericProfileCaptureWorkerFactory__sinit: int = 0
 fn GenericProfileCaptureWorkerFactory__clinit(): int {
     if (GenericProfileCaptureWorkerFactory__sinit != 0) {
+        if (GenericProfileCaptureWorkerFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GenericProfileCaptureWorkerFactory)
+        }
         return 0
     }
     GenericProfileCaptureWorkerFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GenericProfileCaptureWorkerFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericProfileCaptureWorkerFactory__initFields(this: int): int {
@@ -47,45 +55,47 @@ fn GenericProfileCaptureWorkerFactory__new_0(): int {
     return this
 }
 fn GenericProfileCaptureWorkerFactory__s_getInstance_1__pO(p_genericProfile: int): int {
+    jr_fenter2(0, 3)
     GenericProfileCaptureWorkerFactory__clinit()
-    var l_genericProfile: int = p_genericProfile
-        var l_vector: int = jm_getGenericProfileDataWorkerTypeVector_0(l_genericProfile)
+    var l_genericProfile: int = jr_lhold(0, p_genericProfile)
+        var l_vector: int = jr_lset(1, jm_getGenericProfileDataWorkerTypeVector_0(l_genericProfile))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68151: bool = true
+            var jfirst_N68157: bool = true
             for true {
-                if (!jfirst_N68151) {
+                if (!jfirst_N68157) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68151 = false
+                jfirst_N68157 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_genericProfileDataWorkerType: int = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_genericProfileDataWorkerType: int = jr_lset(2, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SCREEN_CAPTURE())) {
-                return ScreenCaptureImagesWorker__new_0()
+                return jr_fret(ScreenCaptureImagesWorker__new_0())
             } else if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SAVED_CAPTURE())) {
-                return SavedCaptureImagesWorker__new_1(l_genericProfileDataWorkerType)
+                return jr_fret(SavedCaptureImagesWorker__new_1(l_genericProfileDataWorkerType))
             }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("No CaptureWorkerInterface specified in GenericProfile")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

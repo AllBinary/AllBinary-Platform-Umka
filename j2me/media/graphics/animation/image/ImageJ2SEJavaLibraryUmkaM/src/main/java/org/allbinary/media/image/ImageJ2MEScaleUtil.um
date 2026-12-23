@@ -22,16 +22,24 @@ fn ImageJ2MEScaleUtil__sget_instance(): int {
 }
 fn ImageJ2MEScaleUtil__sset_instance(v: int): int {
     ImageJ2MEScaleUtil__clinit()
-    ImageJ2MEScaleUtil__sv_instance = v
+    ImageJ2MEScaleUtil__sv_instance = jr_swap(ImageJ2MEScaleUtil__sv_instance, v)
     return v
 }
 fn ImageJ2MEScaleUtil__clinit(): int {
     if (ImageJ2MEScaleUtil__sinit != 0) {
+        if (ImageJ2MEScaleUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageJ2MEScaleUtil)
+        }
         return 0
     }
     ImageJ2MEScaleUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0()
+    ImageJ2MEScaleUtil__sv_instance = jr_swap(ImageJ2MEScaleUtil__sv_instance, ImageJ2MEScaleUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageJ2MEScaleUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageJ2MEScaleUtil__initFields(this: int): int {
@@ -62,21 +70,24 @@ fn ImageJ2MEScaleUtil__new_0(): int {
     return this
 }
 fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: int, p_images: int, p_width: int, p_height: int): int {
-    var l_images: int = p_images
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_images: int = jr_lhold(1, p_images)
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_scaledImages: int = jr_newArray(jr_alen(l_images))
+        var l_scaledImages: int = jr_lset(2, jr_newArrayR(jr_alen(l_images)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = jr_alen(l_images)
-            var jfirst_N70386: bool = true
+            var jfirst_N70391: bool = true
             for jexc == 0 {
-                jfirst_N70386 = false
+                jfirst_N70391 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height))
             if (jexc != 0) {
     break
@@ -84,65 +95,69 @@ fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: int, p_images
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledImages
+        return jr_fret(l_scaledImages)
 }
 fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: int, p_image: int, p_width: int, p_height: int): int {
-    var l_image: int = p_image
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
     var l_width: int = p_width
     var l_height: int = p_height
         var l_sourceWidth: int = jm_getWidth_0(l_image)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_sourceHeight: int = jm_getHeight_0(l_image)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_originalData: int = jr_newArray(ji(jm_getWidth_0(l_image) * jm_getHeight_0(l_image)))
+        var l_originalData: int = jr_lset(2, jr_newArray(ji(jm_getWidth_0(l_image) * jm_getHeight_0(l_image))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getRGB_7__hAIIIIII(l_image, l_originalData, 0, jm_getWidth_0(l_image), 0, 0, jm_getWidth_0(l_image), jm_getHeight_0(l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_scaledData: int = jr_newArray(ji(l_width * l_height))
+        var l_scaledData: int = jr_lset(3, jr_newArray(ji(l_width * l_height)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_heightRatioFactor: int = jidiv((ji(8 * l_sourceHeight)), l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_widthRatioFactor: int = jidiv((ji(8 * l_sourceWidth)), l_width)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_scaledIndex: int = ji(jr_alen(l_scaledData) - 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_dx: int = 0
         var l_dy: int = 0
         {
             var l_index: int = l_height
-            var jfirst_N71268: bool = true
+            var jfirst_N71288: bool = true
             for true {
-                jfirst_N71268 = false
+                jfirst_N71288 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_dy = jishr((ji(l_index * l_heightRatioFactor)), 3)
             {
                 var l_index2: int = l_width
-                var jfirst_N71334: bool = true
+                var jfirst_N71354: bool = true
                 for true {
-                    jfirst_N71334 = false
+                    jfirst_N71354 = false
                     if (!jt(jb(jr_predec(&l_index2) >= 0))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 l_dx = jishr((ji(l_index2 * l_widthRatioFactor)), 3)
                 jr_aset(l_scaledData, jr_postdec(&l_scaledIndex), jr_aget(l_originalData, ji((ji(l_sourceWidth * l_dy)) + l_dx)))
                 if (jexc != 0) {
@@ -156,12 +171,12 @@ fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: int, p_image: int, 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_scaledImage: int = Image__s_createRGBImage_4__hAIIZ(l_scaledData, l_width, l_height, 1)
+        var l_scaledImage: int = jr_lset(4, Image__s_createRGBImage_4__hAIIZ(l_scaledData, l_width, l_height, 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledImage
+        return jr_fret(l_scaledImage)
 }
 

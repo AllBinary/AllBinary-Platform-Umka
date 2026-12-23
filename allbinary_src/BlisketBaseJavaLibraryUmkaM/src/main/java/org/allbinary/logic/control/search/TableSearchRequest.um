@@ -15,13 +15,22 @@
 
 // jclass TableSearchRequest extends Object
 // jfield TableSearchRequest xslFile pageName contentType keywords searchParams
+// jfieldref TableSearchRequest xslFile pageName contentType keywords searchParams
 var TableSearchRequest__sinit: int = 0
 fn TableSearchRequest__clinit(): int {
     if (TableSearchRequest__sinit != 0) {
+        if (TableSearchRequest__sinit == 2) {
+            return jr_noClassDef(jcid_TableSearchRequest)
+        }
         return 0
     }
     TableSearchRequest__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TableSearchRequest__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TableSearchRequest__initFields(this: int): int {
@@ -88,11 +97,13 @@ fn TableSearchRequest__m_getParams_0(this: int): int {
         return TableSearchRequest__uget_searchParams(this)
 }
 fn TableSearchRequest__m_getXslFile_0(this: int): int {
-        var l_path: int = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), TableSearchRequest__uget_xslFile(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_path: int = jr_lset(1, jr_concatF(jr_concat(jr_tmp(URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), TableSearchRequest__uget_xslFile(this), 1, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_path
+        return jr_fret(l_path)
 }
 fn TableSearchRequest__m_getFileBaseName_0(this: int): int {
         return TableSearchRequest__uget_pageName(this)
@@ -101,7 +112,9 @@ fn TableSearchRequest__m_getContentType_0(this: int): int {
         return TableSearchRequest__uget_contentType(this)
 }
 fn TableSearchRequest__m_getFileBaseNameNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jr_tmp(SearchData__sget_FILENAME()), jm_getFileBaseName_0(this)))
 }
 

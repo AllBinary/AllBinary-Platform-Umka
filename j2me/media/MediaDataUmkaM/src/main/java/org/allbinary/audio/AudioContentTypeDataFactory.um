@@ -15,6 +15,7 @@
 
 // jclass AudioContentTypeDataFactory extends Object
 // jfield AudioContentTypeDataFactory MIME_AUDIO_TONE MIME_AUDIO_AMR MIME_AUDIO_AMR_WB MIME_AUDIO_WAV MIME_AUDIO_MIDI MIME_AUDIO_SP_MIDI
+// jfieldref AudioContentTypeDataFactory MIME_AUDIO_TONE MIME_AUDIO_AMR MIME_AUDIO_AMR_WB MIME_AUDIO_WAV MIME_AUDIO_MIDI MIME_AUDIO_SP_MIDI
 var AudioContentTypeDataFactory__sinit: int = 0
 var AudioContentTypeDataFactory__sv_instance: int = 0
 fn AudioContentTypeDataFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AudioContentTypeDataFactory__sget_instance(): int {
 }
 fn AudioContentTypeDataFactory__sset_instance(v: int): int {
     AudioContentTypeDataFactory__clinit()
-    AudioContentTypeDataFactory__sv_instance = v
+    AudioContentTypeDataFactory__sv_instance = jr_swap(AudioContentTypeDataFactory__sv_instance, v)
     return v
 }
 fn AudioContentTypeDataFactory__clinit(): int {
     if (AudioContentTypeDataFactory__sinit != 0) {
+        if (AudioContentTypeDataFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AudioContentTypeDataFactory)
+        }
         return 0
     }
     AudioContentTypeDataFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AudioContentTypeDataFactory__sv_instance = AudioContentTypeDataFactory__new_0()
+    AudioContentTypeDataFactory__sv_instance = jr_swap(AudioContentTypeDataFactory__sv_instance, AudioContentTypeDataFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AudioContentTypeDataFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AudioContentTypeDataFactory__initFields(this: int): int {

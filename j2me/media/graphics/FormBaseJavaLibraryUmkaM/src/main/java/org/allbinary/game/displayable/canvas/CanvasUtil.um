@@ -17,10 +17,18 @@
 var CanvasUtil__sinit: int = 0
 fn CanvasUtil__clinit(): int {
     if (CanvasUtil__sinit != 0) {
+        if (CanvasUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CanvasUtil)
+        }
         return 0
     }
     CanvasUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CanvasUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CanvasUtil__initFields(this: int): int {
@@ -47,23 +55,24 @@ fn CanvasUtil__new_0(): int {
     return this
 }
 fn CanvasUtil__s_getKeyName_1__pI(p_key: int): int {
+    jr_fenter2(0, 1)
     CanvasUtil__clinit()
     var l_key: int = p_key
-        var l_commonPhoneStrings: int = CommonPhoneStrings__s_getInstance_0()
+        var l_commonPhoneStrings: int = jr_lset(0, CommonPhoneStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_key == Canvas__sget_UP())) {
-            return jgetf_UP(l_commonPhoneStrings)
+            return jr_fret(jgetf_UP(l_commonPhoneStrings))
         } else if jt(jb(l_key == Canvas__sget_DOWN())) {
-            return jgetf_DOWN(l_commonPhoneStrings)
+            return jr_fret(jgetf_DOWN(l_commonPhoneStrings))
         } else if jt(jb(l_key == Canvas__sget_RIGHT())) {
-            return jgetf_RIGHT(l_commonPhoneStrings)
+            return jr_fret(jgetf_RIGHT(l_commonPhoneStrings))
         } else if jt(jb(l_key == Canvas__sget_LEFT())) {
-            return jgetf_LEFT(l_commonPhoneStrings)
+            return jr_fret(jgetf_LEFT(l_commonPhoneStrings))
         } else if jt(jb(l_key == Canvas__sget_FIRE())) {
-            return jgetf_FIRE(l_commonPhoneStrings)
+            return jr_fret(jgetf_FIRE(l_commonPhoneStrings))
         }
-        return jr_str("UNKNOWN KEY")
+        return jr_fret(jr_str("UNKNOWN KEY"))
 }
 

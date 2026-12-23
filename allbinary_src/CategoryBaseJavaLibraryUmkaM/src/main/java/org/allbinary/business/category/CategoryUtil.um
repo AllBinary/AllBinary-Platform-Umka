@@ -17,10 +17,18 @@
 var CategoryUtil__sinit: int = 0
 fn CategoryUtil__clinit(): int {
     if (CategoryUtil__sinit != 0) {
+        if (CategoryUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CategoryUtil)
+        }
         return 0
     }
     CategoryUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CategoryUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CategoryUtil__initFields(this: int): int {
@@ -47,36 +55,38 @@ fn CategoryUtil__new_0(): int {
     return this
 }
 fn CategoryUtil__s_getPathLevel_1__pO(p_categoryPath: int): int {
+    jr_fenter2(0, 1)
     CategoryUtil__clinit()
-    var l_categoryPath: int = p_categoryPath
-        var l_count: int = StringUtils__s_countMatches_2__hSS(jm_toString_0(l_categoryPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+    var l_categoryPath: int = jr_lhold(0, p_categoryPath)
+        var l_count: int = StringUtils__s_countMatches_2__hSS(jr_tmp(jm_toString_0(l_categoryPath)), jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_count
+        return jr_fret(l_count)
 }
 fn CategoryUtil__s_getNameFromNode_1__pO(p_node: int): int {
+    jr_fenter2(0, 4)
     CategoryUtil__clinit()
-    var l_node: int = p_node
-        var l_attributes: int = jm_getAttributes_0(l_node)
+    var l_node: int = jr_lhold(0, p_node)
+        var l_attributes: int = jr_lset(1, jm_getAttributes_0(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_attrNode: int = jm_getNamedItem_1__hS(l_attributes, jgetf_LABEL(CategoryData__s_getInstance_0()))
+        var l_attrNode: int = jr_lset(2, jm_getNamedItem_1__hS(l_attributes, jgetf_LABEL(CategoryData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_attrNode != 0)) {
-            return jm_getValue_0(l_attrNode)
+            return jr_fret(jm_getValue_0(l_attrNode))
         } else {
-            var l_labelNode: int = DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_LABEL(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_node))
+            var l_labelNode: int = jr_lset(3, DomSearchHelper__s_getNodeNoThrow_2__hSU(jr_tmp(jgetf_LABEL(CategoryData__s_getInstance_0())), jm_getChildNodes_0(l_node)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_labelNode != 0)) {
-                return DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_labelNode)
+                return jr_fret(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_labelNode))
             }
         }
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 

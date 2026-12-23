@@ -15,6 +15,7 @@
 
 // jclass WeblisketFinder extends Object
 // jfield WeblisketFinder logUtil commonStrings subDirectory
+// jfieldref WeblisketFinder logUtil commonStrings subDirectory
 var WeblisketFinder__sinit: int = 0
 var WeblisketFinder__sv_instance: int = 0
 fn WeblisketFinder__sget_instance(): int {
@@ -23,7 +24,7 @@ fn WeblisketFinder__sget_instance(): int {
 }
 fn WeblisketFinder__sset_instance(v: int): int {
     WeblisketFinder__clinit()
-    WeblisketFinder__sv_instance = v
+    WeblisketFinder__sv_instance = jr_swap(WeblisketFinder__sv_instance, v)
     return v
 }
 var WeblisketFinder__sv_KEY: int = 0
@@ -33,17 +34,25 @@ fn WeblisketFinder__sget_KEY(): int {
 }
 fn WeblisketFinder__sset_KEY(v: int): int {
     WeblisketFinder__clinit()
-    WeblisketFinder__sv_KEY = v
+    WeblisketFinder__sv_KEY = jr_swap(WeblisketFinder__sv_KEY, v)
     return v
 }
 fn WeblisketFinder__clinit(): int {
     if (WeblisketFinder__sinit != 0) {
+        if (WeblisketFinder__sinit == 2) {
+            return jr_noClassDef(jcid_WeblisketFinder)
+        }
         return 0
     }
     WeblisketFinder__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    WeblisketFinder__sv_instance = WeblisketFinder__new_0()
-    WeblisketFinder__sv_KEY = jr_str("installerdata.dat")
+    WeblisketFinder__sv_instance = jr_swap(WeblisketFinder__sv_instance, WeblisketFinder__new_0())
+    WeblisketFinder__sv_KEY = jr_swap(WeblisketFinder__sv_KEY, jr_str("installerdata.dat"))
+    if (jexc != 0 && jx0 == 0) {
+        WeblisketFinder__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WeblisketFinder__initFields(this: int): int {
@@ -86,51 +95,54 @@ fn WeblisketFinder__new_0(): int {
     return this
 }
 fn WeblisketFinder__m_findAll_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        var jret_N70405: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+        var jret_N70409: int = 0
         for true {
             jm_putF_3__hSOS(WeblisketFinder__uget_logUtil(this), jgetf_START(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"))
             if (jexc != 0) {
     break
     }
-            jret_N70405 = jm_search_2__hSU(WeblisketFinder__uget_subDirectory(this), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path))
+            jret_N70409 = jm_search_2__hSU(jr_tmp(WeblisketFinder__uget_subDirectory(this)), jr_tmp(WeblisketFinder__sget_KEY()), AbFile__s_createAbFile_1__hS(l_path))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("findAll"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70405
+    return jr_fret(jret_N70409)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: int, p_file: int): int {
-    var l_file: int = p_file
-        var jret_N70821: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+        var jret_N70836: int = 0
         for true {
-            var l_filePath: int = jm_getPath_0(l_file)
+            var l_filePath: int = jr_lset(2, jm_getPath_0(l_file))
             if (jexc != 0) {
     break
     }
@@ -139,56 +151,56 @@ fn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile(this: int, p_file: int)
     break
     }
             if jt(jb(l_end < 0)) {
-                jret_N70821 = 0
+                jret_N70836 = 0
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             }
-            jret_N70821 = jm_substring_2__hII(l_filePath, 0, l_end)
+            jret_N70836 = jm_substring_2__hII(l_filePath, 0, l_end)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this)), this, jr_str("getInstallationPath"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70821
+    return jr_fret(jret_N70836)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WeblisketFinder__s_main_1__pA(p_args: int): int {
+    jr_fenter2(0, 3)
     WeblisketFinder__clinit()
-    var l_args: int = p_args
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    var l_args: int = jr_lhold(0, p_args)
+        var l_stringUtil: int = jr_lset(1, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = jm_findAll_1__hS(WeblisketFinder__s_getInstance_0(), jgetf_EMPTY_STRING(l_stringUtil))
+        var l_vector: int = jr_lset(2, jm_findAll_1__hS(WeblisketFinder__s_getInstance_0(), jgetf_EMPTY_STRING(l_stringUtil)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_println(jr_strOfLong(jm_size_0(l_vector)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

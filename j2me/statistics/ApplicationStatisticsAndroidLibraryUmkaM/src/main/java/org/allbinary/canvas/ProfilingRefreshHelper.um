@@ -23,16 +23,24 @@ fn ProfilingRefreshHelper__sget_instance(): int {
 }
 fn ProfilingRefreshHelper__sset_instance(v: int): int {
     ProfilingRefreshHelper__clinit()
-    ProfilingRefreshHelper__sv_instance = v
+    ProfilingRefreshHelper__sv_instance = jr_swap(ProfilingRefreshHelper__sv_instance, v)
     return v
 }
 fn ProfilingRefreshHelper__clinit(): int {
     if (ProfilingRefreshHelper__sinit != 0) {
+        if (ProfilingRefreshHelper__sinit == 2) {
+            return jr_noClassDef(jcid_ProfilingRefreshHelper)
+        }
         return 0
     }
     ProfilingRefreshHelper__sinit = 1
+    jx0 := jexc
     AndroidGameStatistics__clinit()
-    ProfilingRefreshHelper__sv_instance = ProfilingRefreshHelper__new_0()
+    ProfilingRefreshHelper__sv_instance = jr_swap(ProfilingRefreshHelper__sv_instance, ProfilingRefreshHelper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ProfilingRefreshHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProfilingRefreshHelper__initFields(this: int): int {
@@ -67,23 +75,27 @@ fn ProfilingRefreshHelper__new_0(): int {
     return this
 }
 fn ProfilingRefreshHelper__m_initView_1__pO__xView(this: int, p_view: int): int {
-    var l_view: int = p_view
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_view: int = jr_lhold(1, p_view)
         AndroidGameStatistics__m_initView_1__hO__xView(this, l_view)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ProfilingRefreshHelper__uset_frameProcessingTimeElapsed(this, jm_getStartTime_0(jm_getTimeDelayHelper_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ProfilingRefreshHelper__uset_bestFrameProcessingTime(this, Integer__sget_MAX_VALUE())
         ProfilingRefreshHelper__uset_worstFrameProcessingTime(this, 0)
-    return 0
+    return jr_fret(0)
 }
 fn ProfilingRefreshHelper__m_nextFrame_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         ProfilingRefreshHelper__uset_frameProcessingTimeElapsed(this, jlsub(System__s_currentTimeMillis_0(), ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ProfilingRefreshHelper__uget_firstTime(this) != 1)) {
             if jt(jb(ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this) > ProfilingRefreshHelper__uget_worstFrameProcessingTime(this))) {
@@ -97,11 +109,13 @@ fn ProfilingRefreshHelper__m_nextFrame_0(this: int): int {
         }
         AndroidGameStatistics__m_nextFrame_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ProfilingRefreshHelper__m_toString_0(this: int): int {
-        return jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), AndroidGameStatistics__m_toString_0(this)), jr_str(" Worst: ")), ProfilingRefreshHelper__uget_worstFrameProcessingTime(this)), jr_str(" Best: ")), ProfilingRefreshHelper__uget_bestFrameProcessingTime(this)))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), AndroidGameStatistics__m_toString_0(this)), jr_str(" Worst: ")), ProfilingRefreshHelper__uget_worstFrameProcessingTime(this)), jr_str(" Best: ")), ProfilingRefreshHelper__uget_bestFrameProcessingTime(this))))
 }
 

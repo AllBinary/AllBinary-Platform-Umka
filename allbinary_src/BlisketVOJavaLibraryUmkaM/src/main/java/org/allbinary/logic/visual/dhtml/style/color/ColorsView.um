@@ -15,13 +15,22 @@
 
 // jclass ColorsView extends Object implements DomNodeInterface
 // jfield ColorsView commonPhoneStrings HEXRADIX MAX delta
+// jfieldref ColorsView commonPhoneStrings
 var ColorsView__sinit: int = 0
 fn ColorsView__clinit(): int {
     if (ColorsView__sinit != 0) {
+        if (ColorsView__sinit == 2) {
+            return jr_noClassDef(jcid_ColorsView)
+        }
         return 0
     }
     ColorsView__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ColorsView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ColorsView__initFields(this: int): int {
@@ -64,76 +73,81 @@ fn ColorsView__new_0(): int {
     return this
 }
 fn ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int(this: int, p_document: int, p_redIndex: int, p_greenIndex: int, p_blueIndex: int): int {
-    var l_document: int = p_document
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_document: int = jr_lhold(2, p_document)
     var l_redIndex: int = p_redIndex
     var l_greenIndex: int = p_greenIndex
     var l_blueIndex: int = p_blueIndex
-        var l_hexColorStringBuffer: int = StringMaker__new_0()
+        var l_hexColorStringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_redIndex < ColorsView__uget_HEXRADIX(this))) {
             jm_append_1__hS(l_hexColorStringBuffer, jgetf_ZERO(ColorsView__uget_commonPhoneStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_append_1__hS(l_hexColorStringBuffer, Integer__s_toString_2__hII(l_redIndex, ColorsView__uget_HEXRADIX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_greenIndex < ColorsView__uget_HEXRADIX(this))) {
             jm_append_1__hS(l_hexColorStringBuffer, jgetf_ZERO(ColorsView__uget_commonPhoneStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_append_1__hS(l_hexColorStringBuffer, Integer__s_toString_2__hII(l_greenIndex, ColorsView__uget_HEXRADIX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_blueIndex < ColorsView__uget_HEXRADIX(this))) {
             jm_append_1__hS(l_hexColorStringBuffer, jgetf_ZERO(ColorsView__uget_commonPhoneStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_append_1__hS(l_hexColorStringBuffer, Integer__s_toString_2__hII(l_blueIndex, ColorsView__uget_HEXRADIX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_colorNode: int = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jm_toString_0(l_hexColorStringBuffer))
+        var l_colorNode: int = jr_lset(3, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jr_tmp(jgetf_NAME(ColorData__s_getInstance_0())), jm_toString_0(l_hexColorStringBuffer)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_colorNode
+        return jr_fret(l_colorNode)
 }
 fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_node: int = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorsData__s_getInstance_0()), jr_str("RGB Colors In Hex"))
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_document: int = jr_lhold(2, p_document)
+        var l_node: int = jr_lset(3, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorsData__s_getInstance_0()), jr_str("RGB Colors In Hex")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_blackNode: int = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jr_str("000000"))
+        var l_blackNode: int = jr_lset(4, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jr_str("000000")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_blackNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69476: bool = true
+            var jfirst_N69507: bool = true
             for true {
-                if (!jfirst_N69476) {
+                if (!jfirst_N69507) {
                     l_index = ji(l_index + ColorsView__uget_delta(this))
                 }
-                jfirst_N69476 = false
+                jfirst_N69507 = false
                 if (!jt(jb(l_index < ColorsView__uget_MAX(this)))) {
                     break
                 }
-            var l_hexColorStringBuffer: int = StringMaker__new_0()
+            if jpendN > 0 { jr_safe() }
+            var l_hexColorStringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -167,7 +181,7 @@ fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            var l_colorNode: int = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jm_toString_0(l_hexColorStringBuffer))
+            var l_colorNode: int = jr_lset(5, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jr_tmp(jgetf_NAME(ColorData__s_getInstance_0())), jm_toString_0(l_hexColorStringBuffer)))
             if (jexc != 0) {
     break
     }
@@ -178,49 +192,52 @@ fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_whiteNode: int = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jr_str("FFFFFF"))
+        var l_whiteNode: int = jr_lset(6, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(ColorData__s_getInstance_0()), jr_str("FFFFFF")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(l_node, l_whiteNode)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_blueIndex: int = jidiv(ColorsView__uget_MAX(this), 2)
-            var jfirst_N70280: bool = true
+            var jfirst_N70331: bool = true
             for true {
-                if (!jfirst_N70280) {
+                if (!jfirst_N70331) {
                     l_blueIndex = ji(l_blueIndex + ColorsView__uget_delta(this))
                 }
-                jfirst_N70280 = false
+                jfirst_N70331 = false
                 if (!jt(jb(l_blueIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_greenIndex: int = 0
-                var jfirst_N70288: bool = true
+                var jfirst_N70339: bool = true
                 for true {
-                    if (!jfirst_N70288) {
+                    if (!jfirst_N70339) {
                         l_greenIndex = ji(l_greenIndex + ColorsView__uget_delta(this))
                     }
-                    jfirst_N70288 = false
+                    jfirst_N70339 = false
                     if (!jt(jb(l_greenIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 {
                     var l_redIndex: int = 0
-                    var jfirst_N70296: bool = true
+                    var jfirst_N70347: bool = true
                     for true {
-                        if (!jfirst_N70296) {
+                        if (!jfirst_N70347) {
                             l_redIndex = ji(l_redIndex + ColorsView__uget_delta(this))
                         }
-                        jfirst_N70296 = false
+                        jfirst_N70347 = false
                         if (!jt(jb(l_redIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     jm_appendChild_1__hO(l_node, jm_getColorNode_4__hOIII__xDocument_int_int_int(this, l_document, l_redIndex, l_greenIndex, l_blueIndex))
                     if (jexc != 0) {
     break
@@ -238,41 +255,44 @@ fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_redIndex: int = jidiv(ColorsView__uget_MAX(this), 2)
-            var jfirst_N70676: bool = true
+            var jfirst_N70729: bool = true
             for true {
-                if (!jfirst_N70676) {
+                if (!jfirst_N70729) {
                     l_redIndex = ji(l_redIndex + ColorsView__uget_delta(this))
                 }
-                jfirst_N70676 = false
+                jfirst_N70729 = false
                 if (!jt(jb(l_redIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_greenIndex: int = 0
-                var jfirst_N70684: bool = true
+                var jfirst_N70737: bool = true
                 for true {
-                    if (!jfirst_N70684) {
+                    if (!jfirst_N70737) {
                         l_greenIndex = ji(l_greenIndex + ColorsView__uget_delta(this))
                     }
-                    jfirst_N70684 = false
+                    jfirst_N70737 = false
                     if (!jt(jb(l_greenIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 {
                     var l_blueIndex: int = 0
-                    var jfirst_N70692: bool = true
+                    var jfirst_N70745: bool = true
                     for true {
-                        if (!jfirst_N70692) {
+                        if (!jfirst_N70745) {
                             l_blueIndex = ji(l_blueIndex + ColorsView__uget_delta(this))
                         }
-                        jfirst_N70692 = false
+                        jfirst_N70745 = false
                         if (!jt(jb(l_blueIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     jm_appendChild_1__hO(l_node, jm_getColorNode_4__hOIII__xDocument_int_int_int(this, l_document, l_redIndex, l_greenIndex, l_blueIndex))
                     if (jexc != 0) {
     break
@@ -290,41 +310,44 @@ fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_greenIndex: int = jidiv(ColorsView__uget_MAX(this), 2)
-            var jfirst_N71072: bool = true
+            var jfirst_N71127: bool = true
             for true {
-                if (!jfirst_N71072) {
+                if (!jfirst_N71127) {
                     l_greenIndex = ji(l_greenIndex + ColorsView__uget_delta(this))
                 }
-                jfirst_N71072 = false
+                jfirst_N71127 = false
                 if (!jt(jb(l_greenIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_redIndex: int = 0
-                var jfirst_N71080: bool = true
+                var jfirst_N71135: bool = true
                 for true {
-                    if (!jfirst_N71080) {
+                    if (!jfirst_N71135) {
                         l_redIndex = ji(l_redIndex + ColorsView__uget_delta(this))
                     }
-                    jfirst_N71080 = false
+                    jfirst_N71135 = false
                     if (!jt(jb(l_redIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 {
                     var l_blueIndex: int = 0
-                    var jfirst_N71088: bool = true
+                    var jfirst_N71143: bool = true
                     for true {
-                        if (!jfirst_N71088) {
+                        if (!jfirst_N71143) {
                             l_blueIndex = ji(l_blueIndex + ColorsView__uget_delta(this))
                         }
-                        jfirst_N71088 = false
+                        jfirst_N71143 = false
                         if (!jt(jb(l_blueIndex < jidiv(ColorsView__uget_MAX(this), 2)))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     jm_appendChild_1__hO(l_node, jm_getColorNode_4__hOIII__xDocument_int_int_int(this, l_document, l_redIndex, l_greenIndex, l_blueIndex))
                     if (jexc != 0) {
     break
@@ -342,41 +365,44 @@ fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_greenIndex: int = 0
-            var jfirst_N71468: bool = true
+            var jfirst_N71525: bool = true
             for true {
-                if (!jfirst_N71468) {
+                if (!jfirst_N71525) {
                     l_greenIndex = ji(l_greenIndex + ji(2 * ColorsView__uget_delta(this)))
                 }
-                jfirst_N71468 = false
+                jfirst_N71525 = false
                 if (!jt(jb(l_greenIndex < ColorsView__uget_MAX(this)))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_redIndex: int = 0
-                var jfirst_N71476: bool = true
+                var jfirst_N71533: bool = true
                 for true {
-                    if (!jfirst_N71476) {
+                    if (!jfirst_N71533) {
                         l_redIndex = ji(l_redIndex + ji(2 * ColorsView__uget_delta(this)))
                     }
-                    jfirst_N71476 = false
+                    jfirst_N71533 = false
                     if (!jt(jb(l_redIndex < ColorsView__uget_MAX(this)))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 {
                     var l_blueIndex: int = 0
-                    var jfirst_N71484: bool = true
+                    var jfirst_N71541: bool = true
                     for true {
-                        if (!jfirst_N71484) {
+                        if (!jfirst_N71541) {
                             l_blueIndex = ji(l_blueIndex + ji(2 * ColorsView__uget_delta(this)))
                         }
-                        jfirst_N71484 = false
+                        jfirst_N71541 = false
                         if (!jt(jb(l_blueIndex < ColorsView__uget_MAX(this)))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     jm_appendChild_1__hO(l_node, jm_getColorNode_4__hOIII__xDocument_int_int_int(this, l_document, l_redIndex, l_greenIndex, l_blueIndex))
                     if (jexc != 0) {
     break
@@ -394,8 +420,8 @@ fn ColorsView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_node
+        return jr_fret(l_node)
 }
 

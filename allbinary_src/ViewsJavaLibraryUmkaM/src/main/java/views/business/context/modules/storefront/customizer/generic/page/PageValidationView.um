@@ -15,13 +15,22 @@
 
 // jclass PageValidationView extends PageView implements ValidationComponentInterface
 // jfield PageValidationView logUtil
+// jfieldref PageValidationView logUtil
 var PageValidationView__sinit: int = 0
 fn PageValidationView__clinit(): int {
     if (PageValidationView__sinit != 0) {
+        if (PageValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_PageValidationView)
+        }
         return 0
     }
     PageValidationView__sinit = 1
+    jx0 := jexc
     PageView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PageValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PageValidationView__initFields(this: int): int {
@@ -32,25 +41,27 @@ fn PageValidationView__initFields(this: int): int {
     return 0
 }
 fn PageValidationView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         PageView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PageValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("PageViewValidation()"))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(PageValidationView__uget_logUtil(this)), jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("PageViewValidation()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidationView__new_1(p_transformInfoInterface: int): int {
     PageValidationView__clinit()
@@ -62,13 +73,15 @@ fn PageValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn PageValidationView__m_isValid_0(this: int): int {
-        var jret_N76575: int = 0
+    jr_fenter2(1, 16)
+    jr_lhold(1, this)
+        var jret_N76610: int = 0
         for true {
-            var l_isValid: int = Boolean__s_valueOf_1__hZ(1)
+            var l_isValid: int = jr_lset(2, Boolean__s_valueOf_1__hZ(1))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jgetf_START(PageValidationView__uget_commonStrings(this)), this, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -77,20 +90,20 @@ fn PageValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_transformInfoEntityInterface: int = TransformInfoEntityBuilder__s_getInstance_0()
+            var l_transformInfoEntityInterface: int = jr_lset(3, TransformInfoEntityBuilder__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_pageObjectConfigInterface: int = jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this))
+            var l_pageObjectConfigInterface: int = jr_lset(4, jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this)))
             if (jexc != 0) {
     break
     }
-            var l_allViewsToBeModifiedVector: int = jm_getGroupTransforms_0(l_pageObjectConfigInterface)
+            var l_allViewsToBeModifiedVector: int = jr_lset(5, jm_getGroupTransforms_0(l_pageObjectConfigInterface))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jr_concat(jr_str("Views To Be Modified: "), jr_strOfLong(jm_size_0(l_allViewsToBeModifiedVector))), this, jr_str("get(transformInfoInterface)"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(PageValidationView__uget_logUtil(this)), jr_concatF(jr_str("Views To Be Modified: "), jr_strOfLong(jm_size_0(l_allViewsToBeModifiedVector)), 0, 1), this, jr_str("get(transformInfoInterface)"))
                 if (jexc != 0) {
     break
     }
@@ -104,25 +117,26 @@ fn PageValidationView__m_isValid_0(this: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N77072: bool = true
+                var jfirst_N77117: bool = true
                 for true {
-                    if (!jfirst_N77072) {
+                    if (!jfirst_N77117) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N77072 = false
+                    jfirst_N77117 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_transformInfoInterface: int = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_transformInfoInterface: int = jr_lset(6, jr_cast(jm_get_1__hI(l_allViewsToBeModifiedVector, l_index), jccid_TransformInfo))
                 if (jexc != 0) {
     break
     }
-                var l_viewNameOfViewToBeModified: int = jm_getName_0(l_transformInfoInterface)
+                var l_viewNameOfViewToBeModified: int = jr_lset(7, jm_getName_0(l_transformInfoInterface))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                     if (jexc != 0) {
     break
     }
@@ -138,7 +152,7 @@ fn PageValidationView__m_isValid_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("insert()"))
+                    jm_putF_3__hSOS(jr_tmp(PageValidationView__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("insert()"))
                     if (jexc != 0) {
     break
     }
@@ -146,16 +160,16 @@ fn PageValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_httpTransformInfoInterface: int = jm_getTransformInfoInterface_0(this)
+                var l_httpTransformInfoInterface: int = jr_lset(8, jr_cast(jm_getTransformInfoInterface_0(this), jccid_TransformInfoHttpInterface))
                 if (jexc != 0) {
     break
     }
-                var l_specifiedTransformInfoInterface: int = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
+                var l_specifiedTransformInfoInterface: int = jr_lset(9, jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jr_tmp(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface)), jm_getPageContext_0(l_httpTransformInfoInterface)))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                     if (jexc != 0) {
     break
     }
@@ -171,7 +185,7 @@ fn PageValidationView__m_isValid_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("insert()"))
+                    jm_putF_3__hSOS(jr_tmp(PageValidationView__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("insert()"))
                     if (jexc != 0) {
     break
     }
@@ -179,21 +193,21 @@ fn PageValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+                var l_hashMap: int = jr_lset(10, jm_createHashMap_0(StdUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
-                var l_title: int = jm_substring_1__hI(jm_getName_0(l_specifiedTransformInfoInterface), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this))))
+                var l_title: int = jr_lset(11, jm_substring_1__hI(jr_tmp(jm_getName_0(l_specifiedTransformInfoInterface)), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)))))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(jm_compareTo_1__hS(l_title, jr_str("index")) == 0)) && jexc == 0 {
-                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" - Home Page")))
+                    jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_TEXT(TitleData__s_getInstance_0())), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" - Home Page")))
                     if (jexc != 0) {
     break
     }
                 } else if jexc == 0 {
-                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title))
+                    jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_TEXT(TitleData__s_getInstance_0())), jr_concatF(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title, 1, 0))
                     if (jexc != 0) {
     break
     }
@@ -201,12 +215,12 @@ fn PageValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_pageValidation: int = PageValidation__new_1(l_hashMap)
+                var l_pageValidation: int = jr_lset(12, PageValidation__new_b_1(l_hashMap))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_isValid_0(l_pageValidation) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-                    l_isValid = jr_keep(Boolean__s_valueOf_1__hZ(0), l_isValid)
+                if jt(jb(jr_tmp(jm_isValid_0(l_pageValidation)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                    l_isValid = jr_lset(2, jr_keep(Boolean__s_valueOf_1__hZ(0), l_isValid))
                     if (jexc != 0) {
     break
     }
@@ -215,7 +229,7 @@ fn PageValidationView__m_isValid_0(this: int): int {
     break
     }
                 if jt(jb(l_isValid == Boolean__s_valueOf_1__hZ(1))) && jexc == 0 {
-                    var l_document: int = DomDocumentHelper__s_create_0()
+                    var l_document: int = jr_lset(13, DomDocumentHelper__s_create_0())
                     if (jexc != 0) {
     break
     }
@@ -223,12 +237,12 @@ fn PageValidationView__m_isValid_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_documentString: int = XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)
+                    var l_documentString: int = jr_lset(14, XmlDocumentHelper__s_toString_1__hO__xDocument(l_document))
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        var l_stringBuffer: int = StringMaker__new_0()
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                         if (jexc != 0) {
     break
     }
@@ -252,7 +266,7 @@ fn PageValidationView__m_isValid_0(this: int): int {
                         if (jexc != 0) {
     break
     }
-                        jm_putF_3__hSOS(PageValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this)))
+                        jm_putF_3__hSOS(jr_tmp(PageValidationView__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this)))
                         if (jexc != 0) {
     break
     }
@@ -273,55 +287,56 @@ fn PageValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N76575 = l_isValid
+            jret_N76610 = l_isValid
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(15)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PageValidationView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76575
+    return jr_fret(jret_N76610)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidationView__m_validationInfo_0(this: int): int {
-        var jret_N79198: int = 0
+    jr_fenter2(1, 13)
+    jr_lhold(1, this)
+        var jret_N79311: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
-            var l_transformInfoEntityInterface: int = TransformInfoEntityBuilder__s_getInstance_0()
+            var l_transformInfoEntityInterface: int = jr_lset(2, TransformInfoEntityBuilder__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_objectConfig: int = jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this))
+            var l_objectConfig: int = jr_lset(3, jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this)))
             if (jexc != 0) {
     break
     }
-            var l_httpTransformInfoInterface: int = jm_getTransformInfoInterface_0(this)
+            var l_httpTransformInfoInterface: int = jr_lset(4, jr_cast(jm_getTransformInfoInterface_0(this), jccid_TransformInfoHttpInterface))
             if (jexc != 0) {
     break
     }
-            var l_allViewsToBeModifiedVector: int = jm_getGroupTransforms_0(l_objectConfig)
+            var l_allViewsToBeModifiedVector: int = jr_lset(5, jm_getGroupTransforms_0(l_objectConfig))
             if (jexc != 0) {
     break
     }
@@ -331,42 +346,43 @@ fn PageValidationView__m_validationInfo_0(this: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N79474: bool = true
+                var jfirst_N79595: bool = true
                 for true {
-                    if (!jfirst_N79474) {
+                    if (!jfirst_N79595) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N79474 = false
+                    jfirst_N79595 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_transformInfoInterface: int = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_transformInfoInterface: int = jr_lset(6, jr_cast(jm_get_1__hI(l_allViewsToBeModifiedVector, l_index), jccid_TransformInfo))
                 if (jexc != 0) {
     break
     }
-                var l_viewNameOfViewToBeModified: int = jm_getName_0(l_transformInfoInterface)
+                var l_viewNameOfViewToBeModified: int = jr_lset(7, jm_getName_0(l_transformInfoInterface))
                 if (jexc != 0) {
     break
     }
-                var l_specifiedTransformInfoInterface: int = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
+                var l_specifiedTransformInfoInterface: int = jr_lset(8, jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jr_tmp(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface)), jm_getPageContext_0(l_httpTransformInfoInterface)))
                 if (jexc != 0) {
     break
     }
-                var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+                var l_hashMap: int = jr_lset(9, jm_createHashMap_0(StdUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
-                var l_title: int = jm_substring_1__hI(jm_getName_0(l_specifiedTransformInfoInterface), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this))))
+                var l_title: int = jr_lset(10, jm_substring_1__hI(jr_tmp(jm_getName_0(l_specifiedTransformInfoInterface)), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)))))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(jm_compareTo_1__hS(l_title, jr_str("index")) == 0)) && jexc == 0 {
-                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" - Home Page")))
+                    jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_TEXT(TitleData__s_getInstance_0())), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" - Home Page")))
                     if (jexc != 0) {
     break
     }
                 } else if jexc == 0 {
-                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title))
+                    jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_TEXT(TitleData__s_getInstance_0())), jr_concatF(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)), jr_str(" -")), l_title, 1, 0))
                     if (jexc != 0) {
     break
     }
@@ -374,11 +390,11 @@ fn PageValidationView__m_validationInfo_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_pageValidation: int = PageValidation__new_1(l_hashMap)
+                var l_pageValidation: int = jr_lset(11, PageValidation__new_b_1(l_hashMap))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_isValid_0(l_pageValidation) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                if jt(jb(jr_tmp(jm_isValid_0(l_pageValidation)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
                     jm_append_1__hS(l_stringBuffer, jr_concat(jr_str("TransformInfo Name for PageValidation:"), jm_getName_0(l_specifiedTransformInfoInterface)))
                     if (jexc != 0) {
     break
@@ -400,34 +416,33 @@ fn PageValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N79198 = jm_toString_0(l_stringBuffer)
+            jret_N79311 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(12)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PageValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("An auto generated page name was invalid.")
+            return jr_fret(jr_str("An auto generated page name was invalid."))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N79198
+    return jr_fret(jret_N79311)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PageValidationView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -437,6 +452,8 @@ fn PageValidationView__m_toValidationInfoNode_1__pO__xDocument(this: int, p_docu
         return 0
 }
 fn PageValidationView__m_getTransformInfoInterface_0(this: int): int {
-        return PageView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(PageView__m_getTransformInfoInterface_0(this))
 }
 

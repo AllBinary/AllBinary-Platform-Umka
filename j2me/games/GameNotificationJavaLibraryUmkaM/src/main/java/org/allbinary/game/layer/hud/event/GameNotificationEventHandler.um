@@ -23,16 +23,24 @@ fn GameNotificationEventHandler__sget_instance(): int {
 }
 fn GameNotificationEventHandler__sset_instance(v: int): int {
     GameNotificationEventHandler__clinit()
-    GameNotificationEventHandler__sv_instance = v
+    GameNotificationEventHandler__sv_instance = jr_swap(GameNotificationEventHandler__sv_instance, v)
     return v
 }
 fn GameNotificationEventHandler__clinit(): int {
     if (GameNotificationEventHandler__sinit != 0) {
+        if (GameNotificationEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_GameNotificationEventHandler)
+        }
         return 0
     }
     GameNotificationEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    GameNotificationEventHandler__sv_instance = GameNotificationEventHandler__new_0()
+    GameNotificationEventHandler__sv_instance = jr_swap(GameNotificationEventHandler__sv_instance, GameNotificationEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameNotificationEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameNotificationEventHandler__initFields(this: int): int {
@@ -63,44 +71,48 @@ fn GameNotificationEventHandler__new_0(): int {
     return this
 }
 fn GameNotificationEventHandler__m_removeAllListeners_0(this: int): int {
-        var l_eventListenerInterface: int = NullEventListener__sget_NULL_EVENT_LISTENER()
-        var l_list: int = GameNotificationEventHandler__uget_eventListenerInterfaceList(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_eventListenerInterface: int = jr_lset(1, NullEventListener__sget_NULL_EVENT_LISTENER())
+        var l_list: int = jr_lset(2, GameNotificationEventHandler__uget_eventListenerInterfaceList(this))
         if jt(jb(jm_size_0(l_list) > 0)) && jexc == 0 {
-            l_eventListenerInterface = jr_aget(jgetf_objectArray(l_list), 0)
+            l_eventListenerInterface = jr_lset(1, jr_aget(jgetf_objectArray(l_list), 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_eventListenerInterface != NullEventListener__sget_NULL_EVENT_LISTENER())) {
             jm_addListenerInterface_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn GameNotificationEventHandler__s_getInstance_0(): int {
     GameNotificationEventHandler__clinit()
         return GameNotificationEventHandler__sget_instance()
 }
 fn GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
         if jt(jnot(GameNotificationEventHandler__uget_enabled(this))) {
-            return 0
+            return jr_fret(0)
         }
-        var l_gameNotificationListenerInterface: int = l_eventListenerInterface
+        var l_gameNotificationListenerInterface: int = jr_lset(3, l_eventListenerInterface)
         jm_onGameNotificationEvent_1__hO__xGameNotificationEvent(l_gameNotificationListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass XmlRpcRemoteLogClient extends XmlRpcAbeClient
 // jfield XmlRpcRemoteLogClient noCrypt
+// jfieldref XmlRpcRemoteLogClient noCrypt
 var XmlRpcRemoteLogClient__sinit: int = 0
 fn XmlRpcRemoteLogClient__clinit(): int {
     if (XmlRpcRemoteLogClient__sinit != 0) {
+        if (XmlRpcRemoteLogClient__sinit == 2) {
+            return jr_noClassDef(jcid_XmlRpcRemoteLogClient)
+        }
         return 0
     }
     XmlRpcRemoteLogClient__sinit = 1
+    jx0 := jexc
     XmlRpcAbeClient__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        XmlRpcRemoteLogClient__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn XmlRpcRemoteLogClient__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn XmlRpcRemoteLogClient__initFields(this: int): int {
     return 0
 }
 fn XmlRpcRemoteLogClient__init_1(this: int, p_clientInfo: int): int {
-    var l_clientInfo: int = p_clientInfo
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_clientInfo: int = jr_lhold(1, p_clientInfo)
         XmlRpcAbeClient__init_2(this, l_clientInfo, jr_str("SSLLogServ.logUtil"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         XmlRpcRemoteLogClient__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XmlRpcRemoteLogClient__new_1(p_clientInfo: int): int {
     XmlRpcRemoteLogClient__clinit()
@@ -53,14 +64,16 @@ fn XmlRpcRemoteLogClient__new_1(p_clientInfo: int): int {
     return this
 }
 fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
-        var jret_N70240: int = 0
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        var jret_N70272: int = 0
         for true {
-            var l_param: int = BasicArrayListD__new_0()
+            var l_param: int = jr_lset(2, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_serverUrl: int = jm_getLicenseServer_1__hI(XmlRpcRemoteLogClient__u_getClientInfo_0(this), jm_getServer_0(this))
+            var l_serverUrl: int = jr_lset(3, jm_getLicenseServer_1__hI(jr_tmp(XmlRpcRemoteLogClient__u_getClientInfo_0(this)), jm_getServer_0(this)))
             if (jexc != 0) {
     break
     }
@@ -68,11 +81,11 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             if (jexc != 0) {
     break
     }
-            l_serverUrl = jr_keep(jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), jr_str("logservssl.php")), l_serverUrl)
+            l_serverUrl = jr_lset(3, jr_keep(jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji(l_index + 1)), jr_str("logservssl.php")), l_serverUrl))
             if (jexc != 0) {
     break
     }
-            var l_xmlRpcClient: int = XmlRpcClient__new_1(l_serverUrl)
+            var l_xmlRpcClient: int = jr_lset(4, XmlRpcClient__new_1(l_serverUrl))
             if (jexc != 0) {
     break
     }
@@ -80,63 +93,60 @@ fn XmlRpcRemoteLogClient__m_get_1__pO__xAny(this: int, p_anyType: int): int {
             if (jexc != 0) {
     break
     }
-            jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_hashtable: int = l_anyType
+            var l_hashtable: int = jr_lset(5, jr_cast(l_anyType, jccid_ABHashtable))
             jm_add_1__hO__xABHashtable(l_param, l_hashtable)
             if (jexc != 0) {
     break
     }
-            var l_result: int = jm_executeWithCrypt_3__hSOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this))
+            var l_result: int = jr_lset(6, jm_executeWithCrypt_3__hSOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this)))
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result)))
+            jr_println(jr_concatF(jr_concat(jr_tmp(jgetf_RESULT_(CommonLabels__s_getInstance_0())), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result), 1, 0))
             if (jexc != 0) {
     break
     }
-            jret_N70240 = l_result
+            jret_N70272 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jr_println(jr_str("IOException Trying Other Servers"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this)))) && jexc == 0 {
-                return jm_tryAnother_1__hO__xAny(this, l_anyType)
+                return jr_fret(jm_tryAnother_1__hO__xAny(this, l_anyType))
             } else if jexc == 0 {
                 jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_XmlRpcException))) {
-            var l_e: int = jexc
-            jexc = 0
-            return jm_tryAnother_1__hO__xAny(this, l_anyType)
+            var l_e: int = jr_catchTake(8)
+            return jr_fret(jm_tryAnother_1__hO__xAny(this, l_anyType))
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            return jm_tryAnother_1__hO__xAny(this, l_anyType)
+            var l_e: int = jr_catchTake(9)
+            return jr_fret(jm_tryAnother_1__hO__xAny(this, l_anyType))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70240
+    return jr_fret(jret_N70272)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

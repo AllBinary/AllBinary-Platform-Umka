@@ -15,6 +15,7 @@
 
 // jclass BasicCryptUtil extends Object
 // jfield BasicCryptUtil logUtil tsUtil XML_START
+// jfieldref BasicCryptUtil logUtil tsUtil XML_START
 var BasicCryptUtil__sinit: int = 0
 var BasicCryptUtil__sv_instance: int = 0
 fn BasicCryptUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicCryptUtil__sget_instance(): int {
 }
 fn BasicCryptUtil__sset_instance(v: int): int {
     BasicCryptUtil__clinit()
-    BasicCryptUtil__sv_instance = v
+    BasicCryptUtil__sv_instance = jr_swap(BasicCryptUtil__sv_instance, v)
     return v
 }
 fn BasicCryptUtil__clinit(): int {
     if (BasicCryptUtil__sinit != 0) {
+        if (BasicCryptUtil__sinit == 2) {
+            return jr_noClassDef(jcid_BasicCryptUtil)
+        }
         return 0
     }
     BasicCryptUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicCryptUtil__sv_instance = BasicCryptUtil__new_0()
+    BasicCryptUtil__sv_instance = jr_swap(BasicCryptUtil__sv_instance, BasicCryptUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicCryptUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicCryptUtil__initFields(this: int): int {
@@ -71,14 +80,17 @@ fn BasicCryptUtil__s_getInstance_0(): int {
         return BasicCryptUtil__sget_instance()
 }
 fn BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface(this: int, p_inputStream: int, p_cryptInterface: int): int {
-    var l_inputStream: int = p_inputStream
-    var l_cryptInterface: int = p_cryptInterface
-        var l_buffer: int = ByteArrayOutputStream__new_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_inputStream: int = jr_lhold(1, p_inputStream)
+    var l_cryptInterface: int = jr_lhold(2, p_cryptInterface)
+        var l_buffer: int = jr_lset(3, ByteArrayOutputStream__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_ch: int = 0
         for jt(1) {
+            if jpendN > 0 { jr_safe() }
             l_ch = jm_read_0(l_inputStream)
             if (jexc != 0) {
     break
@@ -92,26 +104,26 @@ fn BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_decrypted: int = jm_decrypt_1__hU(l_cryptInterface, jm_toByteArray_0(l_buffer))
+        var l_decrypted: int = jr_lset(4, jm_decrypt_1__hU(l_cryptInterface, jm_toByteArray_0(l_buffer)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_decryptedString: int = jr_newString1(l_decrypted)
+        var l_decryptedString: int = jr_lset(5, jr_newString1(l_decrypted))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = jm_indexOf_1__hS(l_decryptedString, BasicCryptUtil__uget_XML_START(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_index > 0)) {
-            l_decryptedString = jm_substring_1__hI(l_decryptedString, l_index)
+            l_decryptedString = jr_lset(5, jm_substring_1__hI(l_decryptedString, l_index))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return ByteArrayInputStream__new_1(jm_getByteArray_1__hS(BasicCryptUtil__uget_tsUtil(this), l_decryptedString))
+        return jr_fret(ByteArrayInputStream__new_1(jm_getByteArray_1__hS(BasicCryptUtil__uget_tsUtil(this), l_decryptedString)))
 }
 

@@ -22,16 +22,24 @@ fn AnimationBehavior__sget_instance(): int {
 }
 fn AnimationBehavior__sset_instance(v: int): int {
     AnimationBehavior__clinit()
-    AnimationBehavior__sv_instance = v
+    AnimationBehavior__sv_instance = jr_swap(AnimationBehavior__sv_instance, v)
     return v
 }
 fn AnimationBehavior__clinit(): int {
     if (AnimationBehavior__sinit != 0) {
+        if (AnimationBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_AnimationBehavior)
+        }
         return 0
     }
     AnimationBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AnimationBehavior__sv_instance = AnimationBehavior__new_0()
+    AnimationBehavior__sv_instance = jr_swap(AnimationBehavior__sv_instance, AnimationBehavior__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AnimationBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AnimationBehavior__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn MultiplayerBehavior__sget_NULL_MULTIPLAYER_BEHAVIOR(): int {
 }
 fn MultiplayerBehavior__sset_NULL_MULTIPLAYER_BEHAVIOR(v: int): int {
     MultiplayerBehavior__clinit()
-    MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR = v
+    MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR = jr_swap(MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR, v)
     return v
 }
 fn MultiplayerBehavior__clinit(): int {
     if (MultiplayerBehavior__sinit != 0) {
+        if (MultiplayerBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_MultiplayerBehavior)
+        }
         return 0
     }
     MultiplayerBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR = MultiplayerBehavior__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR = jr_swap(MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR, MultiplayerBehavior__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        MultiplayerBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MultiplayerBehavior__initFields(this: int): int {

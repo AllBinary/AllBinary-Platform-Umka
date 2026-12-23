@@ -15,6 +15,7 @@
 
 // jclass RTSGameStrings extends Object
 // jfield RTSGameStrings DRAG_TO_SPOT NOT_YOURS NEW_UNIT NEW_WAYPOINT BUILDING UPGRADE DOWNGRADE NO_MONEY SPOT_TAKEN BUILDING_COLLISION STRUCTURE_TO_CLOSE MAP_EDGE ROAD_COLLISION SELECT_BUILD_SPOT BUILD_ON_PATH DRAGGABLE
+// jfieldref RTSGameStrings DRAG_TO_SPOT NOT_YOURS NEW_UNIT NEW_WAYPOINT BUILDING UPGRADE DOWNGRADE NO_MONEY SPOT_TAKEN BUILDING_COLLISION STRUCTURE_TO_CLOSE MAP_EDGE ROAD_COLLISION SELECT_BUILD_SPOT BUILD_ON_PATH DRAGGABLE
 var RTSGameStrings__sinit: int = 0
 var RTSGameStrings__sv_instance: int = 0
 fn RTSGameStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn RTSGameStrings__sget_instance(): int {
 }
 fn RTSGameStrings__sset_instance(v: int): int {
     RTSGameStrings__clinit()
-    RTSGameStrings__sv_instance = v
+    RTSGameStrings__sv_instance = jr_swap(RTSGameStrings__sv_instance, v)
     return v
 }
 fn RTSGameStrings__clinit(): int {
     if (RTSGameStrings__sinit != 0) {
+        if (RTSGameStrings__sinit == 2) {
+            return jr_noClassDef(jcid_RTSGameStrings)
+        }
         return 0
     }
     RTSGameStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RTSGameStrings__sv_instance = RTSGameStrings__new_0()
+    RTSGameStrings__sv_instance = jr_swap(RTSGameStrings__sv_instance, RTSGameStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RTSGameStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RTSGameStrings__initFields(this: int): int {

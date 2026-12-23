@@ -22,16 +22,24 @@ fn ItemData__sget_ITEM(): int {
 }
 fn ItemData__sset_ITEM(v: int): int {
     ItemData__clinit()
-    ItemData__sv_ITEM = v
+    ItemData__sv_ITEM = jr_swap(ItemData__sv_ITEM, v)
     return v
 }
 fn ItemData__clinit(): int {
     if (ItemData__sinit != 0) {
+        if (ItemData__sinit == 2) {
+            return jr_noClassDef(jcid_ItemData)
+        }
         return 0
     }
     ItemData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ItemData__sv_ITEM = jr_str("ITEM")
+    ItemData__sv_ITEM = jr_swap(ItemData__sv_ITEM, jr_str("ITEM"))
+    if (jexc != 0 && jx0 == 0) {
+        ItemData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ItemData__initFields(this: int): int {

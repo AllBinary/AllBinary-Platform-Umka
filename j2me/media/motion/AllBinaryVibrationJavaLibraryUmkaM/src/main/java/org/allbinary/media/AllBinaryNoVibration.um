@@ -22,16 +22,24 @@ fn AllBinaryNoVibration__sget_NO_VIBRATION(): int {
 }
 fn AllBinaryNoVibration__sset_NO_VIBRATION(v: int): int {
     AllBinaryNoVibration__clinit()
-    AllBinaryNoVibration__sv_NO_VIBRATION = v
+    AllBinaryNoVibration__sv_NO_VIBRATION = jr_swap(AllBinaryNoVibration__sv_NO_VIBRATION, v)
     return v
 }
 fn AllBinaryNoVibration__clinit(): int {
     if (AllBinaryNoVibration__sinit != 0) {
+        if (AllBinaryNoVibration__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinaryNoVibration)
+        }
         return 0
     }
     AllBinaryNoVibration__sinit = 1
+    jx0 := jexc
     AllBinaryVibrationME__clinit()
-    AllBinaryNoVibration__sv_NO_VIBRATION = AllBinaryNoVibration__new_0()
+    AllBinaryNoVibration__sv_NO_VIBRATION = jr_swap(AllBinaryNoVibration__sv_NO_VIBRATION, AllBinaryNoVibration__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AllBinaryNoVibration__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinaryNoVibration__initFields(this: int): int {

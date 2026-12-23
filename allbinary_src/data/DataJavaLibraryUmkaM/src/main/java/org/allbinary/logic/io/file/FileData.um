@@ -15,6 +15,7 @@
 
 // jclass FileData extends Object
 // jfield FileData NAME ISFILE ISDIRECTORY ISHIDDEN ISABSOLUTE ROOT_NAME PATH ABSOLUTE_PATH CANONICAL_PATH PARENT MINLEN MAXLEN MAXIMAGEFILESIZE MINIMAGEFILESIZE MAXDOWNLOADABLEFILESIZE MINDOWNLOADABLEFILESIZE
+// jfieldref FileData NAME ISFILE ISDIRECTORY ISHIDDEN ISABSOLUTE ROOT_NAME PATH ABSOLUTE_PATH CANONICAL_PATH PARENT
 var FileData__sinit: int = 0
 var FileData__sv_instance: int = 0
 fn FileData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FileData__sget_instance(): int {
 }
 fn FileData__sset_instance(v: int): int {
     FileData__clinit()
-    FileData__sv_instance = v
+    FileData__sv_instance = jr_swap(FileData__sv_instance, v)
     return v
 }
 fn FileData__clinit(): int {
     if (FileData__sinit != 0) {
+        if (FileData__sinit == 2) {
+            return jr_noClassDef(jcid_FileData)
+        }
         return 0
     }
     FileData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileData__sv_instance = FileData__new_0()
+    FileData__sv_instance = jr_swap(FileData__sv_instance, FileData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FileData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileData__initFields(this: int): int {

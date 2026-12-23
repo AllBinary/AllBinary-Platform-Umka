@@ -22,16 +22,24 @@ fn ItemPaintableFactory__sget_instance(): int {
 }
 fn ItemPaintableFactory__sset_instance(v: int): int {
     ItemPaintableFactory__clinit()
-    ItemPaintableFactory__sv_instance = v
+    ItemPaintableFactory__sv_instance = jr_swap(ItemPaintableFactory__sv_instance, v)
     return v
 }
 fn ItemPaintableFactory__clinit(): int {
     if (ItemPaintableFactory__sinit != 0) {
+        if (ItemPaintableFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ItemPaintableFactory)
+        }
         return 0
     }
     ItemPaintableFactory__sinit = 1
+    jx0 := jexc
     ItemPaintable__clinit()
-    ItemPaintableFactory__sv_instance = ItemPaintableFactory__new_0()
+    ItemPaintableFactory__sv_instance = jr_swap(ItemPaintableFactory__sv_instance, ItemPaintableFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ItemPaintableFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ItemPaintableFactory__initFields(this: int): int {

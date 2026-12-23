@@ -15,13 +15,22 @@
 
 // jclass EndGameProcessor extends Processor
 // jfield EndGameProcessor gameStateFactory gameCanvas WAIT
+// jfieldref EndGameProcessor gameStateFactory gameCanvas
 var EndGameProcessor__sinit: int = 0
 fn EndGameProcessor__clinit(): int {
     if (EndGameProcessor__sinit != 0) {
+        if (EndGameProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_EndGameProcessor)
+        }
         return 0
     }
     EndGameProcessor__sinit = 1
+    jx0 := jexc
     Processor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        EndGameProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EndGameProcessor__initFields(this: int): int {
@@ -58,59 +67,61 @@ fn EndGameProcessor__new_1(p_gameCanvas: int): int {
     return this
 }
 fn EndGameProcessor__m_process_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         if jt(jm_isHighScoreSubmitted_0(EndGameProcessor__uget_gameCanvas(this))) && jexc == 0 {
             if jt(jm_isElapsedTNT_1__hL(jm_getGameStateTimeHelper_0(EndGameProcessor__uget_gameCanvas(this)), EndGameProcessor__uget_WAIT(this))) && jexc == 0 {
                 if jt(jb(jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this)) == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)))) && jexc == 0 {
-                    var l_highScoresBase: int = jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(this))
+                    var l_highScoresBase: int = jr_lset(1, jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(this)))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                    var l_highScores: int = jm_getSelectedHighScores_0(l_highScoresBase)
+                    var l_highScores: int = jr_lset(2, jm_getSelectedHighScores_0(l_highScoresBase))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     if jt(jb(l_highScores != NullHighScoresSingletonFactory__s_getInstance_0())) && jexc == 0 {
                         jm_selectHighScores_0(l_highScoresBase)
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                         jm_setHighScores_1__hO__xHighScores(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)), l_highScores)
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                         jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(this), jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)))
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                        jm_setHighScoresPaintable_1__hU(EndGameProcessor__uget_gameCanvas(this), jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)))
+                        jm_setHighScoresPaintable_1__hU(jr_tmp(EndGameProcessor__uget_gameCanvas(this)), jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)))
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     }
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else if jexc == 0 && jt(jb(jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this)) == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)))) && jexc == 0 {
                     jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(this), jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                    jm_setHighScoresPaintable_1__hU(EndGameProcessor__uget_gameCanvas(this), NullPaintable__s_getInstance_0())
+                    jm_setHighScoresPaintable_1__hU(jr_tmp(EndGameProcessor__uget_gameCanvas(this)), NullPaintable__s_getInstance_0())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

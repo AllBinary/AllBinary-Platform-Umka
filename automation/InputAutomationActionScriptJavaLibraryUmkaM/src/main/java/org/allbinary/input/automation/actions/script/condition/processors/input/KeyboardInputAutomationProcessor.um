@@ -17,10 +17,18 @@
 var KeyboardInputAutomationProcessor__sinit: int = 0
 fn KeyboardInputAutomationProcessor__clinit(): int {
     if (KeyboardInputAutomationProcessor__sinit != 0) {
+        if (KeyboardInputAutomationProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_KeyboardInputAutomationProcessor)
+        }
         return 0
     }
     KeyboardInputAutomationProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        KeyboardInputAutomationProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn KeyboardInputAutomationProcessor__initFields(this: int): int {
@@ -47,40 +55,42 @@ fn KeyboardInputAutomationProcessor__new_0(): int {
     return this
 }
 fn KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInterface: int): int {
+    jr_fenter2(0, 6)
     KeyboardInputAutomationProcessor__clinit()
-    var l_keyActionScriptInputInterface: int = p_keyActionScriptInputInterface
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_keyActionScriptInputInterface: int = jr_lhold(0, p_keyActionScriptInputInterface)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSSS(l_logUtil, jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), jm_toString_0(l_keyActionScriptInputInterface)), jr_str("KeyInputAutomationProcessor"), jgetf_PROCESS(l_commonStrings))
+        jm_putF_3__hSSS(l_logUtil, jr_concat(jr_tmp(jgetf_START(CommonLabels__s_getInstance_0())), jm_toString_0(l_keyActionScriptInputInterface)), jr_str("KeyInputAutomationProcessor"), jgetf_PROCESS(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inputRobotInterface: int = jm_getInputRobotInterface_0(l_keyActionScriptInputInterface)
+        var l_inputRobotInterface: int = jr_lset(3, jm_getInputRobotInterface_0(l_keyActionScriptInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_integer: int = jm_getKeyArray_0(l_keyActionScriptInputInterface)
+        var l_integer: int = jr_lset(4, jm_getKeyArray_0(l_keyActionScriptInputInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface) == 0)) && jexc == 0 {
             {
                 var l_index: int = 0
-                var jfirst_N70679: bool = true
+                var jfirst_N70703: bool = true
                 for true {
-                    if (!jfirst_N70679) {
+                    if (!jfirst_N70703) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70679 = false
+                    jfirst_N70703 = false
                     if (!jt(jb(l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jm_isPress_0(l_keyActionScriptInputInterface)) && jexc == 0 {
                     jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
@@ -93,23 +103,24 @@ fn KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInter
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             Thread__s_sleep_1__hI(jm_getTime_0(l_keyActionScriptInputInterface))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = ji(jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)) - 1)
-                var jfirst_N70888: bool = true
+                var jfirst_N70917: bool = true
                 for jexc == 0 {
-                    if (!jfirst_N70888) {
+                    if (!jfirst_N70917) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N70888 = false
+                    jfirst_N70917 = false
                     if (!jt(jb(l_index >= 0))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jm_isRelease_0(l_keyActionScriptInputInterface)) && jexc == 0 {
                     jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
@@ -122,20 +133,21 @@ fn KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInter
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             {
                 var l_index: int = 0
-                var jfirst_N70199: bool = true
+                var jfirst_N70213: bool = true
                 for true {
-                    if (!jfirst_N70199) {
+                    if (!jfirst_N70213) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70199 = false
+                    jfirst_N70213 = false
                     if (!jt(jb(l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jm_isPress_0(l_keyActionScriptInputInterface)) && jexc == 0 {
                     jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
                     if (jexc != 0) {
@@ -158,12 +170,13 @@ fn KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInter
                 if (jexc != 0) {
     break
     }
-                var l_timeHelper: int = TimeDelayHelper__new_1(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface))
+                var l_timeHelper: int = jr_lset(5, TimeDelayHelper__new_1(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface)))
                 if (jexc != 0) {
     break
     }
                 var l_toLong: int = 0
                 for jt(jb(jt(jnot(jm_isTimeTNT_0(l_timeHelper))) || jt(jb(l_toLong > 6000)))) && jexc == 0 {
+                    if jpendN > 0 { jr_safe() }
                     l_toLong = ji(l_toLong + 1)
                     Thread__s_sleep_1__hI(50)
                     if (jexc != 0) {
@@ -176,12 +189,12 @@ fn KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInter
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

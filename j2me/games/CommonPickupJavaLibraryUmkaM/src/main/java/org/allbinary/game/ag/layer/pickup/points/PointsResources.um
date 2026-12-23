@@ -15,6 +15,7 @@
 
 // jclass PointsResources extends Object
 // jfield PointsResources RESOURCE RESOURCE_2 RESOURCE_3 RESOURCE_4
+// jfieldref PointsResources RESOURCE RESOURCE_2 RESOURCE_3 RESOURCE_4
 var PointsResources__sinit: int = 0
 var PointsResources__sv_SINGLETON: int = 0
 fn PointsResources__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn PointsResources__sget_SINGLETON(): int {
 }
 fn PointsResources__sset_SINGLETON(v: int): int {
     PointsResources__clinit()
-    PointsResources__sv_SINGLETON = v
+    PointsResources__sv_SINGLETON = jr_swap(PointsResources__sv_SINGLETON, v)
     return v
 }
 fn PointsResources__clinit(): int {
     if (PointsResources__sinit != 0) {
+        if (PointsResources__sinit == 2) {
+            return jr_noClassDef(jcid_PointsResources)
+        }
         return 0
     }
     PointsResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PointsResources__sv_SINGLETON = PointsResources__new_0()
+    PointsResources__sv_SINGLETON = jr_swap(PointsResources__sv_SINGLETON, PointsResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PointsResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PointsResources__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass ForwardData extends Object
 // jfield ForwardData PAGE NAME VALUE
+// jfieldref ForwardData PAGE NAME VALUE
 var ForwardData__sinit: int = 0
 var ForwardData__sv_instance: int = 0
 fn ForwardData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ForwardData__sget_instance(): int {
 }
 fn ForwardData__sset_instance(v: int): int {
     ForwardData__clinit()
-    ForwardData__sv_instance = v
+    ForwardData__sv_instance = jr_swap(ForwardData__sv_instance, v)
     return v
 }
 fn ForwardData__clinit(): int {
     if (ForwardData__sinit != 0) {
+        if (ForwardData__sinit == 2) {
+            return jr_noClassDef(jcid_ForwardData)
+        }
         return 0
     }
     ForwardData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ForwardData__sv_instance = ForwardData__new_0()
+    ForwardData__sv_instance = jr_swap(ForwardData__sv_instance, ForwardData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ForwardData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ForwardData__initFields(this: int): int {

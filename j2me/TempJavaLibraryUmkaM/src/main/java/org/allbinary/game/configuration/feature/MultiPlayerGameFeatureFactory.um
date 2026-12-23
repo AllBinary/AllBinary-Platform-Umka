@@ -10,16 +10,24 @@ fn MultiPlayerGameFeatureFactory__sget_instance(): int {
 }
 fn MultiPlayerGameFeatureFactory__sset_instance(v: int): int {
     MultiPlayerGameFeatureFactory__clinit()
-    MultiPlayerGameFeatureFactory__sv_instance = v
+    MultiPlayerGameFeatureFactory__sv_instance = jr_swap(MultiPlayerGameFeatureFactory__sv_instance, v)
     return v
 }
 fn MultiPlayerGameFeatureFactory__clinit(): int {
     if (MultiPlayerGameFeatureFactory__sinit != 0) {
+        if (MultiPlayerGameFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MultiPlayerGameFeatureFactory)
+        }
         return 0
     }
     MultiPlayerGameFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MultiPlayerGameFeatureFactory__sv_instance = MultiPlayerGameFeatureFactory__new_0()
+    MultiPlayerGameFeatureFactory__sv_instance = jr_swap(MultiPlayerGameFeatureFactory__sv_instance, MultiPlayerGameFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MultiPlayerGameFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MultiPlayerGameFeatureFactory__initFields(this: int): int {

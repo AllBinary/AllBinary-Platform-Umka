@@ -15,6 +15,7 @@
 
 // jclass GameCommandsFactory extends Object
 // jfield GameCommandsFactory TOGGLE_FULLSCREEN TOGGLE_KEYBOARD SET_MENU_DISPLAYABLE APPLICATION_UPDATE DISPLAY_ABOUT OPEN_WEB_URL CLOSE_OPTIONS DISPLAY_OPTIONS START_TRACE STOP_TRACE DEFAULT_OPTIONS SHOW_GAME_CANVAS CLOSE_AND_SHOW_GAME_CANVAS QUIT_COMMAND RESTART_COMMAND DISPLAY_SAVE_FORM SAVE DISPLAY_LOAD_FORM LOAD_FILE DELETE_FILE EXIT_COMMAND EXIT_WITHOUT_PROGRESS_COMMAND START_COMMAND CONTINUE_COMMAND SELECT_COMMAND FEATURE_UPDATE BUY_COMMAND
+// jfieldref GameCommandsFactory TOGGLE_FULLSCREEN TOGGLE_KEYBOARD SET_MENU_DISPLAYABLE APPLICATION_UPDATE DISPLAY_ABOUT OPEN_WEB_URL CLOSE_OPTIONS DISPLAY_OPTIONS START_TRACE STOP_TRACE DEFAULT_OPTIONS SHOW_GAME_CANVAS CLOSE_AND_SHOW_GAME_CANVAS QUIT_COMMAND RESTART_COMMAND DISPLAY_SAVE_FORM SAVE DISPLAY_LOAD_FORM LOAD_FILE DELETE_FILE EXIT_COMMAND EXIT_WITHOUT_PROGRESS_COMMAND START_COMMAND CONTINUE_COMMAND SELECT_COMMAND FEATURE_UPDATE BUY_COMMAND
 var GameCommandsFactory__sinit: int = 0
 var GameCommandsFactory__sv_instance: int = 0
 fn GameCommandsFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameCommandsFactory__sget_instance(): int {
 }
 fn GameCommandsFactory__sset_instance(v: int): int {
     GameCommandsFactory__clinit()
-    GameCommandsFactory__sv_instance = v
+    GameCommandsFactory__sv_instance = jr_swap(GameCommandsFactory__sv_instance, v)
     return v
 }
 fn GameCommandsFactory__clinit(): int {
     if (GameCommandsFactory__sinit != 0) {
+        if (GameCommandsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameCommandsFactory)
+        }
         return 0
     }
     GameCommandsFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameCommandsFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameCommandsFactory__sv_instance = jr_swap(GameCommandsFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameCommandsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameCommandsFactory__initFields(this: int): int {
@@ -48,11 +57,11 @@ fn GameCommandsFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    GameCommandsFactory__uset_APPLICATION_UPDATE(this, Command__new_4(jgetf_UPDATE(CommonStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
+    GameCommandsFactory__uset_APPLICATION_UPDATE(this, Command__new_4(jr_tmp(jgetf_UPDATE(CommonStrings__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
     if (jexc != 0) {
         return 0
     }
-    GameCommandsFactory__uset_DISPLAY_ABOUT(this, Command__new_4(jgetf_ABOUT(CanvasStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
+    GameCommandsFactory__uset_DISPLAY_ABOUT(this, Command__new_4(jr_tmp(jgetf_ABOUT(CanvasStrings__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
     if (jexc != 0) {
         return 0
     }
@@ -64,7 +73,7 @@ fn GameCommandsFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    GameCommandsFactory__uset_DISPLAY_OPTIONS(this, Command__new_4(jgetf_OPTIONS(CanvasStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
+    GameCommandsFactory__uset_DISPLAY_OPTIONS(this, Command__new_4(jr_tmp(jgetf_OPTIONS(CanvasStrings__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
     if (jexc != 0) {
         return 0
     }
@@ -124,7 +133,7 @@ fn GameCommandsFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    GameCommandsFactory__uset_START_COMMAND(this, Command__new_4(jgetf_START(CommonStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
+    GameCommandsFactory__uset_START_COMMAND(this, Command__new_4(jr_tmp(jgetf_START(CommonStrings__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
     if (jexc != 0) {
         return 0
     }
@@ -148,7 +157,7 @@ fn GameCommandsFactory__initFields(this: int): int {
 }
 fn GameCommandsFactory__s_getInstance_0(): int {
     GameCommandsFactory__clinit()
-        if jt(jb(GameCommandsFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GameCommandsFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GameCommandsFactory__sset_instance(GameCommandsFactory__new_0())
             if (jexc != 0) {
     return 0

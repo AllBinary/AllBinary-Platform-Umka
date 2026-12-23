@@ -15,6 +15,7 @@
 
 // jclass BasicEventHandler extends Object implements BasicEventHandlerInterface
 // jfield BasicEventHandler logUtil eventListenerInterfaceList
+// jfieldref BasicEventHandler logUtil eventListenerInterfaceList
 var BasicEventHandler__sinit: int = 0
 var BasicEventHandler__sv_PERFORMANCE_MESSAGE: int = 0
 fn BasicEventHandler__sget_PERFORMANCE_MESSAGE(): int {
@@ -23,16 +24,24 @@ fn BasicEventHandler__sget_PERFORMANCE_MESSAGE(): int {
 }
 fn BasicEventHandler__sset_PERFORMANCE_MESSAGE(v: int): int {
     BasicEventHandler__clinit()
-    BasicEventHandler__sv_PERFORMANCE_MESSAGE = v
+    BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_swap(BasicEventHandler__sv_PERFORMANCE_MESSAGE, v)
     return v
 }
 fn BasicEventHandler__clinit(): int {
     if (BasicEventHandler__sinit != 0) {
+        if (BasicEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_BasicEventHandler)
+        }
         return 0
     }
     BasicEventHandler__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_str("Use Custom onEvent Methods for needed optimization")
+    BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_swap(BasicEventHandler__sv_PERFORMANCE_MESSAGE, jr_str("Use Custom onEvent Methods for needed optimization"))
+    if (jexc != 0 && jx0 == 0) {
+        BasicEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicEventHandler__initFields(this: int): int {
@@ -43,19 +52,21 @@ fn BasicEventHandler__initFields(this: int): int {
     return 0
 }
 fn BasicEventHandler__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BasicEventHandler__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         BasicEventHandler__uset_eventListenerInterfaceList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__new_0(): int {
     BasicEventHandler__clinit()
@@ -67,24 +78,27 @@ fn BasicEventHandler__new_0(): int {
     return this
 }
 fn BasicEventHandler__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_LISTENER: int = jr_str(" Listener: ")
+        var l_LISTENER: int = jr_lset(2, jr_str(" Listener: "))
         jm_append_1__hS(l_stringBuffer, jr_str("Total Listeners: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_eventListenerInterface: int = 0
+        var l_eventListenerInterface: int = jr_lset(3, 0)
         var l_index: int = 0
         for jt(jb(l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             for true {
-                l_eventListenerInterface = jr_keep(jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index), l_eventListenerInterface)
+                l_eventListenerInterface = jr_lset(3, jr_keep(jr_cast(jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index), jccid_EventListenerInterface), l_eventListenerInterface))
                 if (jexc != 0) {
     break
     }
@@ -99,9 +113,8 @@ fn BasicEventHandler__m_toString_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+                var l_e: int = jr_catchTake(4)
+                var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
@@ -116,66 +129,79 @@ fn BasicEventHandler__m_toString_0(this: int): int {
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn BasicEventHandler__m_removeAllListeners_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         BasicEventHandler__uset_eventListenerInterfaceList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_addListenerSingleThreaded_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         if jt(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) && jexc == 0 {
             jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_addListenerInterface_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         if jt(jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) && jexc == 0 {
             jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
-    var l_eventObject: int = p_eventObject
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
         var l_index: int = 0
-        var l_eventListenerInterface: int = 0
+        var l_eventListenerInterface: int = jr_lset(2, 0)
         for jt(jb(l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this)))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             for true {
-                l_eventListenerInterface = jr_keep(jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index), l_eventListenerInterface)
+                l_eventListenerInterface = jr_lset(2, jr_keep(jr_cast(jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this)), l_index), jccid_EventListenerInterface), l_eventListenerInterface))
                 if (jexc != 0) {
     break
     }
@@ -186,13 +212,12 @@ fn BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_even
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+                var l_e: int = jr_catchTake(3)
+                var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
-                jm_put_4__hSOSU(BasicEventHandler__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+                jm_put_4__hSOSU(jr_tmp(BasicEventHandler__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(l_commonStrings)), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
                 if (jexc != 0) {
     break
     }
@@ -203,18 +228,20 @@ fn BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_even
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
         jm_onEvent_1__hO__xAllBinaryEventObject(l_eventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicEventHandler__m_getEventListenerInterfaceListP_0(this: int): int {
         return BasicEventHandler__uget_eventListenerInterfaceList(this)

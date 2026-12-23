@@ -22,16 +22,24 @@ fn ModifierBaseProcessor__sget_instance(): int {
 }
 fn ModifierBaseProcessor__sset_instance(v: int): int {
     ModifierBaseProcessor__clinit()
-    ModifierBaseProcessor__sv_instance = v
+    ModifierBaseProcessor__sv_instance = jr_swap(ModifierBaseProcessor__sv_instance, v)
     return v
 }
 fn ModifierBaseProcessor__clinit(): int {
     if (ModifierBaseProcessor__sinit != 0) {
+        if (ModifierBaseProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_ModifierBaseProcessor)
+        }
         return 0
     }
     ModifierBaseProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ModifierBaseProcessor__sv_instance = ModifierBaseProcessor__new_0()
+    ModifierBaseProcessor__sv_instance = jr_swap(ModifierBaseProcessor__sv_instance, ModifierBaseProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ModifierBaseProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ModifierBaseProcessor__initFields(this: int): int {

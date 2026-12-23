@@ -15,13 +15,22 @@
 
 // jclass OrderHistoryRequestHelper extends TagHelper
 // jfield OrderHistoryRequestHelper logUtil abeClientInformation request id groupId status
+// jfieldref OrderHistoryRequestHelper logUtil abeClientInformation request id groupId status
 var OrderHistoryRequestHelper__sinit: int = 0
 fn OrderHistoryRequestHelper__clinit(): int {
     if (OrderHistoryRequestHelper__sinit != 0) {
+        if (OrderHistoryRequestHelper__sinit == 2) {
+            return jr_noClassDef(jcid_OrderHistoryRequestHelper)
+        }
         return 0
     }
     OrderHistoryRequestHelper__sinit = 1
+    jx0 := jexc
     TagHelper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OrderHistoryRequestHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OrderHistoryRequestHelper__initFields(this: int): int {
@@ -36,25 +45,27 @@ fn OrderHistoryRequestHelper__initFields(this: int): int {
     return 0
 }
 fn OrderHistoryRequestHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     TagHelper__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     OrderHistoryRequestHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         OrderHistoryRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getFormData_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderHistoryRequestHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     OrderHistoryRequestHelper__clinit()
@@ -66,24 +77,28 @@ fn OrderHistoryRequestHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn OrderHistoryRequestHelper__m_getFormData_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         OrderHistoryRequestHelper__uset_id(this, jm_getParameter_1__hS(OrderHistoryRequestHelper__uget_request(this), OrderData__sget_ID()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OrderHistoryRequestHelper__uset_groupId(this, jm_getParameter_1__hS(OrderHistoryRequestHelper__uget_request(this), ShippingMethodData__sget_GROUP()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OrderHistoryRequestHelper__uset_status(this, jm_getParameter_1__hS(OrderHistoryRequestHelper__uget_request(this), OrderHistoryData__sget_STATUS()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderHistoryRequestHelper__m_setOrderStatus_0(this: int): int {
-        var jret_N73857: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N73872: int = 0
         for true {
-            if jt(jb(jm_compareTo_1__hS(OrderHistoryRequestHelper__uget_groupId(this), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0())) != 0)) && jexc == 0 {
+            if jt(jb(jm_compareTo_1__hS(jr_tmp(OrderHistoryRequestHelper__uget_groupId(this)), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0())) != 0)) && jexc == 0 {
                 if jt(jm_isEverythingShipped_1__hS(OrderItemsEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this))) && jexc == 0 {
                     OrderHistoryRequestHelper__uset_status(this, OrderHistoryData__sget_SHIPPED())
                 } else if jexc == 0 {
@@ -96,12 +111,12 @@ fn OrderHistoryRequestHelper__m_setOrderStatus_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_concat(jr_str("Status successfully set to: "), OrderHistoryRequestHelper__uget_status(this))
+            var l_success: int = jr_lset(1, jr_concat(jr_str("Status successfully set to: "), OrderHistoryRequestHelper__uget_status(this)))
             jm_setStatus_2__hSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this), OrderHistoryRequestHelper__uget_status(this))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(this), jr_str("Success"), this, jr_str("setOrderStatus()"))
                 if (jexc != 0) {
     break
@@ -110,49 +125,50 @@ fn OrderHistoryRequestHelper__m_setOrderStatus_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73857 = l_success
+            jret_N73872 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to set order status")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to set order status"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(this)), this, jr_str("setOrderStatus()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73857
+    return jr_fret(jret_N73872)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderHistoryRequestHelper__m_setOrderStatus_1__pS(this: int, p_newStatus: int): int {
-    var l_newStatus: int = p_newStatus
-        var jret_N74524: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_newStatus: int = jr_lhold(1, p_newStatus)
+        var jret_N74550: int = 0
         for true {
             if jt(jb(l_newStatus == 0)) {
                 l_newStatus = OrderHistoryRequestHelper__uget_status(this)
             }
-            var l_success: int = jr_concat(jr_str("Status successfully set to: "), l_newStatus)
+            var l_success: int = jr_lset(2, jr_concat(jr_str("Status successfully set to: "), l_newStatus))
             jm_setStatus_2__hSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this), l_newStatus)
             if (jexc != 0) {
     break
     }
-            var l_orderHistory: int = jm_getOrder_1__hS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this))
+            var l_orderHistory: int = jr_lset(3, jm_getOrder_1__hS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryRequestHelper__uget_id(this)))
             if (jexc != 0) {
     break
     }
@@ -160,7 +176,7 @@ fn OrderHistoryRequestHelper__m_setOrderStatus_1__pS(this: int, p_newStatus: int
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(this), jr_str("Success"), this, jr_str("setOrderStatus()"))
                 if (jexc != 0) {
     break
@@ -169,34 +185,33 @@ fn OrderHistoryRequestHelper__m_setOrderStatus_1__pS(this: int, p_newStatus: int
             if (jexc != 0) {
     break
     }
-            jret_N74524 = l_success
+            jret_N74550 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to view order table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            var l_error: int = jr_lset(5, jr_str("Failed to view order table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(this)), this, jr_str("setOrderStatus(newStatus)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74524
+    return jr_fret(jret_N74550)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

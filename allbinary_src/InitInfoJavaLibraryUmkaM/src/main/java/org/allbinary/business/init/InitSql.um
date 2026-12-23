@@ -15,13 +15,22 @@
 
 // jclass InitSql extends Object
 // jfield InitSql stringUtil commonSeps sqlTypeStrings sqlStrings stdUtil INSERT UPDATE databaseConnectionInfoInterface userid password tableName conn useridAndPassword SUCCESS_SQL_STATEMENT FAILED_SQL_STATEMENT INIT_SQL commonStrings EQUAL_QUOTE METHOD_GET_ROW METHOD_UPDATE_WHERE ROW_VALUE_LABEL NO_RESULTS_IN_RESULT_SET INSERT_END
+// jfieldref InitSql stringUtil commonSeps sqlTypeStrings sqlStrings stdUtil INSERT UPDATE databaseConnectionInfoInterface userid password tableName conn SUCCESS_SQL_STATEMENT FAILED_SQL_STATEMENT INIT_SQL commonStrings EQUAL_QUOTE METHOD_GET_ROW METHOD_UPDATE_WHERE ROW_VALUE_LABEL NO_RESULTS_IN_RESULT_SET INSERT_END
 var InitSql__sinit: int = 0
 fn InitSql__clinit(): int {
     if (InitSql__sinit != 0) {
+        if (InitSql__sinit == 2) {
+            return jr_noClassDef(jcid_InitSql)
+        }
         return 0
     }
     InitSql__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InitSql__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitSql__initFields(this: int): int {
@@ -96,20 +105,22 @@ fn InitSql__initFields(this: int): int {
     return 0
 }
 fn InitSql__init_1(this: int, p_databaseConnectionInfoInterface: int): int {
-    var l_databaseConnectionInfoInterface: int = p_databaseConnectionInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_databaseConnectionInfoInterface: int = jr_lhold(1, p_databaseConnectionInfoInterface)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InitSql__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setDatabaseConnectionInfoInterface_1__hO__xDbConnectionInfo(this, l_databaseConnectionInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__new_1(p_databaseConnectionInfoInterface: int): int {
     InitSql__clinit()
@@ -131,10 +142,12 @@ fn InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo(this: 
     return 0
 }
 fn InitSql__m_createTable_1__pS(this: int, p_tableData: int): int {
-    var l_tableData: int = p_tableData
-        var jret_N75558: int = 0
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_tableData: int = jr_lhold(2, p_tableData)
+        var jret_N75591: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -154,101 +167,103 @@ fn InitSql__m_createTable_1__pS(this: int, p_tableData: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N75558 = 1
+            jret_N75591 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("createTable()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75558
+    return jr_fret(jret_N75591)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_dropTable_0(this: int): int {
-        var l_sqlStatement: int = jr_concat(jgetf_DROP_TABLE(InitSql__uget_sqlStrings(this)), InitSql__uget_tableName(this))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_sqlStatement: int = jr_lset(1, jr_concat(jgetf_DROP_TABLE(InitSql__uget_sqlStrings(this)), InitSql__uget_tableName(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N76039: int = 0
+        var jret_N76087: int = 0
         for true {
             jm_executeSQLStatement_1__hS(this, l_sqlStatement)
             if (jexc != 0) {
     break
     }
-            jret_N76039 = 1
+            jret_N76087 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("dropTables()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76039
+    return jr_fret(jret_N76087)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
-    var l_keysAndValues: int = p_keysAndValues
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 14)
+    jr_lhold(0, this)
+    var l_keysAndValues: int = jr_lhold(1, p_keysAndValues)
+        var l_stringBuffer: int = jr_lset(2, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, InitSql__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N76437: int = 0
+        var jret_N76496: int = 0
         for true {
-            var l_result: int = 0
-            var l_set: int = jm_keySet_0(l_keysAndValues)
+            var l_result: int = jr_lset(3, 0)
+            var l_set: int = jr_lset(4, jm_keySet_0(l_keysAndValues))
             if (jexc != 0) {
     break
     }
-            var l_keyArray: int = jm_toArray_0(l_set)
+            var l_keyArray: int = jr_lset(5, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -258,20 +273,21 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
     }
             {
                 var l_i: int = 0
-                var jfirst_N76608: bool = true
+                var jfirst_N76672: bool = true
                 for true {
-                    if (!jfirst_N76608) {
+                    if (!jfirst_N76672) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N76608 = false
+                    jfirst_N76672 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
-                var l_key: int = jr_aget(l_keyArray, l_i)
+                if jpendN > 0 { jr_safe() }
+                var l_key: int = jr_lset(6, jr_cast(jr_aget(l_keyArray, l_i), jccid_String))
                 if (jexc != 0) {
     break
     }
-                var l_value: int = jr_newString1(jm_get_1__hS(l_keysAndValues, l_key))
+                var l_value: int = jr_lset(7, jr_newString1(jr_cast(jm_get_1__hS(l_keysAndValues, l_key), jccid_String)))
                 if (jexc != 0) {
     break
     }
@@ -302,11 +318,11 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(8, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSSS(jr_concat(jgetf_SQL_STATEMENT_LABEL(InitSql__uget_sqlStrings(this)), l_sqlStatement), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_GET_ROW(this))
                 if (jexc != 0) {
     break
@@ -315,16 +331,17 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(9, jm_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_resultSetMetaData: int = jm_getMetaData_0(l_rset)
+            var l_resultSetMetaData: int = jr_lset(10, jm_getMetaData_0(l_rset))
             if (jexc != 0) {
     break
     }
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                l_result = jr_keep(jm_createHashMap_0(InitSql__uget_stdUtil(this)), l_result)
+                if jpendN > 0 { jr_safe() }
+                l_result = jr_lset(3, jr_keep(jm_createHashMap_0(InitSql__uget_stdUtil(this)), l_result))
                 if (jexc != 0) {
     break
     }
@@ -334,20 +351,21 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
     }
                 {
                     var l_index: int = 1
-                    var jfirst_N77453: bool = true
+                    var jfirst_N77535: bool = true
                     for true {
-                        if (!jfirst_N77453) {
+                        if (!jfirst_N77535) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N77453 = false
+                        jfirst_N77535 = false
                         if (!jt(jb(l_index <= l_columnCount))) {
                             break
                         }
-                    var l_columnName: int = jm_getColumnName_1__hI(l_resultSetMetaData, l_index)
+                    if jpendN > 0 { jr_safe() }
+                    var l_columnName: int = jr_lset(11, jm_getColumnName_1__hI(l_resultSetMetaData, l_index))
                     if (jexc != 0) {
     break
     }
-                    var l_field: int = jm_getString_1__hS(l_rset, l_columnName)
+                    var l_field: int = jr_lset(12, jm_getString_1__hS(l_rset, l_columnName))
                     if (jexc != 0) {
     break
     }
@@ -360,8 +378,8 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    PreLogUtil__s_put_3__hSSS(jr_concat(InitSql__uget_ROW_VALUE_LABEL(this), jm_toString_0(l_result)), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_GET_ROW(this))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    PreLogUtil__s_put_3__hSSS(jr_concat(jr_tmp(InitSql__uget_ROW_VALUE_LABEL(this)), jm_toString_0(l_result)), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_GET_ROW(this))
                     if (jexc != 0) {
     break
     }
@@ -369,7 +387,7 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N76437 = l_result
+                jret_N76496 = l_result
                 if (jexc == 0) {
     jexc = -1
     }
@@ -378,7 +396,7 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSSS(InitSql__uget_NO_RESULTS_IN_RESULT_SET(this), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_GET_ROW(this))
                 if (jexc != 0) {
     break
@@ -387,57 +405,58 @@ fn InitSql__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N76437 = 0
+            jret_N76496 = 0
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(13)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_GET_ROW(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76437
+    return jr_fret(jret_N76496)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int, p_value: int, p_updatedKeyValuePairs: int): int {
-    var l_key: int = p_key
-    var l_value: int = p_value
-    var l_updatedKeyValuePairs: int = p_updatedKeyValuePairs
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
+    var l_value: int = jr_lhold(2, p_value)
+    var l_updatedKeyValuePairs: int = jr_lhold(3, p_updatedKeyValuePairs)
+        var l_stringBuffer: int = jr_lset(4, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_UPDATE(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, InitSql__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SET(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_columnArray: int = jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs))
+            var l_columnArray: int = jr_lset(5, jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs)))
             if (jexc != 0) {
     break
     }
@@ -447,16 +466,17 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int,
     }
             {
                 var l_i: int = 0
-                var jfirst_N78492: bool = true
+                var jfirst_N78601: bool = true
                 for true {
-                    if (!jfirst_N78492) {
+                    if (!jfirst_N78601) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N78492 = false
+                    jfirst_N78601 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
-                var l_columnName: int = jm_toString_0(jr_aget(l_columnArray, l_i))
+                if jpendN > 0 { jr_safe() }
+                var l_columnName: int = jr_lset(6, jm_toString_0(jr_aget(l_columnArray, l_i)))
                 if (jexc != 0) {
     break
     }
@@ -472,12 +492,12 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int,
                 if (jexc != 0) {
     break
     }
-                var l_columnValue: int = jm_get_1__hS(l_updatedKeyValuePairs, l_columnName)
+                var l_columnValue: int = jr_lset(7, jr_cast(jm_get_1__hS(l_updatedKeyValuePairs, l_columnName), jccid_String))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_columnValue == 0)) {
-                    l_columnValue = jr_keep(jgetf_EMPTY_STRING(InitSql__uget_stringUtil(this)), l_columnValue)
+                    l_columnValue = jr_lset(7, jr_keep(jgetf_EMPTY_STRING(InitSql__uget_stringUtil(this)), l_columnValue))
                     if (jexc != 0) {
     break
     }
@@ -522,7 +542,7 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int,
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(8, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -530,7 +550,7 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int,
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSSS(jr_concat(InitSql__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_UPDATE_WHERE(this))
                 if (jexc != 0) {
     break
@@ -542,40 +562,41 @@ fn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int,
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_METHOD_UPDATE_WHERE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
-    var l_values: int = p_values
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_values: int = jr_lhold(2, p_values)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INSERT_INTO(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, InitSql__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_VALUES(InitSql__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
             var l_size: int = jm_size_0(l_values)
@@ -584,16 +605,17 @@ fn InitSql__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
     }
             {
                 var l_i: int = 0
-                var jfirst_N79949: bool = true
+                var jfirst_N80093: bool = true
                 for true {
-                    if (!jfirst_N79949) {
+                    if (!jfirst_N80093) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N79949 = false
+                    jfirst_N80093 = false
                     if (!jt(jb(l_i < ji(l_size - 1)))) {
                         break
                     }
-                var l_value: int = jm_getValue_1__hS(this, jm_get_1__hI(l_values, l_i))
+                if jpendN > 0 { jr_safe() }
+                var l_value: int = jr_lset(3, jm_getValue_1__hS(this, jr_cast(jm_get_1__hI(l_values, l_i), jccid_String)))
                 if (jexc != 0) {
     break
     }
@@ -610,7 +632,7 @@ fn InitSql__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_getValue_1__hS(this, jm_get_1__hI(l_values, ji(jm_size_0(l_values) - 1)))
+            var l_value: int = jr_lset(4, jm_getValue_1__hS(this, jr_cast(jm_get_1__hI(l_values, ji(jm_size_0(l_values) - 1)), jccid_String)))
             if (jexc != 0) {
     break
     }
@@ -622,7 +644,7 @@ fn InitSql__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(5, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -630,7 +652,7 @@ fn InitSql__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSSS(jr_concat(InitSql__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), InitSql__uget_INIT_SQL(this), InitSql__uget_INSERT(this))
                 if (jexc != 0) {
     break
@@ -642,38 +664,41 @@ fn InitSql__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT(this), jm_toString_0(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_INSERT(this), l_e)
+            var l_e: int = jr_catchTake(6)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                PreLogUtil__s_putOE_4__hSSSU(jr_concat(jr_tmp(InitSql__uget_FAILED_SQL_STATEMENT(this)), jm_toString_0(l_stringBuffer)), InitSql__uget_INIT_SQL(this), InitSql__uget_INSERT(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_getValue_1__pS(this: int, p_value: int): int {
-    var l_value: int = p_value
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_value: int = jr_lhold(1, p_value)
         if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_value)) && jexc == 0 {
-            return jgetf_EMPTY_STRING(InitSql__uget_stringUtil(this))
+            return jr_fret(jgetf_EMPTY_STRING(InitSql__uget_stringUtil(this)))
         } else if jexc == 0 {
-            return l_value
+            return jr_fret(l_value)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
-    var l_statement: int = p_statement
-        var jret_N80966: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_statement: int = jr_lhold(1, p_statement)
+        var jret_N81138: int = 0
         for true {
             if jt(jb(InitSql__uget_conn(this) == 0)) {
                 jm_initialize_0(this)
@@ -681,7 +706,7 @@ fn InitSql__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
     break
     }
             }
-            var l_stmt: int = jm_createStatement_0(InitSql__uget_conn(this))
+            var l_stmt: int = jr_lset(2, jm_createStatement_0(InitSql__uget_conn(this)))
             if (jexc != 0) {
     break
     }
@@ -689,7 +714,7 @@ fn InitSql__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_getResultSet_0(l_stmt)
+            var l_rset: int = jr_lset(3, jm_getResultSet_0(l_stmt))
             if (jexc != 0) {
     break
     }
@@ -697,55 +722,55 @@ fn InitSql__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N80966 = l_rset
+            jret_N81138 = l_rset
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_SQLException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("executeSQLStatement()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("executeSQLStatement()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N80966
+    return jr_fret(jret_N81138)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_createConnection_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         for true {
             if jt(jb(InitSql__uget_useridAndPassword(this) == 1)) {
                 InitSql__uset_conn(this, DriverManager__s_getConnection_3__hSSS(jm_getUrl_0(InitSql__uget_databaseConnectionInfoInterface(this)), InitSql__uget_userid(this), InitSql__uget_password(this)))
@@ -761,30 +786,31 @@ fn InitSql__m_createConnection_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_SQLException))) {
-            var l_se: int = jexc
-            jexc = 0
+            var l_se: int = jr_catchTake(1)
             PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("createConnection()"), l_se)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_se)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_initialize_0(this: int): int {
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
         for true {
             for true {
-                var l_jdbcDriver: int = jm_getJdbcDriver_0(InitSql__uget_databaseConnectionInfoInterface(this))
+                var l_jdbcDriver: int = jr_lset(2, jm_getJdbcDriver_0(InitSql__uget_databaseConnectionInfoInterface(this)))
                 if (jexc != 0) {
     break
     }
-                PreLogUtil__s_put_3__hSSS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Loading DbConnnectionInfo: ")), jr_classNameOf(InitSql__uget_databaseConnectionInfoInterface(this))), jr_str(" Driver: ")), l_jdbcDriver)), InitSql__uget_INIT_SQL(this), jr_str("initialize()"))
+                PreLogUtil__s_put_3__hSSS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Loading DbConnnectionInfo: "))), jr_classNameOf(InitSql__uget_databaseConnectionInfoInterface(this))), jr_str(" Driver: ")), l_jdbcDriver)), InitSql__uget_INIT_SQL(this), jr_str("initialize()"))
                 if (jexc != 0) {
     break
     }
@@ -795,9 +821,8 @@ fn InitSql__m_initialize_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_e: int = jr_catchTake(3)
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     PreLogUtil__s_putOE_4__hSSSU(jr_concat(jr_str("LoadDriver Failed: "), jm_getJdbcDriver_0(InitSql__uget_databaseConnectionInfoInterface(this))), InitSql__uget_INIT_SQL(this), jr_str("initialize()"), l_e)
                     if (jexc != 0) {
     break
@@ -824,26 +849,25 @@ fn InitSql__m_initialize_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_se: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_se: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitSql__uget_commonStrings(this)), InitSql__uget_INIT_SQL(this), jr_str("initialize()"), l_se)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_se)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitSql__m_getDatabaseConnectionInfoInterface_0(this: int): int {
         return InitSql__uget_databaseConnectionInfoInterface(this)

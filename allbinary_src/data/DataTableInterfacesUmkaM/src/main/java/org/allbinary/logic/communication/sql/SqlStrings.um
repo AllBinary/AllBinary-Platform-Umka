@@ -3,6 +3,7 @@
 
 // jclass SqlStrings extends Object
 // jfield SqlStrings CREATE_DATABASE DROP_TABLE CREATE_TABLE START SELECT FROM SELECT_ALL WHERE AND UPDATE SET SELECT_ALL_FROM DELETE LIKE_QUOTE INSERT_INTO VALUES ORDER_BY COUNT ASC DESC PRIMARY_KEY END EQUAL_QUOTE CLOSE_QUOTE EQUAL_QUOTE_NO_SPACE ESCAPE DOUBLE_ESCAPE MORE_THAN_QUOTE LESS_THAN_QUOTE SINGLE_QUOTE_COMMA_SEP ID SQL_STATEMENT_LABEL COLUMN_VALUE CREATE_RETURN FIELD_VALUE
+// jfieldref SqlStrings CREATE_DATABASE DROP_TABLE CREATE_TABLE START SELECT FROM SELECT_ALL WHERE AND UPDATE SET SELECT_ALL_FROM DELETE LIKE_QUOTE INSERT_INTO VALUES ORDER_BY COUNT ASC DESC PRIMARY_KEY END EQUAL_QUOTE CLOSE_QUOTE EQUAL_QUOTE_NO_SPACE ESCAPE DOUBLE_ESCAPE MORE_THAN_QUOTE LESS_THAN_QUOTE SINGLE_QUOTE_COMMA_SEP ID SQL_STATEMENT_LABEL COLUMN_VALUE CREATE_RETURN FIELD_VALUE
 var SqlStrings__sinit: int = 0
 var SqlStrings__sv_instance: int = 0
 fn SqlStrings__sget_instance(): int {
@@ -11,16 +12,24 @@ fn SqlStrings__sget_instance(): int {
 }
 fn SqlStrings__sset_instance(v: int): int {
     SqlStrings__clinit()
-    SqlStrings__sv_instance = v
+    SqlStrings__sv_instance = jr_swap(SqlStrings__sv_instance, v)
     return v
 }
 fn SqlStrings__clinit(): int {
     if (SqlStrings__sinit != 0) {
+        if (SqlStrings__sinit == 2) {
+            return jr_noClassDef(jcid_SqlStrings)
+        }
         return 0
     }
     SqlStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SqlStrings__sv_instance = SqlStrings__new_0()
+    SqlStrings__sv_instance = jr_swap(SqlStrings__sv_instance, SqlStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SqlStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SqlStrings__initFields(this: int): int {

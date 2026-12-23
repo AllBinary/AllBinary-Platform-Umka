@@ -15,13 +15,22 @@
 
 // jclass TerrainPatrolAI extends PacePatrolAI
 // jfield TerrainPatrolAI terrainEventListener DOWN CLIFF
+// jfieldref TerrainPatrolAI terrainEventListener DOWN CLIFF
 var TerrainPatrolAI__sinit: int = 0
 fn TerrainPatrolAI__clinit(): int {
     if (TerrainPatrolAI__sinit != 0) {
+        if (TerrainPatrolAI__sinit == 2) {
+            return jr_noClassDef(jcid_TerrainPatrolAI)
+        }
         return 0
     }
     TerrainPatrolAI__sinit = 1
+    jx0 := jexc
     PacePatrolAI__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TerrainPatrolAI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TerrainPatrolAI__initFields(this: int): int {
@@ -40,26 +49,28 @@ fn TerrainPatrolAI__initFields(this: int): int {
     return 0
 }
 fn TerrainPatrolAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
-    var l_hashtable: int = p_hashtable
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+    var l_ownerLayerInterface: int = jr_lhold(2, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(3, p_gameInput)
         PacePatrolAI__init_3(this, l_hashtable, l_ownerLayerInterface, l_gameInput)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TerrainPatrolAI__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addListener_1__hO(TerrainEventHandler__s_getInstance_1__hO__xAllBinaryLayer(l_ownerLayerInterface), TerrainPatrolAI__uget_terrainEventListener(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_onTerrainEvent_1__hU(TerrainPatrolAI__uget_terrainEventListener(this), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0(), TerrainPatrolAI__uget_CLIFF(this)))
+        jm_onTerrainEvent_1__hU(jr_tmp(TerrainPatrolAI__uget_terrainEventListener(this)), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0(), TerrainPatrolAI__uget_CLIFF(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TerrainPatrolAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
     TerrainPatrolAI__clinit()
@@ -71,45 +82,50 @@ fn TerrainPatrolAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameIn
     return this
 }
 fn TerrainPatrolAI__m_update_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         PacePatrolAI__m_update_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_changeDirectionIfCliffReached_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TerrainPatrolAI__m_changeDirectionIfCliffReached_0(this: int): int {
-        var l_list: int = jm_getList_0(TerrainPatrolAI__uget_terrainEventListener(this))
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var l_list: int = jr_lset(1, jm_getList_0(TerrainPatrolAI__uget_terrainEventListener(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71658: bool = true
+            var jfirst_N71680: bool = true
             for true {
-                if (!jfirst_N71658) {
+                if (!jfirst_N71680) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71658 = false
+                jfirst_N71680 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_terrainEvent: int = jm_removeAt_1__hI(l_list, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_terrainEvent: int = jr_lset(2, jm_removeAt_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
     }
-            var l_basicTerrainInfo: int = jm_getBasicTerrainInfo_0(l_terrainEvent)
+            var l_basicTerrainInfo: int = jr_lset(3, jm_getBasicTerrainInfo_0(l_terrainEvent))
             if (jexc != 0) {
     break
     }
-            var l_angle: int = jm_getAngle_0(l_basicTerrainInfo)
+            var l_angle: int = jr_lset(4, jm_getAngle_0(l_basicTerrainInfo))
             if (jexc != 0) {
     break
     }
@@ -129,8 +145,8 @@ fn TerrainPatrolAI__m_changeDirectionIfCliffReached_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

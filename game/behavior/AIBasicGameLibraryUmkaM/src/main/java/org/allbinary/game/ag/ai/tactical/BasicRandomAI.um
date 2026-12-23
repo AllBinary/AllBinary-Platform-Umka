@@ -15,13 +15,22 @@
 
 // jclass BasicRandomAI extends BasicAI
 // jfield BasicRandomAI i_random inputProbability visitor keyArray myRandomFactory
+// jfieldref BasicRandomAI inputProbability visitor keyArray myRandomFactory
 var BasicRandomAI__sinit: int = 0
 fn BasicRandomAI__clinit(): int {
     if (BasicRandomAI__sinit != 0) {
+        if (BasicRandomAI__sinit == 2) {
+            return jr_noClassDef(jcid_BasicRandomAI)
+        }
         return 0
     }
     BasicRandomAI__sinit = 1
+    jx0 := jexc
     BasicAI__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicRandomAI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicRandomAI__initFields(this: int): int {
@@ -40,21 +49,23 @@ fn BasicRandomAI__initFields(this: int): int {
     return 0
 }
 fn BasicRandomAI__init_4(this: int, p_ownerLayerInterface: int, p_gameInput: int, p_inputProbability: int, p_visitor: int): int {
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
-    var l_inputProbability: int = p_inputProbability
-    var l_visitor: int = p_visitor
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_ownerLayerInterface: int = jr_lhold(1, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(2, p_gameInput)
+    var l_inputProbability: int = jr_lhold(3, p_inputProbability)
+    var l_visitor: int = jr_lhold(4, p_visitor)
         BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicRandomAI__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicRandomAI__uset_inputProbability(this, l_inputProbability)
         BasicRandomAI__uset_visitor(this, l_visitor)
-    return 0
+    return jr_fret(0)
 }
 fn BasicRandomAI__new_4(p_ownerLayerInterface: int, p_gameInput: int, p_inputProbability: int, p_visitor: int): int {
     BasicRandomAI__clinit()
@@ -66,53 +77,56 @@ fn BasicRandomAI__new_4(p_ownerLayerInterface: int, p_gameInput: int, p_inputPro
     return this
 }
 fn BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
-    var l_allBinaryLayerManager: int = p_allBinaryLayerManager
-        if jt(jm_isTime_1__hL(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability(this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) && jexc == 0 {
-            BasicRandomAI__uset_i_random(this, jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory(this), jm_getMax_0(BasicRandomAI__uget_inputProbability(this))))
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_allBinaryLayerManager: int = jr_lhold(1, p_allBinaryLayerManager)
+        if jt(jm_isTime_1__hL(jr_tmp(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability(this))), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()))) && jexc == 0 {
+            BasicRandomAI__uset_i_random(this, jm_getAbsoluteNextInt_1__hI(jr_tmp(BasicRandomAI__uget_myRandomFactory(this)), jm_getMax_0(BasicRandomAI__uget_inputProbability(this))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_repeat: int = 0
-            var l_repeatLikelyhoodIntegerArray: int = jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this))
+            var l_repeatLikelyhoodIntegerArray: int = jr_lset(2, jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jt(jb(jm_getLastKey_0(this) != (-1))) && jt(jb(jm_intValue_0(jr_aget(l_repeatLikelyhoodIntegerArray, jm_getLastKey_0(this))) >= BasicRandomAI__uget_i_random(this))))) && jexc == 0 {
                 l_repeat = 1
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(l_repeat)) {
-                var l_likelyhoodIntegerArray: int = jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this))
+                var l_likelyhoodIntegerArray: int = jr_lset(3, jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                BasicRandomAI__uset_i_random(this, jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory(this), jm_getMax_0(BasicRandomAI__uget_inputProbability(this))))
+                BasicRandomAI__uset_i_random(this, jm_getAbsoluteNextInt_1__hI(jr_tmp(BasicRandomAI__uget_myRandomFactory(this)), jm_getMax_0(BasicRandomAI__uget_inputProbability(this))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 var l_size: int = jr_alen(BasicRandomAI__uget_keyArray(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_likelyhoodIntegerKeyArray: int = 0
+                var l_likelyhoodIntegerKeyArray: int = jr_lset(4, 0)
                 {
                     var l_index: int = 0
-                    var jfirst_N78349: bool = true
+                    var jfirst_N78371: bool = true
                     for true {
-                        if (!jfirst_N78349) {
+                        if (!jfirst_N78371) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N78349 = false
+                        jfirst_N78371 = false
                         if (!jt(jb(l_index < l_size))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     var l_key: int = jr_aget(BasicRandomAI__uget_keyArray(this), l_index)
                     if (jexc != 0) {
     break
     }
-                    l_likelyhoodIntegerKeyArray = jr_aget(l_likelyhoodIntegerArray, l_key)
+                    l_likelyhoodIntegerKeyArray = jr_lset(4, jr_aget(l_likelyhoodIntegerArray, l_key))
                     if (jexc != 0) {
     break
     }
@@ -134,17 +148,17 @@ fn BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBina
                     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             jm_visit_1__hO(BasicRandomAI__uget_visitor(this), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

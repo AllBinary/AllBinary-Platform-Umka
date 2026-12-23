@@ -17,10 +17,18 @@
 var ConstructorUtil__sinit: int = 0
 fn ConstructorUtil__clinit(): int {
     if (ConstructorUtil__sinit != 0) {
+        if (ConstructorUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ConstructorUtil)
+        }
         return 0
     }
     ConstructorUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ConstructorUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ConstructorUtil__initFields(this: int): int {
@@ -47,36 +55,38 @@ fn ConstructorUtil__new_0(): int {
     return this
 }
 fn ConstructorUtil__s_viewAll_2__pOS(p_myClass: int, p_lineBreak: int): int {
+    jr_fenter2(1, 4)
     ConstructorUtil__clinit()
-    var l_myClass: int = p_myClass
-    var l_lineBreak: int = p_lineBreak
-        var l_stringBuffer: int = StringMaker__new_0()
+    var l_myClass: int = jr_lhold(1, p_myClass)
+    var l_lineBreak: int = jr_lhold(2, p_lineBreak)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_constructor: int = jm_getConstructors_0(l_myClass)
+        var l_constructor: int = jr_lset(3, jm_getConstructors_0(l_myClass))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Constructors: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N66845: bool = true
+            var jfirst_N66854: bool = true
             for true {
-                if (!jfirst_N66845) {
+                if (!jfirst_N66854) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66845 = false
+                jfirst_N66854 = false
                 if (!jt(jb(l_index < jr_alen(l_constructor))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_view_2__hOS(jr_aget(l_constructor, l_index), l_lineBreak))
             if (jexc != 0) {
     break
@@ -84,42 +94,44 @@ fn ConstructorUtil__s_viewAll_2__pOS(p_myClass: int, p_lineBreak: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ConstructorUtil__s_view_2__pOS(p_constructor: int, p_lineBreak: int): int {
+    jr_fenter2(1, 5)
     ConstructorUtil__clinit()
-    var l_constructor: int = p_constructor
-    var l_lineBreak: int = p_lineBreak
+    var l_constructor: int = jr_lhold(1, p_constructor)
+    var l_lineBreak: int = jr_lhold(2, p_lineBreak)
         if jt(jb(l_constructor != 0)) {
-            var l_commonSeps: int = CommonSeps__s_getInstance_0()
+            var l_commonSeps: int = jr_lset(3, CommonSeps__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_getName_0(l_constructor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_classes: int = jm_getParameterTypes_0(l_constructor)
+            var l_classes: int = jr_lset(4, jm_getParameterTypes_0(l_constructor))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N67338: bool = true
+                var jfirst_N67362: bool = true
                 for true {
-                    if (!jfirst_N67338) {
+                    if (!jfirst_N67362) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N67338 = false
+                    jfirst_N67362 = false
                     if (!jt(jb(l_index < jr_alen(l_classes))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
                 if (jexc != 0) {
     break
@@ -139,16 +151,16 @@ fn ConstructorUtil__s_view_2__pOS(p_constructor: int, p_lineBreak: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_lineBreak)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         } else {
-            return jr_str("Constructor Null")
+            return jr_fret(jr_str("Constructor Null"))
         }
-    return 0
+    return jr_fret(0)
 }
 

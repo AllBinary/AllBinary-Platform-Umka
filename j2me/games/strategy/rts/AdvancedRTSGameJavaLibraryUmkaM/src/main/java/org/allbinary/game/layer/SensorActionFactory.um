@@ -15,6 +15,7 @@
 
 // jclass SensorActionFactory extends Object
 // jfield SensorActionFactory ATTACK EVADE
+// jfieldref SensorActionFactory ATTACK EVADE
 var SensorActionFactory__sinit: int = 0
 var SensorActionFactory__sv_instance: int = 0
 fn SensorActionFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SensorActionFactory__sget_instance(): int {
 }
 fn SensorActionFactory__sset_instance(v: int): int {
     SensorActionFactory__clinit()
-    SensorActionFactory__sv_instance = v
+    SensorActionFactory__sv_instance = jr_swap(SensorActionFactory__sv_instance, v)
     return v
 }
 fn SensorActionFactory__clinit(): int {
     if (SensorActionFactory__sinit != 0) {
+        if (SensorActionFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SensorActionFactory)
+        }
         return 0
     }
     SensorActionFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SensorActionFactory__sv_instance = SensorActionFactory__new_0()
+    SensorActionFactory__sv_instance = jr_swap(SensorActionFactory__sv_instance, SensorActionFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SensorActionFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SensorActionFactory__initFields(this: int): int {

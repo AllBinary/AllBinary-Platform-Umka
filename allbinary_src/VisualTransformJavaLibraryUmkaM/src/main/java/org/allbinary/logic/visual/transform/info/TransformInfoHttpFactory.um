@@ -17,10 +17,18 @@
 var TransformInfoHttpFactory__sinit: int = 0
 fn TransformInfoHttpFactory__clinit(): int {
     if (TransformInfoHttpFactory__sinit != 0) {
+        if (TransformInfoHttpFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TransformInfoHttpFactory)
+        }
         return 0
     }
     TransformInfoHttpFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TransformInfoHttpFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformInfoHttpFactory__initFields(this: int): int {
@@ -47,26 +55,27 @@ fn TransformInfoHttpFactory__new_0(): int {
     return this
 }
 fn TransformInfoHttpFactory__s_getInstance_2__pOO(p_propertiesHashMap: int, p_pageContext: int): int {
+    jr_fenter2(0, 7)
     TransformInfoHttpFactory__clinit()
-    var l_propertiesHashMap: int = p_propertiesHashMap
-    var l_pageContext: int = p_pageContext
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_propertiesHashMap: int = jr_lhold(0, p_propertiesHashMap)
+    var l_pageContext: int = jr_lhold(1, p_pageContext)
+        var l_logUtil: int = jr_lset(2, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N71735: int = 0
+        var jret_N71739: int = 0
         for true {
-            var l_weblisketSession: int = WeblisketSession__new_2(l_propertiesHashMap, l_pageContext)
+            var l_weblisketSession: int = jr_lset(3, WeblisketSession__new_2(l_propertiesHashMap, l_pageContext))
             if (jexc != 0) {
     break
     }
-            if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), jm_getStoreName_0(l_weblisketSession)))) && jexc == 0 {
-                var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_weblisketSession))
+            if jt(jnot(jm_isEmpty_1__hS(jr_tmp(StringValidationUtil__s_getInstance_0()), jm_getStoreName_0(l_weblisketSession)))) && jexc == 0 {
+                var l_storeFrontInterface: int = jr_lset(4, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_weblisketSession)))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_storeFrontInterface != 0)) {
-                    jret_N71735 = TransformInfoHttpStore__new_3(l_storeFrontInterface, l_propertiesHashMap, l_pageContext)
+                    jret_N71739 = jr_cast(TransformInfoHttpStore__new_b_3(l_storeFrontInterface, l_propertiesHashMap, l_pageContext), jccid_TransformInfoInterface)
                     if (jexc == 0) {
     jexc = -1
     }
@@ -78,7 +87,7 @@ fn TransformInfoHttpFactory__s_getInstance_2__pOO(p_propertiesHashMap: int, p_pa
     }
                 }
             } else if jexc == 0 {
-                jret_N71735 = TransformInfoHttpContext__new_2(l_propertiesHashMap, l_pageContext)
+                jret_N71739 = jr_cast(TransformInfoHttpContext__new_2(l_propertiesHashMap, l_pageContext), jccid_TransformInfoInterface)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -90,33 +99,32 @@ fn TransformInfoHttpFactory__s_getInstance_2__pOO(p_propertiesHashMap: int, p_pa
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(6, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("TransformInfoFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71735
+    return jr_fret(jret_N71739)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

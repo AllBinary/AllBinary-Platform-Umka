@@ -15,6 +15,7 @@
 
 // jclass PlatformFormInputMappingFactory extends Object
 // jfield PlatformFormInputMappingFactory logUtil inputToGameKeyMapping
+// jfieldref PlatformFormInputMappingFactory logUtil inputToGameKeyMapping
 var PlatformFormInputMappingFactory__sinit: int = 0
 var PlatformFormInputMappingFactory__sv_instance: int = 0
 fn PlatformFormInputMappingFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PlatformFormInputMappingFactory__sget_instance(): int {
 }
 fn PlatformFormInputMappingFactory__sset_instance(v: int): int {
     PlatformFormInputMappingFactory__clinit()
-    PlatformFormInputMappingFactory__sv_instance = v
+    PlatformFormInputMappingFactory__sv_instance = jr_swap(PlatformFormInputMappingFactory__sv_instance, v)
     return v
 }
 fn PlatformFormInputMappingFactory__clinit(): int {
     if (PlatformFormInputMappingFactory__sinit != 0) {
+        if (PlatformFormInputMappingFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PlatformFormInputMappingFactory)
+        }
         return 0
     }
     PlatformFormInputMappingFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlatformFormInputMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    PlatformFormInputMappingFactory__sv_instance = jr_swap(PlatformFormInputMappingFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        PlatformFormInputMappingFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlatformFormInputMappingFactory__initFields(this: int): int {
@@ -64,7 +73,7 @@ fn PlatformFormInputMappingFactory__new_0(): int {
 }
 fn PlatformFormInputMappingFactory__s_getInstance_0(): int {
     PlatformFormInputMappingFactory__clinit()
-        if jt(jb(PlatformFormInputMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(PlatformFormInputMappingFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0())
             if (jexc != 0) {
     return 0
@@ -76,13 +85,15 @@ fn PlatformFormInputMappingFactory__s_getInstance_0(): int {
         return PlatformFormInputMappingFactory__sget_instance()
 }
 fn PlatformFormInputMappingFactory__m_getOrCreate_0(this: int): int {
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
         for true {
-            if jt(jb(PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this) == InputToGameKeyMapping__s_getNullInstance_0())) && jexc == 0 {
-                var l_inputToGameKeyMapping: int = InputToGameKeyMapping__new_0()
+            if jt(jb(jr_tmp(PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this)) == InputToGameKeyMapping__s_getNullInstance_0())) && jexc == 0 {
+                var l_inputToGameKeyMapping: int = jr_lset(1, InputToGameKeyMapping__new_0())
                 if (jexc != 0) {
     break
     }
-                var l_gameKeyFactory: int = GameKeyFactory__s_getInstance_0()
+                var l_gameKeyFactory: int = jr_lset(2, GameKeyFactory__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
@@ -114,20 +125,19 @@ fn PlatformFormInputMappingFactory__m_getOrCreate_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(PlatformFormInputMappingFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this)
+        return jr_fret(PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this))
 }
 

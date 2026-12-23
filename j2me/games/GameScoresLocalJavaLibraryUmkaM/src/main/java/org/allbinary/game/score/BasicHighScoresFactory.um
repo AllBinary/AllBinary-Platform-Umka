@@ -3,13 +3,22 @@
 
 // jclass BasicHighScoresFactory extends HighScoresBase
 // jfield BasicHighScoresFactory logUtil abeClientInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES FETCH
+// jfieldref BasicHighScoresFactory logUtil abeClientInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES FETCH
 var BasicHighScoresFactory__sinit: int = 0
 fn BasicHighScoresFactory__clinit(): int {
     if (BasicHighScoresFactory__sinit != 0) {
+        if (BasicHighScoresFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicHighScoresFactory)
+        }
         return 0
     }
     BasicHighScoresFactory__sinit = 1
+    jx0 := jexc
     HighScoresBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicHighScoresFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicHighScoresFactory__initFields(this: int): int {
@@ -17,7 +26,7 @@ fn BasicHighScoresFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    BasicHighScoresFactory__uset_highScoresArray(this, jr_newArray(1))
+    BasicHighScoresFactory__uset_highScoresArray(this, jr_newArrayR(1))
     if (jexc != 0) {
         return 0
     }
@@ -63,24 +72,28 @@ fn BasicHighScoresFactory__new_2(p_abeClientInformation: int, p_softwareInformat
     return this
 }
 fn BasicHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener(this: int, p_gameInfo: int, p_highScoresResultsListener: int): int {
-    var l_gameInfo: int = p_gameInfo
-    var l_highScoresResultsListener: int = p_highScoresResultsListener
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gameInfo: int = jr_lhold(1, p_gameInfo)
+    var l_highScoresResultsListener: int = jr_lhold(2, p_highScoresResultsListener)
         jm_putF_3__hSOS(BasicHighScoresFactory__uget_logUtil(this), jr_str("Getting Local HighScores"), this, BasicHighScoresFactory__uget_FETCH(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_fetchHighScoresPreload_3__hOOZ__xGameInfo_HighScoresResultsListener_boolean(this, l_gameInfo, l_highScoresResultsListener, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean(this: int, p_gameInfo: int, p_highScoresResultsListener: int, p_preload: int): int {
-    var l_gameInfo: int = p_gameInfo
-    var l_highScoresResultsListener: int = p_highScoresResultsListener
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_gameInfo: int = jr_lhold(1, p_gameInfo)
+    var l_highScoresResultsListener: int = jr_lhold(2, p_highScoresResultsListener)
     var l_preload: int = p_preload
         for true {
-            jr_aset(BasicHighScoresFactory__uget_highScoresArray(this), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO(BasicHighScoresFactory__uget_abeClientInformation(this), l_gameInfo, BasicHighScoresFactory__uget_TOP(this), BasicHighScoresFactory__uget_PERSONAL_HIGH_SCORES(this), BasicHighScoresFactory__uget_SCORES(this), ScoreComparator__new_1(1)))
+            jr_aset(jr_tmp(BasicHighScoresFactory__uget_highScoresArray(this)), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO(jr_tmp(BasicHighScoresFactory__uget_abeClientInformation(this)), l_gameInfo, jr_tmp(BasicHighScoresFactory__uget_TOP(this)), jr_tmp(BasicHighScoresFactory__uget_PERSONAL_HIGH_SCORES(this)), jr_tmp(BasicHighScoresFactory__uget_SCORES(this)), ScoreComparator__new_1(1)))
             if (jexc != 0) {
     break
     }
@@ -91,20 +104,21 @@ fn BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScore
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jm_put_4__hSOSU(BasicHighScoresFactory__uget_logUtil(this), jgetf_EXCEPTION(BasicHighScoresFactory__uget_commonStrings(this)), this, BasicHighScoresFactory__uget_FETCH(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicHighScoresFactory__m_createHighScoresHelper_0(this: int): int {
-        return HighScoresHelper2__new_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(HighScoresHelper2__new_0())
 }
 fn BasicHighScoresFactory__s_loaded_1__pI(p_index2: int): int {
     BasicHighScoresFactory__clinit()

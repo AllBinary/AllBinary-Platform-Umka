@@ -15,6 +15,7 @@
 
 // jclass CommonSeps extends Object
 // jfield CommonSeps NEW_LINE SEMICOLON EQUALS SPACE COMMA COLON PERIOD UNDERSCORE COLON_SEP COMMA_SEP PARENTHESIS_OPEN PARENTHESIS_CLOSE BRACE_OPEN BRACE_CLOSE BRACKET_OPEN BRACKET_CLOSE DASH PERCENT AMPERSAND FORWARD_SLASH BACK_SLASH QUESTION QUOTE QUOTE_END COMMENT INDENT
+// jfieldref CommonSeps NEW_LINE SEMICOLON EQUALS SPACE COMMA COLON PERIOD UNDERSCORE COLON_SEP COMMA_SEP PARENTHESIS_OPEN PARENTHESIS_CLOSE BRACE_OPEN BRACE_CLOSE BRACKET_OPEN BRACKET_CLOSE DASH PERCENT AMPERSAND FORWARD_SLASH BACK_SLASH QUESTION QUOTE QUOTE_END COMMENT INDENT
 var CommonSeps__sinit: int = 0
 var CommonSeps__sv_instance: int = 0
 fn CommonSeps__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommonSeps__sget_instance(): int {
 }
 fn CommonSeps__sset_instance(v: int): int {
     CommonSeps__clinit()
-    CommonSeps__sv_instance = v
+    CommonSeps__sv_instance = jr_swap(CommonSeps__sv_instance, v)
     return v
 }
 fn CommonSeps__clinit(): int {
     if (CommonSeps__sinit != 0) {
+        if (CommonSeps__sinit == 2) {
+            return jr_noClassDef(jcid_CommonSeps)
+        }
         return 0
     }
     CommonSeps__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommonSeps__sv_instance = CommonSeps__new_0()
+    CommonSeps__sv_instance = jr_swap(CommonSeps__sv_instance, CommonSeps__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommonSeps__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommonSeps__initFields(this: int): int {

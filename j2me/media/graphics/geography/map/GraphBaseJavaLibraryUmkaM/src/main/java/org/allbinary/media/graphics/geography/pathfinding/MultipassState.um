@@ -18,10 +18,18 @@
 var MultipassState__sinit: int = 0
 fn MultipassState__clinit(): int {
     if (MultipassState__sinit != 0) {
+        if (MultipassState__sinit == 2) {
+            return jr_noClassDef(jcid_MultipassState)
+        }
         return 0
     }
     MultipassState__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MultipassState__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MultipassState__initFields(this: int): int {

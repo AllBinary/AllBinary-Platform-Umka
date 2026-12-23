@@ -15,13 +15,22 @@
 
 // jclass GameCanvasPaintHelper extends ProcessPaintable
 // jfield GameCanvasPaintHelper gameCanvas
+// jfieldref GameCanvasPaintHelper gameCanvas
 var GameCanvasPaintHelper__sinit: int = 0
 fn GameCanvasPaintHelper__clinit(): int {
     if (GameCanvasPaintHelper__sinit != 0) {
+        if (GameCanvasPaintHelper__sinit == 2) {
+            return jr_noClassDef(jcid_GameCanvasPaintHelper)
+        }
         return 0
     }
     GameCanvasPaintHelper__sinit = 1
+    jx0 := jexc
     ProcessPaintable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameCanvasPaintHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameCanvasPaintHelper__initFields(this: int): int {
@@ -53,11 +62,13 @@ fn GameCanvasPaintHelper__m_process_0(this: int): int {
     return 0
 }
 fn GameCanvasPaintHelper__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         jm_draw_1__hO__xGraphics(GameCanvasPaintHelper__uget_gameCanvas(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

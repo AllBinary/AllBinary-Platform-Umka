@@ -22,16 +22,24 @@ fn TitleResource__sget_RESOURCE_TITLE(): int {
 }
 fn TitleResource__sset_RESOURCE_TITLE(v: int): int {
     TitleResource__clinit()
-    TitleResource__sv_RESOURCE_TITLE = v
+    TitleResource__sv_RESOURCE_TITLE = jr_swap(TitleResource__sv_RESOURCE_TITLE, v)
     return v
 }
 fn TitleResource__clinit(): int {
     if (TitleResource__sinit != 0) {
+        if (TitleResource__sinit == 2) {
+            return jr_noClassDef(jcid_TitleResource)
+        }
         return 0
     }
     TitleResource__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TitleResource__sv_RESOURCE_TITLE = jr_str("/title_sprite_100_by_100.png")
+    TitleResource__sv_RESOURCE_TITLE = jr_swap(TitleResource__sv_RESOURCE_TITLE, jr_str("/title_sprite_100_by_100.png"))
+    if (jexc != 0 && jx0 == 0) {
+        TitleResource__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TitleResource__initFields(this: int): int {

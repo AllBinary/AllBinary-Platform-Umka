@@ -15,6 +15,7 @@
 
 // jclass EventStrings extends Object
 // jfield EventStrings PERFORMANCE_MESSAGE TOTAL_LISTENERS LISTENER_LABEL FIRE_EVENT
+// jfieldref EventStrings PERFORMANCE_MESSAGE TOTAL_LISTENERS LISTENER_LABEL FIRE_EVENT
 var EventStrings__sinit: int = 0
 var EventStrings__sv_instance: int = 0
 fn EventStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn EventStrings__sget_instance(): int {
 }
 fn EventStrings__sset_instance(v: int): int {
     EventStrings__clinit()
-    EventStrings__sv_instance = v
+    EventStrings__sv_instance = jr_swap(EventStrings__sv_instance, v)
     return v
 }
 fn EventStrings__clinit(): int {
     if (EventStrings__sinit != 0) {
+        if (EventStrings__sinit == 2) {
+            return jr_noClassDef(jcid_EventStrings)
+        }
         return 0
     }
     EventStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EventStrings__sv_instance = EventStrings__new_0()
+    EventStrings__sv_instance = jr_swap(EventStrings__sv_instance, EventStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        EventStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EventStrings__initFields(this: int): int {

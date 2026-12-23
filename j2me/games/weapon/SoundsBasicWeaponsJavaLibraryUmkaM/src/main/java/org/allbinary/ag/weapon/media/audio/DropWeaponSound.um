@@ -22,31 +22,41 @@ fn DropWeaponSound__sget_soundInterface(): int {
 }
 fn DropWeaponSound__sset_soundInterface(v: int): int {
     DropWeaponSound__clinit()
-    DropWeaponSound__sv_soundInterface = v
+    DropWeaponSound__sv_soundInterface = jr_swap(DropWeaponSound__sv_soundInterface, v)
     return v
 }
 fn DropWeaponSound__clinit(): int {
     if (DropWeaponSound__sinit != 0) {
+        if (DropWeaponSound__sinit == 2) {
+            return jr_noClassDef(jcid_DropWeaponSound)
+        }
         return 0
     }
     DropWeaponSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    DropWeaponSound__sv_soundInterface = DropWeaponSound__new_0()
+    DropWeaponSound__sv_soundInterface = jr_swap(DropWeaponSound__sv_soundInterface, DropWeaponSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DropWeaponSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DropWeaponSound__initFields(this: int): int {
     return 0
 }
 fn DropWeaponSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/mine.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DropWeaponSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DropWeaponSound__new_0(): int {
     DropWeaponSound__clinit()

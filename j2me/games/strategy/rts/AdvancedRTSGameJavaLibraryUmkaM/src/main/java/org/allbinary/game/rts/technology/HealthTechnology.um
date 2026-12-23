@@ -18,10 +18,18 @@
 var HealthTechnology__sinit: int = 0
 fn HealthTechnology__clinit(): int {
     if (HealthTechnology__sinit != 0) {
+        if (HealthTechnology__sinit == 2) {
+            return jr_noClassDef(jcid_HealthTechnology)
+        }
         return 0
     }
     HealthTechnology__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HealthTechnology__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HealthTechnology__initFields(this: int): int {
@@ -74,30 +82,36 @@ fn HealthTechnology__m_isDowngradeable_0(this: int): int {
         return 0
 }
 fn HealthTechnology__m_getUpgradeCost_0(this: int): int {
-        return ji((ji(jm_getLevel_0(this) * jm_getLevel_0(this))) * 1000)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ji((ji(jm_getLevel_0(this) * jm_getLevel_0(this))) * 1000))
 }
 fn HealthTechnology__m_isUpgradeable_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jm_getLevel_0(this) < jm_getMaxLevel_0(this))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HealthTechnology__m_upgrade_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         HealthTechnology__uset_level(this, ji(HealthTechnology__uget_level(this) + 1))
-        var l_unitTechnologySingletonFactory: int = UnitTechnologySingletonFactory__s_getInstance_0()
+        var l_unitTechnologySingletonFactory: int = jr_lset(1, UnitTechnologySingletonFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setHealth_1__hI(l_unitTechnologySingletonFactory, ji(jm_getHealth_0(l_unitTechnologySingletonFactory) + (ji(jm_getLevel_0(this) * 100))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HealthTechnology__m_isSelfUpgradeable_0(this: int): int {
         return 0

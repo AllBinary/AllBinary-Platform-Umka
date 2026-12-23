@@ -15,6 +15,7 @@
 
 // jclass ExceptionUtil extends Object
 // jfield ExceptionUtil PRETEND_EXCEPTION
+// jfieldref ExceptionUtil PRETEND_EXCEPTION
 var ExceptionUtil__sinit: int = 0
 var ExceptionUtil__sv_instance: int = 0
 fn ExceptionUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ExceptionUtil__sget_instance(): int {
 }
 fn ExceptionUtil__sset_instance(v: int): int {
     ExceptionUtil__clinit()
-    ExceptionUtil__sv_instance = v
+    ExceptionUtil__sv_instance = jr_swap(ExceptionUtil__sv_instance, v)
     return v
 }
 fn ExceptionUtil__clinit(): int {
     if (ExceptionUtil__sinit != 0) {
+        if (ExceptionUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ExceptionUtil)
+        }
         return 0
     }
     ExceptionUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ExceptionUtil__sv_instance = ExceptionUtil__new_0()
+    ExceptionUtil__sv_instance = jr_swap(ExceptionUtil__sv_instance, ExceptionUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ExceptionUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ExceptionUtil__initFields(this: int): int {
@@ -67,11 +76,13 @@ fn ExceptionUtil__new_0(): int {
     return this
 }
 fn ExceptionUtil__m_getStackTrace_1__pO__xThrowable(this: int, p_e: int): int {
-    var l_e: int = p_e
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_e: int = jr_lhold(1, p_e)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

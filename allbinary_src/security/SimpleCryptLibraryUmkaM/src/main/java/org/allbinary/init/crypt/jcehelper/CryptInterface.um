@@ -19,9 +19,17 @@
 var CryptInterface__sinit: int = 0
 fn CryptInterface__clinit(): int {
     if (CryptInterface__sinit != 0) {
+        if (CryptInterface__sinit == 2) {
+            return jr_noClassDef(jcid_CryptInterface)
+        }
         return 0
     }
     CryptInterface__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        CryptInterface__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

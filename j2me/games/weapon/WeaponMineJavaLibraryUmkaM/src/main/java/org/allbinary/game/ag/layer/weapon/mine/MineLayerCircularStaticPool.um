@@ -22,16 +22,24 @@ fn MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL(): int {
 }
 fn MineLayerCircularStaticPool__sset_WEAPON_LAYER_CIRCULAR_STATIC_POOL(v: int): int {
     MineLayerCircularStaticPool__clinit()
-    MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = v
+    MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = jr_swap(MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL, v)
     return v
 }
 fn MineLayerCircularStaticPool__clinit(): int {
     if (MineLayerCircularStaticPool__sinit != 0) {
+        if (MineLayerCircularStaticPool__sinit == 2) {
+            return jr_noClassDef(jcid_MineLayerCircularStaticPool)
+        }
         return 0
     }
     MineLayerCircularStaticPool__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = WeaponLayerCircularPool__new_0()
+    MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = jr_swap(MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL, WeaponLayerCircularPool__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MineLayerCircularStaticPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MineLayerCircularStaticPool__initFields(this: int): int {
@@ -54,17 +62,18 @@ fn MineLayerCircularStaticPool__new_0(): int {
     return this
 }
 fn MineLayerCircularStaticPool__s_init_1__pO(p_viewPositionFactoryInterface: int): int {
+    jr_fenter2(0, 1)
     MineLayerCircularStaticPool__clinit()
-    var l_viewPositionFactoryInterface: int = p_viewPositionFactoryInterface
+    var l_viewPositionFactoryInterface: int = jr_lhold(0, p_viewPositionFactoryInterface)
         MineCountedPickedUpLayerInterfaceFactory__s_init_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_initAllBinaryLayerCircularPool_2__hOI__xMineLayerFactory_int(MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), MineLayerFactory__new_1(l_viewPositionFactoryInterface), 20)
+        jm_initAllBinaryLayerCircularPool_2__hOI__xMineLayerFactory_int(jr_tmp(MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL()), MineLayerFactory__new_1(l_viewPositionFactoryInterface), 20)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MineLayerCircularStaticPool__s_getInstance_0(): int {
     MineLayerCircularStaticPool__clinit()

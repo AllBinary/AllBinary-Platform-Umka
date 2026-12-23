@@ -15,6 +15,7 @@
 
 // jclass LockedResources extends Object
 // jfield LockedResources LOCKED_DEMO_GAME_FEATURE_RESOURCE
+// jfieldref LockedResources LOCKED_DEMO_GAME_FEATURE_RESOURCE
 var LockedResources__sinit: int = 0
 var LockedResources__sv_instance: int = 0
 fn LockedResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LockedResources__sget_instance(): int {
 }
 fn LockedResources__sset_instance(v: int): int {
     LockedResources__clinit()
-    LockedResources__sv_instance = v
+    LockedResources__sv_instance = jr_swap(LockedResources__sv_instance, v)
     return v
 }
 fn LockedResources__clinit(): int {
     if (LockedResources__sinit != 0) {
+        if (LockedResources__sinit == 2) {
+            return jr_noClassDef(jcid_LockedResources)
+        }
         return 0
     }
     LockedResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LockedResources__sv_instance = LockedResources__new_0()
+    LockedResources__sv_instance = jr_swap(LockedResources__sv_instance, LockedResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LockedResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LockedResources__initFields(this: int): int {

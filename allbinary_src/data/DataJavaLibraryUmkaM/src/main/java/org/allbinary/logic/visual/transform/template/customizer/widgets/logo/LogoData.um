@@ -15,6 +15,7 @@
 
 // jclass LogoData extends Object
 // jfield LogoData NAME IMAGEPATH IMAGEFILENAME IMAGE
+// jfieldref LogoData NAME IMAGEPATH IMAGEFILENAME IMAGE
 var LogoData__sinit: int = 0
 var LogoData__sv_instance: int = 0
 fn LogoData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LogoData__sget_instance(): int {
 }
 fn LogoData__sset_instance(v: int): int {
     LogoData__clinit()
-    LogoData__sv_instance = v
+    LogoData__sv_instance = jr_swap(LogoData__sv_instance, v)
     return v
 }
 fn LogoData__clinit(): int {
     if (LogoData__sinit != 0) {
+        if (LogoData__sinit == 2) {
+            return jr_noClassDef(jcid_LogoData)
+        }
         return 0
     }
     LogoData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogoData__sv_instance = LogoData__new_0()
+    LogoData__sv_instance = jr_swap(LogoData__sv_instance, LogoData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogoData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogoData__initFields(this: int): int {

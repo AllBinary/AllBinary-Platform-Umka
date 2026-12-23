@@ -15,13 +15,22 @@
 
 // jclass BasicTransformer extends AbTransformer
 // jfield BasicTransformer logUtil streamUtil abeClientInformation
+// jfieldref BasicTransformer logUtil streamUtil abeClientInformation
 var BasicTransformer__sinit: int = 0
 fn BasicTransformer__clinit(): int {
     if (BasicTransformer__sinit != 0) {
+        if (BasicTransformer__sinit == 2) {
+            return jr_noClassDef(jcid_BasicTransformer)
+        }
         return 0
     }
     BasicTransformer__sinit = 1
+    jx0 := jexc
     AbTransformer__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicTransformer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicTransformer__initFields(this: int): int {
@@ -36,22 +45,24 @@ fn BasicTransformer__initFields(this: int): int {
     return 0
 }
 fn BasicTransformer__init_2(this: int, p_abeClientInformation: int, p_transformInfoInterface: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_transformInfoInterface: int = jr_lhold(2, p_transformInfoInterface)
         AbTransformer__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicTransformer__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicTransformer__uset_abeClientInformation(this, l_abeClientInformation)
         jm_setTemplateAsInputStream_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicTransformer__new_2(p_abeClientInformation: int, p_transformInfoInterface: int): int {
     BasicTransformer__clinit()
@@ -63,32 +74,34 @@ fn BasicTransformer__new_2(p_abeClientInformation: int, p_transformInfoInterface
     return this
 }
 fn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile(this: int, p_file: int): int {
-    var l_file: int = p_file
-        var l_outputStream: int = 0
-        var l_inputStream: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_file: int = jr_lhold(2, p_file)
+        var l_outputStream: int = jr_lset(3, 0)
+        var l_inputStream: int = jr_lset(4, 0)
         for true {
-            l_outputStream = jr_keep(ByteArrayOutputStream__new_0(), l_outputStream)
+            l_outputStream = jr_lset(3, jr_keep(ByteArrayOutputStream__new_0(), l_outputStream))
             if (jexc != 0) {
     break
     }
-            l_inputStream = jr_keep(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_inputStream)
+            l_inputStream = jr_lset(4, jr_keep(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_inputStream))
             if (jexc != 0) {
     break
     }
-            l_outputStream = jr_keep(jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)), l_outputStream)
+            l_outputStream = jr_lset(3, jr_keep(jr_cast(jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)), jccid_ByteArrayOutputStream), l_outputStream))
             if (jexc != 0) {
     break
     }
-            var l_abCrypt: int = AbCrypt__new_2(KeySpecFactory__sget_DESEDE(), jm_getKey_2__hOS(AbKeys__s_getInstance_0(), BasicTransformer__uget_abeClientInformation(this), jm_getAbsolutePath_0(l_file)))
+            var l_abCrypt: int = jr_lset(5, AbCrypt__new_2(jr_tmp(KeySpecFactory__sget_DESEDE()), jm_getKey_2__hOS(jr_tmp(AbKeys__s_getInstance_0()), jr_tmp(BasicTransformer__uget_abeClientInformation(this)), jm_getAbsolutePath_0(l_file))))
             if (jexc != 0) {
     break
     }
-            var l_decrypted: int = jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream))
+            var l_decrypted: int = jr_lset(6, jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jr_concat(jr_str("Decrypted Template: \n"), jr_newString1(l_decrypted)), this, jr_str("setEncryptedTemplateFileAsInputStream(file)"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jr_concat(jr_str("Decrypted Template: \n"), jr_newString1(l_decrypted)), this, jr_str("setEncryptedTemplateFileAsInputStream(file)"))
                 if (jexc != 0) {
     break
     }
@@ -96,22 +109,21 @@ fn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile(this
             if (jexc != 0) {
     break
     }
-            jm_setInputStream_1__hO__xInputStream(this, ByteArrayInputStream__new_1(l_decrypted))
+            jm_setInputStream_1__hO__xInputStream(this, jr_cast(ByteArrayInputStream__new_1(l_decrypted), jccid_InputStream))
             if (jexc != 0) {
     break
     }
-            jm_setURIResolver_1__hO__xURIResolver(this, BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())))
+            jm_setURIResolver_1__hO__xURIResolver(this, jr_cast(BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), jccid_URIResolver))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
     break
     }
@@ -131,7 +143,7 @@ fn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile(this
                 if (jexc != 0) {
     break
     }
-                jm_put_4__hSOSU(BasicTransformer__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("setEncryptedTemplateFileAsInputStream()"), l_e)
+                jm_put_4__hSOSU(jr_tmp(BasicTransformer__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("setEncryptedTemplateFileAsInputStream()"), l_e)
                 if (jexc != 0) {
     break
     }
@@ -147,51 +159,53 @@ fn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile(this
             }
         }
         {
-            var jsave_N73565: int = jexc
+            var jsave_N73579: int = jexc
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N73565
+    jexc = jsave_N73579
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicTransformer__m_setEncryptedTemplateAsInputStream_0(this: int): int {
-        var l_outputStream: int = 0
-        var l_inputStream: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var l_outputStream: int = jr_lset(1, 0)
+        var l_inputStream: int = jr_lset(2, 0)
         for true {
-            l_outputStream = jr_keep(ByteArrayOutputStream__new_0(), l_outputStream)
+            l_outputStream = jr_lset(1, jr_keep(ByteArrayOutputStream__new_0(), l_outputStream))
             if (jexc != 0) {
     break
     }
-            l_inputStream = jr_keep(ByteArrayInputStream__new_1(jm_getBytes_0(jm_getTemplate_0(jm_getTransformInfoInterface_0(this)))), l_inputStream)
+            l_inputStream = jr_lset(2, jr_keep(ByteArrayInputStream__new_1(jm_getBytes_0(jm_getTemplate_0(jm_getTransformInfoInterface_0(this)))), l_inputStream))
             if (jexc != 0) {
     break
     }
-            l_outputStream = jr_keep(jm_get_3__hOOA__xByteArrayInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)), l_outputStream)
+            l_outputStream = jr_lset(1, jr_keep(jr_cast(jm_get_3__hOOA__xByteArrayInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)), jccid_ByteArrayOutputStream), l_outputStream))
             if (jexc != 0) {
     break
     }
-            var l_abCrypt: int = AbCrypt__new_2(KeySpecFactory__sget_DESEDE(), jm_getKey_2__hOS(AbKeys__s_getInstance_0(), BasicTransformer__uget_abeClientInformation(this), jm_getName_0(jm_getTransformInfoInterface_0(this))))
+            var l_abCrypt: int = jr_lset(3, AbCrypt__new_2(jr_tmp(KeySpecFactory__sget_DESEDE()), jm_getKey_2__hOS(jr_tmp(AbKeys__s_getInstance_0()), jr_tmp(BasicTransformer__uget_abeClientInformation(this)), jm_getName_0(jm_getTransformInfoInterface_0(this)))))
             if (jexc != 0) {
     break
     }
-            var l_decrypted: int = jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream))
+            var l_decrypted: int = jr_lset(4, jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jr_concat(jr_str("Decrypted Template: \n"), jm_toString_0(l_decrypted)), this, jr_str("setEncryptedTemplateAsInputStream()"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jr_concat(jr_str("Decrypted Template: \n"), jm_toString_0(l_decrypted)), this, jr_str("setEncryptedTemplateAsInputStream()"))
                 if (jexc != 0) {
     break
     }
@@ -199,22 +213,21 @@ fn BasicTransformer__m_setEncryptedTemplateAsInputStream_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jm_setInputStream_1__hO__xInputStream(this, ByteArrayInputStream__new_1(l_decrypted))
+            jm_setInputStream_1__hO__xInputStream(this, jr_cast(ByteArrayInputStream__new_1(l_decrypted), jccid_InputStream))
             if (jexc != 0) {
     break
     }
-            jm_setURIResolver_1__hO__xURIResolver(this, BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())))
+            jm_setURIResolver_1__hO__xURIResolver(this, jr_cast(BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), jccid_URIResolver))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(BasicTransformer__uget_logUtil(this), jr_concat(jr_str("Failed to set with template: "), jr_strOf(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)))), this, jr_str("setEncryptedTemplateFileAsInputStream()"), l_e)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(BasicTransformer__uget_logUtil(this)), jr_concat(jr_str("Failed to set with template: "), jr_strOf(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)))), this, jr_str("setEncryptedTemplateFileAsInputStream()"), l_e)
                 if (jexc != 0) {
     break
     }
@@ -230,32 +243,34 @@ fn BasicTransformer__m_setEncryptedTemplateAsInputStream_0(this: int): int {
             }
         }
         {
-            var jsave_N74726: int = jexc
+            var jsave_N74782: int = jexc
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xByteArrayInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N74726
+    jexc = jsave_N74782
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
-        var l_inputStream: int = 0
-        var l_outputStream: int = 0
-        var jret_N75707: int = 0
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+        var l_inputStream: int = jr_lset(1, 0)
+        var l_outputStream: int = jr_lset(2, 0)
+        var jret_N75793: int = 0
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
                 if (jexc != 0) {
     break
     }
@@ -263,25 +278,25 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_transformInfoTemplateData: int = TransformInfoTemplateData__s_getInstance_0()
+            var l_transformInfoTemplateData: int = jr_lset(3, TransformInfoTemplateData__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_pathUtil: int = PathUtil__s_getInstance_0()
+            var l_pathUtil: int = jr_lset(4, PathUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)) != 0)) && jexc == 0 {
-                var l_extension: int = jm_getExtensionWithAbPath_1__hU(l_pathUtil, jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)))
+                var l_extension: int = jr_lset(5, jm_getExtensionWithAbPath_1__hU(l_pathUtil, jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this))))
                 if (jexc != 0) {
     break
     }
-                var l_filePath: int = jm_getWithoutExtensionWithAbPath_1__hU(l_pathUtil, jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)))
+                var l_filePath: int = jr_lset(6, jm_getWithoutExtensionWithAbPath_1__hU(l_pathUtil, jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this))))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
                     if (jexc != 0) {
     break
     }
@@ -290,7 +305,7 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
     break
     }
                 if jt(jb(jm_compareTo_1__hS(l_extension, jgetf_UNCRYPTED_EXTENSION(l_transformInfoTemplateData)) == 0)) && jexc == 0 {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                    var l_stringBuffer: int = jr_lset(9, StringMaker__new_0())
                     if (jexc != 0) {
     break
     }
@@ -306,12 +321,12 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_encFile: int = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer))
+                    var l_encFile: int = jr_lset(10, AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer)))
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
                         if (jexc != 0) {
     break
     }
@@ -319,8 +334,8 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        l_stringBuffer = jr_keep(StringMaker__new_0(), l_stringBuffer)
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        l_stringBuffer = jr_lset(9, jr_keep(StringMaker__new_0(), l_stringBuffer))
                         if (jexc != 0) {
     break
     }
@@ -340,7 +355,7 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
                         if (jexc != 0) {
     break
     }
-                        jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("setTemplateAsInputStream()"))
+                        jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("setTemplateAsInputStream()"))
                         if (jexc != 0) {
     break
     }
@@ -358,12 +373,12 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
     }
                         break
                     } else if jexc == 0 {
-                        var l_file: int = AbFile__s_createAbFileFromAbPath_1__hU(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)))
+                        var l_file: int = jr_lset(11, AbFile__s_createAbFileFromAbPath_1__hU(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this))))
                         if (jexc != 0) {
     break
     }
-                        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                            jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
+                        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                            jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jm_log_0(jm_getTransformInfoInterface_0(this)), this, jr_str("setTemplateAsInputStream()"))
                             if (jexc != 0) {
     break
     }
@@ -371,8 +386,8 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
                         if (jexc != 0) {
     break
     }
-                        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                            jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jr_concat(jr_str("Template File isFile="), jr_strOfBool(jm_isFile_0(l_file))), this, jr_str("setTemplateAsInputStream()"))
+                        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                            jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jr_concat(jr_str("Template File isFile="), jr_strOfBool(jm_isFile_0(l_file))), this, jr_str("setTemplateAsInputStream()"))
                             if (jexc != 0) {
     break
     }
@@ -381,20 +396,20 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
     break
     }
                         if jt(jm_isFile_0(l_file)) && jexc == 0 {
-                            l_inputStream = jr_keep(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_inputStream)
+                            l_inputStream = jr_lset(1, jr_keep(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_inputStream))
                             if (jexc != 0) {
     break
     }
-                            l_outputStream = jr_keep(ByteArrayOutputStream__new_0(), l_outputStream)
+                            l_outputStream = jr_lset(2, jr_keep(ByteArrayOutputStream__new_0(), l_outputStream))
                             if (jexc != 0) {
     break
     }
-                            l_outputStream = jr_keep(jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)), l_outputStream)
+                            l_outputStream = jr_lset(2, jr_keep(jr_cast(jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil(this), l_inputStream, l_outputStream, jr_newArray(16384)), jccid_ByteArrayOutputStream), l_outputStream))
                             if (jexc != 0) {
     break
     }
-                            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                                jm_putF_3__hSOS(BasicTransformer__uget_logUtil(this), jr_concat(jr_str("Template: "), jm_toString_0(l_outputStream)), this, jr_str("getTemplateAsInputStream()"))
+                            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                                jm_putF_3__hSOS(jr_tmp(BasicTransformer__uget_logUtil(this)), jr_concat(jr_str("Template: "), jm_toString_0(l_outputStream)), this, jr_str("getTemplateAsInputStream()"))
                                 if (jexc != 0) {
     break
     }
@@ -402,11 +417,11 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
                             if (jexc != 0) {
     break
     }
-                            jm_setInputStream_1__hO__xInputStream(this, ByteArrayInputStream__new_1(jm_toByteArray_0(l_outputStream)))
+                            jm_setInputStream_1__hO__xInputStream(this, jr_cast(ByteArrayInputStream__new_1(jm_toByteArray_0(l_outputStream)), jccid_InputStream))
                             if (jexc != 0) {
     break
     }
-                            jm_setURIResolver_1__hO__xURIResolver(this, BasicUriResolver__new_1(jgetf_UNCRYPTED_EXTENSION(l_transformInfoTemplateData)))
+                            jm_setURIResolver_1__hO__xURIResolver(this, jr_cast(BasicUriResolver__new_1(jgetf_UNCRYPTED_EXTENSION(l_transformInfoTemplateData)), jccid_URIResolver))
                             if (jexc != 0) {
     break
     }
@@ -423,7 +438,7 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
     break
     }
                 } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_extension, jgetf_ENCRYPTED_EXTENSION(l_transformInfoTemplateData)) == 0)) && jexc == 0 {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                    var l_stringBuffer: int = jr_lset(7, StringMaker__new_0())
                     if (jexc != 0) {
     break
     }
@@ -439,7 +454,7 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_file: int = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer))
+                    var l_file: int = jr_lset(8, AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer)))
                     if (jexc != 0) {
     break
     }
@@ -473,10 +488,9 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(12)
             for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasicTransformer__uget_logUtil(this), jr_str("Failed to get Template Data"), this, jr_str("setTemplateAsInputStream()"), l_e)
                 if (jexc != 0) {
     break
@@ -493,31 +507,31 @@ fn BasicTransformer__m_setTemplateAsInputStream_0(this: int): int {
             }
         }
         {
-            var jsave_N75707: int = jexc
+            var jsave_N75793: int = jexc
             jexc = 0
             jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil(this), l_outputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil(this), l_inputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N75707
+    jexc = jsave_N75793
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75707
+    return jr_fret(jret_N75793)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("Error setTemplateAsInputStream()")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

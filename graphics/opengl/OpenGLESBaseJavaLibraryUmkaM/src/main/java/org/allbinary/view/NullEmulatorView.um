@@ -22,16 +22,24 @@ fn NullEmulatorView__sget_NULL_EMULATOR_VIEW(): int {
 }
 fn NullEmulatorView__sset_NULL_EMULATOR_VIEW(v: int): int {
     NullEmulatorView__clinit()
-    NullEmulatorView__sv_NULL_EMULATOR_VIEW = v
+    NullEmulatorView__sv_NULL_EMULATOR_VIEW = jr_swap(NullEmulatorView__sv_NULL_EMULATOR_VIEW, v)
     return v
 }
 fn NullEmulatorView__clinit(): int {
     if (NullEmulatorView__sinit != 0) {
+        if (NullEmulatorView__sinit == 2) {
+            return jr_noClassDef(jcid_NullEmulatorView)
+        }
         return 0
     }
     NullEmulatorView__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullEmulatorView__sv_NULL_EMULATOR_VIEW = NullEmulatorView__new_0()
+    NullEmulatorView__sv_NULL_EMULATOR_VIEW = jr_swap(NullEmulatorView__sv_NULL_EMULATOR_VIEW, NullEmulatorView__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullEmulatorView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullEmulatorView__initFields(this: int): int {

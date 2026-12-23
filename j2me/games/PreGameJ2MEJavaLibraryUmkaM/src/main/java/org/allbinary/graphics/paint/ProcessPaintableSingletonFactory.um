@@ -22,16 +22,24 @@ fn ProcessPaintableSingletonFactory__sget_SINGLETON(): int {
 }
 fn ProcessPaintableSingletonFactory__sset_SINGLETON(v: int): int {
     ProcessPaintableSingletonFactory__clinit()
-    ProcessPaintableSingletonFactory__sv_SINGLETON = v
+    ProcessPaintableSingletonFactory__sv_SINGLETON = jr_swap(ProcessPaintableSingletonFactory__sv_SINGLETON, v)
     return v
 }
 fn ProcessPaintableSingletonFactory__clinit(): int {
     if (ProcessPaintableSingletonFactory__sinit != 0) {
+        if (ProcessPaintableSingletonFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ProcessPaintableSingletonFactory)
+        }
         return 0
     }
     ProcessPaintableSingletonFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ProcessPaintableSingletonFactory__sv_SINGLETON = ProcessPaintable__new_0()
+    ProcessPaintableSingletonFactory__sv_SINGLETON = jr_swap(ProcessPaintableSingletonFactory__sv_SINGLETON, ProcessPaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ProcessPaintableSingletonFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProcessPaintableSingletonFactory__initFields(this: int): int {

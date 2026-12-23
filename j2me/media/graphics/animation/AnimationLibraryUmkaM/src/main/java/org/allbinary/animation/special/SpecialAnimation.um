@@ -22,16 +22,24 @@ fn SpecialAnimation__sget_NULL_SPECIAL_ANIMATION(): int {
 }
 fn SpecialAnimation__sset_NULL_SPECIAL_ANIMATION(v: int): int {
     SpecialAnimation__clinit()
-    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION = v
+    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION = jr_swap(SpecialAnimation__sv_NULL_SPECIAL_ANIMATION, v)
     return v
 }
 fn SpecialAnimation__clinit(): int {
     if (SpecialAnimation__sinit != 0) {
+        if (SpecialAnimation__sinit == 2) {
+            return jr_noClassDef(jcid_SpecialAnimation)
+        }
         return 0
     }
     SpecialAnimation__sinit = 1
+    jx0 := jexc
     IndexedAnimation__clinit()
-    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION = SpecialAnimation__new_1(IndexedAnimationBehavior__new_2(1, 250))
+    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION = jr_swap(SpecialAnimation__sv_NULL_SPECIAL_ANIMATION, SpecialAnimation__new_1(IndexedAnimationBehavior__new_2(1, 250)))
+    if (jexc != 0 && jx0 == 0) {
+        SpecialAnimation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SpecialAnimation__initFields(this: int): int {
@@ -42,16 +50,18 @@ fn SpecialAnimation__s_getInstance_0(): int {
         return SpecialAnimation__sget_NULL_SPECIAL_ANIMATION()
 }
 fn SpecialAnimation__init_1(this: int, p_animationBehavior: int): int {
-    var l_animationBehavior: int = p_animationBehavior
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_animationBehavior: int = jr_lhold(1, p_animationBehavior)
         IndexedAnimation__init_1(this, l_animationBehavior)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SpecialAnimation__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SpecialAnimation__new_1(p_animationBehavior: int): int {
     SpecialAnimation__clinit()

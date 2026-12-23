@@ -15,6 +15,7 @@
 
 // jclass AbPathData extends Object
 // jfield AbPathData EXTENSION_SEP SEPARATORCHAR SEPARATOR
+// jfieldref AbPathData EXTENSION_SEP SEPARATOR
 var AbPathData__sinit: int = 0
 var AbPathData__sv_instance: int = 0
 fn AbPathData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbPathData__sget_instance(): int {
 }
 fn AbPathData__sset_instance(v: int): int {
     AbPathData__clinit()
-    AbPathData__sv_instance = v
+    AbPathData__sv_instance = jr_swap(AbPathData__sv_instance, v)
     return v
 }
 fn AbPathData__clinit(): int {
     if (AbPathData__sinit != 0) {
+        if (AbPathData__sinit == 2) {
+            return jr_noClassDef(jcid_AbPathData)
+        }
         return 0
     }
     AbPathData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbPathData__sv_instance = AbPathData__new_0()
+    AbPathData__sv_instance = jr_swap(AbPathData__sv_instance, AbPathData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbPathData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbPathData__initFields(this: int): int {
@@ -75,119 +84,129 @@ fn AbPathData__new_0(): int {
     return this
 }
 fn AbPathData__m_getExtensionIndex_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
         var l_indexOfFileExtensionDelmiter: int = jm_lastIndexOf_1__hS(l_filePath, AbPathData__uget_EXTENSION_SEP(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_indexOfLatDelimiter: int = String__m_lastIndexOfChar_1(l_filePath, AbPathData__uget_SEPARATORCHAR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_indexOfFileExtensionDelmiter < 0)) {
-            return (-1)
+            return jr_fret((-1))
         }
         if jt(jb(l_indexOfFileExtensionDelmiter < l_indexOfLatDelimiter)) {
-            return (-1)
+            return jr_fret((-1))
         }
-        return l_indexOfFileExtensionDelmiter
+        return jr_fret(l_indexOfFileExtensionDelmiter)
 }
 fn AbPathData__m_getExtensionWithDot_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
         var l_indexOfFileExtensionDelmiter: int = jm_getExtensionIndex_1__hS(this, l_filePath)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_extension: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        var l_extension: int = jr_lset(2, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_indexOfFileExtensionDelmiter >= 0)) {
-            l_extension = jm_substring_1__hI(l_filePath, l_indexOfFileExtensionDelmiter)
+            l_extension = jr_lset(2, jm_substring_1__hI(l_filePath, l_indexOfFileExtensionDelmiter))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_extension
+        return jr_fret(l_extension)
 }
 fn AbPathData__m_getExtension_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
         var l_indexOfFileExtensionDelmiter: int = jm_getExtensionIndex_1__hS(this, l_filePath)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_extension: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        var l_extension: int = jr_lset(2, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_indexOfFileExtensionDelmiter >= 0)) {
-            l_extension = jm_substring_1__hI(l_filePath, ji(l_indexOfFileExtensionDelmiter + 1))
+            l_extension = jr_lset(2, jm_substring_1__hI(l_filePath, ji(l_indexOfFileExtensionDelmiter + 1)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_extension
+        return jr_fret(l_extension)
 }
 fn AbPathData__m_getNameFromPath_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
         var l_endIndex: int = String__m_lastIndexOfChar_1(l_path, AbPathData__uget_SEPARATORCHAR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_endIndex < 0)) {
             l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jt(jb(l_endIndex < 0)) {
-            return l_path
+            return jr_fret(l_path)
         }
         if jt(jb(jm_length_0(l_path) == ji(l_endIndex + 1))) && jexc == 0 {
-            var l_categoryName: int = jm_substring_2__hII(l_path, 0, l_endIndex)
+            var l_categoryName: int = jr_lset(3, jm_substring_2__hII(l_path, 0, l_endIndex))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_getNameFromPath_1__hS(this, l_categoryName)
+            return jr_fret(jm_getNameFromPath_1__hS(this, l_categoryName))
         } else if jexc == 0 {
-            var l_categoryName: int = jm_substring_1__hI(l_path, ji(l_endIndex + 1))
+            var l_categoryName: int = jr_lset(2, jm_substring_1__hI(l_path, ji(l_endIndex + 1)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_categoryName
+            return jr_fret(l_categoryName)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbPathData__m_removeNameFromPath_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
         var l_endIndex: int = String__m_lastIndexOfChar_1(l_path, AbPathData__uget_SEPARATORCHAR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_endIndex < 0)) {
             l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jt(jb(l_endIndex < 0)) {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
         if jt(jb(jm_length_0(l_path) == ji(l_endIndex + 1))) && jexc == 0 {
-            return jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_path, 0, ji(l_endIndex - 1)))
+            return jr_fret(jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_path, 0, ji(l_endIndex - 1))))
         } else if jexc == 0 {
-            var l_pathWithoutName: int = jm_substring_2__hII(l_path, 0, l_endIndex)
+            var l_pathWithoutName: int = jr_lset(2, jm_substring_2__hII(l_path, 0, l_endIndex))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_pathWithoutName
+            return jr_fret(l_pathWithoutName)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

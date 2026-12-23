@@ -15,6 +15,7 @@
 
 // jclass LevelLayersFinder extends Object
 // jfield LevelLayersFinder enumerationUtil
+// jfieldref LevelLayersFinder enumerationUtil
 var LevelLayersFinder__sinit: int = 0
 var LevelLayersFinder__sv_instance: int = 0
 fn LevelLayersFinder__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LevelLayersFinder__sget_instance(): int {
 }
 fn LevelLayersFinder__sset_instance(v: int): int {
     LevelLayersFinder__clinit()
-    LevelLayersFinder__sv_instance = v
+    LevelLayersFinder__sv_instance = jr_swap(LevelLayersFinder__sv_instance, v)
     return v
 }
 fn LevelLayersFinder__clinit(): int {
     if (LevelLayersFinder__sinit != 0) {
+        if (LevelLayersFinder__sinit == 2) {
+            return jr_noClassDef(jcid_LevelLayersFinder)
+        }
         return 0
     }
     LevelLayersFinder__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LevelLayersFinder__sv_instance = LevelLayersFinder__new_0()
+    LevelLayersFinder__sv_instance = jr_swap(LevelLayersFinder__sv_instance, LevelLayersFinder__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LevelLayersFinder__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LevelLayersFinder__initFields(this: int): int {
@@ -63,32 +72,35 @@ fn LevelLayersFinder__s_getInstance_0(): int {
         return LevelLayersFinder__sget_instance()
 }
 fn LevelLayersFinder__m_get_1__pO__xABHashtable(this: int, p_hashtable: int): int {
-    var l_hashtable: int = p_hashtable
-        var l_smallIntegerSingletonFactory: int = SmallIntegerSingletonFactory__s_getInstance_0()
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+        var l_smallIntegerSingletonFactory: int = jr_lset(2, SmallIntegerSingletonFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = BasicArrayListD__new_0()
+        var l_list: int = jr_lset(3, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_enumeration: int = jm_keys_0(l_hashtable)
+        var l_enumeration: int = jr_lset(4, jm_keys_0(l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_layerHashtableCanBeNull: int = 0
-        var l_integerCanBeNull: int = 0
-        var l_cachedIntegerCanBeNull: int = 0
+        var l_layerHashtableCanBeNull: int = jr_lset(5, 0)
+        var l_integerCanBeNull: int = jr_lset(6, 0)
+        var l_cachedIntegerCanBeNull: int = jr_lset(7, 0)
         for jt(jm_hasMoreElements_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
-            l_layerHashtableCanBeNull = jm_get_1__hO__xAny(l_hashtable, jm_nextElement_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil(this), l_enumeration))
+            if jpendN > 0 { jr_safe() }
+            l_layerHashtableCanBeNull = jr_lset(5, jm_get_1__hO__xAny(l_hashtable, jm_nextElement_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil(this), l_enumeration)))
             if (jexc != 0) {
     break
     }
-            l_integerCanBeNull = jm_get_1__hO__xAny(l_layerHashtableCanBeNull, Layer__sget_ID())
+            l_integerCanBeNull = jr_lset(6, jm_get_1__hO__xAny(l_layerHashtableCanBeNull, Layer__sget_ID()))
             if (jexc != 0) {
     break
     }
-            l_cachedIntegerCanBeNull = jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_intValue_0(l_integerCanBeNull))
+            l_cachedIntegerCanBeNull = jr_lset(7, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_intValue_0(l_integerCanBeNull)))
             if (jexc != 0) {
     break
     }
@@ -103,8 +115,8 @@ fn LevelLayersFinder__m_get_1__pO__xABHashtable(this: int, p_hashtable: int): in
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass StoreUriResolver extends Object implements URIResolver
 // jfield StoreUriResolver logUtil uriResolverStrings basicURIResolver parentTransformInfoInterface
+// jfieldref StoreUriResolver logUtil uriResolverStrings basicURIResolver parentTransformInfoInterface
 var StoreUriResolver__sinit: int = 0
 fn StoreUriResolver__clinit(): int {
     if (StoreUriResolver__sinit != 0) {
+        if (StoreUriResolver__sinit == 2) {
+            return jr_noClassDef(jcid_StoreUriResolver)
+        }
         return 0
     }
     StoreUriResolver__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreUriResolver__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreUriResolver__initFields(this: int): int {
@@ -60,24 +69,26 @@ fn StoreUriResolver__new_2(p_parentTransformInfoInterface: int, p_basicURIResolv
     return this
 }
 fn StoreUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int {
-    var l_href: int = p_href
-    var l_base: int = p_base
-        var jret_N70727: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_href: int = jr_lhold(2, p_href)
+    var l_base: int = jr_lhold(3, p_base)
+        var jret_N70733: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
-            var l_transformInfoHttpStoreInterface: int = StoreUriResolver__uget_parentTransformInfoInterface(this)
-            jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getStoreName_0(l_transformInfoHttpStoreInterface)), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_href)
+            var l_transformInfoHttpStoreInterface: int = jr_lset(4, jr_cast(StoreUriResolver__uget_parentTransformInfoInterface(this), jccid_TransformInfoHttpStoreInterface))
+            jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))), jm_getStoreName_0(l_transformInfoHttpStoreInterface))), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_href)
             if (jexc != 0) {
     break
     }
-            var l_fileAbPath: int = AbFilePath__new_1(jm_toString_0(l_stringBuffer))
+            var l_fileAbPath: int = jr_lset(5, jr_cast(AbFilePath__new_1(jm_toString_0(l_stringBuffer)), jccid_AbPath))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
                 if (jexc != 0) {
     break
@@ -126,7 +137,7 @@ fn StoreUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int 
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(StoreUriResolver__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this)))
+                jm_putF_3__hSOS(jr_tmp(StoreUriResolver__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -134,57 +145,56 @@ fn StoreUriResolver__m_resolve_2__pSS(this: int, p_href: int, p_base: int): int 
             if (jexc != 0) {
     break
     }
-            jret_N70727 = StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath))
+            jret_N70733 = StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jr_tmp(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_TransformerException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jthrow(TransformerException__new_1(l_e))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70727
+    return jr_fret(jret_N70733)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreUriResolver__m_toString_0(this: int): int {
-        var jret_N71984: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N72029: int = 0
         for true {
-            jret_N71984 = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str("{Store Name if Any}/{import url}"))
+            jret_N72029 = jr_concatF(jr_concat(jr_tmp(URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str("{Store Name if Any}/{import url}"), 1, 0)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            return jr_str("StoreUriResolver - Does not work without webapp path should be changed")
+            var l_e: int = jr_catchTake(1)
+            return jr_fret(jr_str("StoreUriResolver - Does not work without webapp path should be changed"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71984
+    return jr_fret(jret_N72029)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

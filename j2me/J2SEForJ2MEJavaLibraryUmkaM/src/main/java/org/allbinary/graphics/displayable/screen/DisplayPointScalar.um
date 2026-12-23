@@ -22,16 +22,24 @@ fn DisplayPointScalar__sget_instance(): int {
 }
 fn DisplayPointScalar__sset_instance(v: int): int {
     DisplayPointScalar__clinit()
-    DisplayPointScalar__sv_instance = v
+    DisplayPointScalar__sv_instance = jr_swap(DisplayPointScalar__sv_instance, v)
     return v
 }
 fn DisplayPointScalar__clinit(): int {
     if (DisplayPointScalar__sinit != 0) {
+        if (DisplayPointScalar__sinit == 2) {
+            return jr_noClassDef(jcid_DisplayPointScalar)
+        }
         return 0
     }
     DisplayPointScalar__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DisplayPointScalar__sv_instance = DisplayPointScalar__new_0()
+    DisplayPointScalar__sv_instance = jr_swap(DisplayPointScalar__sv_instance, DisplayPointScalar__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DisplayPointScalar__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DisplayPointScalar__initFields(this: int): int {

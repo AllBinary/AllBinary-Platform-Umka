@@ -22,16 +22,24 @@ fn GenericTrackingLayerCircularStaticPool__sget_SINGLETON(): int {
 }
 fn GenericTrackingLayerCircularStaticPool__sset_SINGLETON(v: int): int {
     GenericTrackingLayerCircularStaticPool__clinit()
-    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = v
+    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = jr_swap(GenericTrackingLayerCircularStaticPool__sv_SINGLETON, v)
     return v
 }
 fn GenericTrackingLayerCircularStaticPool__clinit(): int {
     if (GenericTrackingLayerCircularStaticPool__sinit != 0) {
+        if (GenericTrackingLayerCircularStaticPool__sinit == 2) {
+            return jr_noClassDef(jcid_GenericTrackingLayerCircularStaticPool)
+        }
         return 0
     }
     GenericTrackingLayerCircularStaticPool__sinit = 1
+    jx0 := jexc
     AllBinaryLayerCircularPool__clinit()
-    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = GenericTrackingLayerCircularStaticPool__new_0()
+    GenericTrackingLayerCircularStaticPool__sv_SINGLETON = jr_swap(GenericTrackingLayerCircularStaticPool__sv_SINGLETON, GenericTrackingLayerCircularStaticPool__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GenericTrackingLayerCircularStaticPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericTrackingLayerCircularStaticPool__initFields(this: int): int {

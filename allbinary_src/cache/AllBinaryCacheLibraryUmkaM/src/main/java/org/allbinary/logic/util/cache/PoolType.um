@@ -15,13 +15,22 @@
 
 // jclass PoolType extends Object
 // jfield PoolType cacheType
+// jfieldref PoolType cacheType
 var PoolType__sinit: int = 0
 fn PoolType__clinit(): int {
     if (PoolType__sinit != 0) {
+        if (PoolType__sinit == 2) {
+            return jr_noClassDef(jcid_PoolType)
+        }
         return 0
     }
     PoolType__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PoolType__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PoolType__initFields(this: int): int {
@@ -53,7 +62,9 @@ fn PoolType__m_getCacheType_0(this: int): int {
         return PoolType__uget_cacheType(this)
 }
 fn PoolType__m_toString_0(this: int): int {
-        var l_POOL_TYPE: int = jr_str("PoolType: ")
-        return jr_concat(l_POOL_TYPE, jm_toString_0(jm_getCacheType_0(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_POOL_TYPE: int = jr_lset(1, jr_str("PoolType: "))
+        return jr_fret(jr_concat(l_POOL_TYPE, jm_toString_0(jm_getCacheType_0(this))))
 }
 

@@ -22,7 +22,7 @@ fn UpdateOrderHelperFactory__sget_CLASSNAME(): int {
 }
 fn UpdateOrderHelperFactory__sset_CLASSNAME(v: int): int {
     UpdateOrderHelperFactory__clinit()
-    UpdateOrderHelperFactory__sv_CLASSNAME = v
+    UpdateOrderHelperFactory__sv_CLASSNAME = jr_swap(UpdateOrderHelperFactory__sv_CLASSNAME, v)
     return v
 }
 var UpdateOrderHelperFactory__sv_FACTORYNAME: int = 0
@@ -32,17 +32,25 @@ fn UpdateOrderHelperFactory__sget_FACTORYNAME(): int {
 }
 fn UpdateOrderHelperFactory__sset_FACTORYNAME(v: int): int {
     UpdateOrderHelperFactory__clinit()
-    UpdateOrderHelperFactory__sv_FACTORYNAME = v
+    UpdateOrderHelperFactory__sv_FACTORYNAME = jr_swap(UpdateOrderHelperFactory__sv_FACTORYNAME, v)
     return v
 }
 fn UpdateOrderHelperFactory__clinit(): int {
     if (UpdateOrderHelperFactory__sinit != 0) {
+        if (UpdateOrderHelperFactory__sinit == 2) {
+            return jr_noClassDef(jcid_UpdateOrderHelperFactory)
+        }
         return 0
     }
     UpdateOrderHelperFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UpdateOrderHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.UpdateOrderHelper")
-    UpdateOrderHelperFactory__sv_FACTORYNAME = jr_str("UpdateOrderHelperFactory")
+    UpdateOrderHelperFactory__sv_CLASSNAME = jr_swap(UpdateOrderHelperFactory__sv_CLASSNAME, jr_str("admin.taghelpers.UpdateOrderHelper"))
+    UpdateOrderHelperFactory__sv_FACTORYNAME = jr_swap(UpdateOrderHelperFactory__sv_FACTORYNAME, jr_str("UpdateOrderHelperFactory"))
+    if (jexc != 0 && jx0 == 0) {
+        UpdateOrderHelperFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UpdateOrderHelperFactory__initFields(this: int): int {
@@ -69,8 +77,10 @@ fn UpdateOrderHelperFactory__new_0(): int {
     return this
 }
 fn UpdateOrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(UpdateOrderHelperFactory__uget_FACTORYNAME(this), UpdateOrderHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(UpdateOrderHelperFactory__uget_FACTORYNAME(this), UpdateOrderHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

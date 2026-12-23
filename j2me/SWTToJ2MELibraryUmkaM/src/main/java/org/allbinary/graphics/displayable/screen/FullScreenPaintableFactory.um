@@ -15,6 +15,7 @@
 
 // jclass FullScreenPaintableFactory extends Object
 // jfield FullScreenPaintableFactory paintable
+// jfieldref FullScreenPaintableFactory paintable
 var FullScreenPaintableFactory__sinit: int = 0
 var FullScreenPaintableFactory__sv_instance: int = 0
 fn FullScreenPaintableFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FullScreenPaintableFactory__sget_instance(): int {
 }
 fn FullScreenPaintableFactory__sset_instance(v: int): int {
     FullScreenPaintableFactory__clinit()
-    FullScreenPaintableFactory__sv_instance = v
+    FullScreenPaintableFactory__sv_instance = jr_swap(FullScreenPaintableFactory__sv_instance, v)
     return v
 }
 fn FullScreenPaintableFactory__clinit(): int {
     if (FullScreenPaintableFactory__sinit != 0) {
+        if (FullScreenPaintableFactory__sinit == 2) {
+            return jr_noClassDef(jcid_FullScreenPaintableFactory)
+        }
         return 0
     }
     FullScreenPaintableFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FullScreenPaintableFactory__sv_instance = FullScreenPaintableFactory__new_0()
+    FullScreenPaintableFactory__sv_instance = jr_swap(FullScreenPaintableFactory__sv_instance, FullScreenPaintableFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FullScreenPaintableFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FullScreenPaintableFactory__initFields(this: int): int {

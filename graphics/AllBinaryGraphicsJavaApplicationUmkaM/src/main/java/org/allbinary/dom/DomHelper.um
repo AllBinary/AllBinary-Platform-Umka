@@ -15,6 +15,7 @@
 
 // jclass DomHelper extends Object
 // jfield DomHelper logUtil
+// jfieldref DomHelper logUtil
 var DomHelper__sinit: int = 0
 var DomHelper__sv_instance: int = 0
 fn DomHelper__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DomHelper__sget_instance(): int {
 }
 fn DomHelper__sset_instance(v: int): int {
     DomHelper__clinit()
-    DomHelper__sv_instance = v
+    DomHelper__sv_instance = jr_swap(DomHelper__sv_instance, v)
     return v
 }
 fn DomHelper__clinit(): int {
     if (DomHelper__sinit != 0) {
+        if (DomHelper__sinit == 2) {
+            return jr_noClassDef(jcid_DomHelper)
+        }
         return 0
     }
     DomHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DomHelper__sv_instance = DomHelper__new_0()
+    DomHelper__sv_instance = jr_swap(DomHelper__sv_instance, DomHelper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DomHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DomHelper__initFields(this: int): int {
@@ -67,100 +76,104 @@ fn DomHelper__new_0(): int {
     return this
 }
 fn DomHelper__m_createDocument_0(this: int): int {
-        var jret_N70217: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N70221: int = 0
         for true {
-            var l_factory: int = DocumentBuilderFactory__s_newInstance_0()
+            var l_factory: int = jr_lset(1, DocumentBuilderFactory__s_newInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_builder: int = jm_newDocumentBuilder_0(l_factory)
+            var l_builder: int = jr_lset(2, jm_newDocumentBuilder_0(l_factory))
             if (jexc != 0) {
     break
     }
-            var l_document: int = jm_newDocument_0(l_builder)
+            var l_document: int = jr_lset(3, jm_newDocument_0(l_builder))
             if (jexc != 0) {
     break
     }
-            jret_N70217 = l_document
+            jret_N70221 = l_document
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            return 0
+            var l_e: int = jr_catchTake(4)
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70217
+    return jr_fret(jret_N70221)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_createDocument_1__pO__xFile(this: int, p_xmlFile: int): int {
-    var l_xmlFile: int = p_xmlFile
-        var jret_N70437: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_xmlFile: int = jr_lhold(1, p_xmlFile)
+        var jret_N70452: int = 0
         for true {
-            var l_factory: int = DocumentBuilderFactory__s_newInstance_0()
+            var l_factory: int = jr_lset(2, DocumentBuilderFactory__s_newInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_builder: int = jm_newDocumentBuilder_0(l_factory)
+            var l_builder: int = jr_lset(3, jm_newDocumentBuilder_0(l_factory))
             if (jexc != 0) {
     break
     }
-            var l_document: int = jm_parse_1__hO__xFile(l_builder, l_xmlFile)
+            var l_document: int = jr_lset(4, jm_parse_1__hO__xFile(l_builder, l_xmlFile))
             if (jexc != 0) {
     break
     }
-            jret_N70437 = l_document
+            jret_N70452 = l_document
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70437
+    return jr_fret(jret_N70452)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_toString_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var jret_N70704: int = 0
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var jret_N70733: int = 0
         for true {
-            var l_domSource: int = DOMSource__new_1(l_document)
+            var l_domSource: int = jr_lset(2, DOMSource__new_1(l_document))
             if (jexc != 0) {
     break
     }
-            var l_byteArrayOutputStream: int = ByteArrayOutputStream__new_0()
+            var l_byteArrayOutputStream: int = jr_lset(3, ByteArrayOutputStream__new_0())
             if (jexc != 0) {
     break
     }
-            var l_streamResult: int = StreamResult__new_1(l_byteArrayOutputStream)
+            var l_streamResult: int = jr_lset(4, StreamResult__new_1(l_byteArrayOutputStream))
             if (jexc != 0) {
     break
     }
-            var l_copyTransformerFactory: int = TransformerFactory__s_newInstance_0()
+            var l_copyTransformerFactory: int = jr_lset(5, TransformerFactory__s_newInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_copyTransformer: int = jm_newTransformer_0(l_copyTransformerFactory)
+            var l_copyTransformer: int = jr_lset(6, jm_newTransformer_0(l_copyTransformerFactory))
             if (jexc != 0) {
     break
     }
@@ -168,42 +181,43 @@ fn DomHelper__m_toString_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70704 = jm_toString_0(l_byteArrayOutputStream)
+            jret_N70733 = jm_toString_0(l_byteArrayOutputStream)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70704
+    return jr_fret(jret_N70733)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_save_2__pOO__xFile_Document(this: int, p_file: int, p_document: int): int {
-    var l_file: int = p_file
-    var l_document: int = p_document
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+    var l_document: int = jr_lhold(2, p_document)
         for true {
-            var l_copyTransformerFactory: int = TransformerFactory__s_newInstance_0()
+            var l_copyTransformerFactory: int = jr_lset(3, TransformerFactory__s_newInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_copyTransformer: int = jm_newTransformer_0(l_copyTransformerFactory)
+            var l_copyTransformer: int = jr_lset(4, jm_newTransformer_0(l_copyTransformerFactory))
             if (jexc != 0) {
     break
     }
-            var l_domSource: int = DOMSource__new_1(l_document)
+            var l_domSource: int = jr_lset(5, DOMSource__new_1(l_document))
             if (jexc != 0) {
     break
     }
@@ -211,7 +225,7 @@ fn DomHelper__m_save_2__pOO__xFile_Document(this: int, p_file: int, p_document: 
             if (jexc != 0) {
     break
     }
-            var l_streamResult: int = StreamResult__new_1(l_file)
+            var l_streamResult: int = jr_lset(6, StreamResult__new_1(l_file))
             if (jexc != 0) {
     break
     }
@@ -222,42 +236,44 @@ fn DomHelper__m_save_2__pOO__xFile_Document(this: int, p_file: int, p_document: 
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_getChildNodeList_2__pSO__xString_NodeList(this: int, p_nodeName: int, p_nodeList: int): int {
-    var l_nodeName: int = p_nodeName
-    var l_nodeList: int = p_nodeList
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_nodeName: int = jr_lhold(1, p_nodeName)
+    var l_nodeList: int = jr_lhold(2, p_nodeList)
         var l_numberOfNodes: int = jm_getLength_0(l_nodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71516: bool = true
+            var jfirst_N71584: bool = true
             for true {
-                if (!jfirst_N71516) {
+                if (!jfirst_N71584) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71516 = false
+                jfirst_N71584 = false
                 if (!jt(jb(l_index < l_numberOfNodes))) {
                     break
                 }
-            var l_node: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(3, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) && jexc == 0 {
-                return jm_getChildNodes_0(l_node)
+                return jr_fret(jm_getChildNodes_0(l_node))
             }
             if (jexc != 0) {
     break
@@ -265,41 +281,44 @@ fn DomHelper__m_getChildNodeList_2__pSO__xString_NodeList(this: int, p_nodeName:
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found"))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList(this: int, p_nodeName: int, p_nodeList: int): int {
-    var l_nodeName: int = p_nodeName
-    var l_nodeList: int = p_nodeList
-        var l_list: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_nodeName: int = jr_lhold(1, p_nodeName)
+    var l_nodeList: int = jr_lhold(2, p_nodeList)
+        var l_list: int = jr_lset(3, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_childNodeList: int = jm_getChildNodeList_2__hSO__xString_NodeList(this, l_nodeName, l_nodeList)
+        var l_childNodeList: int = jr_lset(4, jm_getChildNodeList_2__hSO__xString_NodeList(this, l_nodeName, l_nodeList))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_numberOfChildren: int = jm_getLength_0(l_childNodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71979: bool = true
+            var jfirst_N72061: bool = true
             for true {
-                if (!jfirst_N71979) {
+                if (!jfirst_N72061) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71979 = false
+                jfirst_N72061 = false
                 if (!jt(jb(l_index < l_numberOfChildren))) {
                     break
                 }
-            var l_node: int = jm_item_1__hI(l_childNodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(5, jm_item_1__hI(l_childNodeList, l_index))
             if (jexc != 0) {
     break
     }
@@ -315,32 +334,35 @@ fn DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList(this: int, 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 fn DomHelper__m_getWithoutTextNodes_1__pO__xNodeList(this: int, p_nodeList: int): int {
-    var l_nodeList: int = p_nodeList
-        var l_list: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_nodeList: int = jr_lhold(1, p_nodeList)
+        var l_list: int = jr_lset(2, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_numberOfChildren: int = jm_getLength_0(l_nodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N72362: bool = true
+            var jfirst_N72458: bool = true
             for true {
-                if (!jfirst_N72362) {
+                if (!jfirst_N72458) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72362 = false
+                jfirst_N72458 = false
                 if (!jt(jb(l_index < l_numberOfChildren))) {
                     break
                 }
-            var l_node: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(3, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
@@ -356,38 +378,41 @@ fn DomHelper__m_getWithoutTextNodes_1__pO__xNodeList(this: int, p_nodeList: int)
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 fn DomHelper__m_searchNodeList_2__pSO__xString_NodeList(this: int, p_nodeName: int, p_nodeList: int): int {
-    var l_nodeName: int = p_nodeName
-    var l_nodeList: int = p_nodeList
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_nodeName: int = jr_lhold(1, p_nodeName)
+    var l_nodeList: int = jr_lhold(2, p_nodeList)
         var l_numberOfNodes: int = jm_getLength_0(l_nodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N72689: bool = true
+            var jfirst_N72797: bool = true
             for true {
-                if (!jfirst_N72689) {
+                if (!jfirst_N72797) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72689 = false
+                jfirst_N72797 = false
                 if (!jt(jb(l_index < l_numberOfNodes))) {
                     break
                 }
-            var l_node: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(3, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(DomHelper__uget_logUtil(this), jr_concat(jr_str("NodeName: "), jr_strOf(jm_getNodeName_0(l_node))), this, jr_str("searchNodeList"))
+            jm_putF_3__hSOS(jr_tmp(DomHelper__uget_logUtil(this)), jr_concat(jr_str("NodeName: "), jr_strOf(jm_getNodeName_0(l_node))), this, jr_str("searchNodeList"))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) && jexc == 0 {
-                return l_node
+                return jr_fret(l_node)
             }
             if (jexc != 0) {
     break
@@ -395,42 +420,45 @@ fn DomHelper__m_searchNodeList_2__pSO__xString_NodeList(this: int, p_nodeName: i
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found in search"))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList(this: int, p_nodeName: int, p_nodeList: int): int {
-    var l_nodeName: int = p_nodeName
-    var l_nodeList: int = p_nodeList
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_nodeName: int = jr_lhold(1, p_nodeName)
+    var l_nodeList: int = jr_lhold(2, p_nodeList)
         var l_numberOfNodes: int = jm_size_0(l_nodeList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N73107: bool = true
+            var jfirst_N73228: bool = true
             for true {
-                if (!jfirst_N73107) {
+                if (!jfirst_N73228) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73107 = false
+                jfirst_N73228 = false
                 if (!jt(jb(l_index < l_numberOfNodes))) {
                     break
                 }
-            var l_node: int = jm_get_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(3, jm_get_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(DomHelper__uget_logUtil(this), jr_concat(jr_str("NodeName: "), jr_strOf(jm_getNodeName_0(l_node))), this, jr_str("searchNodeList"))
+            jm_putF_3__hSOS(jr_tmp(DomHelper__uget_logUtil(this)), jr_concat(jr_str("NodeName: "), jr_strOf(jm_getNodeName_0(l_node))), this, jr_str("searchNodeList"))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_node), l_nodeName) == 0)) && jexc == 0 {
-                return l_node
+                return jr_fret(l_node)
             }
             if (jexc != 0) {
     break
@@ -438,12 +466,12 @@ fn DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList(this: int, p_nodeN
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_concat(l_nodeName, jr_str(" Node Not Found in search"))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

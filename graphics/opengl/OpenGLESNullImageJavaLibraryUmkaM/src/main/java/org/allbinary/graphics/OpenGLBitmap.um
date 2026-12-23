@@ -3,13 +3,22 @@
 
 // jclass OpenGLBitmap extends PlatformBitmapBase
 // jfield OpenGLBitmap bitmap
+// jfieldref OpenGLBitmap bitmap
 var OpenGLBitmap__sinit: int = 0
 fn OpenGLBitmap__clinit(): int {
     if (OpenGLBitmap__sinit != 0) {
+        if (OpenGLBitmap__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLBitmap)
+        }
         return 0
     }
     OpenGLBitmap__sinit = 1
+    jx0 := jexc
     PlatformBitmapBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLBitmap__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLBitmap__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass HtmlTableData extends Object
 // jfield HtmlTableData LEFT RIGHT NONE TOP BOTTOM TOPBOT SIDES ALL BORDERED BASIC ROWS FRAMES
+// jfieldref HtmlTableData LEFT RIGHT NONE TOP BOTTOM TOPBOT SIDES ALL BORDERED BASIC ROWS FRAMES
 var HtmlTableData__sinit: int = 0
 var HtmlTableData__sv_instance: int = 0
 fn HtmlTableData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HtmlTableData__sget_instance(): int {
 }
 fn HtmlTableData__sset_instance(v: int): int {
     HtmlTableData__clinit()
-    HtmlTableData__sv_instance = v
+    HtmlTableData__sv_instance = jr_swap(HtmlTableData__sv_instance, v)
     return v
 }
 fn HtmlTableData__clinit(): int {
     if (HtmlTableData__sinit != 0) {
+        if (HtmlTableData__sinit == 2) {
+            return jr_noClassDef(jcid_HtmlTableData)
+        }
         return 0
     }
     HtmlTableData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HtmlTableData__sv_instance = HtmlTableData__new_0()
+    HtmlTableData__sv_instance = jr_swap(HtmlTableData__sv_instance, HtmlTableData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HtmlTableData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HtmlTableData__initFields(this: int): int {
@@ -80,7 +89,7 @@ fn HtmlTableData__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    HtmlTableData__uset_FRAMES(this, jr_arrayOf([]int{HtmlTableData__uget_NONE(this), HtmlTableData__uget_TOP(this), HtmlTableData__uget_BOTTOM(this), HtmlTableData__uget_TOPBOT(this), HtmlTableData__uget_SIDES(this), HtmlTableData__uget_ALL(this), HtmlTableData__uget_BORDERED(this)}))
+    HtmlTableData__uset_FRAMES(this, jr_arrayOfR([]int{HtmlTableData__uget_NONE(this), HtmlTableData__uget_TOP(this), HtmlTableData__uget_BOTTOM(this), HtmlTableData__uget_TOPBOT(this), HtmlTableData__uget_SIDES(this), HtmlTableData__uget_ALL(this), HtmlTableData__uget_BORDERED(this)}))
     if (jexc != 0) {
         return 0
     }

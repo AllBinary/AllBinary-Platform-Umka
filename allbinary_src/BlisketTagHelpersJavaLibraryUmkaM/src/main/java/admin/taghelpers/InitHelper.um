@@ -15,13 +15,22 @@
 
 // jclass InitHelper extends BasicTable
 // jfield InitHelper logUtil
+// jfieldref InitHelper logUtil
 var InitHelper__sinit: int = 0
 fn InitHelper__clinit(): int {
     if (InitHelper__sinit != 0) {
+        if (InitHelper__sinit == 2) {
+            return jr_noClassDef(jcid_InitHelper)
+        }
         return 0
     }
     InitHelper__sinit = 1
+    jx0 := jexc
     BasicTable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InitHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitHelper__initFields(this: int): int {
@@ -54,16 +63,18 @@ fn InitHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn InitHelper__m_drop_0(this: int): int {
-        var jret_N70741: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N70745: int = 0
         for true {
             if jt(jm_dropTable_0(InitInfoEntity__new_0())) && jexc == 0 {
-                jret_N70741 = jr_str("Table Dropped Successfully")
+                jret_N70745 = jr_str("Table Dropped Successfully")
             if (jexc == 0) {
     jexc = -1
     }
             break
             } else if jexc == 0 {
-                jret_N70741 = jr_str("Failed To Drop Table")
+                jret_N70745 = jr_str("Failed To Drop Table")
             if (jexc == 0) {
     jexc = -1
     }
@@ -75,67 +86,69 @@ fn InitHelper__m_drop_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to drop log table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            var l_error: int = jr_lset(2, jr_str("Failed to drop log table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InitHelper__uget_logUtil(this), jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)), this, jgetf_DROP(InitHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70741
+    return jr_fret(jret_N70745)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitHelper__m_create_0(this: int): int {
-        var jret_N71038: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71050: int = 0
         for true {
-            jret_N71038 = jm_createTable_0(InitInfoEntity__new_0())
+            jret_N71050 = jm_createTable_0(InitInfoEntity__new_0())
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to create new log table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            var l_error: int = jr_lset(2, jr_str("Failed to create new log table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InitHelper__uget_logUtil(this), jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)), this, jr_str("create()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71038
+    return jr_fret(jret_N71050)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitHelper__m_view_0(this: int): int {
-        var jret_N71303: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N71323: int = 0
         for true {
-            var l_success: int = jr_str("Fix Me")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(1, jr_str("Fix Me"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InitHelper__uget_logUtil(this), l_success, this, jr_str("view()"))
                 if (jexc != 0) {
     break
@@ -144,42 +157,43 @@ fn InitHelper__m_view_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71303 = l_success
+            jret_N71323 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to view Log table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to view Log table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InitHelper__uget_logUtil(this), jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71303
+    return jr_fret(jret_N71323)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitHelper__m_restore_0(this: int): int {
-        var jret_N71696: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N71726: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jr_str("Fix Me")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jr_str("Fix Me"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InitHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
                 if (jexc != 0) {
     break
@@ -188,42 +202,43 @@ fn InitHelper__m_restore_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71696 = l_result
+            jret_N71726 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to restore backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to restore backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InitHelper__uget_logUtil(this), jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)), this, jr_str("restore()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71696
+    return jr_fret(jret_N71726)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitHelper__m_backup_0(this: int): int {
-        var jret_N72120: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N72161: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jr_str("Fix Me")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jr_str("Fix Me"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InitHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
                 if (jexc != 0) {
     break
@@ -232,34 +247,33 @@ fn InitHelper__m_backup_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72120 = l_result
+            jret_N72161 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to make backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to make backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InitHelper__uget_logUtil(this), jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72120
+    return jr_fret(jret_N72161)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase
 // jfield BasePathFinderGraphVisitor geographicMapInterface edgeMinimum minPathWeight maxPathWeight
+// jfieldref BasePathFinderGraphVisitor geographicMapInterface
 var BasePathFinderGraphVisitor__sinit: int = 0
 fn BasePathFinderGraphVisitor__clinit(): int {
     if (BasePathFinderGraphVisitor__sinit != 0) {
+        if (BasePathFinderGraphVisitor__sinit == 2) {
+            return jr_noClassDef(jcid_BasePathFinderGraphVisitor)
+        }
         return 0
     }
     BasePathFinderGraphVisitor__sinit = 1
+    jx0 := jexc
     PathFinderGraphVisitorBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasePathFinderGraphVisitor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasePathFinderGraphVisitor__initFields(this: int): int {
@@ -62,22 +71,25 @@ fn BasePathFinderGraphVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayLi
     return 0
 }
 fn BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList(this: int, p_startPathFindingNodeList: int, p_endPathFindingNodeList: int, p_pathList: int): int {
-    var l_startPathFindingNodeList: int = p_startPathFindingNodeList
-    var l_endPathFindingNodeList: int = p_endPathFindingNodeList
-    var l_pathList: int = p_pathList
-        var l_startPathFindingNode: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_startPathFindingNodeList: int = jr_lhold(1, p_startPathFindingNodeList)
+    var l_endPathFindingNodeList: int = jr_lhold(2, p_endPathFindingNodeList)
+    var l_pathList: int = jr_lhold(3, p_pathList)
+        var l_startPathFindingNode: int = jr_lset(4, 0)
         {
             var l_index: int = ji(jm_size_0(l_startPathFindingNodeList) - 1)
-            var jfirst_N68989: bool = true
+            var jfirst_N68995: bool = true
             for jexc == 0 {
-                if (!jfirst_N68989) {
+                if (!jfirst_N68995) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N68989 = false
+                jfirst_N68995 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            l_startPathFindingNode = jm_get_1__hI(l_startPathFindingNodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_startPathFindingNode = jr_lset(4, jm_get_1__hI(l_startPathFindingNodeList, l_index))
             if (jexc != 0) {
     break
     }
@@ -92,16 +104,18 @@ fn BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasePathFinderGraphVisitor__m_isValid_1__pO__xAny(this: int, p_graphPath: int): int {
     var l_graphPath: int = p_graphPath
         return 0
 }
 fn BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xAny(this: int, p_graphPath: int): int {
-    var l_graphPath: int = p_graphPath
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphPath: int = jr_lhold(1, p_graphPath)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 

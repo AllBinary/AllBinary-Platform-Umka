@@ -17,25 +17,35 @@
 var TestClientInformation__sinit: int = 0
 fn TestClientInformation__clinit(): int {
     if (TestClientInformation__sinit != 0) {
+        if (TestClientInformation__sinit == 2) {
+            return jr_noClassDef(jcid_TestClientInformation)
+        }
         return 0
     }
     TestClientInformation__sinit = 1
+    jx0 := jexc
     AbeClientInformation__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TestClientInformation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TestClientInformation__initFields(this: int): int {
     return 0
 }
 fn TestClientInformation__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         AbeClientInformation__init_4(this, jr_str("Test App Name"), jr_str("0.0.1"), jr_str("Test App Name 0.0.1"), jr_str("TA"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TestClientInformation__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TestClientInformation__new_0(): int {
     TestClientInformation__clinit()

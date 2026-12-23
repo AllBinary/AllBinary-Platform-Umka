@@ -22,16 +22,24 @@ fn SecondaryThreadPool__sget_instance(): int {
 }
 fn SecondaryThreadPool__sset_instance(v: int): int {
     SecondaryThreadPool__clinit()
-    SecondaryThreadPool__sv_instance = v
+    SecondaryThreadPool__sv_instance = jr_swap(SecondaryThreadPool__sv_instance, v)
     return v
 }
 fn SecondaryThreadPool__clinit(): int {
     if (SecondaryThreadPool__sinit != 0) {
+        if (SecondaryThreadPool__sinit == 2) {
+            return jr_noClassDef(jcid_SecondaryThreadPool)
+        }
         return 0
     }
     SecondaryThreadPool__sinit = 1
+    jx0 := jexc
     ThreadPool__clinit()
-    SecondaryThreadPool__sv_instance = SecondaryThreadPool__new_3(jr_str("Secondary"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    SecondaryThreadPool__sv_instance = jr_swap(SecondaryThreadPool__sv_instance, SecondaryThreadPool__new_3(jr_str("Secondary"), 1, ThreadPool__sget_NORMAL_PRIORITY()))
+    if (jexc != 0 && jx0 == 0) {
+        SecondaryThreadPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SecondaryThreadPool__initFields(this: int): int {
@@ -42,18 +50,20 @@ fn SecondaryThreadPool__s_getInstance_0(): int {
         return SecondaryThreadPool__sget_instance()
 }
 fn SecondaryThreadPool__init_3(this: int, p_poolName: int, p_numThreads: int, p_priority: int): int {
-    var l_poolName: int = p_poolName
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_poolName: int = jr_lhold(1, p_poolName)
     var l_numThreads: int = p_numThreads
     var l_priority: int = p_priority
         ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SecondaryThreadPool__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SecondaryThreadPool__new_3(p_poolName: int, p_numThreads: int, p_priority: int): int {
     SecondaryThreadPool__clinit()
@@ -65,31 +75,37 @@ fn SecondaryThreadPool__new_3(p_poolName: int, p_numThreads: int, p_priority: in
     return this
 }
 fn SecondaryThreadPool__m_runTask_1__pO__xRunnable(this: int, p_task: int): int {
-    var l_task: int = p_task
-        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_task: int = jr_lhold(2, p_task)
+        jm_putF_3__hSOS(jr_tmp(SecondaryThreadPool__uget_logUtil(this)), jm_toString_0(jm_appendlong_1__hL(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task))), System__s_currentTimeMillis_0())), this, jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ThreadPool__m_runTask_1__hO__xRunnable(this, l_task)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SecondaryThreadPool__m_startTask_1__pO__xRunnable(this: int, p_task: int): int {
-    var l_task: int = p_task
-        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_task: int = jr_lhold(2, p_task)
+        jm_putF_3__hSOS(jr_tmp(SecondaryThreadPool__uget_logUtil(this)), jm_toString_0(jm_appendlong_1__hL(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task))), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SecondaryThreadPool__m_completedTask_1__pO__xRunnable(this: int, p_task: int): int {
-    var l_task: int = p_task
-        jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil(this), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(this))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_task: int = jr_lhold(2, p_task)
+        jm_putF_3__hSOS(jr_tmp(SecondaryThreadPool__uget_logUtil(this)), jm_toString_0(jm_appendlong_1__hL(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task))), System__s_currentTimeMillis_0())), this, jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

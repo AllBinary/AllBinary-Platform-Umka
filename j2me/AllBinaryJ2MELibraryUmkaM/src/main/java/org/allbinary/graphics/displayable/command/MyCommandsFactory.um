@@ -15,6 +15,7 @@
 
 // jclass MyCommandsFactory extends Object
 // jfield MyCommandsFactory NO_COMMAND GAUGE_CHANGE SET_DISPLAYABLE PAUSE_COMMAND RESUME_COMMAND
+// jfieldref MyCommandsFactory NO_COMMAND GAUGE_CHANGE SET_DISPLAYABLE PAUSE_COMMAND RESUME_COMMAND
 var MyCommandsFactory__sinit: int = 0
 var MyCommandsFactory__sv_instance: int = 0
 fn MyCommandsFactory__sget_instance(): int {
@@ -23,20 +24,28 @@ fn MyCommandsFactory__sget_instance(): int {
 }
 fn MyCommandsFactory__sset_instance(v: int): int {
     MyCommandsFactory__clinit()
-    MyCommandsFactory__sv_instance = v
+    MyCommandsFactory__sv_instance = jr_swap(MyCommandsFactory__sv_instance, v)
     return v
 }
 fn MyCommandsFactory__clinit(): int {
     if (MyCommandsFactory__sinit != 0) {
+        if (MyCommandsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MyCommandsFactory)
+        }
         return 0
     }
     MyCommandsFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MyCommandsFactory__sv_instance = MyCommandsFactory__new_0()
+    MyCommandsFactory__sv_instance = jr_swap(MyCommandsFactory__sv_instance, MyCommandsFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MyCommandsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MyCommandsFactory__initFields(this: int): int {
-    MyCommandsFactory__uset_NO_COMMAND(this, Command__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1)))
+    MyCommandsFactory__uset_NO_COMMAND(this, Command__new_4(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (-1), (-1)))
     if (jexc != 0) {
         return 0
     }

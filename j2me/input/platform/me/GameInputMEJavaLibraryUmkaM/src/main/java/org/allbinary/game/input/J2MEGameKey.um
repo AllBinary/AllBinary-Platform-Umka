@@ -17,41 +17,51 @@
 var J2MEGameKey__sinit: int = 0
 fn J2MEGameKey__clinit(): int {
     if (J2MEGameKey__sinit != 0) {
+        if (J2MEGameKey__sinit == 2) {
+            return jr_noClassDef(jcid_J2MEGameKey)
+        }
         return 0
     }
     J2MEGameKey__sinit = 1
+    jx0 := jexc
     Input__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        J2MEGameKey__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn J2MEGameKey__initFields(this: int): int {
     return 0
 }
 fn J2MEGameKey__init_2(this: int, p_key: int, p_keyName: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     var l_key: int = p_key
-    var l_keyName: int = p_keyName
+    var l_keyName: int = jr_lhold(1, p_keyName)
         Input__init_2(this, l_key, l_keyName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         J2MEGameKey__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_id: int = jm_getId_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_id >= 0)) {
-            var l_inputFactory: int = InputFactory__s_getInstance_0()
+            var l_inputFactory: int = jr_lset(2, InputFactory__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_add_2__hIO(l_inputFactory, l_id, this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn J2MEGameKey__new_2(p_key: int, p_keyName: int): int {
     J2MEGameKey__clinit()
@@ -63,20 +73,23 @@ fn J2MEGameKey__new_2(p_key: int, p_keyName: int): int {
     return this
 }
 fn J2MEGameKey__m_toString_0(this: int): int {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("J2MEGameKey: ")), Input__m_toString_0(this)))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("J2MEGameKey: "))), Input__m_toString_0(this))))
 }
 fn J2MEGameKey__s_getString_1__pI(p_keyCode: int): int {
+    jr_fenter2(0, 1)
     J2MEGameKey__clinit()
     var l_keyCode: int = p_keyCode
-        var l_input: int = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
+        var l_input: int = jr_lset(0, jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_input != 0)) {
-            return jm_getName_0(l_input)
+            return jr_fret(jm_getName_0(l_input))
         } else {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass OpenGLFeatureFactory extends Object
 // jfield OpenGLFeatureFactory OPENGL_OPTIONS OPENGL OPENGL_SURFACE_VIEW OPENGL_2D OPENGL_3D OPENGL_2D_AND_3D OPENGL_AUTO_SELECT OPENGL_MINIMUM OPENGL_AS_GAME_THREAD OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS IMAGE_COLOR_DEPTH_4444 IMAGE_COLOR_DEPTH_8888 IMAGE_COLOR_DEPTH_565 OPENGL_COLOR_DEPTH_4444 OPENGL_COLOR_DEPTH_8888 OPENGL_COLOR_DEPTH_565 OPENGL_DRAW_TEXTURE OPENGL_VERTEX_BUFFER_OBJECT OPENGL_SIMPLE_OBJECT3D_PROCESSOR OPENGL_COMPLEX_OBJECT3D_PROCESSOR OPENGL_SIMPLE_TEXTURE_PROCESSOR OPENGL_COMPLEX_TEXTURE_PROCESSOR
+// jfieldref OpenGLFeatureFactory OPENGL_OPTIONS OPENGL OPENGL_SURFACE_VIEW OPENGL_2D OPENGL_3D OPENGL_2D_AND_3D OPENGL_AUTO_SELECT OPENGL_MINIMUM OPENGL_AS_GAME_THREAD OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS IMAGE_COLOR_DEPTH_4444 IMAGE_COLOR_DEPTH_8888 IMAGE_COLOR_DEPTH_565 OPENGL_COLOR_DEPTH_4444 OPENGL_COLOR_DEPTH_8888 OPENGL_COLOR_DEPTH_565 OPENGL_DRAW_TEXTURE OPENGL_VERTEX_BUFFER_OBJECT OPENGL_SIMPLE_OBJECT3D_PROCESSOR OPENGL_COMPLEX_OBJECT3D_PROCESSOR OPENGL_SIMPLE_TEXTURE_PROCESSOR OPENGL_COMPLEX_TEXTURE_PROCESSOR
 var OpenGLFeatureFactory__sinit: int = 0
 var OpenGLFeatureFactory__sv_instance: int = 0
 fn OpenGLFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn OpenGLFeatureFactory__sget_instance(): int {
 }
 fn OpenGLFeatureFactory__sset_instance(v: int): int {
     OpenGLFeatureFactory__clinit()
-    OpenGLFeatureFactory__sv_instance = v
+    OpenGLFeatureFactory__sv_instance = jr_swap(OpenGLFeatureFactory__sv_instance, v)
     return v
 }
 fn OpenGLFeatureFactory__clinit(): int {
     if (OpenGLFeatureFactory__sinit != 0) {
+        if (OpenGLFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLFeatureFactory)
+        }
         return 0
     }
     OpenGLFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLFeatureFactory__sv_instance = OpenGLFeatureFactory__new_0()
+    OpenGLFeatureFactory__sv_instance = jr_swap(OpenGLFeatureFactory__sv_instance, OpenGLFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLFeatureFactory__initFields(this: int): int {

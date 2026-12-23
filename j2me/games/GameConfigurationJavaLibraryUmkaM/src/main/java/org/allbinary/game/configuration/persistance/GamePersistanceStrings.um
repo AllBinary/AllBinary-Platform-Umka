@@ -15,6 +15,7 @@
 
 // jclass GamePersistanceStrings extends Object
 // jfield GamePersistanceStrings SAVED_GAME_RECORD_ID SAVED_GAME_CONFIGURATION_RECORD_ID DEFAULT_INPUT_MAPPING_RECORD_ID SAVED_INPUT_CONFIGURATION_RECORD_ID
+// jfieldref GamePersistanceStrings SAVED_GAME_RECORD_ID SAVED_GAME_CONFIGURATION_RECORD_ID DEFAULT_INPUT_MAPPING_RECORD_ID SAVED_INPUT_CONFIGURATION_RECORD_ID
 var GamePersistanceStrings__sinit: int = 0
 var GamePersistanceStrings__sv_instance: int = 0
 fn GamePersistanceStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GamePersistanceStrings__sget_instance(): int {
 }
 fn GamePersistanceStrings__sset_instance(v: int): int {
     GamePersistanceStrings__clinit()
-    GamePersistanceStrings__sv_instance = v
+    GamePersistanceStrings__sv_instance = jr_swap(GamePersistanceStrings__sv_instance, v)
     return v
 }
 fn GamePersistanceStrings__clinit(): int {
     if (GamePersistanceStrings__sinit != 0) {
+        if (GamePersistanceStrings__sinit == 2) {
+            return jr_noClassDef(jcid_GamePersistanceStrings)
+        }
         return 0
     }
     GamePersistanceStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GamePersistanceStrings__sv_instance = GamePersistanceStrings__new_0()
+    GamePersistanceStrings__sv_instance = jr_swap(GamePersistanceStrings__sv_instance, GamePersistanceStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GamePersistanceStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GamePersistanceStrings__initFields(this: int): int {

@@ -22,7 +22,7 @@ fn SpecialItemData__sget_START_TIME(): int {
 }
 fn SpecialItemData__sset_START_TIME(v: int): int {
     SpecialItemData__clinit()
-    SpecialItemData__sv_START_TIME = v
+    SpecialItemData__sv_START_TIME = jr_swap(SpecialItemData__sv_START_TIME, v)
     return v
 }
 var SpecialItemData__sv_END_TIME: int = 0
@@ -32,17 +32,25 @@ fn SpecialItemData__sget_END_TIME(): int {
 }
 fn SpecialItemData__sset_END_TIME(v: int): int {
     SpecialItemData__clinit()
-    SpecialItemData__sv_END_TIME = v
+    SpecialItemData__sv_END_TIME = jr_swap(SpecialItemData__sv_END_TIME, v)
     return v
 }
 fn SpecialItemData__clinit(): int {
     if (SpecialItemData__sinit != 0) {
+        if (SpecialItemData__sinit == 2) {
+            return jr_noClassDef(jcid_SpecialItemData)
+        }
         return 0
     }
     SpecialItemData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SpecialItemData__sv_START_TIME = jr_str("SPECIALITEM_START_TIME")
-    SpecialItemData__sv_END_TIME = jr_str("SPECIALITEM_END_TIME")
+    SpecialItemData__sv_START_TIME = jr_swap(SpecialItemData__sv_START_TIME, jr_str("SPECIALITEM_START_TIME"))
+    SpecialItemData__sv_END_TIME = jr_swap(SpecialItemData__sv_END_TIME, jr_str("SPECIALITEM_END_TIME"))
+    if (jexc != 0 && jx0 == 0) {
+        SpecialItemData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SpecialItemData__initFields(this: int): int {

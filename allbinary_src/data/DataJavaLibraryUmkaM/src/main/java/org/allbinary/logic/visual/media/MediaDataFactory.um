@@ -15,6 +15,7 @@
 
 // jclass MediaDataFactory extends Object
 // jfield MediaDataFactory AVI BMP CEL FITS FLI GBR GIF GIH JPG PIX PNG PNM PSD PSP PS SGI SWF TGA TIFF WMF
+// jfieldref MediaDataFactory AVI BMP CEL FITS FLI GBR GIF GIH JPG PIX PNG PNM PSD PSP PS SGI SWF TGA TIFF WMF
 var MediaDataFactory__sinit: int = 0
 var MediaDataFactory__sv_instance: int = 0
 fn MediaDataFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MediaDataFactory__sget_instance(): int {
 }
 fn MediaDataFactory__sset_instance(v: int): int {
     MediaDataFactory__clinit()
-    MediaDataFactory__sv_instance = v
+    MediaDataFactory__sv_instance = jr_swap(MediaDataFactory__sv_instance, v)
     return v
 }
 fn MediaDataFactory__clinit(): int {
     if (MediaDataFactory__sinit != 0) {
+        if (MediaDataFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MediaDataFactory)
+        }
         return 0
     }
     MediaDataFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MediaDataFactory__sv_instance = MediaDataFactory__new_0()
+    MediaDataFactory__sv_instance = jr_swap(MediaDataFactory__sv_instance, MediaDataFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MediaDataFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MediaDataFactory__initFields(this: int): int {

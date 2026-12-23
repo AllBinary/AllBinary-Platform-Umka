@@ -17,10 +17,18 @@
 var BufferedIOUtil__sinit: int = 0
 fn BufferedIOUtil__clinit(): int {
     if (BufferedIOUtil__sinit != 0) {
+        if (BufferedIOUtil__sinit == 2) {
+            return jr_noClassDef(jcid_BufferedIOUtil)
+        }
         return 0
     }
     BufferedIOUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BufferedIOUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BufferedIOUtil__initFields(this: int): int {
@@ -43,23 +51,25 @@ fn BufferedIOUtil__new_0(): int {
     return this
 }
 fn BufferedIOUtil__s_copy_2__pOO(p_backupFile: int, p_backupFileBak: int): int {
+    jr_fenter2(0, 5)
     BufferedIOUtil__clinit()
-    var l_backupFile: int = p_backupFile
-    var l_backupFileBak: int = p_backupFileBak
-        var l_line: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    var l_backupFile: int = jr_lhold(0, p_backupFile)
+    var l_backupFileBak: int = jr_lhold(1, p_backupFileBak)
+        var l_line: int = jr_lset(2, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tmpOut: int = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_backupFileBak)))
+        var l_tmpOut: int = jr_lset(3, BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_backupFileBak))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tmpIn: int = BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_backupFile)))
+        var l_tmpIn: int = jr_lset(4, BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_backupFile))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jt(jm_ready_0(l_tmpIn)) && jexc == 0 {
-            l_line = jm_readLine_0(l_tmpIn)
+            if jpendN > 0 { jr_safe() }
+            l_line = jr_lset(2, jm_readLine_0(l_tmpIn))
             if (jexc != 0) {
     break
     }
@@ -73,12 +83,12 @@ fn BufferedIOUtil__s_copy_2__pOO(p_backupFile: int, p_backupFileBak: int): int {
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_flush_0(l_tmpOut)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass InventoryHelper extends BasicTable
 // jfield InventoryHelper logUtil portion
+// jfieldref InventoryHelper logUtil portion
 var InventoryHelper__sinit: int = 0
 fn InventoryHelper__clinit(): int {
     if (InventoryHelper__sinit != 0) {
+        if (InventoryHelper__sinit == 2) {
+            return jr_noClassDef(jcid_InventoryHelper)
+        }
         return 0
     }
     InventoryHelper__sinit = 1
+    jx0 := jexc
     BasicTable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InventoryHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventoryHelper__initFields(this: int): int {
@@ -32,21 +41,23 @@ fn InventoryHelper__initFields(this: int): int {
     return 0
 }
 fn InventoryHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     BasicTable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InventoryHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         InventoryHelper__uset_portion(this, Portion__new_1(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     InventoryHelper__clinit()
@@ -58,13 +69,15 @@ fn InventoryHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn InventoryHelper__m_drop_0(this: int): int {
-        var jret_N70723: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N70734: int = 0
         for true {
-            var l_success: int = jm_dropTable_0(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
+            var l_success: int = jr_lset(1, jm_dropTable_0(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), l_success, this, jgetf_DROP(InventoryHelper__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -73,44 +86,45 @@ fn InventoryHelper__m_drop_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70723 = l_success
+            jret_N70734 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to drop inventory table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to drop inventory table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jgetf_DROP(InventoryHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70723
+    return jr_fret(jret_N70734)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__m_create_0(this: int): int {
-        var jret_N71173: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N71194: int = 0
         for true {
-            var l_success: int = jm_createTable_0(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
+            var l_success: int = jr_lset(1, jm_createTable_0(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
                 if (jexc != 0) {
     break
@@ -119,45 +133,46 @@ fn InventoryHelper__m_create_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71173 = l_success
+            jret_N71194 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to create new inventory table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to create new inventory table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("create()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71173
+    return jr_fret(jret_N71194)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__m_restore_0(this: int): int {
-        var jret_N71591: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N71622: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0(), jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), InventoryHelper__uget_portion(this))
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_restoreTable_2__hUO(jr_tmp(AbSqlTableUtil__s_getInstance_0()), jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), InventoryHelper__uget_portion(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
                 if (jexc != 0) {
     break
@@ -166,45 +181,46 @@ fn InventoryHelper__m_restore_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71591 = l_result
+            jret_N71622 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to restore backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to restore backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("restore()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71591
+    return jr_fret(jret_N71622)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InventoryHelper__m_backup_0(this: int): int {
-        var jret_N72084: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N72127: int = 0
         for true {
-            var l_success: int = jr_str("Backup Successful")
-            var l_result: int = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0(), jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
+            var l_success: int = jr_lset(1, jr_str("Backup Successful"))
+            var l_result: int = jr_lset(2, jm_backupTable_1__hU(jr_tmp(AbSqlTableUtil__s_getInstance_0()), jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
                 if (jexc != 0) {
     break
@@ -213,34 +229,33 @@ fn InventoryHelper__m_backup_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72084 = l_result
+            jret_N72127 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to make backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to make backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventoryHelper__uget_logUtil(this), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72084
+    return jr_fret(jret_N72127)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

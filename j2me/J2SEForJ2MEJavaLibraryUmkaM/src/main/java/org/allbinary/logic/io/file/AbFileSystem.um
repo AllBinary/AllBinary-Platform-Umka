@@ -15,6 +15,7 @@
 
 // jclass AbFileSystem extends Object
 // jfield AbFileSystem logUtil commonStrings
+// jfieldref AbFileSystem logUtil commonStrings
 var AbFileSystem__sinit: int = 0
 var AbFileSystem__sv_instance: int = 0
 fn AbFileSystem__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbFileSystem__sget_instance(): int {
 }
 fn AbFileSystem__sset_instance(v: int): int {
     AbFileSystem__clinit()
-    AbFileSystem__sv_instance = v
+    AbFileSystem__sv_instance = jr_swap(AbFileSystem__sv_instance, v)
     return v
 }
 fn AbFileSystem__clinit(): int {
     if (AbFileSystem__sinit != 0) {
+        if (AbFileSystem__sinit == 2) {
+            return jr_noClassDef(jcid_AbFileSystem)
+        }
         return 0
     }
     AbFileSystem__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbFileSystem__sv_instance = AbFileSystem__new_0()
+    AbFileSystem__sv_instance = jr_swap(AbFileSystem__sv_instance, AbFileSystem__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbFileSystem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbFileSystem__initFields(this: int): int {
@@ -67,61 +76,71 @@ fn AbFileSystem__s_getInstance_0(): int {
         return AbFileSystem__sget_instance()
 }
 fn AbFileSystem__m_isDirectoryOrFile_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        var l_file: int = File__new_1(l_path)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+        var l_file: int = jr_lset(2, File__new_1(l_path))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jb(jt(jm_isDirectory_0(l_file)) || jt(jm_isFile_0(l_file)))
+        return jr_fret(jb(jt(jm_isDirectory_0(l_file)) || jt(jm_isFile_0(l_file))))
 }
 fn AbFileSystem__m_isDirectory_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        return jm_isDirectory_0(File__new_1(l_path))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+        return jr_fret(jm_isDirectory_0(File__new_1(l_path)))
 }
 fn AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(this: int, p_currentDirPath: int): int {
-    var l_currentDirPath: int = p_currentDirPath
-        var l_file: int = File__new_1(l_currentDirPath)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_currentDirPath: int = jr_lhold(1, p_currentDirPath)
+        var l_file: int = jr_lset(2, File__new_1(l_currentDirPath))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_exists_0(l_file)) && jexc == 0 {
-            return jm_list_0(l_file)
+            return jr_fret(jm_list_0(l_file))
         } else if jexc == 0 {
-            return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+            return jr_fret(jm_getArrayInstance_0(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileSystem__m_readAsString_1__pS(this: int, p_fileName: int): int {
-    var l_fileName: int = p_fileName
-        var l_bytes: int = jr_newArray(1000000)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_fileName: int = jr_lhold(1, p_fileName)
+        var l_bytes: int = jr_lset(2, jr_newArray(1000000))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_readAsString_2__hSA(this, l_fileName, l_bytes)
+        return jr_fret(jm_readAsString_2__hSA(this, l_fileName, l_bytes))
 }
 fn AbFileSystem__m_readAsString_2__pSA__xString_byteA(this: int, p_fileName: int, p_bytes: int): int {
-    var l_fileName: int = p_fileName
-    var l_bytes: int = p_bytes
-        var l_closeable: int = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_fileName: int = jr_lhold(1, p_fileName)
+    var l_bytes: int = jr_lhold(2, p_bytes)
+        var l_closeable: int = jr_lset(3, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N70595: int = 0
+        var jret_N70627: int = 0
         for true {
-            var l_idFile: int = FileInputStream__new_1(l_fileName)
+            var l_idFile: int = jr_lset(4, FileInputStream__new_1(l_fileName))
             if (jexc != 0) {
     break
     }
-            l_closeable = l_idFile
+            l_closeable = jr_lset(3, l_idFile)
             var l_size: int = jm_read_1__hA(l_idFile, l_bytes)
             if (jexc != 0) {
     break
     }
             if jt(jb(l_size > 0)) {
-                jret_N70595 = jr_newString3(l_bytes, 0, l_size)
+                jret_N70627 = jr_newString3(l_bytes, 0, l_size)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -130,8 +149,7 @@ fn AbFileSystem__m_readAsString_2__pSA__xString_byteA(this: int, p_fileName: int
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             for true {
             jm_put_4__hSOSU(AbFileSystem__uget_logUtil(this), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)), this, jr_str("readAsString"), l_e)
             if (jexc != 0) {
@@ -141,71 +159,73 @@ fn AbFileSystem__m_readAsString_2__pSA__xString_byteA(this: int, p_fileName: int
             }
         }
         {
-            var jsave_N70595: int = jexc
+            var jsave_N70627: int = jexc
             jexc = 0
             jm_close_1__hO__xAny(this, l_closeable)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N70595
+    jexc = jsave_N70627
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70595
+    return jr_fret(jret_N70627)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn AbFileSystem__m_close_1__pO__xAny(this: int, p_closeable: int): int {
-    var l_closeable: int = p_closeable
-        var jret_N71061: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_closeable: int = jr_lhold(1, p_closeable)
+        var jret_N71107: int = 0
         for true {
             if jt(jb(l_closeable != 0)) {
-                var l_inputStream: int = (l_closeable)
+                var l_inputStream: int = jr_lset(2, (jr_cast(l_closeable, jccid_InputStream)))
                 jm_close_0(l_inputStream)
                 if (jexc != 0) {
     break
     }
             }
-            jret_N71061 = 1
+            jret_N71107 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jm_put_4__hSOSU(AbFileSystem__uget_logUtil(this), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)), this, jgetf_CLOSE(AbFileSystem__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71061
+    return jr_fret(jret_N71107)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileSystem__s_main_1__pA(p_args: int): int {
+    jr_fenter2(1, 2)
     AbFileSystem__clinit()
-    var l_args: int = p_args
+    var l_args: int = jr_lhold(1, p_args)
         var l_isDirectory: int = jm_isDirectory_1__hS(AbFileSystem__s_getInstance_0(), jr_str("c:"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jr_println(jr_concat(jr_str("isDirectory: "), jr_strOfBool(l_isDirectory)))
+        jr_println(jr_hold(0, jr_concat(jr_str("isDirectory: "), jr_strOfBool(l_isDirectory))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

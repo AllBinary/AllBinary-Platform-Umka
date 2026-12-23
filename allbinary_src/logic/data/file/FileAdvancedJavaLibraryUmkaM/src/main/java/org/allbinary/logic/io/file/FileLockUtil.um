@@ -15,6 +15,7 @@
 
 // jclass FileLockUtil extends Object
 // jfield FileLockUtil logUtil
+// jfieldref FileLockUtil logUtil
 var FileLockUtil__sinit: int = 0
 var FileLockUtil__sv_instance: int = 0
 fn FileLockUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FileLockUtil__sget_instance(): int {
 }
 fn FileLockUtil__sset_instance(v: int): int {
     FileLockUtil__clinit()
-    FileLockUtil__sv_instance = v
+    FileLockUtil__sv_instance = jr_swap(FileLockUtil__sv_instance, v)
     return v
 }
 fn FileLockUtil__clinit(): int {
     if (FileLockUtil__sinit != 0) {
+        if (FileLockUtil__sinit == 2) {
+            return jr_noClassDef(jcid_FileLockUtil)
+        }
         return 0
     }
     FileLockUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileLockUtil__sv_instance = FileLockUtil__new_0()
+    FileLockUtil__sv_instance = jr_swap(FileLockUtil__sv_instance, FileLockUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FileLockUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileLockUtil__initFields(this: int): int {
@@ -67,37 +76,40 @@ fn FileLockUtil__new_0(): int {
     return this
 }
 fn FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean(this: int, p_vector: int, p_isReturnOnFailure: int): int {
-    var l_vector: int = p_vector
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_vector: int = jr_lhold(1, p_vector)
     var l_isReturnOnFailure: int = p_isReturnOnFailure
-        var l_fileLockVector: int = BasicArrayListD__new_0()
+        var l_fileLockVector: int = jr_lset(2, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69533: bool = true
+            var jfirst_N69561: bool = true
             for true {
-                if (!jfirst_N69533) {
+                if (!jfirst_N69561) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69533 = false
+                jfirst_N69561 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_file: int = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_file: int = jr_lset(3, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
-            var l_fileLock: int = jm_getLock_1__hO__xAbFile(this, l_file)
+            var l_fileLock: int = jr_lset(4, jm_getLock_1__hO__xAbFile(this, l_file))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_fileLock != 0)) {
-                jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_concat(jr_str("File Lock Obtained: "), jm_getAbsolutePath_0(l_file)), this, jr_str("getAll"))
+                jm_putF_3__hSOS(jr_tmp(FileLockUtil__uget_logUtil(this)), jr_concat(jr_str("File Lock Obtained: "), jm_getAbsolutePath_0(l_file)), this, jr_str("getAll"))
                 if (jexc != 0) {
     break
     }
@@ -106,62 +118,67 @@ fn FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean(this: int, p_vector: i
     break
     }
             } else if jt(l_isReturnOnFailure) {
-                jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_concat(jr_str("Total Locks Obtained: "), jr_strOfLong(jm_size_0(l_fileLockVector))), this, jr_str("getAll"))
+                jm_putF_3__hSOS(jr_tmp(FileLockUtil__uget_logUtil(this)), jr_concatF(jr_str("Total Locks Obtained: "), jr_strOfLong(jm_size_0(l_fileLockVector)), 0, 1), this, jr_str("getAll"))
                 if (jexc != 0) {
     break
     }
-                return l_fileLockVector
+                return jr_fret(l_fileLockVector)
             }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_concat(jr_str("Total Locks Obtained: "), jr_strOfLong(jm_size_0(l_fileLockVector))), this, jr_str("getAll"))
+        jm_putF_3__hSOS(jr_tmp(FileLockUtil__uget_logUtil(this)), jr_concatF(jr_str("Total Locks Obtained: "), jr_strOfLong(jm_size_0(l_fileLockVector)), 0, 1), this, jr_str("getAll"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_fileLockVector
+        return jr_fret(l_fileLockVector)
 }
 fn FileLockUtil__m_getAllPossible_1__pO__xBasicArrayList(this: int, p_vector: int): int {
-    var l_vector: int = p_vector
-        return jm_getAll_2__hOZ__xBasicArrayList_boolean(this, l_vector, 0)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_vector: int = jr_lhold(1, p_vector)
+        return jr_fret(jm_getAll_2__hOZ__xBasicArrayList_boolean(this, l_vector, 0))
 }
 fn FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList(this: int, p_vector: int): int {
-    var l_vector: int = p_vector
-        var l_fileLockVector: int = jm_getAll_2__hOZ__xBasicArrayList_boolean(this, l_vector, 1)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_vector: int = jr_lhold(1, p_vector)
+        var l_fileLockVector: int = jr_lset(2, jm_getAll_2__hOZ__xBasicArrayList_boolean(this, l_vector, 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_size_0(l_vector) != jm_size_0(l_fileLockVector))) && jexc == 0 {
-            return BasicArrayListD__new_0()
+            return jr_fret(BasicArrayListD__new_0())
         } else if jexc == 0 {
-            return l_fileLockVector
+            return jr_fret(l_fileLockVector)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileLockUtil__m_getLock_1__pO__xAbFile(this: int, p_file: int): int {
-    var l_file: int = p_file
-        var jret_N70377: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+        var jret_N70441: int = 0
         for true {
-            jret_N70377 = jm_getLock_1__hU(this, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean(l_file, 1))
+            jret_N70441 = jm_getLock_1__hU(this, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean(l_file, 1))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             for true {
             jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
             if (jexc != 0) {
     break
     }
-            jret_N70377 = 0
+            jret_N70441 = 0
             if (jexc == 0) {
     jexc = -1
     }
@@ -170,44 +187,45 @@ fn FileLockUtil__m_getLock_1__pO__xAbFile(this: int, p_file: int): int {
             }
         }
         {
-            var jsave_N70377: int = jexc
+            var jsave_N70441: int = jexc
             jexc = 0
             if (jexc == 0) {
-    jexc = jsave_N70377
+    jexc = jsave_N70441
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70377
+    return jr_fret(jret_N70441)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileLockUtil__m_getLock_1__pO__xAbFileOutputStream(this: int, p_fileOutputStream: int): int {
-    var l_fileOutputStream: int = p_fileOutputStream
-        var jret_N70584: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_fileOutputStream: int = jr_lhold(1, p_fileOutputStream)
+        var jret_N70656: int = 0
         for true {
-            var l_fileLock: int = jm_getLock_1__hU(this, jm_getChannel_0(l_fileOutputStream))
+            var l_fileLock: int = jr_lset(2, jm_getLock_1__hU(this, jm_getChannel_0(l_fileOutputStream)))
             if (jexc != 0) {
     break
     }
-            jret_N70584 = l_fileLock
+            jret_N70656 = l_fileLock
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             for true {
             jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
             if (jexc != 0) {
     break
     }
-            jret_N70584 = 0
+            jret_N70656 = 0
             if (jexc == 0) {
     jexc = -1
     }
@@ -216,52 +234,53 @@ fn FileLockUtil__m_getLock_1__pO__xAbFileOutputStream(this: int, p_fileOutputStr
             }
         }
         {
-            var jsave_N70584: int = jexc
+            var jsave_N70656: int = jexc
             jexc = 0
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileOutputStream"), this, jr_str("getLock"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xAbFileOutputStream(StreamUtil__s_getInstance_0(), l_fileOutputStream)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N70584
+    jexc = jsave_N70656
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70584
+    return jr_fret(jret_N70656)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileLockUtil__m_getLock_1__pO__xFileChannel(this: int, p_fileChannel: int): int {
-    var l_fileChannel: int = p_fileChannel
-        var jret_N70892: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_fileChannel: int = jr_lhold(1, p_fileChannel)
+        var jret_N70975: int = 0
         for true {
-            var l_fileLock: int = jm_tryLock_0(l_fileChannel)
+            var l_fileLock: int = jr_lset(2, jm_tryLock_0(l_fileChannel))
             if (jexc != 0) {
     break
     }
-            jret_N70892 = l_fileLock
+            jret_N70975 = l_fileLock
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             for true {
             jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
             if (jexc != 0) {
     break
     }
-            jret_N70892 = 0
+            jret_N70975 = 0
             if (jexc == 0) {
     jexc = -1
     }
@@ -270,27 +289,27 @@ fn FileLockUtil__m_getLock_1__pO__xFileChannel(this: int, p_fileChannel: int): i
             }
         }
         {
-            var jsave_N70892: int = jexc
+            var jsave_N70975: int = jexc
             jexc = 0
             jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileChannel"), this, jr_str("getLock"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_0(l_fileChannel)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N70892
+    jexc = jsave_N70975
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70892
+    return jr_fret(jret_N70975)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

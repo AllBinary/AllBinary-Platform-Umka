@@ -15,13 +15,22 @@
 
 // jclass IndexedBasicArrayListCache extends BaseBasicArrayListCache implements CacheInterface
 // jfield IndexedBasicArrayListCache commonStrings size index
+// jfieldref IndexedBasicArrayListCache commonStrings
 var IndexedBasicArrayListCache__sinit: int = 0
 fn IndexedBasicArrayListCache__clinit(): int {
     if (IndexedBasicArrayListCache__sinit != 0) {
+        if (IndexedBasicArrayListCache__sinit == 2) {
+            return jr_noClassDef(jcid_IndexedBasicArrayListCache)
+        }
         return 0
     }
     IndexedBasicArrayListCache__sinit = 1
+    jx0 := jexc
     BaseBasicArrayListCache__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        IndexedBasicArrayListCache__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn IndexedBasicArrayListCache__initFields(this: int): int {
@@ -40,17 +49,18 @@ fn IndexedBasicArrayListCache__initFields(this: int): int {
     return 0
 }
 fn IndexedBasicArrayListCache__s_createCache_1__pI(p_size: int): int {
+    jr_fenter2(0, 1)
     IndexedBasicArrayListCache__clinit()
     var l_size: int = p_size
-        var l_indexedBasicArrayListCache: int = IndexedBasicArrayListCache__new_0()
+        var l_indexedBasicArrayListCache: int = jr_lset(0, IndexedBasicArrayListCache__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_1__hI(l_indexedBasicArrayListCache, l_size)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_indexedBasicArrayListCache
+        return jr_fret(l_indexedBasicArrayListCache)
 }
 fn IndexedBasicArrayListCache__init_0(this: int): int {
     BaseBasicArrayListCache__init_0(this)
@@ -73,23 +83,26 @@ fn IndexedBasicArrayListCache__new_0(): int {
     return this
 }
 fn IndexedBasicArrayListCache__m_init_1__pI(this: int, p_size: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_size: int = p_size
         if jt(jb(IndexedBasicArrayListCache__uget_size(this) < l_size)) {
             jm_ensureCapacity_1__hI(IndexedBasicArrayListCache__uget_list(this), l_size)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = ji(l_size - 1)
-                var jfirst_N67162: bool = true
+                var jfirst_N67172: bool = true
                 for true {
-                    if (!jfirst_N67162) {
+                    if (!jfirst_N67172) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N67162 = false
+                    jfirst_N67172 = false
                     if (!jt(jb(l_index >= IndexedBasicArrayListCache__uget_size(this)))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_addDefault_0(this)
                 if (jexc != 0) {
     break
@@ -97,11 +110,11 @@ fn IndexedBasicArrayListCache__m_init_1__pI(this: int, p_size: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             IndexedBasicArrayListCache__uset_size(this, l_size)
         }
-    return 0
+    return jr_fret(0)
 }
 fn IndexedBasicArrayListCache__m_getAt_1__pI(this: int, p_index: int): int {
     var l_index: int = p_index
@@ -111,28 +124,34 @@ fn IndexedBasicArrayListCache__m_addDefault_0(this: int): int {
     return 0
 }
 fn IndexedBasicArrayListCache__m_addObject_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
         jm_add_1__hO__xAny(IndexedBasicArrayListCache__uget_list(this), l_anyType)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn IndexedBasicArrayListCache__m_add_1__pO__xCacheableInterface(this: int, p_cacheableInterface: int): int {
-    var l_cacheableInterface: int = p_cacheableInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_cacheableInterface: int = jr_lhold(1, p_cacheableInterface)
         jm_add_1__hO__xCacheableInterface(IndexedBasicArrayListCache__uget_list(this), l_cacheableInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn IndexedBasicArrayListCache__m_addArray_1__pA__xCacheableInterfaceA(this: int, p_cacheableInterfaces: int): int {
-    var l_cacheableInterfaces: int = p_cacheableInterfaces
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_cacheableInterfaces: int = jr_lhold(1, p_cacheableInterfaces)
         jthrow(Exception__new_1(jr_str("No Imple")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn IndexedBasicArrayListCache__m_clear_0(this: int): int {
         IndexedBasicArrayListCache__uset_index(this, 0)

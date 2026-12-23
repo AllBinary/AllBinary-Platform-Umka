@@ -15,6 +15,7 @@
 
 // jclass BasicItemData extends Object
 // jfield BasicItemData ITEM TOTAL ID NUMBER INBASKETS WEIGHT NEWORUSED SUMMARY DISTRIBUTOR IDUSEDBYDISTRIBUTOR PRODUCEDBY PRODUCTIONDATE STARTPRODUCTIONDATE DESCRIPTION KEYWORDS CATEGORY TYPE IMAGE SMALLIMAGE MEDIUMIMAGE LARGEIMAGE PRICE COMMENT CUSTOMS DOWNLOADS GROUPS OPTIONS PERMISSIONS SPECIALS
+// jfieldref BasicItemData ITEM TOTAL ID NUMBER INBASKETS WEIGHT NEWORUSED SUMMARY DISTRIBUTOR IDUSEDBYDISTRIBUTOR PRODUCEDBY PRODUCTIONDATE STARTPRODUCTIONDATE DESCRIPTION KEYWORDS CATEGORY TYPE IMAGE SMALLIMAGE MEDIUMIMAGE LARGEIMAGE PRICE COMMENT CUSTOMS DOWNLOADS GROUPS OPTIONS PERMISSIONS SPECIALS
 var BasicItemData__sinit: int = 0
 var BasicItemData__sv_instance: int = 0
 fn BasicItemData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicItemData__sget_instance(): int {
 }
 fn BasicItemData__sset_instance(v: int): int {
     BasicItemData__clinit()
-    BasicItemData__sv_instance = v
+    BasicItemData__sv_instance = jr_swap(BasicItemData__sv_instance, v)
     return v
 }
 fn BasicItemData__clinit(): int {
     if (BasicItemData__sinit != 0) {
+        if (BasicItemData__sinit == 2) {
+            return jr_noClassDef(jcid_BasicItemData)
+        }
         return 0
     }
     BasicItemData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicItemData__sv_instance = BasicItemData__new_0()
+    BasicItemData__sv_instance = jr_swap(BasicItemData__sv_instance, BasicItemData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicItemData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicItemData__initFields(this: int): int {

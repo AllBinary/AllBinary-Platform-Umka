@@ -15,6 +15,7 @@
 
 // jclass Direction extends Object
 // jfield Direction name otherName value frameFactor
+// jfieldref Direction name otherName
 var Direction__sinit: int = 0
 var Direction__sv_directionArray: int = 0
 fn Direction__sget_directionArray(): int {
@@ -23,16 +24,24 @@ fn Direction__sget_directionArray(): int {
 }
 fn Direction__sset_directionArray(v: int): int {
     Direction__clinit()
-    Direction__sv_directionArray = v
+    Direction__sv_directionArray = jr_swap(Direction__sv_directionArray, v)
     return v
 }
 fn Direction__clinit(): int {
     if (Direction__sinit != 0) {
+        if (Direction__sinit == 2) {
+            return jr_noClassDef(jcid_Direction)
+        }
         return 0
     }
     Direction__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Direction__sv_directionArray = jr_newArray(13)
+    Direction__sv_directionArray = jr_swap(Direction__sv_directionArray, jr_newArrayR(13))
+    if (jexc != 0 && jx0 == 0) {
+        Direction__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Direction__initFields(this: int): int {
@@ -88,34 +97,36 @@ fn Direction__m_getName_0(this: int): int {
         return Direction__uget_name(this)
 }
 fn Direction__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Direction: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Or: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getOtherName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Value: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, Direction__uget_value(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -15,13 +15,22 @@
 
 // jclass GenericInputAutomationWorker extends AbstractInputAutomationWorker
 // jfield GenericInputAutomationWorker logUtil PROCESS_DATA_WORKER_RESULTS lastFrame frame genericProfile
+// jfieldref GenericInputAutomationWorker logUtil PROCESS_DATA_WORKER_RESULTS lastFrame frame genericProfile
 var GenericInputAutomationWorker__sinit: int = 0
 fn GenericInputAutomationWorker__clinit(): int {
     if (GenericInputAutomationWorker__sinit != 0) {
+        if (GenericInputAutomationWorker__sinit == 2) {
+            return jr_noClassDef(jcid_GenericInputAutomationWorker)
+        }
         return 0
     }
     GenericInputAutomationWorker__sinit = 1
+    jx0 := jexc
     AbstractInputAutomationWorker__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GenericInputAutomationWorker__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericInputAutomationWorker__initFields(this: int): int {
@@ -40,62 +49,65 @@ fn GenericInputAutomationWorker__initFields(this: int): int {
     return 0
 }
 fn GenericInputAutomationWorker__init_4(this: int, p_inputAutomationActionInterface: int, p_genericProfile: int, p_motionRectangleConstraintsInterface: int, p_imageComparatorConstraintsInterface: int): int {
-    var l_inputAutomationActionInterface: int = p_inputAutomationActionInterface
-    var l_genericProfile: int = p_genericProfile
-    var l_motionRectangleConstraintsInterface: int = p_motionRectangleConstraintsInterface
-    var l_imageComparatorConstraintsInterface: int = p_imageComparatorConstraintsInterface
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_inputAutomationActionInterface: int = jr_lhold(1, p_inputAutomationActionInterface)
+    var l_genericProfile: int = jr_lhold(2, p_genericProfile)
+    var l_motionRectangleConstraintsInterface: int = jr_lhold(3, p_motionRectangleConstraintsInterface)
+    var l_imageComparatorConstraintsInterface: int = jr_lhold(4, p_imageComparatorConstraintsInterface)
         AbstractInputAutomationWorker__init_1(this, l_inputAutomationActionInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GenericInputAutomationWorker__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(GenericInputAutomationWorker__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCaptureWorker_1__hU(this, GenericProfileCaptureWorkerFactory__s_getInstance_1__hO__xGenericProfile(l_genericProfile))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setInputAutomationActionInterface_1__hO__xInputAutomationActionInterface(this, l_inputAutomationActionInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setImageComparisonWorker_1__hO__xImageComparisonWorker(this, ImageComparisonWorker__new_1(l_imageComparatorConstraintsInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setMotionRectanglesWorker_1__hO__xMotionRectanglesWorker(this, MotionRectanglesWorker__new_1(l_motionRectangleConstraintsInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setGenericProfile_1__hO__xGenericProfile(this, l_genericProfile)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = jm_getGenericProfileDataWorkerTypeVector_0(jm_getGenericProfile_0(this))
+        var l_vector: int = jr_lset(5, jm_getGenericProfileDataWorkerTypeVector_0(jm_getGenericProfile_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70934: bool = true
+            var jfirst_N70946: bool = true
             for true {
-                if (!jfirst_N70934) {
+                if (!jfirst_N70946) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70934 = false
+                jfirst_N70946 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_genericProfileDataWorkerType: int = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_genericProfileDataWorkerType: int = jr_lset(6, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
@@ -104,12 +116,12 @@ fn GenericInputAutomationWorker__init_4(this: int, p_inputAutomationActionInterf
     break
     }
             if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_COMPARISON())) {
-                jm_addListenerInterface_1__hU(jm_getCaptureWorker_0(this), jm_getImageComparisonWorker_0(this))
+                jm_addListenerInterface_1__hU(jr_tmp(jm_getCaptureWorker_0(this)), jm_getImageComparisonWorker_0(this))
                 if (jexc != 0) {
     break
     }
             } else if jt(jb(l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_MOTION())) {
-                jm_addListenerInterface_1__hU(jm_getImageComparisonWorker_0(this), jm_getMotionRectanglesWorker_0(this))
+                jm_addListenerInterface_1__hU(jr_tmp(jm_getImageComparisonWorker_0(this)), jm_getMotionRectanglesWorker_0(this))
                 if (jexc != 0) {
     break
     }
@@ -117,9 +129,9 @@ fn GenericInputAutomationWorker__init_4(this: int, p_inputAutomationActionInterf
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericInputAutomationWorker__new_4(p_inputAutomationActionInterface: int, p_genericProfile: int, p_motionRectangleConstraintsInterface: int, p_imageComparatorConstraintsInterface: int): int {
     GenericInputAutomationWorker__clinit()
@@ -131,68 +143,71 @@ fn GenericInputAutomationWorker__new_4(p_inputAutomationActionInterface: int, p_
     return this
 }
 fn GenericInputAutomationWorker__m_processDataWorkerResults_0(this: int): int {
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
         jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this)), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_waitForDataWorkers_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_cacheInterface: int = CapturedBufferedImagesCacheSingleton__s_getInstance_0()
+        var l_cacheInterface: int = jr_lset(1, CapturedBufferedImagesCacheSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyArray: int = jm_toArray_0(jm_keySet_0(l_cacheInterface))
+        var l_keyArray: int = jr_lset(2, jm_toArray_0(jm_keySet_0(l_cacheInterface)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jr_alen(l_keyArray) > 0)) && jexc == 0 {
             jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_str("Image Available"), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setFrame_1__hO__xLong(this, jr_aget(l_keyArray, ji(jr_alen(l_keyArray) - 1)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jm_longValue_0(GenericInputAutomationWorker__u_getFrame_0(this)) > jm_longValue_0(GenericInputAutomationWorker__uget_lastFrame(this)))) && jexc == 0 {
-                jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_concat(jr_str("Processing new frame: "), jr_strOf(GenericInputAutomationWorker__u_getFrame_0(this))), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
+                jm_putF_3__hSOS(jr_tmp(GenericInputAutomationWorker__uget_logUtil(this)), jr_concat(jr_str("Processing new frame: "), jr_strOf(GenericInputAutomationWorker__u_getFrame_0(this))), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_hashMap: int = jm_getHashMap_0(jm_getGenericProfileActions_0(jm_getGenericProfile_0(this)))
+                var l_hashMap: int = jr_lset(3, jm_getHashMap_0(jm_getGenericProfileActions_0(jm_getGenericProfile_0(this))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_set: int = jm_keySet_0(l_hashMap)
+                var l_set: int = jr_lset(4, jm_keySet_0(l_hashMap))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_concat(jr_concat(jr_str("Processing "), jr_strOfLong(jm_size_0(l_set))), jr_str("Actions")), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
+                jm_putF_3__hSOS(jr_tmp(GenericInputAutomationWorker__uget_logUtil(this)), jr_concatF(jr_concatF(jr_str("Processing "), jr_strOfLong(jm_size_0(l_set)), 0, 1), jr_str("Actions"), 1, 0), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_actionNameArray: int = jm_toArray_0(l_set)
+                var l_actionNameArray: int = jr_lset(5, jm_toArray_0(l_set))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 var l_size: int = jr_alen(l_actionNameArray)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 {
                     var l_index: int = 0
-                    var jfirst_N72245: bool = true
+                    var jfirst_N72283: bool = true
                     for true {
-                        if (!jfirst_N72245) {
+                        if (!jfirst_N72283) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N72245 = false
+                        jfirst_N72283 = false
                         if (!jt(jb(l_index < l_size))) {
                             break
                         }
-                    var l_actionNameString: int = jr_aget(l_actionNameArray, l_index)
+                    if jpendN > 0 { jr_safe() }
+                    var l_actionNameString: int = jr_lset(6, jr_aget(l_actionNameArray, l_index))
                     if (jexc != 0) {
     break
     }
@@ -200,15 +215,15 @@ fn GenericInputAutomationWorker__m_processDataWorkerResults_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_genericProfileAction: int = jm_get_1__hS(l_hashMap, l_actionNameString)
+                    var l_genericProfileAction: int = jr_lset(7, jm_get_1__hS(l_hashMap, l_actionNameString))
                     if (jexc != 0) {
     break
     }
-                    var l_genericProfileActionScript: int = jm_getGenericProfileActionScript_0(l_genericProfileAction)
+                    var l_genericProfileActionScript: int = jr_lset(8, jm_getGenericProfileActionScript_0(l_genericProfileAction))
                     if (jexc != 0) {
     break
     }
-                    var l_vector: int = jm_getProfileActionConditionInterfaceVector_0(l_genericProfileActionScript)
+                    var l_vector: int = jr_lset(9, jm_getProfileActionConditionInterfaceVector_0(l_genericProfileActionScript))
                     if (jexc != 0) {
     break
     }
@@ -219,41 +234,43 @@ fn GenericInputAutomationWorker__m_processDataWorkerResults_0(this: int): int {
                     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 GenericInputAutomationWorker__uset_lastFrame(this, jm_getFrame_0(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jr_str("Image Not Available"), this, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericInputAutomationWorker__m_process_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this)), this, jgetf_PROCESS(GenericInputAutomationWorker__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_startDataWorkers_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_processDataWorkerResults_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericInputAutomationWorker__m_getGenericProfile_0(this: int): int {
         return GenericInputAutomationWorker__uget_genericProfile(this)

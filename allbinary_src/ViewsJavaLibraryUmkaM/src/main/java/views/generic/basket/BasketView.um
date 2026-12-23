@@ -15,13 +15,22 @@
 
 // jclass BasketView extends HttpStoreComponentView implements DomNodeInterface
 // jfield BasketView logUtil request
+// jfieldref BasketView logUtil request
 var BasketView__sinit: int = 0
 fn BasketView__clinit(): int {
     if (BasketView__sinit != 0) {
+        if (BasketView__sinit == 2) {
+            return jr_noClassDef(jcid_BasketView)
+        }
         return 0
     }
     BasketView__sinit = 1
+    jx0 := jexc
     HttpStoreComponentView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasketView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasketView__initFields(this: int): int {
@@ -32,20 +41,22 @@ fn BasketView__initFields(this: int): int {
     return 0
 }
 fn BasketView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         HttpStoreComponentView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasketView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasketView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketView__new_1(p_transformInfoInterface: int): int {
     BasketView__clinit()
@@ -57,31 +68,33 @@ fn BasketView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var jret_N76058: int = 0
+    jr_fenter2(1, 22)
+    jr_lhold(1, this)
+    var l_document: int = jr_lhold(2, p_document)
+        var jret_N76068: int = 0
         for true {
-            var l_inventoryEntity: int = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+            var l_inventoryEntity: int = jr_lset(3, jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_basketInterface: int = jm_getBasket_0(jm_getOrder_0(jm_getWeblisketSession_0(this)))
+            var l_basketInterface: int = jr_lset(4, jm_getBasket_0(jm_getOrder_0(jm_getWeblisketSession_0(this))))
             if (jexc != 0) {
     break
     }
-            var l_basketNode: int = jm_createElement_1__hS(l_document, BasketData__sget_BASKET())
+            var l_basketNode: int = jr_lset(5, jm_createElement_1__hS(l_document, BasketData__sget_BASKET()))
             if (jexc != 0) {
     break
     }
-            var l_itemsAndNumberInBasket: int = jm_getItems_0(l_basketInterface)
+            var l_itemsAndNumberInBasket: int = jr_lset(6, jm_getItems_0(l_basketInterface))
             if (jexc != 0) {
     break
     }
             var l_numberOfResults: int = 1
-            var l_items: int = jm_keySet_0(l_itemsAndNumberInBasket)
+            var l_items: int = jr_lset(7, jm_keySet_0(l_itemsAndNumberInBasket))
             if (jexc != 0) {
     break
     }
-            var l_productArray: int = jm_toArray_0(l_items)
+            var l_productArray: int = jr_lset(8, jm_toArray_0(l_items))
             if (jexc != 0) {
     break
     }
@@ -91,33 +104,34 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N76451: bool = true
+                var jfirst_N76471: bool = true
                 for true {
-                    if (!jfirst_N76451) {
+                    if (!jfirst_N76471) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76451 = false
+                    jfirst_N76471 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_product: int = jr_newString1(jr_aget(l_productArray, l_index))
+                if jpendN > 0 { jr_safe() }
+                var l_product: int = jr_lset(9, jr_newString1(jr_cast(jr_aget(l_productArray, l_index), jccid_String)))
                 if (jexc != 0) {
     break
     }
-                var l_itemInterface: int = jm_getItem_1__hS(l_inventoryEntity, l_product)
+                var l_itemInterface: int = jr_lset(10, jm_getItem_1__hS(l_inventoryEntity, l_product))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_itemInterface != 0)) {
-                    var l_basicItemView: int = BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0())
+                    var l_basicItemView: int = jr_lset(11, BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()))
                     if (jexc != 0) {
     break
     }
-                    var l_node: int = jm_toXmlNode_1__hO__xDocument(l_basicItemView, l_document)
+                    var l_node: int = jr_lset(12, jm_toXmlNode_1__hO__xDocument(l_basicItemView, l_document))
                     if (jexc != 0) {
     break
     }
-                    var l_numberInBasket: int = jm_toString_0(jm_getNumberOf_1__hS(l_basketInterface, l_product))
+                    var l_numberInBasket: int = jr_lset(13, jm_toString_0(jm_getNumberOf_1__hS(l_basketInterface, l_product)))
                     if (jexc != 0) {
     break
     }
@@ -125,11 +139,11 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_itemPrice: int = jm_getPrice_0(l_itemInterface)
+                    var l_itemPrice: int = jr_lset(14, jm_getPrice_0(l_itemInterface))
                     if (jexc != 0) {
     break
     }
-                    var l_itemTotal: int = Money__new_1(l_itemPrice)
+                    var l_itemTotal: int = jr_hold(0, Money__new_1(l_itemPrice))
                     if (jexc != 0) {
     break
     }
@@ -137,7 +151,7 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
                     if (jexc != 0) {
     break
     }
-                    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, BasketData__sget_ITEMTOTAL(), jm_toString_0(l_itemTotal)))
+                    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jr_tmp(BasketData__sget_ITEMTOTAL()), jm_toString_0(l_itemTotal)))
                     if (jexc != 0) {
     break
     }
@@ -157,11 +171,11 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            var l_totalNumberNode: int = jm_createElement_1__hS(l_document, SearchData__sget_TOTAL_NUMBER_ITEMS())
+            var l_totalNumberNode: int = jr_lset(15, jm_createElement_1__hS(l_document, SearchData__sget_TOTAL_NUMBER_ITEMS()))
             if (jexc != 0) {
     break
     }
-            var l_totalNumberTextNode: int = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getNumberOfItems_0(l_basketInterface)))
+            var l_totalNumberTextNode: int = jr_lset(16, jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getNumberOfItems_0(l_basketInterface))))
             if (jexc != 0) {
     break
     }
@@ -169,11 +183,11 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            var l_totalWeightNode: int = jm_createElement_1__hS(l_document, BasketData__sget_TOTALWEIGHT())
+            var l_totalWeightNode: int = jr_lset(17, jm_createElement_1__hS(l_document, BasketData__sget_TOTALWEIGHT()))
             if (jexc != 0) {
     break
     }
-            var l_totalWeightTextNode: int = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getTotalWeight_0(l_basketInterface)))
+            var l_totalWeightTextNode: int = jr_lset(18, jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getTotalWeight_0(l_basketInterface))))
             if (jexc != 0) {
     break
     }
@@ -181,11 +195,11 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            var l_subTotalNode: int = jm_createElement_1__hS(l_document, BasketData__sget_SUBTOTAL())
+            var l_subTotalNode: int = jr_lset(19, jm_createElement_1__hS(l_document, BasketData__sget_SUBTOTAL()))
             if (jexc != 0) {
     break
     }
-            var l_subTotalTextNode: int = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getSubTotal_0(l_basketInterface)))
+            var l_subTotalTextNode: int = jr_lset(20, jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getSubTotal_0(l_basketInterface))))
             if (jexc != 0) {
     break
     }
@@ -205,82 +219,84 @@ fn BasketView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N76058 = l_basketNode
+            jret_N76068 = l_basketNode
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(21)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasketView__uget_logUtil(this), jgetf_FAILURE(BasketView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76058
+    return jr_fret(jret_N76068)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketView__m_addDomNodeInterfaces_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_addDomNodeInterface_1__hO__xDomNodeInterface(this, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketView__m_view_0(this: int): int {
-        var jret_N78187: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N78276: int = 0
         for true {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            jret_N78187 = HttpStoreComponentView__m_view_0(this)
+            jret_N78276 = HttpStoreComponentView__m_view_0(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasketView__uget_logUtil(this), jgetf_EXCEPTION(BasketView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N78187
+    return jr_fret(jret_N78276)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

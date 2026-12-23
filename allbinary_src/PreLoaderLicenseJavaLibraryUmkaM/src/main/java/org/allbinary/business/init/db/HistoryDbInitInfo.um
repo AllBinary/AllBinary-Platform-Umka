@@ -22,31 +22,41 @@ fn HistoryDbInitInfo__sget_INITFILE(): int {
 }
 fn HistoryDbInitInfo__sset_INITFILE(v: int): int {
     HistoryDbInitInfo__clinit()
-    HistoryDbInitInfo__sv_INITFILE = v
+    HistoryDbInitInfo__sv_INITFILE = jr_swap(HistoryDbInitInfo__sv_INITFILE, v)
     return v
 }
 fn HistoryDbInitInfo__clinit(): int {
     if (HistoryDbInitInfo__sinit != 0) {
+        if (HistoryDbInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_HistoryDbInitInfo)
+        }
         return 0
     }
     HistoryDbInitInfo__sinit = 1
+    jx0 := jexc
     DbInitInfo__clinit()
-    HistoryDbInitInfo__sv_INITFILE = jr_str("historydbinitdata.dat")
+    HistoryDbInitInfo__sv_INITFILE = jr_swap(HistoryDbInitInfo__sv_INITFILE, jr_str("historydbinitdata.dat"))
+    if (jexc != 0 && jx0 == 0) {
+        HistoryDbInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HistoryDbInitInfo__initFields(this: int): int {
     return 0
 }
 fn HistoryDbInitInfo__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         DbInitInfo__init_2(this, HistoryDbInitInfo__uget_INITFILE(this), 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HistoryDbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HistoryDbInitInfo__new_0(): int {
     HistoryDbInitInfo__clinit()
@@ -58,16 +68,18 @@ fn HistoryDbInitInfo__new_0(): int {
     return this
 }
 fn HistoryDbInitInfo__init_1(this: int, p_read: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_read: int = p_read
         DbInitInfo__init_2(this, HistoryDbInitInfo__uget_INITFILE(this), l_read)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HistoryDbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HistoryDbInitInfo__new_1(p_read: int): int {
     HistoryDbInitInfo__clinit()

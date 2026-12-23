@@ -15,6 +15,7 @@
 
 // jclass TransactionEntityFactory extends Object
 // jfield TransactionEntityFactory logUtil
+// jfieldref TransactionEntityFactory logUtil
 var TransactionEntityFactory__sinit: int = 0
 var TransactionEntityFactory__sv_instance: int = 0
 fn TransactionEntityFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TransactionEntityFactory__sget_instance(): int {
 }
 fn TransactionEntityFactory__sset_instance(v: int): int {
     TransactionEntityFactory__clinit()
-    TransactionEntityFactory__sv_instance = v
+    TransactionEntityFactory__sv_instance = jr_swap(TransactionEntityFactory__sv_instance, v)
     return v
 }
 fn TransactionEntityFactory__clinit(): int {
     if (TransactionEntityFactory__sinit != 0) {
+        if (TransactionEntityFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TransactionEntityFactory)
+        }
         return 0
     }
     TransactionEntityFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransactionEntityFactory__sv_instance = TransactionEntityFactory__new_0()
+    TransactionEntityFactory__sv_instance = jr_swap(TransactionEntityFactory__sv_instance, TransactionEntityFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TransactionEntityFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransactionEntityFactory__initFields(this: int): int {
@@ -67,39 +76,40 @@ fn TransactionEntityFactory__new_0(): int {
     return this
 }
 fn TransactionEntityFactory__m_getTransactionEntityInstance_0(this: int): int {
-        var jret_N71121: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71125: int = 0
         for true {
-            jret_N71121 = TransactionEntity__new_0()
+            jret_N71125 = TransactionEntity__new_0()
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(TransactionEntityFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71121
+    return jr_fret(jret_N71125)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

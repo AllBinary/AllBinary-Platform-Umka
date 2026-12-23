@@ -22,16 +22,24 @@ fn AnimationEventHandler__sget_eventHandler(): int {
 }
 fn AnimationEventHandler__sset_eventHandler(v: int): int {
     AnimationEventHandler__clinit()
-    AnimationEventHandler__sv_eventHandler = v
+    AnimationEventHandler__sv_eventHandler = jr_swap(AnimationEventHandler__sv_eventHandler, v)
     return v
 }
 fn AnimationEventHandler__clinit(): int {
     if (AnimationEventHandler__sinit != 0) {
+        if (AnimationEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_AnimationEventHandler)
+        }
         return 0
     }
     AnimationEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    AnimationEventHandler__sv_eventHandler = AnimationEventHandler__new_0()
+    AnimationEventHandler__sv_eventHandler = jr_swap(AnimationEventHandler__sv_eventHandler, AnimationEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AnimationEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AnimationEventHandler__initFields(this: int): int {

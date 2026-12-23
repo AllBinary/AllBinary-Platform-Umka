@@ -15,13 +15,22 @@
 
 // jclass AbSqlTable extends AbSqlBasic
 // jfield AbSqlTable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
+// jfieldref AbSqlTable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
 var AbSqlTable__sinit: int = 0
 fn AbSqlTable__clinit(): int {
     if (AbSqlTable__sinit != 0) {
+        if (AbSqlTable__sinit == 2) {
+            return jr_noClassDef(jcid_AbSqlTable)
+        }
         return 0
     }
     AbSqlTable__sinit = 1
+    jx0 := jexc
     AbSqlBasic__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbSqlTable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbSqlTable__initFields(this: int): int {
@@ -48,16 +57,18 @@ fn AbSqlTable__initFields(this: int): int {
     return 0
 }
 fn AbSqlTable__init_1(this: int, p_databaseConnectionInfoInterface: int): int {
-    var l_databaseConnectionInfoInterface: int = p_databaseConnectionInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_databaseConnectionInfoInterface: int = jr_lhold(1, p_databaseConnectionInfoInterface)
         AbSqlBasic__init_1(this, l_databaseConnectionInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbSqlTable__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlTable__new_1(p_databaseConnectionInfoInterface: int): int {
     AbSqlTable__clinit()
@@ -77,15 +88,17 @@ fn AbSqlTable__m_getTableName_0(this: int): int {
         return AbSqlTable__uget_tableName(this)
 }
 fn AbSqlTable__m_createTable_1__pS(this: int, p_data: int): int {
-    var l_data: int = p_data
-        var jret_N70951: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_data: int = jr_lhold(1, p_data)
+        var jret_N70961: int = 0
         for true {
             jm_executeSQLStatement_1__hS(this, l_data)
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this), jr_concat(jr_concat(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS(this), AbSqlTable__uget_tableName(this)), jr_str(" with statement: ")), l_data), this, AbSqlTable__uget_METHOD_CREATED_TABLE(this))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS(this), AbSqlTable__uget_tableName(this)), jr_str(" with statement: "), 1, 0), l_data, 1, 0), this, AbSqlTable__uget_METHOD_CREATED_TABLE(this))
                 if (jexc != 0) {
     break
     }
@@ -93,47 +106,48 @@ fn AbSqlTable__m_createTable_1__pS(this: int, p_data: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70951 = jr_concat(AbSqlTable__uget_tableName(this), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings(this)))
+            jret_N70961 = jr_concat(AbSqlTable__uget_tableName(this), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings(this)))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Table Creation Failed: "), AbSqlTable__uget_tableName(this)), jr_str(" with statement: ")), l_data), this, AbSqlTable__uget_METHOD_CREATED_TABLE(this), l_e)
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Table Creation Failed: "), AbSqlTable__uget_tableName(this)), jr_str(" with statement: "), 1, 0), l_data, 1, 0), this, AbSqlTable__uget_METHOD_CREATED_TABLE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_str("Failed to Create "), AbSqlTable__uget_tableName(this)), jr_str(" table."))
+            return jr_fret(jr_concatF(jr_concat(jr_str("Failed to Create "), AbSqlTable__uget_tableName(this)), jr_str(" table."), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70951
+    return jr_fret(jret_N70961)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlTable__m_dropTable_0(this: int): int {
-        var l_sqlStatement: int = jr_concat(jgetf_DROP_TABLE(AbSqlTable__uget_sqlStrings(this)), AbSqlTable__uget_tableName(this))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_sqlStatement: int = jr_lset(1, jr_concat(jgetf_DROP_TABLE(AbSqlTable__uget_sqlStrings(this)), AbSqlTable__uget_tableName(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N71535: int = 0
+        var jret_N71555: int = 0
         for true {
             jm_executeSQLStatement_1__hS(this, l_sqlStatement)
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this), jr_concat(AbSqlTable__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlTable__uget_METHOD_DROP_TABLE(this))
                 if (jexc != 0) {
     break
@@ -142,33 +156,32 @@ fn AbSqlTable__m_dropTable_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71535 = jr_concat(AbSqlTable__uget_tableName(this), AbSqlTable__uget_DROPPED_SUCCESS(this))
+            jret_N71555 = jr_concat(AbSqlTable__uget_tableName(this), AbSqlTable__uget_DROPPED_SUCCESS(this))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this), jr_concat(AbSqlTable__uget_FAILED_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlTable__uget_METHOD_DROP_TABLE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_str("Failed to Drop "), AbSqlTable__uget_tableName(this)), jr_str(" table."))
+            return jr_fret(jr_concatF(jr_concat(jr_str("Failed to Drop "), AbSqlTable__uget_tableName(this)), jr_str(" table."), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71535
+    return jr_fret(jret_N71555)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

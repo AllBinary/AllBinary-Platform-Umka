@@ -22,16 +22,24 @@ fn ChangedGameFeatureListener__sget_gameFeatureListener(): int {
 }
 fn ChangedGameFeatureListener__sset_gameFeatureListener(v: int): int {
     ChangedGameFeatureListener__clinit()
-    ChangedGameFeatureListener__sv_gameFeatureListener = v
+    ChangedGameFeatureListener__sv_gameFeatureListener = jr_swap(ChangedGameFeatureListener__sv_gameFeatureListener, v)
     return v
 }
 fn ChangedGameFeatureListener__clinit(): int {
     if (ChangedGameFeatureListener__sinit != 0) {
+        if (ChangedGameFeatureListener__sinit == 2) {
+            return jr_noClassDef(jcid_ChangedGameFeatureListener)
+        }
         return 0
     }
     ChangedGameFeatureListener__sinit = 1
+    jx0 := jexc
     BaseChangedGameFeatureListener__clinit()
-    ChangedGameFeatureListener__sv_gameFeatureListener = ChangedGameFeatureListener__new_0()
+    ChangedGameFeatureListener__sv_gameFeatureListener = jr_swap(ChangedGameFeatureListener__sv_gameFeatureListener, ChangedGameFeatureListener__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ChangedGameFeatureListener__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ChangedGameFeatureListener__initFields(this: int): int {
@@ -58,7 +66,9 @@ fn ChangedGameFeatureListener__s_getInstance_0(): int {
         return ChangedGameFeatureListener__sget_gameFeatureListener()
 }
 fn ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration(this: int, p_gameConfiguration: int): int {
-    var l_gameConfiguration: int = p_gameConfiguration
-        return jm_contains_1__hO__xGameConfiguration(ChangedGameFeatureListener__uget_list(this), l_gameConfiguration)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameConfiguration: int = jr_lhold(1, p_gameConfiguration)
+        return jr_fret(jm_contains_1__hO__xGameConfiguration(ChangedGameFeatureListener__uget_list(this), l_gameConfiguration))
 }
 

@@ -17,26 +17,36 @@
 var SourceCollisionHelper__sinit: int = 0
 fn SourceCollisionHelper__clinit(): int {
     if (SourceCollisionHelper__sinit != 0) {
+        if (SourceCollisionHelper__sinit == 2) {
+            return jr_noClassDef(jcid_SourceCollisionHelper)
+        }
         return 0
     }
     SourceCollisionHelper__sinit = 1
+    jx0 := jexc
     CollisionHelper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SourceCollisionHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SourceCollisionHelper__initFields(this: int): int {
     return 0
 }
 fn SourceCollisionHelper__init_1(this: int, p_layerInterface: int): int {
-    var l_layerInterface: int = p_layerInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_layerInterface: int = jr_lhold(1, p_layerInterface)
         CollisionHelper__init_1(this, l_layerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SourceCollisionHelper__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SourceCollisionHelper__new_1(p_layerInterface: int): int {
     SourceCollisionHelper__clinit()

@@ -22,16 +22,24 @@ fn LicenseInterfaceSingleton__sget_licenseInterface(): int {
 }
 fn LicenseInterfaceSingleton__sset_licenseInterface(v: int): int {
     LicenseInterfaceSingleton__clinit()
-    LicenseInterfaceSingleton__sv_licenseInterface = v
+    LicenseInterfaceSingleton__sv_licenseInterface = jr_swap(LicenseInterfaceSingleton__sv_licenseInterface, v)
     return v
 }
 fn LicenseInterfaceSingleton__clinit(): int {
     if (LicenseInterfaceSingleton__sinit != 0) {
+        if (LicenseInterfaceSingleton__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseInterfaceSingleton)
+        }
         return 0
     }
     LicenseInterfaceSingleton__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LicenseInterfaceSingleton__sv_licenseInterface = AbeNoLicense__s_getInstance_0()
+    LicenseInterfaceSingleton__sv_licenseInterface = jr_swap(LicenseInterfaceSingleton__sv_licenseInterface, AbeNoLicense__s_getInstance_0())
+    if (jexc != 0 && jx0 == 0) {
+        LicenseInterfaceSingleton__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseInterfaceSingleton__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass CanvasTrimUtil extends Object
 // jfield CanvasTrimUtil logUtil stringUtil
+// jfieldref CanvasTrimUtil logUtil stringUtil
 var CanvasTrimUtil__sinit: int = 0
 var CanvasTrimUtil__sv_instance: int = 0
 fn CanvasTrimUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CanvasTrimUtil__sget_instance(): int {
 }
 fn CanvasTrimUtil__sset_instance(v: int): int {
     CanvasTrimUtil__clinit()
-    CanvasTrimUtil__sv_instance = v
+    CanvasTrimUtil__sv_instance = jr_swap(CanvasTrimUtil__sv_instance, v)
     return v
 }
 fn CanvasTrimUtil__clinit(): int {
     if (CanvasTrimUtil__sinit != 0) {
+        if (CanvasTrimUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CanvasTrimUtil)
+        }
         return 0
     }
     CanvasTrimUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CanvasTrimUtil__sv_instance = CanvasTrimUtil__new_0()
+    CanvasTrimUtil__sv_instance = jr_swap(CanvasTrimUtil__sv_instance, CanvasTrimUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CanvasTrimUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CanvasTrimUtil__initFields(this: int): int {
@@ -67,37 +76,40 @@ fn CanvasTrimUtil__s_getInstance_0(): int {
         return CanvasTrimUtil__sget_instance()
 }
 fn CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor(this: int, p_imageProcessorInput: int, p_cutCanvasFromLeftReduction: int, p_cutCanvasFromTopReduction: int, p_cutCanvasFromRightReduction: int, p_cutCanvasFromBottomReduction: int, p_visitor: int): int {
-    var l_imageProcessorInput: int = p_imageProcessorInput
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_imageProcessorInput: int = jr_lhold(2, p_imageProcessorInput)
     var l_cutCanvasFromLeftReduction: int = p_cutCanvasFromLeftReduction
     var l_cutCanvasFromTopReduction: int = p_cutCanvasFromTopReduction
     var l_cutCanvasFromRightReduction: int = p_cutCanvasFromRightReduction
     var l_cutCanvasFromBottomReduction: int = p_cutCanvasFromBottomReduction
-    var l_visitor: int = p_visitor
-        var l_bufferedImageArray: int = jm_getBufferedImageArray_0(l_imageProcessorInput)
+    var l_visitor: int = jr_lhold(3, p_visitor)
+        var l_bufferedImageArray: int = jr_lset(4, jm_getBufferedImageArray_0(l_imageProcessorInput))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_subBufferedImageArray: int = jr_newArray(jr_alen(l_bufferedImageArray))
+        var l_subBufferedImageArray: int = jr_hold(0, jr_newArrayR(jr_alen(l_bufferedImageArray)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImage: int = 0
+        var l_bufferedImage: int = jr_lset(5, 0)
         {
             var l_index: int = 0
-            var jfirst_N67717: bool = true
+            var jfirst_N67725: bool = true
             for true {
-                if (!jfirst_N67717) {
+                if (!jfirst_N67725) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67717 = false
+                jfirst_N67725 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_bufferedImage = jr_lset(5, jr_aget(l_bufferedImageArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -112,8 +124,8 @@ fn CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_Im
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass RendererStrings extends Object
 // jfield RendererStrings ON_SURFACE_CREATED ON_SURFACE_CHANGED ON_DRAW_FRAME ON_DRAW_FRAME_THREED ON_DRAW_FRAME_2D
+// jfieldref RendererStrings ON_SURFACE_CREATED ON_SURFACE_CHANGED ON_DRAW_FRAME ON_DRAW_FRAME_THREED ON_DRAW_FRAME_2D
 var RendererStrings__sinit: int = 0
 var RendererStrings__sv_instance: int = 0
 fn RendererStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn RendererStrings__sget_instance(): int {
 }
 fn RendererStrings__sset_instance(v: int): int {
     RendererStrings__clinit()
-    RendererStrings__sv_instance = v
+    RendererStrings__sv_instance = jr_swap(RendererStrings__sv_instance, v)
     return v
 }
 fn RendererStrings__clinit(): int {
     if (RendererStrings__sinit != 0) {
+        if (RendererStrings__sinit == 2) {
+            return jr_noClassDef(jcid_RendererStrings)
+        }
         return 0
     }
     RendererStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RendererStrings__sv_instance = RendererStrings__new_0()
+    RendererStrings__sv_instance = jr_swap(RendererStrings__sv_instance, RendererStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RendererStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RendererStrings__initFields(this: int): int {

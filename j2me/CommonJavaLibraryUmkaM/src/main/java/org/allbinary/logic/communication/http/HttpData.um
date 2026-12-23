@@ -15,6 +15,7 @@
 
 // jclass HttpData extends Object
 // jfield HttpData EQUALS PARAM_SEP URL_PARAM_SEP URL_LABEL
+// jfieldref HttpData EQUALS PARAM_SEP URL_PARAM_SEP URL_LABEL
 var HttpData__sinit: int = 0
 var HttpData__sv_instance: int = 0
 fn HttpData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HttpData__sget_instance(): int {
 }
 fn HttpData__sset_instance(v: int): int {
     HttpData__clinit()
-    HttpData__sv_instance = v
+    HttpData__sv_instance = jr_swap(HttpData__sv_instance, v)
     return v
 }
 fn HttpData__clinit(): int {
     if (HttpData__sinit != 0) {
+        if (HttpData__sinit == 2) {
+            return jr_noClassDef(jcid_HttpData)
+        }
         return 0
     }
     HttpData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HttpData__sv_instance = HttpData__new_0()
+    HttpData__sv_instance = jr_swap(HttpData__sv_instance, HttpData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HttpData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HttpData__initFields(this: int): int {
@@ -47,31 +56,33 @@ fn HttpData__s_getInstance_0(): int {
         return HttpData__sget_instance()
 }
 fn HttpData__init_0(this: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     HttpData__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(1, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HttpData__uset_EQUALS(this, jgetf_EQUALS(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HttpData__uset_PARAM_SEP(this, jgetf_AMPERSAND(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HttpData__uset_URL_PARAM_SEP(this, jgetf_QUESTION(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HttpData__new_0(): int {
     HttpData__clinit()

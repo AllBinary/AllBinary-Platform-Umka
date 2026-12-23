@@ -22,7 +22,7 @@ fn TaxData__sget_NAME(): int {
 }
 fn TaxData__sset_NAME(v: int): int {
     TaxData__clinit()
-    TaxData__sv_NAME = v
+    TaxData__sv_NAME = jr_swap(TaxData__sv_NAME, v)
     return v
 }
 var TaxData__sv_RATE: int = 0
@@ -32,17 +32,25 @@ fn TaxData__sget_RATE(): int {
 }
 fn TaxData__sset_RATE(v: int): int {
     TaxData__clinit()
-    TaxData__sv_RATE = v
+    TaxData__sv_RATE = jr_swap(TaxData__sv_RATE, v)
     return v
 }
 fn TaxData__clinit(): int {
     if (TaxData__sinit != 0) {
+        if (TaxData__sinit == 2) {
+            return jr_noClassDef(jcid_TaxData)
+        }
         return 0
     }
     TaxData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TaxData__sv_NAME = jr_str("TAX_NAME")
-    TaxData__sv_RATE = jr_str("TAX_RATE")
+    TaxData__sv_NAME = jr_swap(TaxData__sv_NAME, jr_str("TAX_NAME"))
+    TaxData__sv_RATE = jr_swap(TaxData__sv_RATE, jr_str("TAX_RATE"))
+    if (jexc != 0 && jx0 == 0) {
+        TaxData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TaxData__initFields(this: int): int {

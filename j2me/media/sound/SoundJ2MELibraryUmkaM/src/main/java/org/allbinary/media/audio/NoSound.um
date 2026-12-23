@@ -22,16 +22,24 @@ fn NoSound__sget_instance(): int {
 }
 fn NoSound__sset_instance(v: int): int {
     NoSound__clinit()
-    NoSound__sv_instance = v
+    NoSound__sv_instance = jr_swap(NoSound__sv_instance, v)
     return v
 }
 fn NoSound__clinit(): int {
     if (NoSound__sinit != 0) {
+        if (NoSound__sinit == 2) {
+            return jr_noClassDef(jcid_NoSound)
+        }
         return 0
     }
     NoSound__sinit = 1
+    jx0 := jexc
     Sound__clinit()
-    NoSound__sv_instance = NoSound__new_0()
+    NoSound__sv_instance = jr_swap(NoSound__sv_instance, NoSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoSound__initFields(this: int): int {
@@ -42,19 +50,21 @@ fn NoSound__s_getInstance_0(): int {
         return NoSound__sget_instance()
 }
 fn NoSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         Sound__init_1(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NoSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setPlayerP_1__hU(this, NoPlayer__sget_NO_PLAYER())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NoSound__new_0(): int {
     NoSound__clinit()

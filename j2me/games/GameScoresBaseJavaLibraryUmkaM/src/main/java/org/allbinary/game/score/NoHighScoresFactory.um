@@ -15,6 +15,7 @@
 
 // jclass NoHighScoresFactory extends HighScoresBase
 // jfield NoHighScoresFactory logUtil NO_HIGH_SCORES
+// jfieldref NoHighScoresFactory logUtil NO_HIGH_SCORES
 var NoHighScoresFactory__sinit: int = 0
 var NoHighScoresFactory__sv_instance: int = 0
 fn NoHighScoresFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn NoHighScoresFactory__sget_instance(): int {
 }
 fn NoHighScoresFactory__sset_instance(v: int): int {
     NoHighScoresFactory__clinit()
-    NoHighScoresFactory__sv_instance = v
+    NoHighScoresFactory__sv_instance = jr_swap(NoHighScoresFactory__sv_instance, v)
     return v
 }
 fn NoHighScoresFactory__clinit(): int {
     if (NoHighScoresFactory__sinit != 0) {
+        if (NoHighScoresFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NoHighScoresFactory)
+        }
         return 0
     }
     NoHighScoresFactory__sinit = 1
+    jx0 := jexc
     HighScoresBase__clinit()
-    NoHighScoresFactory__sv_instance = NoHighScoresFactory__new_0()
+    NoHighScoresFactory__sv_instance = jr_swap(NoHighScoresFactory__sv_instance, NoHighScoresFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoHighScoresFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoHighScoresFactory__initFields(this: int): int {
@@ -40,7 +49,7 @@ fn NoHighScoresFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    NoHighScoresFactory__uset_NO_HIGH_SCORES(this, jr_newArray(0))
+    NoHighScoresFactory__uset_NO_HIGH_SCORES(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }
@@ -71,19 +80,23 @@ fn NoHighScoresFactory__new_0(): int {
     return this
 }
 fn NoHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener(this: int, p_gameInfo: int, p_highScoresResultsListener: int): int {
-    var l_gameInfo: int = p_gameInfo
-    var l_highScoresResultsListener: int = p_highScoresResultsListener
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gameInfo: int = jr_lhold(1, p_gameInfo)
+    var l_highScoresResultsListener: int = jr_lhold(2, p_highScoresResultsListener)
         jm_putF_3__hSOS(NoHighScoresFactory__uget_logUtil(this), jr_str("Getting No HighScores"), this, jr_str("fetchHighScores"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setHighScoresArray_1__hA(l_highScoresResultsListener, NoHighScoresFactory__uget_NO_HIGH_SCORES(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NoHighScoresFactory__m_createHighScoresHelper_0(this: int): int {
-        return HighScoresHelperBase__new_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(HighScoresHelperBase__new_0())
 }
 

@@ -3,13 +3,22 @@
 
 // jclass RuntimeEnvironmentVariables extends Object
 // jfield RuntimeEnvironmentVariables logUtil commonStrings
+// jfieldref RuntimeEnvironmentVariables logUtil commonStrings
 var RuntimeEnvironmentVariables__sinit: int = 0
 fn RuntimeEnvironmentVariables__clinit(): int {
     if (RuntimeEnvironmentVariables__sinit != 0) {
+        if (RuntimeEnvironmentVariables__sinit == 2) {
+            return jr_noClassDef(jcid_RuntimeEnvironmentVariables)
+        }
         return 0
     }
     RuntimeEnvironmentVariables__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        RuntimeEnvironmentVariables__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RuntimeEnvironmentVariables__initFields(this: int): int {
@@ -44,51 +53,57 @@ fn RuntimeEnvironmentVariables__new_0(): int {
     return this
 }
 fn RuntimeEnvironmentVariables__m_getTest1_0(this: int): int {
-        return System__s_getProperty_1__hS(jr_str("java.java.home"))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(System__s_getProperty_1__hS(jr_str("java.java.home")))
 }
 fn RuntimeEnvironmentVariables__m_getVariable_1__pS(this: int, p_var: int): int {
-    var l_var: int = p_var
-        var l_environmentVariables: int = jm_get_0(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_var: int = jr_lhold(1, p_var)
+        var l_environmentVariables: int = jr_lset(2, jm_get_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getProperty_1__hS(l_environmentVariables, l_var)
+        return jr_fret(jm_getProperty_1__hS(l_environmentVariables, l_var))
 }
 fn RuntimeEnvironmentVariables__m_get_0(this: int): int {
-        var jret_N71149: int = 0
+    jr_fenter2(0, 15)
+    jr_lhold(0, this)
+        var jret_N71164: int = 0
         for true {
-            var l_process: int = 0
-            var l_environmentVariables: int = Properties__new_0()
+            var l_process: int = jr_lset(1, 0)
+            var l_environmentVariables: int = jr_lset(2, Properties__new_0())
             if (jexc != 0) {
     break
     }
-            var l_operatingSystemInterface: int = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+            var l_operatingSystemInterface: int = jr_lset(3, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_osName: int = jm_getName_0(l_operatingSystemInterface)
+            var l_osName: int = jr_lset(4, jm_getName_0(l_operatingSystemInterface))
             if (jexc != 0) {
     break
     }
-            var l_linuxCommand: int = jr_str("env")
-            var l_windowsCommand: int = jr_str("cmd.exe /c set")
-            var l_solarisCommand: int = l_linuxCommand
-            var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
+            var l_linuxCommand: int = jr_lset(5, jr_str("env"))
+            var l_windowsCommand: int = jr_lset(6, jr_str("cmd.exe /c set"))
+            var l_solarisCommand: int = jr_lset(7, l_linuxCommand)
+            var l_operatingSystems: int = jr_lset(8, OperatingSystems__s_getInstance_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_process = jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_linuxCommand), l_process)
+                l_process = jr_lset(1, jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_linuxCommand), l_process))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0)) && jexc == 0 {
-                l_process = jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand), l_process)
+                l_process = jr_lset(1, jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand), l_process))
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0)) && jexc == 0 {
-                l_process = jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_solarisCommand), l_process)
+                l_process = jr_lset(1, jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_solarisCommand), l_process))
                 if (jexc != 0) {
     break
     }
@@ -101,25 +116,26 @@ fn RuntimeEnvironmentVariables__m_get_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_processInputStreamReader: int = InputStreamReader__new_1(jm_getInputStream_0(l_process))
+            var l_processInputStreamReader: int = jr_lset(9, InputStreamReader__new_1(jm_getInputStream_0(l_process)))
             if (jexc != 0) {
     break
     }
-            var l_bufferedReader: int = BufferedReader__new_1(l_processInputStreamReader)
+            var l_bufferedReader: int = jr_lset(10, BufferedReader__new_1(l_processInputStreamReader))
             if (jexc != 0) {
     break
     }
-            var l_keyValuePair: int = 0
-            for jt(jb((jasg(&l_keyValuePair, jm_readLine_0(l_bufferedReader))) != 0)) && jexc == 0 {
+            var l_keyValuePair: int = jr_lset(11, 0)
+            for jt(jb((jasg(&l_keyValuePair, jr_lhold(11, jm_readLine_0(l_bufferedReader)))) != 0)) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 var l_index: int = String__m_indexOfChar_1(l_keyValuePair, 61)
                 if (jexc != 0) {
     break
     }
-                var l_key: int = jm_substring_2__hII(l_keyValuePair, 0, l_index)
+                var l_key: int = jr_lset(12, jm_substring_2__hII(l_keyValuePair, 0, l_index))
                 if (jexc != 0) {
     break
     }
-                var l_value: int = jm_substring_1__hI(l_keyValuePair, ji(l_index + 1))
+                var l_value: int = jr_lset(13, jm_substring_1__hI(l_keyValuePair, ji(l_index + 1)))
                 if (jexc != 0) {
     break
     }
@@ -131,273 +147,281 @@ fn RuntimeEnvironmentVariables__m_get_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71149 = l_environmentVariables
+            jret_N71164 = l_environmentVariables
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(14)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("get()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71149
+    return jr_fret(jret_N71164)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_getTempDir_0(this: int): int {
-        var jret_N72443: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N72494: int = 0
         for true {
-            jret_N72443 = System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
+            jret_N72494 = System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getTempDir()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72443
+    return jr_fret(jret_N72494)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_getLibraryPath_0(this: int): int {
-        var jret_N72683: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N72741: int = 0
         for true {
-            jret_N72683 = System__s_getProperty_1__hS(jr_str("java.library.path"))
+            jret_N72741 = System__s_getProperty_1__hS(jr_str("java.library.path"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getLibraryPath()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72683
+    return jr_fret(jret_N72741)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_getClassPath_0(this: int): int {
-        var jret_N72923: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N72988: int = 0
         for true {
-            jret_N72923 = System__s_getProperty_1__hS(jr_str("java.class.path"))
+            jret_N72988 = System__s_getProperty_1__hS(jr_str("java.class.path"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getClassPath()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72923
+    return jr_fret(jret_N72988)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS(this: int, p_libPath: int): int {
-    var l_libPath: int = p_libPath
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_libPath: int = jr_lhold(1, p_libPath)
         for true {
-            var l_existingPath: int = jm_getLibraryPath_0(this)
+            var l_existingPath: int = jr_lset(2, jm_getLibraryPath_0(this))
             if (jexc != 0) {
     break
     }
-            System__s_setProperty_2__hSS(jr_str("java.library.path"), jr_concat(jr_concat(l_libPath, jr_str(":")), l_existingPath))
+            System__s_setProperty_2__hSS(jr_str("java.library.path"), jr_concatF(jr_concat(l_libPath, jr_str(":")), l_existingPath, 1, 0))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("updateLibraryPath()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_getUserHome_0(this: int): int {
-        var jret_N73489: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N73570: int = 0
         for true {
-            jret_N73489 = System__s_getProperty_1__hS(jr_str("user.home"))
+            jret_N73570 = System__s_getProperty_1__hS(jr_str("user.home"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getUserHome()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73489
+    return jr_fret(jret_N73570)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_getUserDir_0(this: int): int {
-        var jret_N73729: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N73817: int = 0
         for true {
-            jret_N73729 = System__s_getProperty_1__hS(jr_str("user.dir"))
+            jret_N73817 = System__s_getProperty_1__hS(jr_str("user.dir"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("getUserDir()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73729
+    return jr_fret(jret_N73817)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_set_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         for true {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("get()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RuntimeEnvironmentVariables__m_setVariable_2__pSS(this: int, p_var: int, p_val: int): int {
-    var l_var: int = p_var
-    var l_val: int = p_val
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_var: int = jr_lhold(1, p_var)
+    var l_val: int = jr_lhold(2, p_val)
         for true {
-            var l_process: int = 0
-            var l_operatingSystemInterface: int = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+            var l_process: int = jr_lset(3, 0)
+            var l_operatingSystemInterface: int = jr_lset(4, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
+            var l_operatingSystems: int = jr_lset(5, OperatingSystems__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_osName: int = jm_getName_0(l_operatingSystemInterface)
+            var l_osName: int = jr_lset(6, jm_getName_0(l_operatingSystemInterface))
             if (jexc != 0) {
     break
     }
-            var l_windowsCommand: int = jr_concat(jr_concat(jr_concat(jr_str("cmd.exe /c set"), l_var), jr_str("=")), l_val)
+            var l_windowsCommand: int = jr_lset(7, jr_concatF(jr_concatF(jr_concat(jr_str("cmd.exe /c set"), l_var), jr_str("="), 1, 0), l_val, 1, 0))
             if jt(jb(jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0)) && jexc == 0 {
                 jthrow(Exception__new_0())
                 if (jexc != 0) {
     break
     }
             } else if jexc == 0 && jt(jb(jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0)) && jexc == 0 {
-                l_process = jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand), l_process)
+                l_process = jr_lset(3, jr_keep(jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand), l_process))
                 if (jexc != 0) {
     break
     }
@@ -418,21 +442,20 @@ fn RuntimeEnvironmentVariables__m_setVariable_2__pSS(this: int, p_var: int, p_va
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(8)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil(this), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)), this, jr_str("setVariable()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

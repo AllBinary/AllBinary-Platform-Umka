@@ -22,16 +22,24 @@ fn NullClip__sget_NULL_CONTROL(): int {
 }
 fn NullClip__sset_NULL_CONTROL(v: int): int {
     NullClip__clinit()
-    NullClip__sv_NULL_CONTROL = v
+    NullClip__sv_NULL_CONTROL = jr_swap(NullClip__sv_NULL_CONTROL, v)
     return v
 }
 fn NullClip__clinit(): int {
     if (NullClip__sinit != 0) {
+        if (NullClip__sinit == 2) {
+            return jr_noClassDef(jcid_NullClip)
+        }
         return 0
     }
     NullClip__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullClip__sv_NULL_CONTROL = NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type()))
+    NullClip__sv_NULL_CONTROL = jr_swap(NullClip__sv_NULL_CONTROL, NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type())))
+    if (jexc != 0 && jx0 == 0) {
+        NullClip__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullClip__initFields(this: int): int {
@@ -127,7 +135,9 @@ fn NullClip__m_getLevel_0(this: int): int {
         return jd(0.0)
 }
 fn NullClip__m_getLineInfo_0(this: int): int {
-        return Info__new_2(jr_classNameOf(this), NullAudioFormat__sget_NULL_AUDIO_FORMAT())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(Info__new_2(jr_classNameOf(this), NullAudioFormat__sget_NULL_AUDIO_FORMAT()))
 }
 fn NullClip__m_open_0(this: int): int {
     return 0
@@ -139,7 +149,7 @@ fn NullClip__m_isOpen_0(this: int): int {
         return 0
 }
 fn NullClip__m_getControls_0(this: int): int {
-        return jr_newArray(0)
+        return jr_newArrayR(0)
 }
 fn NullClip__m_isControlSupported_1__pO__xType(this: int, p_control: int): int {
     var l_control: int = p_control

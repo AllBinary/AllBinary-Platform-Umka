@@ -15,13 +15,22 @@
 
 // jclass StoreFrontComponent extends HttpStoreComponentView
 // jfield StoreFrontComponent logUtil newStoreFrontInterface
+// jfieldref StoreFrontComponent logUtil newStoreFrontInterface
 var StoreFrontComponent__sinit: int = 0
 fn StoreFrontComponent__clinit(): int {
     if (StoreFrontComponent__sinit != 0) {
+        if (StoreFrontComponent__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontComponent)
+        }
         return 0
     }
     StoreFrontComponent__sinit = 1
+    jx0 := jexc
     HttpStoreComponentView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontComponent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontComponent__initFields(this: int): int {
@@ -32,29 +41,31 @@ fn StoreFrontComponent__initFields(this: int): int {
     return 0
 }
 fn StoreFrontComponent__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         HttpStoreComponentView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreFrontComponent__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StoreFrontComponent__uset_newStoreFrontInterface(this, StoreFront__new_1(jm_getRequest_0(jm_getPageContext_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getName_0(StoreFrontComponent__uget_newStoreFrontInterface(this)) == 0)) && jexc == 0 {
-            jm_setName_1__hS(StoreFrontComponent__uget_newStoreFrontInterface(this), jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+            jm_setName_1__hS(jr_tmp(StoreFrontComponent__uget_newStoreFrontInterface(this)), jm_getStoreName_0(jm_getWeblisketSession_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontComponent__new_1(p_transformInfoInterface: int): int {
     StoreFrontComponent__clinit()
@@ -66,38 +77,39 @@ fn StoreFrontComponent__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn StoreFrontComponent__m_view_0(this: int): int {
-        var jret_N71222: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N71234: int = 0
         for true {
-            jret_N71222 = HttpStoreComponentView__m_view_0(this)
+            jret_N71234 = HttpStoreComponentView__m_view_0(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontComponent__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontComponent__uget_commonStrings(this)), this, jr_str("view"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71222
+    return jr_fret(jret_N71234)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

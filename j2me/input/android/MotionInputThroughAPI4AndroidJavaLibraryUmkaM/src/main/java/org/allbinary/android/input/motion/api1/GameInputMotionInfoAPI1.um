@@ -22,16 +22,24 @@ fn GameInputMotionInfoAPI1__sget_instance(): int {
 }
 fn GameInputMotionInfoAPI1__sset_instance(v: int): int {
     GameInputMotionInfoAPI1__clinit()
-    GameInputMotionInfoAPI1__sv_instance = v
+    GameInputMotionInfoAPI1__sv_instance = jr_swap(GameInputMotionInfoAPI1__sv_instance, v)
     return v
 }
 fn GameInputMotionInfoAPI1__clinit(): int {
     if (GameInputMotionInfoAPI1__sinit != 0) {
+        if (GameInputMotionInfoAPI1__sinit == 2) {
+            return jr_noClassDef(jcid_GameInputMotionInfoAPI1)
+        }
         return 0
     }
     GameInputMotionInfoAPI1__sinit = 1
+    jx0 := jexc
     GameInputMotionInfo__clinit()
-    GameInputMotionInfoAPI1__sv_instance = GameInputMotionInfoAPI1__new_0()
+    GameInputMotionInfoAPI1__sv_instance = jr_swap(GameInputMotionInfoAPI1__sv_instance, GameInputMotionInfoAPI1__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameInputMotionInfoAPI1__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInputMotionInfoAPI1__initFields(this: int): int {
@@ -42,15 +50,17 @@ fn GameInputMotionInfoAPI1__s_getInstance_0(): int {
         return GameInputMotionInfoAPI1__sget_instance()
 }
 fn GameInputMotionInfoAPI1__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         GameInputMotionInfo__init_2(this, 4, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameInputMotionInfoAPI1__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInputMotionInfoAPI1__new_0(): int {
     GameInputMotionInfoAPI1__clinit()

@@ -5,9 +5,17 @@
 var ServiceFactory__sinit: int = 0
 fn ServiceFactory__clinit(): int {
     if (ServiceFactory__sinit != 0) {
+        if (ServiceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ServiceFactory)
+        }
         return 0
     }
     ServiceFactory__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        ServiceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

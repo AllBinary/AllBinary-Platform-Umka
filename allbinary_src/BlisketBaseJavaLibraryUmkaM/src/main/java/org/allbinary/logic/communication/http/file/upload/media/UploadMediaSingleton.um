@@ -15,6 +15,7 @@
 
 // jclass UploadMediaSingleton extends Object
 // jfield UploadMediaSingleton logUtil commonStrings readerFileTypesHashMap writerFileTypesHashMap
+// jfieldref UploadMediaSingleton logUtil commonStrings readerFileTypesHashMap writerFileTypesHashMap
 var UploadMediaSingleton__sinit: int = 0
 var UploadMediaSingleton__sv_uploadMedia: int = 0
 fn UploadMediaSingleton__sget_uploadMedia(): int {
@@ -23,15 +24,23 @@ fn UploadMediaSingleton__sget_uploadMedia(): int {
 }
 fn UploadMediaSingleton__sset_uploadMedia(v: int): int {
     UploadMediaSingleton__clinit()
-    UploadMediaSingleton__sv_uploadMedia = v
+    UploadMediaSingleton__sv_uploadMedia = jr_swap(UploadMediaSingleton__sv_uploadMedia, v)
     return v
 }
 fn UploadMediaSingleton__clinit(): int {
     if (UploadMediaSingleton__sinit != 0) {
+        if (UploadMediaSingleton__sinit == 2) {
+            return jr_noClassDef(jcid_UploadMediaSingleton)
+        }
         return 0
     }
     UploadMediaSingleton__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UploadMediaSingleton__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UploadMediaSingleton__initFields(this: int): int {
@@ -46,89 +55,93 @@ fn UploadMediaSingleton__initFields(this: int): int {
     return 0
 }
 fn UploadMediaSingleton__init_0(this: int): int {
+    jr_fenter3(0, 11, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     UploadMediaSingleton__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         UploadMediaSingleton__uset_readerFileTypesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UploadMediaSingleton__uset_writerFileTypesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashMap: int = MediaData__s_toHashMap_0()
+        var l_hashMap: int = jr_lset(1, MediaData__s_toHashMap_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_set: int = jm_keySet_0(l_hashMap)
+        var l_set: int = jr_lset(2, jm_keySet_0(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_mediaDataNameArray: int = jm_toArray_0(l_set)
+        var l_mediaDataNameArray: int = jr_lset(3, jm_toArray_0(l_set))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_mediaDataNameArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70020: bool = true
+            var jfirst_N70051: bool = true
             for true {
-                if (!jfirst_N70020) {
+                if (!jfirst_N70051) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70020 = false
+                jfirst_N70051 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_mediaDataName: int = jr_aget(l_mediaDataNameArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_mediaDataName: int = jr_lset(4, jr_aget(l_mediaDataNameArray, l_index))
             if (jexc != 0) {
     break
     }
-            var l_mediaData: int = jm_get_1__hS(l_hashMap, l_mediaDataName)
+            var l_mediaData: int = jr_lset(5, jm_get_1__hS(l_hashMap, l_mediaDataName))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), jm_getName_0(l_mediaData), jm_getType_0(l_mediaData))
+            jm_put_2__hSS(jr_tmp(UploadMediaSingleton__uget_readerFileTypesHashMap(this)), jr_tmp(jm_getName_0(l_mediaData)), jm_getType_0(l_mediaData))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_mediaIOUtil: int = MediaIOUtil__s_getInstance_0()
+        var l_mediaIOUtil: int = jr_lset(6, MediaIOUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_RESIZABLE_MEDIA: int = jgetf_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0())
+        var l_RESIZABLE_MEDIA: int = jr_lset(7, jgetf_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_readerFileTypes: int = jm_getReaderFormatNames_0(l_mediaIOUtil)
+        var l_readerFileTypes: int = jr_lset(8, jm_getReaderFormatNames_0(l_mediaIOUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70439: bool = true
+            var jfirst_N70481: bool = true
             for true {
-                if (!jfirst_N70439) {
+                if (!jfirst_N70481) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70439 = false
+                jfirst_N70481 = false
                 if (!jt(jb(l_index < jr_alen(l_readerFileTypes))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_put_2__hSS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), jr_aget(l_readerFileTypes, l_index), l_RESIZABLE_MEDIA)
             if (jexc != 0) {
     break
@@ -136,23 +149,24 @@ fn UploadMediaSingleton__init_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_writerFileTypes: int = jm_getWriterFormatNames_0(l_mediaIOUtil)
+        var l_writerFileTypes: int = jr_lset(9, jm_getWriterFormatNames_0(l_mediaIOUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70638: bool = true
+            var jfirst_N70682: bool = true
             for true {
-                if (!jfirst_N70638) {
+                if (!jfirst_N70682) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70638 = false
+                jfirst_N70682 = false
                 if (!jt(jb(l_index < jr_alen(l_writerFileTypes))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_put_2__hSS(UploadMediaSingleton__uget_writerFileTypesHashMap(this), jr_aget(l_writerFileTypes, l_index), l_RESIZABLE_MEDIA)
             if (jexc != 0) {
     break
@@ -160,38 +174,38 @@ fn UploadMediaSingleton__init_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            var l_stringBuffer: int = StringMaker__new_0()
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_stringBuffer: int = jr_lset(10, StringMaker__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("Supported Media Readers: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(UploadMediaSingleton__uget_readerFileTypesHashMap(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str(" Writers: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(UploadMediaSingleton__uget_writerFileTypesHashMap(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(UploadMediaSingleton__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_CONSTRUCTOR(UploadMediaSingleton__uget_commonStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(UploadMediaSingleton__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_CONSTRUCTOR(UploadMediaSingleton__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UploadMediaSingleton__new_0(): int {
     UploadMediaSingleton__clinit()
@@ -213,55 +227,69 @@ fn UploadMediaSingleton__s_getInstance_0(): int {
         return UploadMediaSingleton__sget_uploadMedia()
 }
 fn UploadMediaSingleton__m_isReaderSupported_1__pS(this: int, p_mediaFileType: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-        return jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+        return jr_fret(jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType))
 }
 fn UploadMediaSingleton__m_isWriterSupported_1__pS(this: int, p_mediaFileType: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-        return jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+        return jr_fret(jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType))
 }
 fn UploadMediaSingleton__m_isSupported_1__pS(this: int, p_mediaFileType: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-        return jb(jt(jm_isReaderSupported_1__hS(this, l_mediaFileType)) && jt(jm_isWriterSupported_1__hS(this, l_mediaFileType)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+        return jr_fret(jb(jt(jm_isReaderSupported_1__hS(this, l_mediaFileType)) && jt(jm_isWriterSupported_1__hS(this, l_mediaFileType))))
 }
 fn UploadMediaSingleton__m_isMedia_2__pSS(this: int, p_mediaFileType: int, p_aMediaType: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-    var l_aMediaType: int = p_aMediaType
-        return jb(jt(jm_isReaderMedia_2__hSS(this, l_mediaFileType, l_aMediaType)) && jt(jm_isWriterMedia_2__hSS(this, l_mediaFileType, l_aMediaType)))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+    var l_aMediaType: int = jr_lhold(2, p_aMediaType)
+        return jr_fret(jb(jt(jm_isReaderMedia_2__hSS(this, l_mediaFileType, l_aMediaType)) && jt(jm_isWriterMedia_2__hSS(this, l_mediaFileType, l_aMediaType))))
 }
 fn UploadMediaSingleton__m_isReaderMedia_2__pSS(this: int, p_mediaFileType: int, p_aMediaType: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-    var l_aMediaType: int = p_aMediaType
-        return jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+    var l_aMediaType: int = jr_lhold(2, p_aMediaType)
+        return jr_fret(jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this)))
 }
 fn UploadMediaSingleton__m_isWriterMedia_2__pSS(this: int, p_mediaFileType: int, p_aMediaType: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-    var l_aMediaType: int = p_aMediaType
-        return jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+    var l_aMediaType: int = jr_lhold(2, p_aMediaType)
+        return jr_fret(jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this)))
 }
 fn UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap(this: int, p_mediaFileType: int, p_aMediaType: int, p_hashMap: int): int {
-    var l_mediaFileType: int = p_mediaFileType
-    var l_aMediaType: int = p_aMediaType
-    var l_hashMap: int = p_hashMap
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_mediaFileType: int = jr_lhold(1, p_mediaFileType)
+    var l_aMediaType: int = jr_lhold(2, p_aMediaType)
+    var l_hashMap: int = jr_lhold(3, p_hashMap)
         if jt(jm_containsKey_1__hS(l_hashMap, l_mediaFileType)) && jexc == 0 {
-            var l_mediaType: int = jm_get_1__hS(l_hashMap, l_mediaFileType)
+            var l_mediaType: int = jr_lset(4, jm_get_1__hS(l_hashMap, l_mediaFileType))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jm_compareTo_1__hS(l_mediaType, l_aMediaType) == 0)) && jexc == 0 {
-                return 1
+                return jr_fret(1)
             } else if jexc == 0 {
-                return 0
+                return jr_fret(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -22,7 +22,7 @@ fn RequestData__sget_REQUEST(): int {
 }
 fn RequestData__sset_REQUEST(v: int): int {
     RequestData__clinit()
-    RequestData__sv_REQUEST = v
+    RequestData__sv_REQUEST = jr_swap(RequestData__sv_REQUEST, v)
     return v
 }
 var RequestData__sv_PARAMETER: int = 0
@@ -32,7 +32,7 @@ fn RequestData__sget_PARAMETER(): int {
 }
 fn RequestData__sset_PARAMETER(v: int): int {
     RequestData__clinit()
-    RequestData__sv_PARAMETER = v
+    RequestData__sv_PARAMETER = jr_swap(RequestData__sv_PARAMETER, v)
     return v
 }
 var RequestData__sv_VIEWS: int = 0
@@ -42,7 +42,7 @@ fn RequestData__sget_VIEWS(): int {
 }
 fn RequestData__sset_VIEWS(v: int): int {
     RequestData__clinit()
-    RequestData__sv_VIEWS = v
+    RequestData__sv_VIEWS = jr_swap(RequestData__sv_VIEWS, v)
     return v
 }
 var RequestData__sv_VISITORS: int = 0
@@ -52,19 +52,27 @@ fn RequestData__sget_VISITORS(): int {
 }
 fn RequestData__sset_VISITORS(v: int): int {
     RequestData__clinit()
-    RequestData__sv_VISITORS = v
+    RequestData__sv_VISITORS = jr_swap(RequestData__sv_VISITORS, v)
     return v
 }
 fn RequestData__clinit(): int {
     if (RequestData__sinit != 0) {
+        if (RequestData__sinit == 2) {
+            return jr_noClassDef(jcid_RequestData)
+        }
         return 0
     }
     RequestData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RequestData__sv_REQUEST = jr_str("REQUESTDATA_REQUEST")
-    RequestData__sv_PARAMETER = jr_str("REQUESTDATA_PARAMETER")
-    RequestData__sv_VIEWS = jr_str("REQUESTDATA_VIEWS")
-    RequestData__sv_VISITORS = jr_str("REQUESTDATA_VISITORS")
+    RequestData__sv_REQUEST = jr_swap(RequestData__sv_REQUEST, jr_str("REQUESTDATA_REQUEST"))
+    RequestData__sv_PARAMETER = jr_swap(RequestData__sv_PARAMETER, jr_str("REQUESTDATA_PARAMETER"))
+    RequestData__sv_VIEWS = jr_swap(RequestData__sv_VIEWS, jr_str("REQUESTDATA_VIEWS"))
+    RequestData__sv_VISITORS = jr_swap(RequestData__sv_VISITORS, jr_str("REQUESTDATA_VISITORS"))
+    if (jexc != 0 && jx0 == 0) {
+        RequestData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RequestData__initFields(this: int): int {

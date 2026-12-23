@@ -22,16 +22,24 @@ fn DamageFloaters__sget_SINGLETON(): int {
 }
 fn DamageFloaters__sset_SINGLETON(v: int): int {
     DamageFloaters__clinit()
-    DamageFloaters__sv_SINGLETON = v
+    DamageFloaters__sv_SINGLETON = jr_swap(DamageFloaters__sv_SINGLETON, v)
     return v
 }
 fn DamageFloaters__clinit(): int {
     if (DamageFloaters__sinit != 0) {
+        if (DamageFloaters__sinit == 2) {
+            return jr_noClassDef(jcid_DamageFloaters)
+        }
         return 0
     }
     DamageFloaters__sinit = 1
+    jx0 := jexc
     Paintable__clinit()
-    DamageFloaters__sv_SINGLETON = DamageFloaters__new_0()
+    DamageFloaters__sv_SINGLETON = jr_swap(DamageFloaters__sv_SINGLETON, DamageFloaters__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DamageFloaters__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DamageFloaters__initFields(this: int): int {

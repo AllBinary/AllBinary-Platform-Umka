@@ -15,6 +15,7 @@
 
 // jclass Feature extends Object
 // jfield Feature name
+// jfieldref Feature name
 var Feature__sinit: int = 0
 var Feature__sv_hashtable: int = 0
 fn Feature__sget_hashtable(): int {
@@ -23,41 +24,51 @@ fn Feature__sget_hashtable(): int {
 }
 fn Feature__sset_hashtable(v: int): int {
     Feature__clinit()
-    Feature__sv_hashtable = v
+    Feature__sv_hashtable = jr_swap(Feature__sv_hashtable, v)
     return v
 }
 fn Feature__clinit(): int {
     if (Feature__sinit != 0) {
+        if (Feature__sinit == 2) {
+            return jr_noClassDef(jcid_Feature)
+        }
         return 0
     }
     Feature__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Feature__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
+    Feature__sv_hashtable = jr_swap(Feature__sv_hashtable, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        Feature__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Feature__initFields(this: int): int {
     return 0
 }
 fn Feature__init_1(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Feature__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Feature__uset_name(this, l_name)
         Feature__s_add_2__hSO(l_name, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO(ChangedGameFeatureListener__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Feature__new_1(p_name: int): int {
     Feature__clinit()
@@ -69,22 +80,26 @@ fn Feature__new_1(p_name: int): int {
     return this
 }
 fn Feature__s_getInstance_1__pS(p_name: int): int {
+    jr_fenter2(0, 1)
     Feature__clinit()
-    var l_name: int = p_name
-        return jm_get_1__hS(Feature__sget_hashtable(), l_name)
+    var l_name: int = jr_lhold(0, p_name)
+        return jr_fret(jm_get_1__hS(Feature__sget_hashtable(), l_name))
 }
 fn Feature__s_add_2__pSO(p_name: int, p_gameFeature: int): int {
+    jr_fenter2(0, 2)
     Feature__clinit()
-    var l_name: int = p_name
-    var l_gameFeature: int = p_gameFeature
+    var l_name: int = jr_lhold(0, p_name)
+    var l_gameFeature: int = jr_lhold(1, p_gameFeature)
         jm_put_2__hSO__xString_Feature(Feature__sget_hashtable(), l_name, l_gameFeature)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Feature__m_toString_0(this: int): int {
-        return jm_getName_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getName_0(this))
 }
 fn Feature__m_getName_0(this: int): int {
         return Feature__uget_name(this)

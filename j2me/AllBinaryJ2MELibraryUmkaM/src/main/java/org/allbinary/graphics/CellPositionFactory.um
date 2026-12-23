@@ -15,6 +15,7 @@
 
 // jclass CellPositionFactory extends Object
 // jfield CellPositionFactory logUtil NONE cellPositionArray columns rows
+// jfieldref CellPositionFactory logUtil NONE cellPositionArray
 var CellPositionFactory__sinit: int = 0
 var CellPositionFactory__sv_SINGLETON: int = 0
 fn CellPositionFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn CellPositionFactory__sget_SINGLETON(): int {
 }
 fn CellPositionFactory__sset_SINGLETON(v: int): int {
     CellPositionFactory__clinit()
-    CellPositionFactory__sv_SINGLETON = v
+    CellPositionFactory__sv_SINGLETON = jr_swap(CellPositionFactory__sv_SINGLETON, v)
     return v
 }
 fn CellPositionFactory__clinit(): int {
     if (CellPositionFactory__sinit != 0) {
+        if (CellPositionFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CellPositionFactory)
+        }
         return 0
     }
     CellPositionFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CellPositionFactory__sv_SINGLETON = CellPositionFactory__new_0()
+    CellPositionFactory__sv_SINGLETON = jr_swap(CellPositionFactory__sv_SINGLETON, CellPositionFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CellPositionFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CellPositionFactory__initFields(this: int): int {
@@ -44,7 +53,7 @@ fn CellPositionFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    CellPositionFactory__uset_cellPositionArray(this, jr_newArray2(0, 0))
+    CellPositionFactory__uset_cellPositionArray(this, jr_newArray2R(0, 0))
     if (jexc != 0) {
         return 0
     }
@@ -75,64 +84,68 @@ fn CellPositionFactory__new_0(): int {
     return this
 }
 fn CellPositionFactory__m_init_2__pII(this: int, p_columns: int, p_rows: int): int {
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
     var l_columns: int = p_columns
     var l_rows: int = p_rows
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Init: columns: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_columns)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" rows: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, l_rows)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(CellPositionFactory__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
+        jm_putF_3__hSOS(jr_tmp(CellPositionFactory__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_INIT(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        CellPositionFactory__uset_cellPositionArray(this, jr_newArray2(l_columns, l_rows))
+        CellPositionFactory__uset_cellPositionArray(this, jr_newArray2R(l_columns, l_rows))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CellPositionFactory__uset_columns(this, l_columns)
         CellPositionFactory__uset_rows(this, l_rows)
         {
             var l_column: int = 0
-            var jfirst_N68173: bool = true
+            var jfirst_N68187: bool = true
             for true {
-                if (!jfirst_N68173) {
+                if (!jfirst_N68187) {
                     l_column = ji(l_column + 1)
                 }
-                jfirst_N68173 = false
+                jfirst_N68187 = false
                 if (!jt(jb(l_column < l_columns))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_row: int = 0
-                var jfirst_N68181: bool = true
+                var jfirst_N68195: bool = true
                 for true {
-                    if (!jfirst_N68181) {
+                    if (!jfirst_N68195) {
                         l_row = ji(l_row + 1)
                     }
-                    jfirst_N68181 = false
+                    jfirst_N68195 = false
                     if (!jt(jb(l_row < l_rows))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_createInstance_2__hII(this, l_column, l_row)
                 if (jexc != 0) {
     break
@@ -145,61 +158,64 @@ fn CellPositionFactory__m_init_2__pII(this: int, p_columns: int, p_rows: int): i
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CellPositionFactory__m_getInstanceColRow_2__pII(this: int, p_i_column: int, p_i_row: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
     var l_i_column: int = p_i_column
     var l_i_row: int = p_i_row
-        var jret_N68429: int = 0
+        var jret_N68447: int = 0
         for true {
-            jret_N68429 = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row)
+            jret_N68447 = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_put_4__hSOSU(CellPositionFactory__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("columns: ")), jm_getColumns_0(this)), jr_str(" rows: ")), jm_getRows_0(this)), jr_str(" col: ")), l_i_column), jr_str(" row: ")), l_i_row)), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
+            jm_put_4__hSOSU(jr_tmp(CellPositionFactory__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(StringMaker__new_0(), jr_str("columns: "))), jm_getColumns_0(this)), jr_str(" rows: "))), jm_getRows_0(this)), jr_str(" col: ")), l_i_column), jr_str(" row: ")), l_i_row)), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return CellPositionFactory__uget_NONE(this)
+            return jr_fret(CellPositionFactory__uget_NONE(this))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68429
+    return jr_fret(jret_N68447)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CellPositionFactory__m_createInstance_2__pII(this: int, p_i_column: int, p_i_row: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_i_column: int = p_i_column
     var l_i_row: int = p_i_row
-        var l_cellPositionCanBeNull: int = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row)
+        var l_cellPositionCanBeNull: int = jr_lset(1, jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_cellPositionCanBeNull == 0)) {
-            l_cellPositionCanBeNull = CellPosition__new_4(l_i_column, l_i_row, CellPositionFactory__uget_columns(this), CellPositionFactory__uget_rows(this))
+            l_cellPositionCanBeNull = jr_lset(1, CellPosition__new_4(l_i_column, l_i_row, CellPositionFactory__uget_columns(this), CellPositionFactory__uget_rows(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row, l_cellPositionCanBeNull)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_cellPositionCanBeNull
+        return jr_fret(l_cellPositionCanBeNull)
 }
 fn CellPositionFactory__m_getColumns_0(this: int): int {
         return CellPositionFactory__uget_columns(this)

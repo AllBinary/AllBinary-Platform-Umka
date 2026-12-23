@@ -22,7 +22,7 @@ fn OrderData__sget_ORDERS(): int {
 }
 fn OrderData__sset_ORDERS(v: int): int {
     OrderData__clinit()
-    OrderData__sv_ORDERS = v
+    OrderData__sv_ORDERS = jr_swap(OrderData__sv_ORDERS, v)
     return v
 }
 var OrderData__sv_ORDER: int = 0
@@ -32,7 +32,7 @@ fn OrderData__sget_ORDER(): int {
 }
 fn OrderData__sset_ORDER(v: int): int {
     OrderData__clinit()
-    OrderData__sv_ORDER = v
+    OrderData__sv_ORDER = jr_swap(OrderData__sv_ORDER, v)
     return v
 }
 var OrderData__sv_ID: int = 0
@@ -42,7 +42,7 @@ fn OrderData__sget_ID(): int {
 }
 fn OrderData__sset_ID(v: int): int {
     OrderData__clinit()
-    OrderData__sv_ID = v
+    OrderData__sv_ID = jr_swap(OrderData__sv_ID, v)
     return v
 }
 var OrderData__sv_CUSTOMERCOMMENT: int = 0
@@ -52,7 +52,7 @@ fn OrderData__sget_CUSTOMERCOMMENT(): int {
 }
 fn OrderData__sset_CUSTOMERCOMMENT(v: int): int {
     OrderData__clinit()
-    OrderData__sv_CUSTOMERCOMMENT = v
+    OrderData__sv_CUSTOMERCOMMENT = jr_swap(OrderData__sv_CUSTOMERCOMMENT, v)
     return v
 }
 var OrderData__sv_CUSTOMERCANCELCOMMENT: int = 0
@@ -62,7 +62,7 @@ fn OrderData__sget_CUSTOMERCANCELCOMMENT(): int {
 }
 fn OrderData__sset_CUSTOMERCANCELCOMMENT(v: int): int {
     OrderData__clinit()
-    OrderData__sv_CUSTOMERCANCELCOMMENT = v
+    OrderData__sv_CUSTOMERCANCELCOMMENT = jr_swap(OrderData__sv_CUSTOMERCANCELCOMMENT, v)
     return v
 }
 var OrderData__sv_STORECOMMENT: int = 0
@@ -72,7 +72,7 @@ fn OrderData__sget_STORECOMMENT(): int {
 }
 fn OrderData__sset_STORECOMMENT(v: int): int {
     OrderData__clinit()
-    OrderData__sv_STORECOMMENT = v
+    OrderData__sv_STORECOMMENT = jr_swap(OrderData__sv_STORECOMMENT, v)
     return v
 }
 var OrderData__sv_STORECANCELCOMMENT: int = 0
@@ -82,22 +82,30 @@ fn OrderData__sget_STORECANCELCOMMENT(): int {
 }
 fn OrderData__sset_STORECANCELCOMMENT(v: int): int {
     OrderData__clinit()
-    OrderData__sv_STORECANCELCOMMENT = v
+    OrderData__sv_STORECANCELCOMMENT = jr_swap(OrderData__sv_STORECANCELCOMMENT, v)
     return v
 }
 fn OrderData__clinit(): int {
     if (OrderData__sinit != 0) {
+        if (OrderData__sinit == 2) {
+            return jr_noClassDef(jcid_OrderData)
+        }
         return 0
     }
     OrderData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OrderData__sv_ORDERS = jr_str("ORDERS")
-    OrderData__sv_ORDER = jr_str("ORDER")
-    OrderData__sv_ID = jr_str("ORDER_ID")
-    OrderData__sv_CUSTOMERCOMMENT = jr_str("ORDER_CUSTOMER_COMMENT")
-    OrderData__sv_CUSTOMERCANCELCOMMENT = jr_str("ORDER_CUSTOMER_CANCEL_COMMENT")
-    OrderData__sv_STORECOMMENT = jr_str("ORDER_STORE_COMMENT")
-    OrderData__sv_STORECANCELCOMMENT = jr_str("ORDER_STORE_CANCEL_COMMENT")
+    OrderData__sv_ORDERS = jr_swap(OrderData__sv_ORDERS, jr_str("ORDERS"))
+    OrderData__sv_ORDER = jr_swap(OrderData__sv_ORDER, jr_str("ORDER"))
+    OrderData__sv_ID = jr_swap(OrderData__sv_ID, jr_str("ORDER_ID"))
+    OrderData__sv_CUSTOMERCOMMENT = jr_swap(OrderData__sv_CUSTOMERCOMMENT, jr_str("ORDER_CUSTOMER_COMMENT"))
+    OrderData__sv_CUSTOMERCANCELCOMMENT = jr_swap(OrderData__sv_CUSTOMERCANCELCOMMENT, jr_str("ORDER_CUSTOMER_CANCEL_COMMENT"))
+    OrderData__sv_STORECOMMENT = jr_swap(OrderData__sv_STORECOMMENT, jr_str("ORDER_STORE_COMMENT"))
+    OrderData__sv_STORECANCELCOMMENT = jr_swap(OrderData__sv_STORECANCELCOMMENT, jr_str("ORDER_STORE_CANCEL_COMMENT"))
+    if (jexc != 0 && jx0 == 0) {
+        OrderData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OrderData__initFields(this: int): int {

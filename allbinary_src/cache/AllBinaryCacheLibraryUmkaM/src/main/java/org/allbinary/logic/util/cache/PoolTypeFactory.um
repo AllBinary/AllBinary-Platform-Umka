@@ -3,6 +3,7 @@
 
 // jclass PoolTypeFactory extends Object
 // jfield PoolTypeFactory VECTOR_POOL
+// jfieldref PoolTypeFactory VECTOR_POOL
 var PoolTypeFactory__sinit: int = 0
 var PoolTypeFactory__sv_instance: int = 0
 fn PoolTypeFactory__sget_instance(): int {
@@ -11,16 +12,24 @@ fn PoolTypeFactory__sget_instance(): int {
 }
 fn PoolTypeFactory__sset_instance(v: int): int {
     PoolTypeFactory__clinit()
-    PoolTypeFactory__sv_instance = v
+    PoolTypeFactory__sv_instance = jr_swap(PoolTypeFactory__sv_instance, v)
     return v
 }
 fn PoolTypeFactory__clinit(): int {
     if (PoolTypeFactory__sinit != 0) {
+        if (PoolTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PoolTypeFactory)
+        }
         return 0
     }
     PoolTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PoolTypeFactory__sv_instance = PoolTypeFactory__new_0()
+    PoolTypeFactory__sv_instance = jr_swap(PoolTypeFactory__sv_instance, PoolTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PoolTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PoolTypeFactory__initFields(this: int): int {

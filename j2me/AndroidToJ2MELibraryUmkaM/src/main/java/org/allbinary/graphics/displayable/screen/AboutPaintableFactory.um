@@ -15,6 +15,7 @@
 
 // jclass AboutPaintableFactory extends Object
 // jfield AboutPaintableFactory paintableArray
+// jfieldref AboutPaintableFactory paintableArray
 var AboutPaintableFactory__sinit: int = 0
 var AboutPaintableFactory__sv_instance: int = 0
 fn AboutPaintableFactory__sget_instance(): int {
@@ -23,20 +24,28 @@ fn AboutPaintableFactory__sget_instance(): int {
 }
 fn AboutPaintableFactory__sset_instance(v: int): int {
     AboutPaintableFactory__clinit()
-    AboutPaintableFactory__sv_instance = v
+    AboutPaintableFactory__sv_instance = jr_swap(AboutPaintableFactory__sv_instance, v)
     return v
 }
 fn AboutPaintableFactory__clinit(): int {
     if (AboutPaintableFactory__sinit != 0) {
+        if (AboutPaintableFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AboutPaintableFactory)
+        }
         return 0
     }
     AboutPaintableFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AboutPaintableFactory__sv_instance = AboutPaintableFactory__new_0()
+    AboutPaintableFactory__sv_instance = jr_swap(AboutPaintableFactory__sv_instance, AboutPaintableFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AboutPaintableFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AboutPaintableFactory__initFields(this: int): int {
-    AboutPaintableFactory__uset_paintableArray(this, jr_arrayOf([]int{NullPaintable__s_getInstance_0()}))
+    AboutPaintableFactory__uset_paintableArray(this, jr_arrayOfR([]int{NullPaintable__s_getInstance_0()}))
     if (jexc != 0) {
         return 0
     }

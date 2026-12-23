@@ -15,6 +15,7 @@
 
 // jclass GDResources extends Object
 // jfield GDResources resourceStringArray currentLayoutRequiredTotal
+// jfieldref GDResources resourceStringArray
 var GDResources__sinit: int = 0
 var GDResources__sv_instance: int = 0
 fn GDResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GDResources__sget_instance(): int {
 }
 fn GDResources__sset_instance(v: int): int {
     GDResources__clinit()
-    GDResources__sv_instance = v
+    GDResources__sv_instance = jr_swap(GDResources__sv_instance, v)
     return v
 }
 fn GDResources__clinit(): int {
     if (GDResources__sinit != 0) {
+        if (GDResources__sinit == 2) {
+            return jr_noClassDef(jcid_GDResources)
+        }
         return 0
     }
     GDResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GDResources__sv_instance = GDResources__new_0()
+    GDResources__sv_instance = jr_swap(GDResources__sv_instance, GDResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GDResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GDResources__initFields(this: int): int {

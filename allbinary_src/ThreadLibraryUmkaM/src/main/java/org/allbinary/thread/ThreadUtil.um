@@ -15,6 +15,7 @@
 
 // jclass ThreadUtil extends Object
 // jfield ThreadUtil logUtil JOIN
+// jfieldref ThreadUtil logUtil JOIN
 var ThreadUtil__sinit: int = 0
 var ThreadUtil__sv_instance: int = 0
 fn ThreadUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ThreadUtil__sget_instance(): int {
 }
 fn ThreadUtil__sset_instance(v: int): int {
     ThreadUtil__clinit()
-    ThreadUtil__sv_instance = v
+    ThreadUtil__sv_instance = jr_swap(ThreadUtil__sv_instance, v)
     return v
 }
 fn ThreadUtil__clinit(): int {
     if (ThreadUtil__sinit != 0) {
+        if (ThreadUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ThreadUtil)
+        }
         return 0
     }
     ThreadUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThreadUtil__sv_instance = ThreadUtil__new_0()
+    ThreadUtil__sv_instance = jr_swap(ThreadUtil__sv_instance, ThreadUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThreadUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThreadUtil__initFields(this: int): int {
@@ -67,32 +76,36 @@ fn ThreadUtil__s_getInstance_0(): int {
         return ThreadUtil__sget_instance()
 }
 fn ThreadUtil__m_isRunning_1__pO__xThread(this: int, p_thread: int): int {
-    var l_thread: int = p_thread
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_thread: int = jr_lhold(1, p_thread)
         if jt(jb(jt(jb(l_thread != 0)) && jt(jm_isAlive_0(l_thread)))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ThreadUtil__m_join_1__pO__xThread(this: int, p_thread: int): int {
-    var l_thread: int = p_thread
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_thread: int = jr_lhold(1, p_thread)
         if jt(jm_isRunning_1__hO__xThread(ThreadUtil__s_getInstance_0(), l_thread)) && jexc == 0 {
             jm_putF_3__hSOS(ThreadUtil__uget_logUtil(this), jr_str("Waiting for Thread To Join/End"), this, ThreadUtil__uget_JOIN(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_join_0(l_thread)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

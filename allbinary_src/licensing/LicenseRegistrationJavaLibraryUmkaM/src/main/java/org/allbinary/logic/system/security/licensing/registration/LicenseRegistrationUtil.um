@@ -17,10 +17,18 @@
 var LicenseRegistrationUtil__sinit: int = 0
 fn LicenseRegistrationUtil__clinit(): int {
     if (LicenseRegistrationUtil__sinit != 0) {
+        if (LicenseRegistrationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseRegistrationUtil)
+        }
         return 0
     }
     LicenseRegistrationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LicenseRegistrationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseRegistrationUtil__initFields(this: int): int {
@@ -47,11 +55,12 @@ fn LicenseRegistrationUtil__new_0(): int {
     return this
 }
 fn LicenseRegistrationUtil__s_process_2__pOS(p_abeClientInformation: int, p_registrationId: int): int {
+    jr_fenter2(0, 6)
     LicenseRegistrationUtil__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_registrationId: int = p_registrationId
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_registrationId: int = jr_lhold(1, p_registrationId)
         for true {
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -59,7 +68,7 @@ fn LicenseRegistrationUtil__s_process_2__pOS(p_abeClientInformation: int, p_regi
             if (jexc != 0) {
     break
     }
-            var l_registrationConfiguration: int = RegistrationConfiguration__s_getInstance_0()
+            var l_registrationConfiguration: int = jr_lset(3, RegistrationConfiguration__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -71,7 +80,7 @@ fn LicenseRegistrationUtil__s_process_2__pOS(p_abeClientInformation: int, p_regi
             if (jexc != 0) {
     break
     }
-            var l_hashtable: int = jm_toHashtable_0(l_abeClientInformation)
+            var l_hashtable: int = jr_lset(4, jm_toHashtable_0(l_abeClientInformation))
             if (jexc != 0) {
     break
     }
@@ -90,16 +99,15 @@ fn LicenseRegistrationUtil__s_process_2__pOS(p_abeClientInformation: int, p_regi
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             PreLogUtil__s_putOE_4__hSSSU(jr_str("License Registration Exception"), jr_str("LicenseRegistrationUtil"), jr_str("License Registration"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

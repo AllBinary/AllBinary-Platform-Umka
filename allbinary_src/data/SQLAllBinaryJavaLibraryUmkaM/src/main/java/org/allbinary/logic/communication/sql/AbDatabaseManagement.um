@@ -7,13 +7,22 @@
 
 // jclass AbDatabaseManagement extends AbSqlBean
 // jfield AbDatabaseManagement logUtil commonStrings sqlCommandLog GRANT_ALL DOT_STAR TO AT_LOCALHOST IDENTIFIED_BY WITH_GRANT_OPTION FAILED GET_HOST_NAME METHOD_ADD_USER METHOD_ADD_USERS METHOD_ADD_DB METHOD_ADD_DATABASES METHOD_ADD_TABLES UNABLE_TO_CREATE_USER UNABLE_TO_CREATE_DATABASE UNABLE_TO_CREATE_TABLES ADD_TABLES_RESULTS_LABEL
+// jfieldref AbDatabaseManagement logUtil commonStrings sqlCommandLog GRANT_ALL DOT_STAR TO AT_LOCALHOST IDENTIFIED_BY WITH_GRANT_OPTION FAILED GET_HOST_NAME METHOD_ADD_USER METHOD_ADD_USERS METHOD_ADD_DB METHOD_ADD_DATABASES METHOD_ADD_TABLES UNABLE_TO_CREATE_USER UNABLE_TO_CREATE_DATABASE UNABLE_TO_CREATE_TABLES ADD_TABLES_RESULTS_LABEL
 var AbDatabaseManagement__sinit: int = 0
 fn AbDatabaseManagement__clinit(): int {
     if (AbDatabaseManagement__sinit != 0) {
+        if (AbDatabaseManagement__sinit == 2) {
+            return jr_noClassDef(jcid_AbDatabaseManagement)
+        }
         return 0
     }
     AbDatabaseManagement__sinit = 1
+    jx0 := jexc
     AbSqlBean__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbDatabaseManagement__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbDatabaseManagement__initFields(this: int): int {
@@ -100,16 +109,18 @@ fn AbDatabaseManagement__initFields(this: int): int {
     return 0
 }
 fn AbDatabaseManagement__init_1(this: int, p_databaseConnectionInfoInterface: int): int {
-    var l_databaseConnectionInfoInterface: int = p_databaseConnectionInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_databaseConnectionInfoInterface: int = jr_lhold(1, p_databaseConnectionInfoInterface)
         AbSqlBean__init_1(this, l_databaseConnectionInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbDatabaseManagement__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbDatabaseManagement__new_1(p_databaseConnectionInfoInterface: int): int {
     AbDatabaseManagement__clinit()
@@ -121,16 +132,18 @@ fn AbDatabaseManagement__new_1(p_databaseConnectionInfoInterface: int): int {
     return this
 }
 fn AbDatabaseManagement__init_b_1(this: int, p_connectionInfo: int): int {
-    var l_connectionInfo: int = p_connectionInfo
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_connectionInfo: int = jr_lhold(1, p_connectionInfo)
         AbSqlBean__init_1(this, l_connectionInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbDatabaseManagement__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbDatabaseManagement__new_b_1(p_connectionInfo: int): int {
     AbDatabaseManagement__clinit()
@@ -142,110 +155,115 @@ fn AbDatabaseManagement__new_b_1(p_connectionInfo: int): int {
     return this
 }
 fn AbDatabaseManagement__m_getHostName_0(this: int): int {
-        var jret_N71333: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71349: int = 0
         for true {
-            var l_addr: int = InetAddress__s_getLocalHost_0()
+            var l_addr: int = jr_lset(1, InetAddress__s_getLocalHost_0())
             if (jexc != 0) {
     break
     }
-            jret_N71333 = jm_getHostName_0(l_addr)
+            jret_N71349 = jm_getHostName_0(l_addr)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this), AbDatabaseManagement__uget_FAILED(this), this, AbDatabaseManagement__uget_GET_HOST_NAME(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71333
+    return jr_fret(jret_N71349)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbDatabaseManagement__m_addDbUser_4__pSSSS(this: int, p_hostName: int, p_db: int, p_userName: int, p_password: int): int {
-    var l_hostName: int = p_hostName
-    var l_db: int = p_db
-    var l_userName: int = p_userName
-    var l_password: int = p_password
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_hostName: int = jr_lhold(2, p_hostName)
+    var l_db: int = jr_lhold(3, p_db)
+    var l_userName: int = jr_lhold(4, p_userName)
+    var l_password: int = jr_lhold(5, p_password)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_GRANT_ALL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_db)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_DOT_STAR(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_TO(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_userName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_hostName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_IDENTIFIED_BY(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_password)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_WITH_GRANT_OPTION(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+        var l_sqlStatement: int = jr_lset(6, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this), l_sqlStatement)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbSqlBean__m_executeSQLStatement_1__hS(this, l_sqlStatement)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 1
+        return jr_fret(1)
 }
 fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: int, p_db: int, p_userName: int, p_password: int): int {
-    var l_db: int = p_db
-    var l_userName: int = p_userName
-    var l_password: int = p_password
-        var jret_N72151: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_db: int = jr_lhold(1, p_db)
+    var l_userName: int = jr_lhold(2, p_userName)
+    var l_password: int = jr_lhold(3, p_password)
+        var jret_N72196: int = 0
         for true {
             jm_addDbUser_4__hSSSS(this, AbDatabaseManagement__uget_AT_LOCALHOST(this), l_db, l_userName, l_password)
             if (jexc != 0) {
     break
     }
-            var l_hostName: int = jm_getHostName_0(this)
+            var l_hostName: int = jr_lset(4, jm_getHostName_0(this))
             if (jexc != 0) {
     break
     }
@@ -255,35 +273,36 @@ fn AbDatabaseManagement__m_addDbUser_3__pSSS(this: int, p_db: int, p_userName: i
     break
     }
             }
-            jret_N72151 = 1
+            jret_N72196 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_USER(this), l_userName), this, AbDatabaseManagement__uget_METHOD_ADD_USER(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72151
+    return jr_fret(jret_N72196)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbDatabaseManagement__m_addDb_1__pS(this: int, p_db: int): int {
-    var l_db: int = p_db
-        var jret_N72546: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_db: int = jr_lhold(1, p_db)
+        var jret_N72601: int = 0
         for true {
-            var l_sqlStatement: int = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings(this)), l_db)
+            var l_sqlStatement: int = jr_lset(2, jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings(this)), l_db))
             if (jexc != 0) {
     break
     }
@@ -299,28 +318,27 @@ fn AbDatabaseManagement__m_addDb_1__pS(this: int, p_db: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72546 = Boolean__s_valueOf_1__hZ(1)
+            jret_N72601 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_DATABASE(this), l_db), this, AbDatabaseManagement__uget_METHOD_ADD_DB(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72546
+    return jr_fret(jret_N72601)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

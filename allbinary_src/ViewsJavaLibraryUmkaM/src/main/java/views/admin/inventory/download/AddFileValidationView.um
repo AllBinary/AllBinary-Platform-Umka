@@ -15,6 +15,7 @@
 
 // jclass AddFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface
 // jfield AddFileValidationView logUtil basicItemData
+// jfieldref AddFileValidationView logUtil basicItemData
 var AddFileValidationView__sinit: int = 0
 var AddFileValidationView__sv_ADDPRODUCT: int = 0
 fn AddFileValidationView__sget_ADDPRODUCT(): int {
@@ -23,7 +24,7 @@ fn AddFileValidationView__sget_ADDPRODUCT(): int {
 }
 fn AddFileValidationView__sset_ADDPRODUCT(v: int): int {
     AddFileValidationView__clinit()
-    AddFileValidationView__sv_ADDPRODUCT = v
+    AddFileValidationView__sv_ADDPRODUCT = jr_swap(AddFileValidationView__sv_ADDPRODUCT, v)
     return v
 }
 var AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE: int = 0
@@ -33,17 +34,25 @@ fn AddFileValidationView__sget_ADDANOTHERDOWNLOADABLE(): int {
 }
 fn AddFileValidationView__sset_ADDANOTHERDOWNLOADABLE(v: int): int {
     AddFileValidationView__clinit()
-    AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE = v
+    AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE = jr_swap(AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE, v)
     return v
 }
 fn AddFileValidationView__clinit(): int {
     if (AddFileValidationView__sinit != 0) {
+        if (AddFileValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_AddFileValidationView)
+        }
         return 0
     }
     AddFileValidationView__sinit = 1
+    jx0 := jexc
     DownloadableInventoryItemView__clinit()
-    AddFileValidationView__sv_ADDPRODUCT = jr_str("Finish")
-    AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE = jr_str("Add Another")
+    AddFileValidationView__sv_ADDPRODUCT = jr_swap(AddFileValidationView__sv_ADDPRODUCT, jr_str("Finish"))
+    AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE = jr_swap(AddFileValidationView__sv_ADDANOTHERDOWNLOADABLE, jr_str("Add Another"))
+    if (jexc != 0 && jx0 == 0) {
+        AddFileValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AddFileValidationView__initFields(this: int): int {
@@ -58,16 +67,18 @@ fn AddFileValidationView__initFields(this: int): int {
     return 0
 }
 fn AddFileValidationView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         DownloadableInventoryItemView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AddFileValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddFileValidationView__new_1(p_transformInfoInterface: int): int {
     AddFileValidationView__clinit()
@@ -79,14 +90,16 @@ fn AddFileValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn AddFileValidationView__m_isValid_0(this: int): int {
-        var jret_N79396: int = 0
+    jr_fenter2(1, 22)
+    jr_lhold(1, this)
+        var jret_N79406: int = 0
         for true {
-            var l_command: int = jm_get_1__hS(jm_getRequestHashMap_0(this), GLOBALS2__sget_ADMINCOMMAND())
+            var l_command: int = jr_lset(2, jr_cast(jm_get_1__hS(jm_getRequestHashMap_0(this), GLOBALS2__sget_ADMINCOMMAND()), jccid_String))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_command)) || jt((jb(jt(jb(jm_compareTo_1__hS(l_command, AddFileValidationView__sget_ADDPRODUCT()) != 0)) && jt(jb(jm_compareTo_1__hS(l_command, AddFileValidationView__uget_ADDANOTHERDOWNLOADABLE(this)) != 0))))))) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jr_concat(jr_str("Invalid AdminCommand="), l_command), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -95,7 +108,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N79396 = Boolean__s_valueOf_1__hZ(0)
+                jret_N79406 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -105,7 +118,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
     break
     }
             for true {
-                var l_inventoryEntity: int = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+                var l_inventoryEntity: int = jr_lset(3, jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
@@ -116,9 +129,8 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_MoneyException))) {
-                var l_e: int = jexc
-                jexc = 0
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_e: int = jr_catchTake(4)
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_put_4__hSOSU(AddFileValidationView__uget_logUtil(this), jr_str("Existing Item With MoneyException"), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)), l_e)
                     if (jexc != 0) {
     break
@@ -132,7 +144,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(AddFileValidationView__uget_itemInterface(this) == 0)) {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jr_str("Item Does Not Exist"), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -141,14 +153,14 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N79396 = Boolean__s_valueOf_1__hZ(0)
+                jret_N79406 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             }
-            if jt(jb(jm_isValid_0(BasicItemValidation__new_1(AddFileValidationView__uget_itemInterface(this))) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jb(jr_tmp(jm_isValid_0(BasicItemValidation__new_1(AddFileValidationView__uget_itemInterface(this)))) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jr_str("BasicItem is not valid"), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -157,7 +169,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N79396 = Boolean__s_valueOf_1__hZ(0)
+                jret_N79406 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -166,20 +178,20 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+            var l_storeFrontInterface: int = jr_lset(5, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this))))
             if (jexc != 0) {
     break
     }
-            var l_fullCategory: int = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), URLGLOBALS__s_getWebappPath_0()), jm_getCurrentHostNamePath_0(l_storeFrontInterface)), jm_getCategory_0(AddFileValidationView__uget_itemInterface(this))))
+            var l_fullCategory: int = jr_lset(6, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), URLGLOBALS__s_getWebappPath_0())), jm_getCurrentHostNamePath_0(l_storeFrontInterface))), jm_getCategory_0(AddFileValidationView__uget_itemInterface(this)))))
             if (jexc != 0) {
     break
     }
-            var l_categoryFile: int = AbFile__s_createAbFile_1__hS(l_fullCategory)
+            var l_categoryFile: int = jr_lset(7, AbFile__s_createAbFile_1__hS(l_fullCategory))
             if (jexc != 0) {
     break
     }
             if jt(jnot(jm_isDirectory_0(l_categoryFile))) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jr_concat(jr_str("Category Does Not Exist: "), l_fullCategory), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -188,7 +200,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N79396 = Boolean__s_valueOf_1__hZ(0)
+                jret_N79406 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -197,13 +209,13 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_downloadableFileObject: int = jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_FILE())
+            var l_downloadableFileObject: int = jr_lset(8, jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_FILE()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_downloadableFileObject)) && jexc == 0 {
-                var l_fileItem: int = l_downloadableFileObject
-                var l_fileName: int = jm_getName_0(l_fileItem)
+                var l_fileItem: int = jr_lset(9, jr_cast(l_downloadableFileObject, jccid_FileItem))
+                var l_fileName: int = jr_lset(10, jm_getName_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -215,8 +227,8 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_isValid_2__hSL(this, l_fileName, l_size) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-                    jret_N79396 = Boolean__s_valueOf_1__hZ(0)
+                if jt(jb(jr_tmp(jm_isValid_2__hSL(this, l_fileName, l_size)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                    jret_N79406 = Boolean__s_valueOf_1__hZ(0)
                     if (jexc == 0) {
     jexc = -1
     }
@@ -226,7 +238,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                     if (jexc != 0) {
     break
     }
-                    jm_put_2__hSS(jm_getRequestHashMap_0(this), DownloadItemData__sget_SIZE(), jr_strOfLong(l_size))
+                    jm_put_2__hSS(jr_tmp(jm_getRequestHashMap_0(this)), jr_tmp(DownloadItemData__sget_SIZE()), jr_strOfLong(l_size))
                     if (jexc != 0) {
     break
     }
@@ -243,13 +255,13 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_licenseFileObject: int = jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_LICENSE_FILE())
+            var l_licenseFileObject: int = jr_lset(11, jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_LICENSE_FILE()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_licenseFileObject)) && jexc == 0 {
-                var l_fileItem: int = l_licenseFileObject
-                var l_fileName: int = jm_getName_0(l_fileItem)
+                var l_fileItem: int = jr_lset(12, jr_cast(l_licenseFileObject, jccid_FileItem))
+                var l_fileName: int = jr_lset(13, jm_getName_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -261,7 +273,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_isValid_2__hSL(this, l_fileName, l_size) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                if jt(jb(jr_tmp(jm_isValid_2__hSL(this, l_fileName, l_size)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
                 } else if jexc == 0 {
                     jm_processFile_1__hO__xFileItem(this, l_fileItem)
                     if (jexc != 0) {
@@ -280,13 +292,13 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_extraFilesObject: int = jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_EXTRA_FILES())
+            var l_extraFilesObject: int = jr_lset(14, jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_EXTRA_FILES()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_extraFilesObject)) && jexc == 0 {
-                var l_fileItem: int = l_extraFilesObject
-                var l_fileName: int = jm_getName_0(l_fileItem)
+                var l_fileItem: int = jr_lset(15, jr_cast(l_extraFilesObject, jccid_FileItem))
+                var l_fileName: int = jr_lset(16, jm_getName_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -298,7 +310,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_isValid_2__hSL(this, l_fileName, l_size) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                if jt(jb(jr_tmp(jm_isValid_2__hSL(this, l_fileName, l_size)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
                 } else if jexc == 0 {
                     jm_processFile_1__hO__xFileItem(this, l_fileItem)
                     if (jexc != 0) {
@@ -321,54 +333,54 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_hashMap: int = jm_getRequestHashMap_0(this)
+            var l_hashMap: int = jr_lset(17, jm_getRequestHashMap_0(this))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashMap, jgetf_ID(AddFileValidationView__uget_basicItemData(this)), jm_getId_0(AddFileValidationView__uget_itemInterface(this)))
+            jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_ID(AddFileValidationView__uget_basicItemData(this))), jm_getId_0(AddFileValidationView__uget_itemInterface(this)))
             if (jexc != 0) {
     break
     }
-            var l_licenseObject: int = jm_get_1__hS(l_hashMap, DownloadItemData__sget_LICENSE_FILE())
+            var l_licenseObject: int = jr_lset(18, jm_get_1__hS(l_hashMap, DownloadItemData__sget_LICENSE_FILE()))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_licenseObject != 0)) {
-                jm_put_2__hSS(l_hashMap, DownloadItemData__sget_LICENSE_FILE(), jm_getName_0((l_licenseObject)))
+                jm_put_2__hSS(l_hashMap, jr_tmp(DownloadItemData__sget_LICENSE_FILE()), jm_getName_0((jr_cast(l_licenseObject, jccid_FileItem))))
                 if (jexc != 0) {
     break
     }
             } else {
-                jm_put_2__hSS(l_hashMap, DownloadItemData__sget_LICENSE_FILE(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+                jm_put_2__hSS(l_hashMap, jr_tmp(DownloadItemData__sget_LICENSE_FILE()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
             }
-            var l_fileObject: int = jm_get_1__hS(l_hashMap, DownloadItemData__sget_FILE())
+            var l_fileObject: int = jr_lset(19, jm_get_1__hS(l_hashMap, DownloadItemData__sget_FILE()))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_fileObject != 0)) {
-                jm_put_2__hSS(l_hashMap, DownloadItemData__sget_FILE(), jm_getName_0((l_fileObject)))
+                jm_put_2__hSS(l_hashMap, jr_tmp(DownloadItemData__sget_FILE()), jm_getName_0((jr_cast(l_fileObject, jccid_FileItem))))
                 if (jexc != 0) {
     break
     }
             } else {
-                jm_put_2__hSS(l_hashMap, DownloadItemData__sget_FILE(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+                jm_put_2__hSS(l_hashMap, jr_tmp(DownloadItemData__sget_FILE()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
             }
-            AddFileValidationView__uset_downloadableItem(this, DownloadableItem__new_1(l_hashMap))
+            AddFileValidationView__uset_downloadableItem(this, DownloadableItem__new_b_1(l_hashMap))
             if (jexc != 0) {
     break
     }
-            var l_downloadableItemValidation: int = DownloadableItemValidation__new_1(AddFileValidationView__uget_downloadableItem(this))
+            var l_downloadableItemValidation: int = jr_lset(20, DownloadableItemValidation__new_1(AddFileValidationView__uget_downloadableItem(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_isValid_0(l_downloadableItemValidation) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jb(jr_tmp(jm_isValid_0(l_downloadableItemValidation)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jr_str("DownloadableItem is not valid"), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
@@ -377,7 +389,7 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N79396 = Boolean__s_valueOf_1__hZ(0)
+                jret_N79406 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -386,34 +398,33 @@ fn AddFileValidationView__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N79396 = Boolean__s_valueOf_1__hZ(1)
+            jret_N79406 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(21)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AddFileValidationView__uget_logUtil(this), jr_str("Exception in validation"), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N79396
+    return jr_fret(jret_N79406)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddFileValidationView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -423,18 +434,20 @@ fn AddFileValidationView__m_toValidationInfoNode_1__pO__xDocument(this: int, p_d
         return 0
 }
 fn AddFileValidationView__m_validationInfo_0(this: int): int {
-        var jret_N83422: int = 0
+    jr_fenter2(1, 21)
+    jr_lhold(1, this)
+        var jret_N83520: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_lset(2, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
-            var l_command: int = jm_get_1__hS(jm_getRequestHashMap_0(this), GLOBALS2__sget_ADMINCOMMAND())
+            var l_command: int = jr_lset(3, jr_cast(jm_get_1__hS(jm_getRequestHashMap_0(this), GLOBALS2__sget_ADMINCOMMAND()), jccid_String))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_command)) || jt((jb(jt(jb(jm_compareTo_1__hS(l_command, AddFileValidationView__sget_ADDPRODUCT()) != 0)) && jt(jb(jm_compareTo_1__hS(l_command, AddFileValidationView__uget_ADDANOTHERDOWNLOADABLE(this)) != 0))))))) && jexc == 0 {
-                jret_N83422 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+                jret_N83520 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
                 if (jexc == 0) {
     jexc = -1
     }
@@ -444,8 +457,8 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(AddFileValidationView__uget_itemInterface(this) == 0)) {
-                var l_ITEM_NOT_FOUND: int = jr_str("Item Does Not Exist")
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_ITEM_NOT_FOUND: int = jr_lset(4, jr_str("Item Does Not Exist"))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), l_ITEM_NOT_FOUND, this, jr_str("validationInfo()"))
                     if (jexc != 0) {
     break
@@ -454,17 +467,17 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N83422 = l_ITEM_NOT_FOUND
+                jret_N83520 = l_ITEM_NOT_FOUND
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             }
-            var l_basicItemValidation: int = BasicItemValidation__new_1(AddFileValidationView__uget_itemInterface(this))
+            var l_basicItemValidation: int = jr_lset(5, BasicItemValidation__new_1(AddFileValidationView__uget_itemInterface(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_isValid_0(l_basicItemValidation) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+            if jt(jb(jr_tmp(jm_isValid_0(l_basicItemValidation)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(l_basicItemValidation))
                 if (jexc != 0) {
     break
@@ -477,15 +490,15 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+            var l_storeFrontInterface: int = jr_lset(6, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this))))
             if (jexc != 0) {
     break
     }
-            var l_fullCategory: int = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), URLGLOBALS__s_getWebappPath_0()), jm_getCurrentHostNamePath_0(l_storeFrontInterface)), jm_getCategory_0(AddFileValidationView__uget_itemInterface(this))))
+            var l_fullCategory: int = jr_lset(7, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), URLGLOBALS__s_getWebappPath_0())), jm_getCurrentHostNamePath_0(l_storeFrontInterface))), jm_getCategory_0(AddFileValidationView__uget_itemInterface(this)))))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jr_concat(jr_str("Category: "), l_fullCategory), this, jr_str("validationInfo()"))
                 if (jexc != 0) {
     break
@@ -494,7 +507,7 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_categoryFile: int = AbFile__s_createAbFile_1__hS(l_fullCategory)
+            var l_categoryFile: int = jr_lset(8, AbFile__s_createAbFile_1__hS(l_fullCategory))
             if (jexc != 0) {
     break
     }
@@ -519,13 +532,13 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_downloadableFileObject: int = jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_FILE())
+            var l_downloadableFileObject: int = jr_lset(9, jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_FILE()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_downloadableFileObject)) && jexc == 0 {
-                var l_fileItem: int = l_downloadableFileObject
-                var l_fileName: int = jm_getName_0(l_fileItem)
+                var l_fileItem: int = jr_lset(10, jr_cast(l_downloadableFileObject, jccid_FileItem))
+                var l_fileName: int = jr_lset(11, jm_getName_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -550,13 +563,13 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_licenseFileObject: int = jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_LICENSE_FILE())
+            var l_licenseFileObject: int = jr_lset(12, jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_LICENSE_FILE()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_licenseFileObject)) && jexc == 0 {
-                var l_fileItem: int = l_licenseFileObject
-                var l_fileName: int = jm_getName_0(l_fileItem)
+                var l_fileItem: int = jr_lset(13, jr_cast(l_licenseFileObject, jccid_FileItem))
+                var l_fileName: int = jr_lset(14, jm_getName_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -573,13 +586,13 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_extraFilesObject: int = jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_EXTRA_FILES())
+            var l_extraFilesObject: int = jr_lset(15, jm_get_1__hS(jm_getRequestHashMap_0(this), DownloadItemData__sget_EXTRA_FILES()))
             if (jexc != 0) {
     break
     }
             if jt(jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0(), l_extraFilesObject)) && jexc == 0 {
-                var l_fileItem: int = l_extraFilesObject
-                var l_fileName: int = jm_getName_0(l_fileItem)
+                var l_fileItem: int = jr_lset(16, jr_cast(l_extraFilesObject, jccid_FileItem))
+                var l_fileName: int = jr_lset(17, jm_getName_0(l_fileItem))
                 if (jexc != 0) {
     break
     }
@@ -597,16 +610,16 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(AddFileValidationView__uget_downloadableItem(this) != 0)) {
-                var l_downloadableItemValidation: int = DownloadableItemValidation__new_1(AddFileValidationView__uget_downloadableItem(this))
+                var l_downloadableItemValidation: int = jr_lset(18, DownloadableItemValidation__new_1(AddFileValidationView__uget_downloadableItem(this)))
                 if (jexc != 0) {
     break
     }
-                if jt(jb(jm_isValid_0(l_downloadableItemValidation) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-                    var l_log: int = jm_validationInfo_0(l_downloadableItemValidation)
+                if jt(jb(jr_tmp(jm_isValid_0(l_downloadableItemValidation)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+                    var l_log: int = jr_lset(19, jm_validationInfo_0(l_downloadableItemValidation))
                     if (jexc != 0) {
     break
     }
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                         jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), l_log, this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                         if (jexc != 0) {
     break
@@ -628,220 +641,225 @@ fn AddFileValidationView__m_validationInfo_0(this: int): int {
     break
     }
             }
-            jret_N83422 = jm_toString_0(l_stringBuffer)
+            jret_N83520 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(20)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AddFileValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Getting Validation Info")
+            return jr_fret(jr_str("Error Getting Validation Info"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N83422
+    return jr_fret(jret_N83520)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddFileValidationView__m_isValid_2__pSL(this: int, p_fileName: int, p_size: int): int {
-    var l_fileName: int = p_fileName
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_fileName: int = jr_lhold(2, p_fileName)
     var l_size: int = p_size
-        var l_fileData: int = FileData__s_getInstance_0()
+        var l_fileData: int = jr_lset(3, FileData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_size > jgetf_MINDOWNLOADABLEFILESIZE(l_fileData))) && jexc == 0 {
             if jt(jb(l_size < jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData))) && jexc == 0 {
                 if jt(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_fileName, jgetf_MINLEN(l_fileData), jgetf_MAXLEN(l_fileData)))) && jexc == 0 {
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        var l_stringBuffer: int = StringMaker__new_0()
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                         jm_append_1__hS(l_stringBuffer, jr_str("File name is not valid: "))
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                         jm_append_1__hS(l_stringBuffer, l_fileName)
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                        jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
+                        jm_putF_3__hSOS(jr_tmp(AddFileValidationView__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     }
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                    return Boolean__s_valueOf_1__hZ(0)
+                    return jr_fret(Boolean__s_valueOf_1__hZ(0))
                 } else if jexc == 0 {
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("File Size To Large: "))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_appendlong_1__hL(l_stringBuffer, l_size)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str(">"))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_appendint_1__hI(l_stringBuffer, jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                    jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
+                    jm_putF_3__hSOS(jr_tmp(AddFileValidationView__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return Boolean__s_valueOf_1__hZ(0)
+                return jr_fret(Boolean__s_valueOf_1__hZ(0))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("File Size To Small: "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_appendlong_1__hL(l_stringBuffer, l_size)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str(">"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_appendint_1__hI(l_stringBuffer, jgetf_MINDOWNLOADABLEFILESIZE(l_fileData))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_putF_3__hSOS(AddFileValidationView__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
+                jm_putF_3__hSOS(jr_tmp(AddFileValidationView__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jgetf_IS_VALID(AddFileValidationView__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(1)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn AddFileValidationView__m_validationInfo_3__pOSL__xStringMaker_String_long(this: int, p_stringBuffer: int, p_fileName: int, p_size: int): int {
-    var l_stringBuffer: int = p_stringBuffer
-    var l_fileName: int = p_fileName
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_stringBuffer: int = jr_lhold(1, p_stringBuffer)
+    var l_fileName: int = jr_lhold(2, p_fileName)
     var l_size: int = p_size
-        var l_fileData: int = FileData__s_getInstance_0()
+        var l_fileData: int = jr_lset(3, FileData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_size > jgetf_MINDOWNLOADABLEFILESIZE(l_fileData))) && jexc == 0 {
             if jt(jb(l_size < jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData))) && jexc == 0 {
                 if jt(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_fileName, jgetf_MINLEN(l_fileData), jgetf_MAXLEN(l_fileData)))) && jexc == 0 {
                     jm_append_1__hS(l_stringBuffer, jr_str("File Name must be more than "))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_appendint_1__hI(l_stringBuffer, jgetf_MINLEN(l_fileData))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str(" and less than "))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_appendint_1__hI(l_stringBuffer, jgetf_MAXLEN(l_fileData))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str(" characters in length: "))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_append_1__hS(l_stringBuffer, l_fileName)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else if jexc == 0 {
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jr_str("File Is Not The Right Size. "))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_appendint_1__hI(l_stringBuffer, jgetf_MINDOWNLOADABLEFILESIZE(l_fileData))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("< >"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_appendint_1__hI(l_stringBuffer, jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AddFileValidationView__m_getTransformInfoInterface_0(this: int): int {
-        return DownloadableInventoryItemView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(DownloadableInventoryItemView__m_getTransformInfoInterface_0(this))
 }
 

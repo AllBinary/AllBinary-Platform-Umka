@@ -15,9 +15,8 @@
 
 // jclass GraphicsAnalysisUtil extends Object
 var GraphicsAnalysisUtil__sinit: int = 0
-var GraphicsAnalysisUtil__sv_MAX: int = 0
+var GraphicsAnalysisUtil__sv_MAX: int = 122
 fn GraphicsAnalysisUtil__sget_MAX(): int {
-    GraphicsAnalysisUtil__clinit()
     return GraphicsAnalysisUtil__sv_MAX
 }
 fn GraphicsAnalysisUtil__sset_MAX(v: int): int {
@@ -27,11 +26,19 @@ fn GraphicsAnalysisUtil__sset_MAX(v: int): int {
 }
 fn GraphicsAnalysisUtil__clinit(): int {
     if (GraphicsAnalysisUtil__sinit != 0) {
+        if (GraphicsAnalysisUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GraphicsAnalysisUtil)
+        }
         return 0
     }
     GraphicsAnalysisUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
     GraphicsAnalysisUtil__sv_MAX = 122
+    if (jexc != 0 && jx0 == 0) {
+        GraphicsAnalysisUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GraphicsAnalysisUtil__initFields(this: int): int {
@@ -58,41 +65,43 @@ fn GraphicsAnalysisUtil__new_0(): int {
     return this
 }
 fn GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage: int, p_min_x: int, p_max_x: int, p_y: int): int {
+    jr_fenter2(0, 8)
     GraphicsAnalysisUtil__clinit()
-    var l_bufferedImage: int = p_bufferedImage
-    var l_min_x: int = p_min_x
-    var l_max_x: int = p_max_x
-    var l_y: int = p_y
+    var l_bufferedImage: int = jr_lhold(0, p_bufferedImage)
+    var l_min_x: int = jr_lhold(1, p_min_x)
+    var l_max_x: int = jr_lhold(2, p_max_x)
+    var l_y: int = jr_lhold(3, p_y)
         {
             var l_index: int = jm_intValue_0(l_max_x)
-            var jfirst_N67176: bool = true
+            var jfirst_N67179: bool = true
             for jexc == 0 {
-                if (!jfirst_N67176) {
+                if (!jfirst_N67179) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67176 = false
+                jfirst_N67179 = false
                 if (!jt(jb(l_index > jm_intValue_0(l_min_x))) || jexc != 0) {
                     break
                 }
-            var l_colorInteger: int = Integer__s_valueOf_1__hI(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y)))
+            if jpendN > 0 { jr_safe() }
+            var l_colorInteger: int = jr_lset(4, Integer__s_valueOf_1__hI(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y))))
             if (jexc != 0) {
     break
     }
-            var l_automaticCacheInterface: int = ColorCacheFactory__s_getInstance_0()
+            var l_automaticCacheInterface: int = jr_lset(5, ColorCacheFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_colorCacheable: int = jm_get_1__hO__xInteger(l_automaticCacheInterface, l_colorInteger)
+            var l_colorCacheable: int = jr_lset(6, jm_get_1__hO__xInteger(l_automaticCacheInterface, l_colorInteger))
             if (jexc != 0) {
     break
     }
-            var l_color: int = jm_getColor_0(l_colorCacheable)
+            var l_color: int = jr_lset(7, jm_getColor_0(l_colorCacheable))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX())) && jt(jb(jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jt(jb(jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX())))) && jexc == 0 {
             } else if jexc == 0 {
-                return jl2d(ji(l_index - jm_intValue_0(l_min_x)))
+                return jr_fret(jl2d(ji(l_index - jm_intValue_0(l_min_x))))
             }
             if (jexc != 0) {
     break
@@ -100,8 +109,8 @@ fn GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage: int, p_min_x: 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jd(0.0)
+        return jr_fret(jd(0.0))
 }
 

@@ -15,6 +15,7 @@
 
 // jclass OperatingSystems extends Object
 // jfield OperatingSystems LINUX WINDOWS SOLARIS WINDOWS2000 WINDOWS_NT WINDOWS_10 WINDOWS_11 WINDOWS_VISTA WINDOWS_XP ANDROID HARMONY unknownSpecificOSAllowed
+// jfieldref OperatingSystems LINUX WINDOWS SOLARIS WINDOWS2000 WINDOWS_NT WINDOWS_10 WINDOWS_11 WINDOWS_VISTA WINDOWS_XP ANDROID HARMONY
 var OperatingSystems__sinit: int = 0
 var OperatingSystems__sv_instance: int = 0
 fn OperatingSystems__sget_instance(): int {
@@ -23,16 +24,24 @@ fn OperatingSystems__sget_instance(): int {
 }
 fn OperatingSystems__sset_instance(v: int): int {
     OperatingSystems__clinit()
-    OperatingSystems__sv_instance = v
+    OperatingSystems__sv_instance = jr_swap(OperatingSystems__sv_instance, v)
     return v
 }
 fn OperatingSystems__clinit(): int {
     if (OperatingSystems__sinit != 0) {
+        if (OperatingSystems__sinit == 2) {
+            return jr_noClassDef(jcid_OperatingSystems)
+        }
         return 0
     }
     OperatingSystems__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OperatingSystems__sv_instance = OperatingSystems__new_0()
+    OperatingSystems__sv_instance = jr_swap(OperatingSystems__sv_instance, OperatingSystems__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OperatingSystems__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OperatingSystems__initFields(this: int): int {

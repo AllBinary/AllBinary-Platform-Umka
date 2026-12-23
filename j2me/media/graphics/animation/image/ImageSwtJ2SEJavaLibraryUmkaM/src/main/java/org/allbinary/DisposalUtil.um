@@ -15,6 +15,7 @@
 
 // jclass DisposalUtil extends Object
 // jfield DisposalUtil commonStrings
+// jfieldref DisposalUtil commonStrings
 var DisposalUtil__sinit: int = 0
 var DisposalUtil__sv_instance: int = 0
 fn DisposalUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DisposalUtil__sget_instance(): int {
 }
 fn DisposalUtil__sset_instance(v: int): int {
     DisposalUtil__clinit()
-    DisposalUtil__sv_instance = v
+    DisposalUtil__sv_instance = jr_swap(DisposalUtil__sv_instance, v)
     return v
 }
 fn DisposalUtil__clinit(): int {
     if (DisposalUtil__sinit != 0) {
+        if (DisposalUtil__sinit == 2) {
+            return jr_noClassDef(jcid_DisposalUtil)
+        }
         return 0
     }
     DisposalUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DisposalUtil__sv_instance = DisposalUtil__new_0()
+    DisposalUtil__sv_instance = jr_swap(DisposalUtil__sv_instance, DisposalUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DisposalUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DisposalUtil__initFields(this: int): int {
@@ -63,38 +72,42 @@ fn DisposalUtil__s_getInstance_0(): int {
         return DisposalUtil__sget_instance()
 }
 fn DisposalUtil__m_disposeImage_1__pO__xImage(this: int, p_image: int): int {
-    var l_image: int = p_image
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
         if jt(jb(l_image == 0)) {
-            return 0
+            return jr_fret(0)
         }
         if jt(jm_isMutable_0(l_image)) && jexc == 0 {
-            var l_mutableImage: int = l_image
+            var l_mutableImage: int = jr_lset(2, l_image)
             jm_disposeResource_1__hO__xResource(this, jm_getImage_0(l_mutableImage))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DisposalUtil__m_disposeResource_1__pO__xResource(this: int, p_resource: int): int {
-    var l_resource: int = p_resource
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_resource: int = jr_lhold(1, p_resource)
         if jt(jnot(jm_isDisposed_0(l_resource))) && jexc == 0 {
             jr_println(jgetf_CLOSE(DisposalUtil__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_dispose_0(l_resource)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -22,16 +22,24 @@ fn PartInterfaceUtil__sget_SINGLETON(): int {
 }
 fn PartInterfaceUtil__sset_SINGLETON(v: int): int {
     PartInterfaceUtil__clinit()
-    PartInterfaceUtil__sv_SINGLETON = v
+    PartInterfaceUtil__sv_SINGLETON = jr_swap(PartInterfaceUtil__sv_SINGLETON, v)
     return v
 }
 fn PartInterfaceUtil__clinit(): int {
     if (PartInterfaceUtil__sinit != 0) {
+        if (PartInterfaceUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PartInterfaceUtil)
+        }
         return 0
     }
     PartInterfaceUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PartInterfaceUtil__sv_SINGLETON = jr_newArray(0)
+    PartInterfaceUtil__sv_SINGLETON = jr_swap(PartInterfaceUtil__sv_SINGLETON, jr_newArrayR(0))
+    if (jexc != 0 && jx0 == 0) {
+        PartInterfaceUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PartInterfaceUtil__initFields(this: int): int {

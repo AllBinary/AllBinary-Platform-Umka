@@ -15,6 +15,7 @@
 
 // jclass InventorySearchProductUtil extends Object
 // jfield InventorySearchProductUtil logUtil commonStrings ITEM_NOT_FOUND
+// jfieldref InventorySearchProductUtil logUtil commonStrings ITEM_NOT_FOUND
 var InventorySearchProductUtil__sinit: int = 0
 var InventorySearchProductUtil__sv_instance: int = 0
 fn InventorySearchProductUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InventorySearchProductUtil__sget_instance(): int {
 }
 fn InventorySearchProductUtil__sset_instance(v: int): int {
     InventorySearchProductUtil__clinit()
-    InventorySearchProductUtil__sv_instance = v
+    InventorySearchProductUtil__sv_instance = jr_swap(InventorySearchProductUtil__sv_instance, v)
     return v
 }
 fn InventorySearchProductUtil__clinit(): int {
     if (InventorySearchProductUtil__sinit != 0) {
+        if (InventorySearchProductUtil__sinit == 2) {
+            return jr_noClassDef(jcid_InventorySearchProductUtil)
+        }
         return 0
     }
     InventorySearchProductUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InventorySearchProductUtil__sv_instance = InventorySearchProductUtil__new_0()
+    InventorySearchProductUtil__sv_instance = jr_swap(InventorySearchProductUtil__sv_instance, InventorySearchProductUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InventorySearchProductUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventorySearchProductUtil__initFields(this: int): int {
@@ -71,43 +80,45 @@ fn InventorySearchProductUtil__s_getInstance_0(): int {
         return InventorySearchProductUtil__sget_instance()
 }
 fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String(this: int, p_abeClientInformation: int, p_searchRequest: int, p_product: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_searchRequest: int = p_searchRequest
-    var l_product: int = p_product
-        var jret_N75809: int = 0
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_searchRequest: int = jr_lhold(2, p_searchRequest)
+    var l_product: int = jr_lhold(3, p_product)
+        var jret_N75813: int = 0
         for true {
-            var l_inventoryEntityInterface: int = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+            var l_inventoryEntityInterface: int = jr_lset(4, jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_itemInterface: int = jm_getItem_1__hS(l_inventoryEntityInterface, l_product)
+            var l_itemInterface: int = jr_lset(5, jm_getItem_1__hS(l_inventoryEntityInterface, l_product))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_itemInterface != 0)) {
-                var l_viewDocumentInterface: int = TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest(l_searchRequest)
+                var l_viewDocumentInterface: int = jr_lset(6, TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest(l_searchRequest))
                 if (jexc != 0) {
     break
     }
-                jm_appendChild_1__hU(jm_getBaseNode_0(l_viewDocumentInterface), jm_toXmlNode_1__hU(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), jm_getDoc_0(l_viewDocumentInterface)))
+                jm_appendChild_1__hU(jr_tmp(jm_getBaseNode_0(l_viewDocumentInterface)), jm_toXmlNode_1__hU(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), jm_getDoc_0(l_viewDocumentInterface)))
                 if (jexc != 0) {
     break
     }
-                var l_success: int = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(l_viewDocumentInterface))
+                var l_success: int = jr_lset(7, XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(l_viewDocumentInterface)))
                 if (jexc != 0) {
     break
     }
-                var l_outputStr: int = jm_translate_1__hS(StoreTransformer__new_2(l_abeClientInformation, TransformInfoHttpSearch__new_1(l_searchRequest)), l_success)
+                var l_outputStr: int = jr_lset(8, jm_translate_1__hS(StoreTransformer__new_2(l_abeClientInformation, jr_cast(TransformInfoHttpSearch__new_1(l_searchRequest), jccid_TransformInfoInterface)), l_success))
                 if (jexc != 0) {
     break
     }
-                jret_N75809 = l_outputStr
+                jret_N75813 = l_outputStr
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else {
-                jret_N75809 = InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this)
+                jret_N75813 = InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -116,29 +127,28 @@ fn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterf
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(InventorySearchProductUtil__uget_logUtil(this), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings(this)), this, jr_str("getProduct"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(Exception__new_1(jr_str("Failed to getProduct")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75809
+    return jr_fret(jret_N75813)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

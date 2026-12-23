@@ -3,13 +3,22 @@
 
 // jclass ABCustomForm extends CustomScreen
 // jfield ABCustomForm logUtil commonStrings
+// jfieldref ABCustomForm logUtil commonStrings
 var ABCustomForm__sinit: int = 0
 fn ABCustomForm__clinit(): int {
     if (ABCustomForm__sinit != 0) {
+        if (ABCustomForm__sinit == 2) {
+            return jr_noClassDef(jcid_ABCustomForm)
+        }
         return 0
     }
     ABCustomForm__sinit = 1
+    jx0 := jexc
     CustomScreen__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABCustomForm__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABCustomForm__initFields(this: int): int {
@@ -48,7 +57,7 @@ fn ABCustomForm__new_4(p_title: int, p_items: int, p_backgroundBasicColor: int, 
     return this
 }
 fn ABCustomForm__m_getAllitems_0(this: int): int {
-        return jr_newArray(0)
+        return jr_newArrayR(0)
 }
 fn ABCustomForm__m_size_0(this: int): int {
         return 0
@@ -82,21 +91,27 @@ fn ABCustomForm__m_set_2__pIO__xint_ABCustomItem(this: int, p_itemNum: int, p_it
     return 0
 }
 fn ABCustomForm__m_get_1__pI(this: int, p_itemNum: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_itemNum: int = p_itemNum
-        return ABCustomItem__s_getNullInstance_0()
+        return jr_fret(ABCustomItem__s_getNullInstance_0())
 }
 fn ABCustomForm__m_getWidth_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ABCustomForm__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
     var l_graphics: int = p_graphics
     return 0
 }
 fn ABCustomForm__m_getTitle_0(this: int): int {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 

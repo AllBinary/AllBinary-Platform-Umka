@@ -17,10 +17,18 @@
 var LinuxOS__sinit: int = 0
 fn LinuxOS__clinit(): int {
     if (LinuxOS__sinit != 0) {
+        if (LinuxOS__sinit == 2) {
+            return jr_noClassDef(jcid_LinuxOS)
+        }
         return 0
     }
     LinuxOS__sinit = 1
+    jx0 := jexc
     GenericOperatingSystem__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LinuxOS__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LinuxOS__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn MidletIcon__sget_RESOURCE(): int {
 }
 fn MidletIcon__sset_RESOURCE(v: int): int {
     MidletIcon__clinit()
-    MidletIcon__sv_RESOURCE = v
+    MidletIcon__sv_RESOURCE = jr_swap(MidletIcon__sv_RESOURCE, v)
     return v
 }
 fn MidletIcon__clinit(): int {
     if (MidletIcon__sinit != 0) {
+        if (MidletIcon__sinit == 2) {
+            return jr_noClassDef(jcid_MidletIcon)
+        }
         return 0
     }
     MidletIcon__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MidletIcon__sv_RESOURCE = jr_str("icon")
+    MidletIcon__sv_RESOURCE = jr_swap(MidletIcon__sv_RESOURCE, jr_str("icon"))
+    if (jexc != 0 && jx0 == 0) {
+        MidletIcon__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MidletIcon__initFields(this: int): int {

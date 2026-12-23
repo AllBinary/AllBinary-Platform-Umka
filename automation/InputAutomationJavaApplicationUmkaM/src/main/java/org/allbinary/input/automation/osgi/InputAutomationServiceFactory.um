@@ -15,6 +15,7 @@
 
 // jclass InputAutomationServiceFactory extends Object implements ServiceFactory
 // jfield InputAutomationServiceFactory logUtil commonStrings
+// jfieldref InputAutomationServiceFactory logUtil commonStrings
 var InputAutomationServiceFactory__sinit: int = 0
 var InputAutomationServiceFactory__sv_inputAutomationServiceFactory: int = 0
 fn InputAutomationServiceFactory__sget_inputAutomationServiceFactory(): int {
@@ -23,16 +24,24 @@ fn InputAutomationServiceFactory__sget_inputAutomationServiceFactory(): int {
 }
 fn InputAutomationServiceFactory__sset_inputAutomationServiceFactory(v: int): int {
     InputAutomationServiceFactory__clinit()
-    InputAutomationServiceFactory__sv_inputAutomationServiceFactory = v
+    InputAutomationServiceFactory__sv_inputAutomationServiceFactory = jr_swap(InputAutomationServiceFactory__sv_inputAutomationServiceFactory, v)
     return v
 }
 fn InputAutomationServiceFactory__clinit(): int {
     if (InputAutomationServiceFactory__sinit != 0) {
+        if (InputAutomationServiceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_InputAutomationServiceFactory)
+        }
         return 0
     }
     InputAutomationServiceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InputAutomationServiceFactory__sv_inputAutomationServiceFactory = InputAutomationServiceFactory__new_0()
+    InputAutomationServiceFactory__sv_inputAutomationServiceFactory = jr_swap(InputAutomationServiceFactory__sv_inputAutomationServiceFactory, InputAutomationServiceFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InputAutomationServiceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputAutomationServiceFactory__initFields(this: int): int {
@@ -71,13 +80,15 @@ fn InputAutomationServiceFactory__s_getInstance_0(): int {
         return InputAutomationServiceFactory__sget_inputAutomationServiceFactory()
 }
 fn InputAutomationServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration(this: int, p_bundle: int, p_registration: int): int {
-    var l_bundle: int = p_bundle
-    var l_registration: int = p_registration
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_bundle: int = jr_lhold(1, p_bundle)
+    var l_registration: int = jr_lhold(2, p_registration)
         jm_putF_3__hSOS(InputAutomationServiceFactory__uget_logUtil(this), jgetf_START(InputAutomationServiceFactory__uget_commonStrings(this)), this, jr_str("getService"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return InputAutomationJFrame__s_getInstance_0()
+        return jr_fret(InputAutomationJFrame__s_getInstance_0())
 }
 fn InputAutomationServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any(this: int, p_bundle: int, p_registration: int, p_service: int): int {
     var l_bundle: int = p_bundle

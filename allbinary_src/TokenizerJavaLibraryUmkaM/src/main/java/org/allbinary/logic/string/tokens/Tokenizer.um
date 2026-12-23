@@ -15,13 +15,22 @@
 
 // jclass Tokenizer extends Object
 // jfield Tokenizer sep endSep
+// jfieldref Tokenizer sep endSep
 var Tokenizer__sinit: int = 0
 fn Tokenizer__clinit(): int {
     if (Tokenizer__sinit != 0) {
+        if (Tokenizer__sinit == 2) {
+            return jr_noClassDef(jcid_Tokenizer)
+        }
         return 0
     }
     Tokenizer__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Tokenizer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Tokenizer__initFields(this: int): int {
@@ -32,26 +41,28 @@ fn Tokenizer__initFields(this: int): int {
     return 0
 }
 fn Tokenizer__init_1(this: int, p_sep: int): int {
-    var l_sep: int = p_sep
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_sep: int = jr_lhold(1, p_sep)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Tokenizer__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        if jt(jb(jm_compareTo_2__hSS(TsUtil__s_getInstance_0(), l_sep, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0)) && jexc == 0 {
+        if jt(jb(jm_compareTo_2__hSS(jr_tmp(TsUtil__s_getInstance_0()), l_sep, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0)) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("Sep provided is not valid")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         Tokenizer__uset_sep(this, l_sep)
-    return 0
+    return jr_fret(0)
 }
 fn Tokenizer__new_1(p_sep: int): int {
     Tokenizer__clinit()
@@ -73,23 +84,26 @@ fn Tokenizer__m_setEndSep_1__pS(this: int, p_endSep: int): int {
     return 0
 }
 fn Tokenizer__m_getInsideSep_1__pS(this: int, p_string: int): int {
-    var l_string: int = p_string
-        var l_tokenList: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_string: int = jr_lhold(1, p_string)
+        var l_tokenList: int = jr_lset(2, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = 0
         var l_size: int = jm_length_0(l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jt(jb(l_index < l_size)) {
+            if jpendN > 0 { jr_safe() }
             l_index = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index)
             if (jexc != 0) {
     break
     }
             if jt(jb(l_index != (-1))) {
-                var l_end: int = jm_indexOf_2__hSI(l_string, Tokenizer__uget_endSep(this), ji(l_index + jm_length_0(Tokenizer__uget_sep(this))))
+                var l_end: int = jm_indexOf_2__hSI(l_string, jr_tmp(Tokenizer__uget_endSep(this)), ji(l_index + jm_length_0(Tokenizer__uget_sep(this))))
                 if (jexc != 0) {
     break
     }
@@ -109,16 +123,19 @@ fn Tokenizer__m_getInsideSep_1__pS(this: int, p_string: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tokenList
+        return jr_fret(l_tokenList)
 }
 fn Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList(this: int, p_string: int, p_tokenVector: int): int {
-    var l_string: int = p_string
-    var l_tokenVector: int = p_tokenVector
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_string: int = jr_lhold(1, p_string)
+    var l_tokenVector: int = jr_lhold(2, p_tokenVector)
         var l_index: int = 0
         var l_end: int = 0
         for jt(jb(l_index < jm_length_0(l_string))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             l_end = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index)
             if (jexc != 0) {
     break
@@ -141,37 +158,40 @@ fn Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList(this: int, p_
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tokenVector
+        return jr_fret(l_tokenVector)
 }
 fn Tokenizer__m_getTokens_1__pO__xBasicArrayList(this: int, p_stringVector: int): int {
-    var l_stringVector: int = p_stringVector
-        var l_tokenHashtable: int = jm_createHashtable_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_stringVector: int = jr_lhold(1, p_stringVector)
+        var l_tokenHashtable: int = jr_lset(2, jm_createHashtable_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_string: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        var l_string: int = jr_lset(3, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_end: int = 0
         var l_size: int = jm_size_0(l_stringVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70962: bool = true
+            var jfirst_N71015: bool = true
             for true {
-                if (!jfirst_N70962) {
+                if (!jfirst_N71015) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70962 = false
+                jfirst_N71015 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_string = jr_aget(jgetf_objectArray(l_stringVector), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_string = jr_lset(3, jr_aget(jgetf_objectArray(l_stringVector), l_index))
             if (jexc != 0) {
     break
     }
@@ -180,7 +200,7 @@ fn Tokenizer__m_getTokens_1__pO__xBasicArrayList(this: int, p_stringVector: int)
     break
     }
             if jt(jb(l_end >= 0)) {
-                jm_put_2__hSS(l_tokenHashtable, jm_substring_2__hII(l_string, 0, l_end), jm_substring_2__hII(l_string, ji(l_end + 1), jm_length_0(l_string)))
+                jm_put_2__hSS(l_tokenHashtable, jr_tmp(jm_substring_2__hII(l_string, 0, l_end)), jm_substring_2__hII(l_string, ji(l_end + 1), jm_length_0(l_string)))
                 if (jexc != 0) {
     break
     }
@@ -188,8 +208,8 @@ fn Tokenizer__m_getTokens_1__pO__xBasicArrayList(this: int, p_stringVector: int)
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tokenHashtable
+        return jr_fret(l_tokenHashtable)
 }
 

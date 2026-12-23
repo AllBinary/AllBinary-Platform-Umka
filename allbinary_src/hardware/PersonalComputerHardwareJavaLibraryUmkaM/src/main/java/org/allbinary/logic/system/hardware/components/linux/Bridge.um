@@ -15,13 +15,22 @@
 
 // jclass Bridge extends Object implements HardwareComponentInterface BridgeInterface
 // jfield Bridge data
+// jfieldref Bridge data
 var Bridge__sinit: int = 0
 fn Bridge__clinit(): int {
     if (Bridge__sinit != 0) {
+        if (Bridge__sinit == 2) {
+            return jr_noClassDef(jcid_Bridge)
+        }
         return 0
     }
     Bridge__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Bridge__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Bridge__initFields(this: int): int {

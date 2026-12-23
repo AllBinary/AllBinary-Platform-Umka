@@ -15,6 +15,7 @@
 
 // jclass SelectionTool extends Object implements GraphicItemInterface
 // jfield SelectionTool logUtil commonStrings canvasJPanel active controlIdDown rectColor startPoint endPoint
+// jfieldref SelectionTool logUtil commonStrings canvasJPanel rectColor startPoint endPoint
 var SelectionTool__sinit: int = 0
 var SelectionTool__sv_NAME: int = 0
 fn SelectionTool__sget_NAME(): int {
@@ -23,16 +24,24 @@ fn SelectionTool__sget_NAME(): int {
 }
 fn SelectionTool__sset_NAME(v: int): int {
     SelectionTool__clinit()
-    SelectionTool__sv_NAME = v
+    SelectionTool__sv_NAME = jr_swap(SelectionTool__sv_NAME, v)
     return v
 }
 fn SelectionTool__clinit(): int {
     if (SelectionTool__sinit != 0) {
+        if (SelectionTool__sinit == 2) {
+            return jr_noClassDef(jcid_SelectionTool)
+        }
         return 0
     }
     SelectionTool__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SelectionTool__sv_NAME = jr_str("Selection Tool")
+    SelectionTool__sv_NAME = jr_swap(SelectionTool__sv_NAME, jr_str("Selection Tool"))
+    if (jexc != 0 && jx0 == 0) {
+        SelectionTool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SelectionTool__initFields(this: int): int {
@@ -139,51 +148,54 @@ fn SelectionTool__m_getAngle_0(this: int): int {
         return jd(0.0)
 }
 fn SelectionTool__m_makeSelection_0(this: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
         var l_xRect: int = jm_getXRect_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_xRect2: int = ji(jr_iabs(ji(jm_getX_0(SelectionTool__uget_endPoint(this)) - jm_getX_0(SelectionTool__uget_startPoint(this)))) + l_xRect)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_yRect: int = jm_getYRect_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_yRect2: int = ji(jr_iabs(ji(jm_getY_0(SelectionTool__uget_endPoint(this)) - jm_getY_0(SelectionTool__uget_startPoint(this)))) + l_yRect)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashMap: int = jm_getGraphicItemHashMap_0(SelectionTool__uget_canvasJPanel(this))
+        var l_hashMap: int = jr_lset(1, jm_getGraphicItemHashMap_0(SelectionTool__uget_canvasJPanel(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphicItemArray: int = jm_toArray_0(jm_keySet_0(l_hashMap))
+        var l_graphicItemArray: int = jr_lset(2, jm_toArray_0(jm_keySet_0(l_hashMap)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_graphicItemArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N78318: bool = true
+            var jfirst_N78328: bool = true
             for true {
-                if (!jfirst_N78318) {
+                if (!jfirst_N78328) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N78318 = false
+                jfirst_N78328 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_item: int = jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index))
+            if jpendN > 0 { jr_safe() }
+            var l_item: int = jr_lset(3, jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index)))
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0())) && jexc == 0 {
-                if jt(RectangleCollisionPointUtil__s_allPointsInsideCell_7__hIIIIUII(l_xRect, l_yRect, l_xRect2, l_yRect2, jm_getPoints_0(jm_getPointsInterface_0(l_item)), jm_getXPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this)), jm_getYPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this)))) && jexc == 0 {
+            if jt(jb(jr_tmp(jm_getName_0(l_item)) == LinesGraphicItem__s_getStaticName_0())) && jexc == 0 {
+                if jt(RectangleCollisionPointUtil__s_allPointsInsideCell_7__hIIIIUII(l_xRect, l_yRect, l_xRect2, l_yRect2, jr_tmp(jm_getPoints_0(jm_getPointsInterface_0(l_item))), jm_getXPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this)), jm_getYPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this)))) && jexc == 0 {
                     jm_setColor_1__hU(l_item, Color__sget_YELLOW())
                     if (jexc != 0) {
     break
@@ -212,75 +224,81 @@ fn SelectionTool__m_makeSelection_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_getXRect_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         var l_xDiff: int = ji(jm_getX_0(SelectionTool__uget_endPoint(this)) - jm_getX_0(SelectionTool__uget_startPoint(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_xRect: int = jm_getX_0(SelectionTool__uget_startPoint(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_xDiff < 0)) {
             l_xRect = jm_getX_0(SelectionTool__uget_endPoint(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_xRect
+        return jr_fret(l_xRect)
 }
 fn SelectionTool__m_getYRect_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         var l_yDiff: int = ji(jm_getY_0(SelectionTool__uget_endPoint(this)) - jm_getY_0(SelectionTool__uget_startPoint(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_yRect: int = jm_getY_0(SelectionTool__uget_startPoint(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_yDiff < 0)) {
             l_yRect = jm_getY_0(SelectionTool__uget_endPoint(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_yRect
+        return jr_fret(l_yRect)
 }
 fn SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int(this: int, p_g: int, p_canvasAngle: int, p_dimension: int, p_x: int, p_y: int): int {
-    var l_g: int = p_g
-    var l_canvasAngle: int = p_canvasAngle
-    var l_dimension: int = p_dimension
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_g: int = jr_lhold(1, p_g)
+    var l_canvasAngle: int = jr_lhold(2, p_canvasAngle)
+    var l_dimension: int = jr_lhold(3, p_dimension)
     var l_x: int = p_x
     var l_y: int = p_y
         jm_setColor_1__hO(l_g, SelectionTool__uget_rectColor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_xRect: int = jm_getXRect_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_width: int = jr_iabs(ji(jm_getX_0(SelectionTool__uget_endPoint(this)) - jm_getX_0(SelectionTool__uget_startPoint(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_yRect: int = jm_getYRect_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_height: int = jr_iabs(ji(jm_getY_0(SelectionTool__uget_endPoint(this)) - jm_getY_0(SelectionTool__uget_startPoint(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawRect_4__hIIII(l_g, l_xRect, l_yRect, l_width, l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_toDom_1__pO__xCanvasDom(this: int, p_canvasDom: int): int {
     var l_canvasDom: int = p_canvasDom
@@ -321,68 +339,78 @@ fn SelectionTool__m_mouseExited_1__pO__xMouseEvent(this: int, p_mouseEvent: int)
     return 0
 }
 fn SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int(this: int, p_mouseEvent: int, p_xPixelsPerCell: int, p_yPixelsPerCell: int): int {
-    var l_mouseEvent: int = p_mouseEvent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mouseEvent: int = jr_lhold(1, p_mouseEvent)
     var l_xPixelsPerCell: int = p_xPixelsPerCell
     var l_yPixelsPerCell: int = p_yPixelsPerCell
-        jm_putF_3__hSOS(SelectionTool__uget_logUtil(this), jgetf_START(SelectionTool__uget_commonStrings(this)), this, jgetf_MOUSE_PRESSED(MouseStrings__s_getInstance_0()))
+        jm_putF_3__hSOS(jr_tmp(SelectionTool__uget_logUtil(this)), jr_tmp(jgetf_START(SelectionTool__uget_commonStrings(this))), this, jgetf_MOUSE_PRESSED(MouseStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        SelectionTool__uset_startPoint(this, jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_mouseEvent), jm_getY_0(l_mouseEvent)))
+        SelectionTool__uset_startPoint(this, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jm_getX_0(l_mouseEvent), jm_getY_0(l_mouseEvent)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SelectionTool__uset_endPoint(this, SelectionTool__uget_startPoint(this))
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int(this: int, p_mouseEvent: int, p_xPixelsPerCell: int, p_yPixelsPerCell: int): int {
-    var l_mouseEvent: int = p_mouseEvent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mouseEvent: int = jr_lhold(1, p_mouseEvent)
     var l_xPixelsPerCell: int = p_xPixelsPerCell
     var l_yPixelsPerCell: int = p_yPixelsPerCell
-        jm_putF_3__hSOS(SelectionTool__uget_logUtil(this), jgetf_START(SelectionTool__uget_commonStrings(this)), this, jgetf_MOUSE_RELEASED(MouseStrings__s_getInstance_0()))
+        jm_putF_3__hSOS(jr_tmp(SelectionTool__uget_logUtil(this)), jr_tmp(jgetf_START(SelectionTool__uget_commonStrings(this))), this, jgetf_MOUSE_RELEASED(MouseStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        SelectionTool__uset_endPoint(this, jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_mouseEvent), jm_getY_0(l_mouseEvent)))
+        SelectionTool__uset_endPoint(this, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jm_getX_0(l_mouseEvent), jm_getY_0(l_mouseEvent)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SelectionTool__uset_active(this, 0)
         jm_makeSelection_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int(this: int, p_mouseEvent: int, p_xPixelsPerCell: int, p_yPixelsPerCell: int): int {
-    var l_mouseEvent: int = p_mouseEvent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mouseEvent: int = jr_lhold(1, p_mouseEvent)
     var l_xPixelsPerCell: int = p_xPixelsPerCell
     var l_yPixelsPerCell: int = p_yPixelsPerCell
-        SelectionTool__uset_endPoint(this, jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_mouseEvent), jm_getY_0(l_mouseEvent)))
+        SelectionTool__uset_endPoint(this, jm_createXY_2__hII(jr_tmp(PointFactory__s_getInstance_0()), jm_getX_0(l_mouseEvent), jm_getY_0(l_mouseEvent)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent(this: int, p_keyEvent: int): int {
-    var l_keyEvent: int = p_keyEvent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_keyEvent: int = jr_lhold(1, p_keyEvent)
         if jt(jb(jm_getKeyCode_0(l_keyEvent) == jgetf_VK_CONTROL(l_keyEvent))) && jexc == 0 {
             SelectionTool__uset_controlIdDown(this, 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent(this: int, p_keyEvent: int): int {
-    var l_keyEvent: int = p_keyEvent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_keyEvent: int = jr_lhold(1, p_keyEvent)
         if jt(jb(jm_getKeyCode_0(l_keyEvent) == jgetf_VK_CONTROL(l_keyEvent))) && jexc == 0 {
             SelectionTool__uset_controlIdDown(this, 0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectionTool__m_keyTyped_1__pO__xAwtKeyEvent(this: int, p_keyEvent: int): int {
     var l_keyEvent: int = p_keyEvent

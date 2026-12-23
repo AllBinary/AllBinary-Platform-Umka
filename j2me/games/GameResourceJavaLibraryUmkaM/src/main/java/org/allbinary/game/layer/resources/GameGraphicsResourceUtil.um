@@ -15,6 +15,7 @@
 
 // jclass GameGraphicsResourceUtil extends Object
 // jfield GameGraphicsResourceUtil logUtil SPRITE QUARTER name
+// jfieldref GameGraphicsResourceUtil logUtil SPRITE QUARTER name
 var GameGraphicsResourceUtil__sinit: int = 0
 var GameGraphicsResourceUtil__sv_instance: int = 0
 fn GameGraphicsResourceUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameGraphicsResourceUtil__sget_instance(): int {
 }
 fn GameGraphicsResourceUtil__sset_instance(v: int): int {
     GameGraphicsResourceUtil__clinit()
-    GameGraphicsResourceUtil__sv_instance = v
+    GameGraphicsResourceUtil__sv_instance = jr_swap(GameGraphicsResourceUtil__sv_instance, v)
     return v
 }
 fn GameGraphicsResourceUtil__clinit(): int {
     if (GameGraphicsResourceUtil__sinit != 0) {
+        if (GameGraphicsResourceUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameGraphicsResourceUtil)
+        }
         return 0
     }
     GameGraphicsResourceUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameGraphicsResourceUtil__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameGraphicsResourceUtil__sv_instance = jr_swap(GameGraphicsResourceUtil__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameGraphicsResourceUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameGraphicsResourceUtil__initFields(this: int): int {
@@ -56,7 +65,7 @@ fn GameGraphicsResourceUtil__initFields(this: int): int {
 }
 fn GameGraphicsResourceUtil__s_getInstance_0(): int {
     GameGraphicsResourceUtil__clinit()
-        if jt(jb(GameGraphicsResourceUtil__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GameGraphicsResourceUtil__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GameGraphicsResourceUtil__sset_instance(GameGraphicsResourceUtil__new_0())
             if (jexc != 0) {
     return 0
@@ -68,13 +77,15 @@ fn GameGraphicsResourceUtil__s_getInstance_0(): int {
         return GameGraphicsResourceUtil__sget_instance()
 }
 fn GameGraphicsResourceUtil__init_0(this: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GameGraphicsResourceUtil__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
             GameGraphicsResourceUtil__uset_name(this, jm_getString_0(this))
@@ -84,21 +95,20 @@ fn GameGraphicsResourceUtil__init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(GameGraphicsResourceUtil__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameGraphicsResourceUtil__new_0(): int {
     GameGraphicsResourceUtil__clinit()
@@ -110,61 +120,65 @@ fn GameGraphicsResourceUtil__new_0(): int {
     return this
 }
 fn GameGraphicsResourceUtil__m_getString_0(this: int): int {
-        var l_graphicsFeatureFactory: int = GraphicsFeatureFactory__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_graphicsFeatureFactory: int = jr_lset(1, GraphicsFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphicsFeature: int = jgetf_NONE(l_graphicsFeatureFactory)
+        var l_graphicsFeature: int = jr_lset(2, jgetf_NONE(l_graphicsFeatureFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(3, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isFeature_1__hU(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
-            l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)
+            l_graphicsFeature = jr_lset(2, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
-            l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)
+            l_graphicsFeature = jr_lset(2, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
-            l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)
+            l_graphicsFeature = jr_lset(2, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory))) && jexc == 0 {
-            l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)
+            l_graphicsFeature = jr_lset(2, jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getStringForFeature_1__hO__xGraphicsFeature(this, l_graphicsFeature)
+        return jr_fret(jm_getStringForFeature_1__hO__xGraphicsFeature(this, l_graphicsFeature))
 }
 fn GameGraphicsResourceUtil__m_getStringForFeature_1__pO__xGraphicsFeature(this: int, p_graphicsFeature: int): int {
-    var l_graphicsFeature: int = p_graphicsFeature
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_graphicsFeature: int = jr_lhold(2, p_graphicsFeature)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphicsFeatureFactory: int = GraphicsFeatureFactory__s_getInstance_0()
+        var l_graphicsFeatureFactory: int = jr_lset(3, GraphicsFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(4, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isFeature_1__hU(l_features, jgetf_VECTOR_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
         } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
@@ -172,41 +186,41 @@ fn GameGraphicsResourceUtil__m_getStringForFeature_1__pO__xGraphicsFeature(this:
             } else if jexc == 0 && jt(jb(l_graphicsFeature == jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_SPRITE(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 && jt(jb(l_graphicsFeature == jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_QUARTER(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_SPRITE(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("None/Unknown Sub Image Resource Type Specified")))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) && jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jgetf_OBJ_MODEL(CanvasStrings__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("None/Unknown Main Image Resource Type Specified")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn GameGraphicsResourceUtil__m_getName_0(this: int): int {
         return GameGraphicsResourceUtil__uget_name(this)

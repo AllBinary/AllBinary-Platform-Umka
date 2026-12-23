@@ -15,6 +15,7 @@
 
 // jclass DemoGameBehavior extends Object
 // jfield DemoGameBehavior logUtil
+// jfieldref DemoGameBehavior logUtil
 var DemoGameBehavior__sinit: int = 0
 var DemoGameBehavior__sv_instance: int = 0
 fn DemoGameBehavior__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DemoGameBehavior__sget_instance(): int {
 }
 fn DemoGameBehavior__sset_instance(v: int): int {
     DemoGameBehavior__clinit()
-    DemoGameBehavior__sv_instance = v
+    DemoGameBehavior__sv_instance = jr_swap(DemoGameBehavior__sv_instance, v)
     return v
 }
 fn DemoGameBehavior__clinit(): int {
     if (DemoGameBehavior__sinit != 0) {
+        if (DemoGameBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_DemoGameBehavior)
+        }
         return 0
     }
     DemoGameBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DemoGameBehavior__sv_instance = DemoGameBehavior__new_0()
+    DemoGameBehavior__sv_instance = jr_swap(DemoGameBehavior__sv_instance, DemoGameBehavior__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DemoGameBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DemoGameBehavior__initFields(this: int): int {
@@ -78,12 +87,14 @@ fn DemoGameBehavior__m_updateTouch_1__pO__xAllBinaryGameCanvas(this: int, p_allB
     return 0
 }
 fn DemoGameBehavior__m_updateScreenButtonPaintable_1__pO__xAllBinaryGameCanvas(this: int, p_allBinaryGameCanvas: int): int {
-    var l_allBinaryGameCanvas: int = p_allBinaryGameCanvas
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_allBinaryGameCanvas: int = jr_lhold(1, p_allBinaryGameCanvas)
         jm_setTouchPaintableP_1__hU(l_allBinaryGameCanvas, NullPaintable__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DemoGameBehavior__m_setGameState_1__pO__xAllBinaryGameCanvas(this: int, p_allBinaryGameCanvas: int): int {
     var l_allBinaryGameCanvas: int = p_allBinaryGameCanvas
@@ -102,16 +113,18 @@ fn DemoGameBehavior__m_buildGame_1__pO__xAllBinaryGameCanvas(this: int, p_allBin
     return 0
 }
 fn DemoGameBehavior__m_run_1__pO__xAllBinaryGameCanvas(this: int, p_allBinaryGameCanvas: int): int {
-    var l_allBinaryGameCanvas: int = p_allBinaryGameCanvas
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_allBinaryGameCanvas: int = jr_lhold(1, p_allBinaryGameCanvas)
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(DemoGameBehavior__uget_logUtil(this), jm_toString_0(jgetf_BOT(GameTypeFactory__s_getInstance_0())), this, jgetf_RUN(l_commonStrings))
+        jm_putF_3__hSOS(jr_tmp(DemoGameBehavior__uget_logUtil(this)), jm_toString_0(jgetf_BOT(GameTypeFactory__s_getInstance_0())), this, jgetf_RUN(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DemoGameBehavior__m_setHighScore_6__pOOSLZZ__xAbeClientInformationInterface_AllBinaryGameCanvas_String_long_boolean_boolean(this: int, p_abeClientInformation: int, p_allBinaryGameCanvas: int, p_name: int, p_score: int, p_autoSubmit: int, p_isLast: int): int {
     var l_abeClientInformation: int = p_abeClientInformation

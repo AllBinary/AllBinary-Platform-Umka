@@ -15,6 +15,7 @@
 
 // jclass BodyData extends Object
 // jfield BodyData NAME VIEWNAMEKEY MIN
+// jfieldref BodyData NAME VIEWNAMEKEY
 var BodyData__sinit: int = 0
 var BodyData__sv_instance: int = 0
 fn BodyData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BodyData__sget_instance(): int {
 }
 fn BodyData__sset_instance(v: int): int {
     BodyData__clinit()
-    BodyData__sv_instance = v
+    BodyData__sv_instance = jr_swap(BodyData__sv_instance, v)
     return v
 }
 fn BodyData__clinit(): int {
     if (BodyData__sinit != 0) {
+        if (BodyData__sinit == 2) {
+            return jr_noClassDef(jcid_BodyData)
+        }
         return 0
     }
     BodyData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BodyData__sv_instance = BodyData__new_0()
+    BodyData__sv_instance = jr_swap(BodyData__sv_instance, BodyData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BodyData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BodyData__initFields(this: int): int {

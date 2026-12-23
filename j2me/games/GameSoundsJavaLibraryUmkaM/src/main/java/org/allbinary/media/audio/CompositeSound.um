@@ -17,26 +17,36 @@
 var CompositeSound__sinit: int = 0
 fn CompositeSound__clinit(): int {
     if (CompositeSound__sinit != 0) {
+        if (CompositeSound__sinit == 2) {
+            return jr_noClassDef(jcid_CompositeSound)
+        }
         return 0
     }
     CompositeSound__sinit = 1
+    jx0 := jexc
     Sound__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CompositeSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CompositeSound__initFields(this: int): int {
     return 0
 }
 fn CompositeSound__init_1(this: int, p_resource: int): int {
-    var l_resource: int = p_resource
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_resource: int = jr_lhold(1, p_resource)
         Sound__init_1(this, l_resource)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CompositeSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CompositeSound__new_1(p_resource: int): int {
     CompositeSound__clinit()
@@ -48,10 +58,12 @@ fn CompositeSound__new_1(p_resource: int): int {
     return this
 }
 fn CompositeSound__m_init_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setPlayerP_1__hO__xPlayerComposite(this, PlayerComposite__new_2(AllBinaryMediaManager__s_createPlayer_1__hS(jm_getResource_0(this)), 570))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

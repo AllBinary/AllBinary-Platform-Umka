@@ -15,6 +15,7 @@
 
 // jclass SWTProcessorUtil extends Object
 // jfield SWTProcessorUtil swtProcessor
+// jfieldref SWTProcessorUtil swtProcessor
 var SWTProcessorUtil__sinit: int = 0
 var SWTProcessorUtil__sv_instance: int = 0
 fn SWTProcessorUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SWTProcessorUtil__sget_instance(): int {
 }
 fn SWTProcessorUtil__sset_instance(v: int): int {
     SWTProcessorUtil__clinit()
-    SWTProcessorUtil__sv_instance = v
+    SWTProcessorUtil__sv_instance = jr_swap(SWTProcessorUtil__sv_instance, v)
     return v
 }
 fn SWTProcessorUtil__clinit(): int {
     if (SWTProcessorUtil__sinit != 0) {
+        if (SWTProcessorUtil__sinit == 2) {
+            return jr_noClassDef(jcid_SWTProcessorUtil)
+        }
         return 0
     }
     SWTProcessorUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SWTProcessorUtil__sv_instance = SWTProcessorUtil__new_0()
+    SWTProcessorUtil__sv_instance = jr_swap(SWTProcessorUtil__sv_instance, SWTProcessorUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SWTProcessorUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SWTProcessorUtil__initFields(this: int): int {

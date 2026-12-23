@@ -15,6 +15,7 @@
 
 // jclass BasicGameResources extends Object
 // jfield BasicGameResources logUtil RESOURCE RESOURCE_DESTROY
+// jfieldref BasicGameResources logUtil RESOURCE RESOURCE_DESTROY
 var BasicGameResources__sinit: int = 0
 var BasicGameResources__sv_stringBuffer: int = 0
 fn BasicGameResources__sget_stringBuffer(): int {
@@ -23,16 +24,24 @@ fn BasicGameResources__sget_stringBuffer(): int {
 }
 fn BasicGameResources__sset_stringBuffer(v: int): int {
     BasicGameResources__clinit()
-    BasicGameResources__sv_stringBuffer = v
+    BasicGameResources__sv_stringBuffer = jr_swap(BasicGameResources__sv_stringBuffer, v)
     return v
 }
 fn BasicGameResources__clinit(): int {
     if (BasicGameResources__sinit != 0) {
+        if (BasicGameResources__sinit == 2) {
+            return jr_noClassDef(jcid_BasicGameResources)
+        }
         return 0
     }
     BasicGameResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicGameResources__sv_stringBuffer = StringMaker__new_0()
+    BasicGameResources__sv_stringBuffer = jr_swap(BasicGameResources__sv_stringBuffer, StringMaker__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicGameResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicGameResources__initFields(this: int): int {
@@ -71,8 +80,10 @@ fn BasicGameResources__new_0(): int {
     return this
 }
 fn BasicGameResources__m_init_2__pSA__xString_StringA(this: int, p_ROOT: int, p_SIZE: int): int {
-    var l_ROOT: int = p_ROOT
-    var l_SIZE: int = p_SIZE
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_ROOT: int = jr_lhold(2, p_ROOT)
+    var l_SIZE: int = jr_lhold(3, p_SIZE)
         for true {
             var l_scale: int = jm_intValue_0(jm_getValue_0(jgetf_SCALE(GameConfigurationCentral__s_getInstance_0())))
             if (jexc != 0) {
@@ -84,7 +95,7 @@ fn BasicGameResources__m_init_2__pSA__xString_StringA(this: int, p_ROOT: int, p_
     break
     }
             } else {
-                jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Invalid Value: ")), l_scale))))
+                jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Invalid Value: ")), l_scale))))
                 if (jexc != 0) {
     break
     }
@@ -92,77 +103,80 @@ fn BasicGameResources__m_init_2__pSA__xString_StringA(this: int, p_ROOT: int, p_
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(4)
+            var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(BasicGameResources__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_INIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGameResources__m_append_2__pSS(this: int, p_ROOT: int, p_sizeString: int): int {
-    var l_ROOT: int = p_ROOT
-    var l_sizeString: int = p_sizeString
-        var l_DESTROY: int = jr_str("_destroy")
-        var l_string: int = jm_getString_0(this)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_ROOT: int = jr_lhold(1, p_ROOT)
+    var l_sizeString: int = jr_lhold(2, p_sizeString)
+        var l_DESTROY: int = jr_lset(3, jr_str("_destroy"))
+        var l_string: int = jr_lset(4, jm_getString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
+        jm_delete_2__hII(jr_tmp(BasicGameResources__sget_stringBuffer()), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicGameResources__uset_RESOURCE(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
+        jm_delete_2__hII(jr_tmp(BasicGameResources__sget_stringBuffer()), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_DESTROY)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicGameResources__uset_RESOURCE_DESTROY(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGameResources__m_getString_0(this: int): int {
-        return jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0()))
 }
 

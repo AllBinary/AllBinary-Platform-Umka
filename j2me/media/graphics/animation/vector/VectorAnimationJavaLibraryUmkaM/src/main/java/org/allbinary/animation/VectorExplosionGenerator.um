@@ -15,6 +15,7 @@
 
 // jclass VectorExplosionGenerator extends Object
 // jfield VectorExplosionGenerator RANDOM ROTATION vectorAnimationUtil randomRotationFactory
+// jfieldref VectorExplosionGenerator RANDOM ROTATION vectorAnimationUtil randomRotationFactory
 var VectorExplosionGenerator__sinit: int = 0
 var VectorExplosionGenerator__sv_instance: int = 0
 fn VectorExplosionGenerator__sget_instance(): int {
@@ -23,16 +24,24 @@ fn VectorExplosionGenerator__sget_instance(): int {
 }
 fn VectorExplosionGenerator__sset_instance(v: int): int {
     VectorExplosionGenerator__clinit()
-    VectorExplosionGenerator__sv_instance = v
+    VectorExplosionGenerator__sv_instance = jr_swap(VectorExplosionGenerator__sv_instance, v)
     return v
 }
 fn VectorExplosionGenerator__clinit(): int {
     if (VectorExplosionGenerator__sinit != 0) {
+        if (VectorExplosionGenerator__sinit == 2) {
+            return jr_noClassDef(jcid_VectorExplosionGenerator)
+        }
         return 0
     }
     VectorExplosionGenerator__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VectorExplosionGenerator__sv_instance = VectorExplosionGenerator__new_0()
+    VectorExplosionGenerator__sv_instance = jr_swap(VectorExplosionGenerator__sv_instance, VectorExplosionGenerator__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        VectorExplosionGenerator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VectorExplosionGenerator__initFields(this: int): int {
@@ -79,74 +88,81 @@ fn VectorExplosionGenerator__new_0(): int {
     return this
 }
 fn VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType(this: int, p_list: int, p_howMuch: int, p_type: int): int {
-    var l_list: int = p_list
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_list: int = jr_lhold(1, p_list)
     var l_howMuch: int = p_howMuch
-    var l_type: int = p_type
-        var l_point: int = 0
+    var l_type: int = jr_lhold(2, p_type)
+        var l_point: int = jr_lset(3, 0)
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_points: int = jr_newArray2(l_size, 2)
+        var l_points: int = jr_lset(4, jr_newArray2(l_size, 2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67415: bool = true
+            var jfirst_N67422: bool = true
             for true {
-                if (!jfirst_N67415) {
+                if (!jfirst_N67422) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67415 = false
+                jfirst_N67422 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_point = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_point = jr_lset(3, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
-            jr_aset(jr_aget(l_points, l_index), 0, jm_getX_0(l_point))
+            jr_aset(jr_tmp(jr_aget(l_points, l_index)), 0, jm_getX_0(l_point))
             if (jexc != 0) {
     break
     }
-            jr_aset(jr_aget(l_points, l_index), 1, jm_getY_0(l_point))
+            jr_aset(jr_tmp(jr_aget(l_points, l_index)), 1, jm_getY_0(l_point))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_createListFromPoints_4__hOAIO(this, l_list, l_points, l_howMuch, l_type)
+        return jr_fret(jm_createListFromPoints_4__hOAIO(this, l_list, l_points, l_howMuch, l_type))
 }
 fn VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType(this: int, p_points: int, p_howMuch: int, p_type: int): int {
-    var l_points: int = p_points
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_points: int = jr_lhold(1, p_points)
     var l_howMuch: int = p_howMuch
-    var l_type: int = p_type
-        var l_pointsBasicArrayList: int = jm_getInstanceStartFrame_4__hAIOZ(this, l_points, l_howMuch, l_type, 1)
+    var l_type: int = jr_lhold(2, p_type)
+        var l_pointsBasicArrayList: int = jr_lset(3, jm_getInstanceStartFrame_4__hAIOZ(this, l_points, l_howMuch, l_type, 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_tempBasicArrayList: int = jr_aget(jgetf_objectArray(l_pointsBasicArrayList), 0)
+        var l_tempBasicArrayList: int = jr_lset(4, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_newPoints: int = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(VectorExplosionGenerator__uget_vectorAnimationUtil(this), l_pointsBasicArrayList, jm_size_0(l_tempBasicArrayList))
+        var l_newPoints: int = jr_lset(5, jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(jr_tmp(VectorExplosionGenerator__uget_vectorAnimationUtil(this)), l_pointsBasicArrayList, jm_size_0(l_tempBasicArrayList)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newPoints
+        return jr_fret(l_newPoints)
 }
 fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean(this: int, p_points: int, p_howMuch: int, p_type: int, p_startFrame: int): int {
-    var l_points: int = p_points
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_points: int = jr_lhold(1, p_points)
     var l_howMuch: int = p_howMuch
-    var l_type: int = p_type
+    var l_type: int = jr_lhold(2, p_type)
     var l_startFrame: int = p_startFrame
-        var jret_N68219: int = 0
+        var jret_N68255: int = 0
         for true {
-            var l_pointsBasicArrayList: int = BasicArrayListS__new_1(l_howMuch)
+            var l_pointsBasicArrayList: int = jr_lset(3, BasicArrayListS__new_1(l_howMuch))
             if (jexc != 0) {
     break
     }
@@ -155,14 +171,15 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
     break
     }
             var l_frameIndex: int = 0
-            var l_tempBasicArrayList: int = 0
-            var l_pointBasicArrayList: int = 0
+            var l_tempBasicArrayList: int = jr_lset(4, 0)
+            var l_pointBasicArrayList: int = jr_lset(5, 0)
             for jt(jb(l_frameIndex < l_howMuch)) {
-                l_tempBasicArrayList = jr_keep(jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex), l_tempBasicArrayList)
+                if jpendN > 0 { jr_safe() }
+                l_tempBasicArrayList = jr_lset(4, jr_keep(jr_cast(jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex), jccid_BasicArrayList), l_tempBasicArrayList))
                 if (jexc != 0) {
     break
     }
-                l_pointBasicArrayList = jr_keep(jm_createListFromPoints_4__hOAIO(this, l_tempBasicArrayList, l_points, l_howMuch, l_type), l_pointBasicArrayList)
+                l_pointBasicArrayList = jr_lset(5, jr_keep(jm_createListFromPoints_4__hOAIO(this, l_tempBasicArrayList, l_points, l_howMuch, l_type), l_pointBasicArrayList))
                 if (jexc != 0) {
     break
     }
@@ -181,46 +198,49 @@ fn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_Vector
     break
     }
             }
-            jret_N68219 = l_pointsBasicArrayList
+            jret_N68255 = l_pointsBasicArrayList
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68219
+    return jr_fret(jret_N68255)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType(this: int, p_tempBasicArrayList: int, p_points: int, p_howMuch: int, p_type: int): int {
-    var l_tempBasicArrayList: int = p_tempBasicArrayList
-    var l_points: int = p_points
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_tempBasicArrayList: int = jr_lhold(1, p_tempBasicArrayList)
+    var l_points: int = jr_lhold(2, p_points)
     var l_howMuch: int = p_howMuch
-    var l_type: int = p_type
+    var l_type: int = jr_lhold(3, p_type)
         var l_index: int = 0
-        var l_pointBasicArrayList: int = BasicArrayListD__new_0()
+        var l_pointBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_sectionBasicArrayList: int = 0
+        var l_sectionBasicArrayList: int = jr_lset(5, 0)
         for jt(jb(l_index < jr_alen(l_points))) && jexc == 0 {
-            l_sectionBasicArrayList = BasicArrayListD__new_0()
+            if jpendN > 0 { jr_safe() }
+            l_sectionBasicArrayList = jr_lset(5, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
             for jt(jb(jr_aget(jr_aget(l_points, l_index), 0) != 1000)) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 jm_add_1__hU(l_sectionBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index))
                 if (jexc != 0) {
     break
@@ -236,12 +256,12 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
             if (jexc != 0) {
     break
     }
-            l_sectionBasicArrayList = RandomTranslation__s_getInstance_2__hOI__xBasicArrayList_int(l_sectionBasicArrayList, l_howMuch)
+            l_sectionBasicArrayList = jr_lset(5, RandomTranslation__s_getInstance_2__hOI__xBasicArrayList_int(l_sectionBasicArrayList, l_howMuch))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_type == VectorExplosionGenerator__uget_ROTATION(this))) {
-                l_sectionBasicArrayList = jm_getInstanceList_2__hOI__xBasicArrayList_int(VectorExplosionGenerator__uget_randomRotationFactory(this), l_sectionBasicArrayList, l_howMuch)
+                l_sectionBasicArrayList = jr_lset(5, jm_getInstanceList_2__hOI__xBasicArrayList_int(VectorExplosionGenerator__uget_randomRotationFactory(this), l_sectionBasicArrayList, l_howMuch))
                 if (jexc != 0) {
     break
     }
@@ -252,15 +272,16 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
     }
             {
                 var l_index2: int = 0
-                var jfirst_N69437: bool = true
+                var jfirst_N69510: bool = true
                 for true {
-                    if (!jfirst_N69437) {
+                    if (!jfirst_N69510) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N69437 = false
+                    jfirst_N69510 = false
                     if (!jt(jb(l_index2 < l_size))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_add_1__hU(l_pointBasicArrayList, jr_aget(jgetf_objectArray(l_sectionBasicArrayList), l_index2))
                 if (jexc != 0) {
     break
@@ -284,40 +305,43 @@ fn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_in
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_pointBasicArrayList
+        return jr_fret(l_pointBasicArrayList)
 }
 fn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA(this: int, p_points: int): int {
-    var l_points: int = p_points
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_points: int = jr_lhold(1, p_points)
         if jt(jb(jr_alen(l_points) == 0)) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Points Provided")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_firstPointBasicArrayList: int = BasicArrayListS__new_1(jr_alen(l_points))
+        var l_firstPointBasicArrayList: int = jr_lset(2, BasicArrayListS__new_1(jr_alen(l_points)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pointFactory: int = PointFactory__s_getInstance_0()
+        var l_pointFactory: int = jr_lset(3, PointFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70116: bool = true
+            var jfirst_N70203: bool = true
             for true {
-                if (!jfirst_N70116) {
+                if (!jfirst_N70203) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70116 = false
+                jfirst_N70203 = false
                 if (!jt(jb(l_index < jr_alen(l_points))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_add_1__hU(l_firstPointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
             if (jexc != 0) {
     break
@@ -325,8 +349,8 @@ fn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA(this: in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_firstPointBasicArrayList
+        return jr_fret(l_firstPointBasicArrayList)
 }
 

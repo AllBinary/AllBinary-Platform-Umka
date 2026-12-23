@@ -15,6 +15,7 @@
 
 // jclass DbWorkFlowFactory extends Object
 // jfield DbWorkFlowFactory logUtil
+// jfieldref DbWorkFlowFactory logUtil
 var DbWorkFlowFactory__sinit: int = 0
 var DbWorkFlowFactory__sv_instance: int = 0
 fn DbWorkFlowFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DbWorkFlowFactory__sget_instance(): int {
 }
 fn DbWorkFlowFactory__sset_instance(v: int): int {
     DbWorkFlowFactory__clinit()
-    DbWorkFlowFactory__sv_instance = v
+    DbWorkFlowFactory__sv_instance = jr_swap(DbWorkFlowFactory__sv_instance, v)
     return v
 }
 fn DbWorkFlowFactory__clinit(): int {
     if (DbWorkFlowFactory__sinit != 0) {
+        if (DbWorkFlowFactory__sinit == 2) {
+            return jr_noClassDef(jcid_DbWorkFlowFactory)
+        }
         return 0
     }
     DbWorkFlowFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DbWorkFlowFactory__sv_instance = DbWorkFlowFactory__new_0()
+    DbWorkFlowFactory__sv_instance = jr_swap(DbWorkFlowFactory__sv_instance, DbWorkFlowFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DbWorkFlowFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DbWorkFlowFactory__initFields(this: int): int {
@@ -67,19 +76,21 @@ fn DbWorkFlowFactory__new_0(): int {
     return this
 }
 fn DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap(this: int, p_abeClientInformation: int, p_hashMap: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_hashMap: int = p_hashMap
-        var jret_N69669: int = 0
+    jr_fenter2(0, 11)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_hashMap: int = jr_lhold(2, p_hashMap)
+        var jret_N69673: int = 0
         for true {
-            var l_className: int = jm_get_1__hS(l_hashMap, DynamicObjectData__sget_NAME())
+            var l_className: int = jr_lset(3, jr_cast(jm_get_1__hS(l_hashMap, DynamicObjectData__sget_NAME()), jccid_String))
             if (jexc != 0) {
     break
     }
-            var l_params: int = jr_newArray(1)
+            var l_params: int = jr_lset(4, jr_newArrayR(1))
             if (jexc != 0) {
     break
     }
-            var l_classes: int = jr_newArray(1)
+            var l_classes: int = jr_lset(5, jr_newArrayR(1))
             if (jexc != 0) {
     break
     }
@@ -91,64 +102,62 @@ fn DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashM
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className, l_classes, l_params)
+            var l_anyType: int = jr_lset(6, jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className, l_classes, l_params))
             if (jexc != 0) {
     break
     }
-            jret_N69669 = WorkFlowWrapper__new_1(l_anyType)
+            jret_N69673 = jr_cast(WorkFlowWrapper__new_1(l_anyType), jccid_WorkFlowInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(DbWorkFlowFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getInstance(HashMap)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(10, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(DbWorkFlowFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getInstance(HashMap)"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69669
+    return jr_fret(jret_N69673)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

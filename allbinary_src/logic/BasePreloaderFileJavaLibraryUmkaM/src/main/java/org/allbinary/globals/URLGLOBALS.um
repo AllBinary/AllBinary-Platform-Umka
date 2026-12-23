@@ -22,16 +22,24 @@ fn URLGLOBALS__sget_urlGlobalsInterface(): int {
 }
 fn URLGLOBALS__sset_urlGlobalsInterface(v: int): int {
     URLGLOBALS__clinit()
-    URLGLOBALS__sv_urlGlobalsInterface = v
+    URLGLOBALS__sv_urlGlobalsInterface = jr_swap(URLGLOBALS__sv_urlGlobalsInterface, v)
     return v
 }
 fn URLGLOBALS__clinit(): int {
     if (URLGLOBALS__sinit != 0) {
+        if (URLGLOBALS__sinit == 2) {
+            return jr_noClassDef(jcid_URLGLOBALS)
+        }
         return 0
     }
     URLGLOBALS__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    URLGLOBALS__sv_urlGlobalsInterface = AppUrlGlobals__sget_NULL_APP_URL_GLOBALS()
+    URLGLOBALS__sv_urlGlobalsInterface = jr_swap(URLGLOBALS__sv_urlGlobalsInterface, AppUrlGlobals__sget_NULL_APP_URL_GLOBALS())
+    if (jexc != 0 && jx0 == 0) {
+        URLGLOBALS__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn URLGLOBALS__initFields(this: int): int {

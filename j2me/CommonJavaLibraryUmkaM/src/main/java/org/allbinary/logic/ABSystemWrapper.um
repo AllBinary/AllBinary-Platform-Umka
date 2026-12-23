@@ -22,16 +22,24 @@ fn ABSystemWrapper__sget_instance(): int {
 }
 fn ABSystemWrapper__sset_instance(v: int): int {
     ABSystemWrapper__clinit()
-    ABSystemWrapper__sv_instance = v
+    ABSystemWrapper__sv_instance = jr_swap(ABSystemWrapper__sv_instance, v)
     return v
 }
 fn ABSystemWrapper__clinit(): int {
     if (ABSystemWrapper__sinit != 0) {
+        if (ABSystemWrapper__sinit == 2) {
+            return jr_noClassDef(jcid_ABSystemWrapper)
+        }
         return 0
     }
     ABSystemWrapper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ABSystemWrapper__sv_instance = ABSystemWrapper__new_0()
+    ABSystemWrapper__sv_instance = jr_swap(ABSystemWrapper__sv_instance, ABSystemWrapper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ABSystemWrapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABSystemWrapper__initFields(this: int): int {
@@ -58,18 +66,22 @@ fn ABSystemWrapper__s_getInstance_0(): int {
         return ABSystemWrapper__sget_instance()
 }
 fn ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int(this: int, p_src: int, p_srcPos: int, p_dest: int, p_destPos: int, p_length: int): int {
-    var l_src: int = p_src
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_src: int = jr_lhold(1, p_src)
     var l_srcPos: int = p_srcPos
-    var l_dest: int = p_dest
+    var l_dest: int = jr_lhold(2, p_dest)
     var l_destPos: int = p_destPos
     var l_length: int = p_length
         jr_arraycopy(l_src, l_srcPos, l_dest, l_destPos, l_length)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ABSystemWrapper__m_currentTimeMillis_0(this: int): int {
-        return System__s_currentTimeMillis_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(System__s_currentTimeMillis_0())
 }
 

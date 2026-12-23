@@ -15,6 +15,7 @@
 
 // jclass BasicStoreFrontFactory extends Object
 // jfield BasicStoreFrontFactory logUtil
+// jfieldref BasicStoreFrontFactory logUtil
 var BasicStoreFrontFactory__sinit: int = 0
 var BasicStoreFrontFactory__sv_instance: int = 0
 fn BasicStoreFrontFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicStoreFrontFactory__sget_instance(): int {
 }
 fn BasicStoreFrontFactory__sset_instance(v: int): int {
     BasicStoreFrontFactory__clinit()
-    BasicStoreFrontFactory__sv_instance = v
+    BasicStoreFrontFactory__sv_instance = jr_swap(BasicStoreFrontFactory__sv_instance, v)
     return v
 }
 fn BasicStoreFrontFactory__clinit(): int {
     if (BasicStoreFrontFactory__sinit != 0) {
+        if (BasicStoreFrontFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicStoreFrontFactory)
+        }
         return 0
     }
     BasicStoreFrontFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicStoreFrontFactory__sv_instance = BasicStoreFrontFactory__new_0()
+    BasicStoreFrontFactory__sv_instance = jr_swap(BasicStoreFrontFactory__sv_instance, BasicStoreFrontFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicStoreFrontFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicStoreFrontFactory__initFields(this: int): int {
@@ -67,44 +76,45 @@ fn BasicStoreFrontFactory__new_0(): int {
     return this
 }
 fn BasicStoreFrontFactory__m_getInstance_1__pS(this: int, p_storeName: int): int {
-    var l_storeName: int = p_storeName
-        var jret_N70839: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_storeName: int = jr_lhold(1, p_storeName)
+        var jret_N70843: int = 0
         for true {
-            var l_storeFronts: int = BasicStoreFrontsEntity__new_0()
+            var l_storeFronts: int = jr_lset(2, BasicStoreFrontsEntity__new_0())
             if (jexc != 0) {
     break
     }
-            jret_N70839 = jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName)
+            jret_N70843 = jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(BasicStoreFrontFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70839
+    return jr_fret(jret_N70843)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

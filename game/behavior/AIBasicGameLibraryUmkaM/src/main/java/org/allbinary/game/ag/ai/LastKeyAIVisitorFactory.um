@@ -22,16 +22,24 @@ fn LastKeyAIVisitorFactory__sget_instance(): int {
 }
 fn LastKeyAIVisitorFactory__sset_instance(v: int): int {
     LastKeyAIVisitorFactory__clinit()
-    LastKeyAIVisitorFactory__sv_instance = v
+    LastKeyAIVisitorFactory__sv_instance = jr_swap(LastKeyAIVisitorFactory__sv_instance, v)
     return v
 }
 fn LastKeyAIVisitorFactory__clinit(): int {
     if (LastKeyAIVisitorFactory__sinit != 0) {
+        if (LastKeyAIVisitorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LastKeyAIVisitorFactory)
+        }
         return 0
     }
     LastKeyAIVisitorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LastKeyAIVisitorFactory__sv_instance = LastKeyAIVisitor__new_0()
+    LastKeyAIVisitorFactory__sv_instance = jr_swap(LastKeyAIVisitorFactory__sv_instance, LastKeyAIVisitor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LastKeyAIVisitorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LastKeyAIVisitorFactory__initFields(this: int): int {

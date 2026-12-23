@@ -10,7 +10,7 @@ fn BouncyCastleProvider__sget_info(): int {
 }
 fn BouncyCastleProvider__sset_info(v: int): int {
     BouncyCastleProvider__clinit()
-    BouncyCastleProvider__sv_info = v
+    BouncyCastleProvider__sv_info = jr_swap(BouncyCastleProvider__sv_info, v)
     return v
 }
 var BouncyCastleProvider__sv_PROVIDER_NAME: int = 0
@@ -20,32 +20,42 @@ fn BouncyCastleProvider__sget_PROVIDER_NAME(): int {
 }
 fn BouncyCastleProvider__sset_PROVIDER_NAME(v: int): int {
     BouncyCastleProvider__clinit()
-    BouncyCastleProvider__sv_PROVIDER_NAME = v
+    BouncyCastleProvider__sv_PROVIDER_NAME = jr_swap(BouncyCastleProvider__sv_PROVIDER_NAME, v)
     return v
 }
 fn BouncyCastleProvider__clinit(): int {
     if (BouncyCastleProvider__sinit != 0) {
+        if (BouncyCastleProvider__sinit == 2) {
+            return jr_noClassDef(jcid_BouncyCastleProvider)
+        }
         return 0
     }
     BouncyCastleProvider__sinit = 1
+    jx0 := jexc
     Provider__clinit()
-    BouncyCastleProvider__sv_info = jr_str("BouncyCastle Security Provider v1.41")
-    BouncyCastleProvider__sv_PROVIDER_NAME = jr_str("BC")
+    BouncyCastleProvider__sv_info = jr_swap(BouncyCastleProvider__sv_info, jr_str("BouncyCastle Security Provider v1.41"))
+    BouncyCastleProvider__sv_PROVIDER_NAME = jr_swap(BouncyCastleProvider__sv_PROVIDER_NAME, jr_str("BC"))
+    if (jexc != 0 && jx0 == 0) {
+        BouncyCastleProvider__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BouncyCastleProvider__initFields(this: int): int {
     return 0
 }
 fn BouncyCastleProvider__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         Provider__init_3(this, BouncyCastleProvider__sget_PROVIDER_NAME(), jd(std::atof("1.41")), BouncyCastleProvider__sget_info())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BouncyCastleProvider__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BouncyCastleProvider__new_0(): int {
     BouncyCastleProvider__clinit()

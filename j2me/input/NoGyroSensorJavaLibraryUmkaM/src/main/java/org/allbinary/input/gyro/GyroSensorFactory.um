@@ -22,16 +22,24 @@ fn GyroSensorFactory__sget_allBinaryGyroSensor(): int {
 }
 fn GyroSensorFactory__sset_allBinaryGyroSensor(v: int): int {
     GyroSensorFactory__clinit()
-    GyroSensorFactory__sv_allBinaryGyroSensor = v
+    GyroSensorFactory__sv_allBinaryGyroSensor = jr_swap(GyroSensorFactory__sv_allBinaryGyroSensor, v)
     return v
 }
 fn GyroSensorFactory__clinit(): int {
     if (GyroSensorFactory__sinit != 0) {
+        if (GyroSensorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GyroSensorFactory)
+        }
         return 0
     }
     GyroSensorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GyroSensorFactory__sv_allBinaryGyroSensor = AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR()
+    GyroSensorFactory__sv_allBinaryGyroSensor = jr_swap(GyroSensorFactory__sv_allBinaryGyroSensor, AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR())
+    if (jexc != 0 && jx0 == 0) {
+        GyroSensorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GyroSensorFactory__initFields(this: int): int {

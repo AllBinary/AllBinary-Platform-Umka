@@ -15,6 +15,7 @@
 
 // jclass MirrorImageUtil extends Object
 // jfield MirrorImageUtil logUtil imageUtil
+// jfieldref MirrorImageUtil logUtil imageUtil
 var MirrorImageUtil__sinit: int = 0
 var MirrorImageUtil__sv_instance: int = 0
 fn MirrorImageUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MirrorImageUtil__sget_instance(): int {
 }
 fn MirrorImageUtil__sset_instance(v: int): int {
     MirrorImageUtil__clinit()
-    MirrorImageUtil__sv_instance = v
+    MirrorImageUtil__sv_instance = jr_swap(MirrorImageUtil__sv_instance, v)
     return v
 }
 fn MirrorImageUtil__clinit(): int {
     if (MirrorImageUtil__sinit != 0) {
+        if (MirrorImageUtil__sinit == 2) {
+            return jr_noClassDef(jcid_MirrorImageUtil)
+        }
         return 0
     }
     MirrorImageUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MirrorImageUtil__sv_instance = MirrorImageUtil__new_0()
+    MirrorImageUtil__sv_instance = jr_swap(MirrorImageUtil__sv_instance, MirrorImageUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MirrorImageUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MirrorImageUtil__initFields(this: int): int {
@@ -71,84 +80,88 @@ fn MirrorImageUtil__new_0(): int {
     return this
 }
 fn MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean(this: int, p_bufferedImage: int, p_verticle: int, p_horizontal: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_bufferedImage: int = jr_lhold(1, p_bufferedImage)
     var l_verticle: int = p_verticle
     var l_horizontal: int = p_horizontal
         jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_str("Starting"), this, jr_str("getImage"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_newBufferedImage: int = jm_create_2__hII(MirrorImageUtil__uget_imageUtil(this), jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0))
+        var l_newBufferedImage: int = jr_lset(2, jm_create_2__hII(jr_tmp(MirrorImageUtil__uget_imageUtil(this)), jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_g: int = jm_createGraphics_0(l_newBufferedImage)
+        var l_g: int = jr_lset(3, jm_createGraphics_0(l_newBufferedImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(l_verticle) {
-            var l_tx: int = AffineTransform__s_getScaleInstance_2__hDD(jl2d(1), jl2d((-1)))
+            var l_tx: int = jr_lset(4, AffineTransform__s_getScaleInstance_2__hDD(jl2d(1), jl2d((-1))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_translate_2__hDD(l_tx, jl2d(0), jl2d(ji(0 - jm_getHeight_1__hN(l_bufferedImage, 0))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_op: int = AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR())
+            var l_op: int = jr_lset(5, AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_bufferedImage = jm_filter_2__hON(l_op, l_bufferedImage, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jt(l_horizontal) {
-            var l_tx: int = AffineTransform__s_getScaleInstance_2__hDD(jl2d((-1)), jl2d(1))
+            var l_tx: int = jr_lset(6, AffineTransform__s_getScaleInstance_2__hDD(jl2d((-1)), jl2d(1)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_translate_2__hDD(l_tx, jl2d(ji(0 - jm_getWidth_1__hN(l_bufferedImage, 0))), jl2d(0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_op: int = AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR())
+            var l_op: int = jr_lset(7, AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             l_bufferedImage = jm_filter_2__hON(l_op, l_bufferedImage, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, 0, 0, jm_getWidth_1__hN(l_bufferedImage, 0), jm_getHeight_1__hN(l_bufferedImage, 0), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_dispose_0(l_g)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newBufferedImage
+        return jr_fret(l_newBufferedImage)
 }
 fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: int, p_bufferedImage: int, p_verticle: int, p_horizontal: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_bufferedImage: int = jr_lhold(1, p_bufferedImage)
     var l_verticle: int = p_verticle
     var l_horizontal: int = p_horizontal
         var l_width: int = jm_getWidth_0(l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_height: int = jm_getHeight_0(l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_cellHeight: int = l_height
         var l_cellWidth: int = l_height
         var l_numberOfFramesPerOrientation: int = jidiv(l_width, l_cellWidth)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_numberOfFrames: int = l_numberOfFramesPerOrientation
         if jt(l_verticle) {
@@ -157,26 +170,27 @@ fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: in
         if jt(l_horizontal) {
             l_numberOfFrames = ji(l_numberOfFrames * 2)
         }
-        jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong(l_numberOfFramesPerOrientation)), jr_str(" numberOfFrames: ")), jr_strOfLong(l_numberOfFrames)), this, jr_str("getImages"))
+        jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong(l_numberOfFramesPerOrientation), 0, 1), jr_str(" numberOfFrames: "), 1, 0), jr_strOfLong(l_numberOfFrames), 1, 1), this, jr_str("getImages"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImageArray: int = jr_newArray(l_numberOfFrames)
+        var l_bufferedImageArray: int = jr_lset(2, jr_newArrayR(l_numberOfFrames))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_y: int = 0
         {
             var l_index: int = 0
-            var jfirst_N70492: bool = true
+            var jfirst_N70532: bool = true
             for true {
-                if (!jfirst_N70492) {
+                if (!jfirst_N70532) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70492 = false
+                jfirst_N70532 = false
                 if (!jt(jb(l_index < l_numberOfFramesPerOrientation))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             var l_x: int = ji(l_index * l_cellWidth)
             jr_aset(l_bufferedImageArray, l_index, jm_getSubimage_4__hIIII(l_bufferedImage, l_x, l_y, l_cellWidth, l_cellHeight))
             if (jexc != 0) {
@@ -185,19 +199,20 @@ fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70704: bool = true
+            var jfirst_N70745: bool = true
             for true {
-                if (!jfirst_N70704) {
+                if (!jfirst_N70745) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70704 = false
+                jfirst_N70745 = false
                 if (!jt(jb(l_index < l_numberOfFramesPerOrientation))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_bufferedImageArray, ji(l_index + l_numberOfFramesPerOrientation), jm_getImage_3__hOZZ(this, jr_aget(l_bufferedImageArray, l_index), l_verticle, l_horizontal))
             if (jexc != 0) {
     break
@@ -205,8 +220,8 @@ fn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean(this: in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bufferedImageArray
+        return jr_fret(l_bufferedImageArray)
 }
 

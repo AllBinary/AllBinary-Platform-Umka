@@ -22,16 +22,24 @@ fn AboutCommandProcessor__sget_instance(): int {
 }
 fn AboutCommandProcessor__sset_instance(v: int): int {
     AboutCommandProcessor__clinit()
-    AboutCommandProcessor__sv_instance = v
+    AboutCommandProcessor__sv_instance = jr_swap(AboutCommandProcessor__sv_instance, v)
     return v
 }
 fn AboutCommandProcessor__clinit(): int {
     if (AboutCommandProcessor__sinit != 0) {
+        if (AboutCommandProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_AboutCommandProcessor)
+        }
         return 0
     }
     AboutCommandProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AboutCommandProcessor__sv_instance = AboutCommandProcessor__new_0()
+    AboutCommandProcessor__sv_instance = jr_swap(AboutCommandProcessor__sv_instance, AboutCommandProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AboutCommandProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AboutCommandProcessor__initFields(this: int): int {
@@ -58,13 +66,15 @@ fn AboutCommandProcessor__s_getInstance_0(): int {
         return AboutCommandProcessor__sget_instance()
 }
 fn AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas(this: int, p_midletCommandListener: int, p_command: int, p_canvas: int): int {
-    var l_midletCommandListener: int = p_midletCommandListener
-    var l_command: int = p_command
-    var l_canvas: int = p_canvas
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_midletCommandListener: int = jr_lhold(1, p_midletCommandListener)
+    var l_command: int = jr_lhold(2, p_command)
+    var l_canvas: int = jr_lhold(3, p_canvas)
         jm_commandAction_2__hOO__xCommand_Canvas(l_midletCommandListener, l_command, l_canvas)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

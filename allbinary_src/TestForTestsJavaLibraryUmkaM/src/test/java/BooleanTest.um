@@ -4,10 +4,18 @@
 var BooleanTest__sinit: int = 0
 fn BooleanTest__clinit(): int {
     if (BooleanTest__sinit != 0) {
+        if (BooleanTest__sinit == 2) {
+            return jr_noClassDef(jcid_BooleanTest)
+        }
         return 0
     }
     BooleanTest__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BooleanTest__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BooleanTest__initFields(this: int): int {

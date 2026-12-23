@@ -15,6 +15,7 @@
 
 // jclass NoGameNotificationHudSingleton extends Object
 // jfield NoGameNotificationHudSingleton logUtil gameNotificationHud
+// jfieldref NoGameNotificationHudSingleton logUtil gameNotificationHud
 var NoGameNotificationHudSingleton__sinit: int = 0
 var NoGameNotificationHudSingleton__sv_instance: int = 0
 fn NoGameNotificationHudSingleton__sget_instance(): int {
@@ -23,16 +24,24 @@ fn NoGameNotificationHudSingleton__sget_instance(): int {
 }
 fn NoGameNotificationHudSingleton__sset_instance(v: int): int {
     NoGameNotificationHudSingleton__clinit()
-    NoGameNotificationHudSingleton__sv_instance = v
+    NoGameNotificationHudSingleton__sv_instance = jr_swap(NoGameNotificationHudSingleton__sv_instance, v)
     return v
 }
 fn NoGameNotificationHudSingleton__clinit(): int {
     if (NoGameNotificationHudSingleton__sinit != 0) {
+        if (NoGameNotificationHudSingleton__sinit == 2) {
+            return jr_noClassDef(jcid_NoGameNotificationHudSingleton)
+        }
         return 0
     }
     NoGameNotificationHudSingleton__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NoGameNotificationHudSingleton__sv_instance = NoGameNotificationHudSingleton__new_0()
+    NoGameNotificationHudSingleton__sv_instance = jr_swap(NoGameNotificationHudSingleton__sv_instance, NoGameNotificationHudSingleton__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoGameNotificationHudSingleton__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoGameNotificationHudSingleton__initFields(this: int): int {
@@ -51,16 +60,18 @@ fn NoGameNotificationHudSingleton__s_getInstance_0(): int {
         return NoGameNotificationHudSingleton__sget_instance()
 }
 fn NoGameNotificationHudSingleton__init_0(this: int): int {
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     NoGameNotificationHudSingleton__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
-            var l_basicHudFactory: int = BasicHudFactory__s_getInstance_0()
+            var l_basicHudFactory: int = jr_lset(1, BasicHudFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -71,21 +82,20 @@ fn NoGameNotificationHudSingleton__init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(2)
+            var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(NoGameNotificationHudSingleton__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NoGameNotificationHudSingleton__new_0(): int {
     NoGameNotificationHudSingleton__clinit()

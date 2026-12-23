@@ -15,6 +15,7 @@
 
 // jclass ColorData extends Object
 // jfield ColorData NAME
+// jfieldref ColorData NAME
 var ColorData__sinit: int = 0
 var ColorData__sv_instance: int = 0
 fn ColorData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ColorData__sget_instance(): int {
 }
 fn ColorData__sset_instance(v: int): int {
     ColorData__clinit()
-    ColorData__sv_instance = v
+    ColorData__sv_instance = jr_swap(ColorData__sv_instance, v)
     return v
 }
 fn ColorData__clinit(): int {
     if (ColorData__sinit != 0) {
+        if (ColorData__sinit == 2) {
+            return jr_noClassDef(jcid_ColorData)
+        }
         return 0
     }
     ColorData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ColorData__sv_instance = ColorData__new_0()
+    ColorData__sv_instance = jr_swap(ColorData__sv_instance, ColorData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ColorData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ColorData__initFields(this: int): int {

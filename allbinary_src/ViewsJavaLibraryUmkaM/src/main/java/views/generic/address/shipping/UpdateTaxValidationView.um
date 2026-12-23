@@ -17,26 +17,36 @@
 var UpdateTaxValidationView__sinit: int = 0
 fn UpdateTaxValidationView__clinit(): int {
     if (UpdateTaxValidationView__sinit != 0) {
+        if (UpdateTaxValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_UpdateTaxValidationView)
+        }
         return 0
     }
     UpdateTaxValidationView__sinit = 1
+    jx0 := jexc
     ShippingAddressView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UpdateTaxValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UpdateTaxValidationView__initFields(this: int): int {
     return 0
 }
 fn UpdateTaxValidationView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         ShippingAddressView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UpdateTaxValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UpdateTaxValidationView__new_1(p_transformInfoInterface: int): int {
     UpdateTaxValidationView__clinit()
@@ -48,48 +58,51 @@ fn UpdateTaxValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn UpdateTaxValidationView__m_isValid_0(this: int): int {
-        UpdateTaxValidationView__uset_streetAddress(this, StreetAddress__new_1(jm_getRequest_0(this)))
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        UpdateTaxValidationView__uset_streetAddress(this, StreetAddress__new_c_1(jm_getRequest_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeFrontInterface: int = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0(this)))
+        var l_storeFrontInterface: int = jr_lset(1, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jb(jm_isValid_2__hUO(jm_getInstance_2__hUO(TaxFactory__s_getInstance_0(), UpdateTaxValidationView__uget_abeClientInformation(this), l_storeFrontInterface), UpdateTaxValidationView__uget_streetAddress(this), l_storeFrontInterface) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
-            return Boolean__s_valueOf_1__hZ(0)
+        if jt(jb(jr_tmp(jm_isValid_2__hUO(jm_getInstance_2__hUO(TaxFactory__s_getInstance_0(), UpdateTaxValidationView__uget_abeClientInformation(this), l_storeFrontInterface), UpdateTaxValidationView__uget_streetAddress(this), l_storeFrontInterface)) == Boolean__s_valueOf_1__hZ(0))) && jexc == 0 {
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_billingAddressesEntity: int = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)))
+        var l_billingAddressesEntity: int = jr_lset(2, ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_streetAddressList: int = jm_get_0(l_billingAddressesEntity)
+        var l_streetAddressList: int = jr_lset(3, jm_get_0(l_billingAddressesEntity))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_streetAddressList == 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         var l_count: int = 0
         var l_size: int = jm_size_0(l_streetAddressList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N75207: bool = true
+            var jfirst_N75228: bool = true
             for true {
-                if (!jfirst_N75207) {
+                if (!jfirst_N75228) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N75207 = false
+                jfirst_N75228 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_aStreetAddress: int = jm_get_1__hI(l_streetAddressList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_aStreetAddress: int = jr_lset(4, jm_get_1__hI(l_streetAddressList, l_index))
             if (jexc != 0) {
     break
     }
@@ -102,12 +115,12 @@ fn UpdateTaxValidationView__m_isValid_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_count != 1)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
-        return Boolean__s_valueOf_1__hZ(1)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn UpdateTaxValidationView__m_validationInfo_0(this: int): int {
         return jr_str("Unable to update tax location.")
@@ -120,6 +133,8 @@ fn UpdateTaxValidationView__m_toValidationInfoNode_1__pO__xDocument(this: int, p
         return 0
 }
 fn UpdateTaxValidationView__m_getTransformInfoInterface_0(this: int): int {
-        return ShippingAddressView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ShippingAddressView__m_getTransformInfoInterface_0(this))
 }
 

@@ -15,6 +15,7 @@
 
 // jclass StoreFrontData extends Object
 // jfield StoreFrontData CANCEL SELECT INSTALL INSTALL_COMPLETE NAME CURRENTHOSTNAME CURRENTHOSTNAMEPATH CURRENTHOMEHOSTNAME CURRENTHOMEHOSTNAMEPATH HOMEHOSTNAME HOMEHOSTNAMEPATH HOSTNAME HOSTNAMEPATH TESTHOMEHOSTNAME TESTHOMEHOSTNAMEPATH TESTHOSTNAME TESTHOSTNAMEPATH IMAGEPATH STATICPATH CATEGORYPATH INVENTORYCONTROL CONFIGURATION SUBSTORES TAGLOCATION PACKAGELOCATION FTP FTPPATH FTPUSERNAME FTPPASSWORD TESTFTP TESTFTPPATH TESTFTPUSERNAME TESTFTPPASSWORD SELECTSTORENAME
+// jfieldref StoreFrontData CANCEL SELECT INSTALL INSTALL_COMPLETE NAME CURRENTHOSTNAME CURRENTHOSTNAMEPATH CURRENTHOMEHOSTNAME CURRENTHOMEHOSTNAMEPATH HOMEHOSTNAME HOMEHOSTNAMEPATH HOSTNAME HOSTNAMEPATH TESTHOMEHOSTNAME TESTHOMEHOSTNAMEPATH TESTHOSTNAME TESTHOSTNAMEPATH IMAGEPATH STATICPATH CATEGORYPATH INVENTORYCONTROL CONFIGURATION SUBSTORES TAGLOCATION PACKAGELOCATION FTP FTPPATH FTPUSERNAME FTPPASSWORD TESTFTP TESTFTPPATH TESTFTPUSERNAME TESTFTPPASSWORD SELECTSTORENAME
 var StoreFrontData__sinit: int = 0
 var StoreFrontData__sv_instance: int = 0
 fn StoreFrontData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn StoreFrontData__sget_instance(): int {
 }
 fn StoreFrontData__sset_instance(v: int): int {
     StoreFrontData__clinit()
-    StoreFrontData__sv_instance = v
+    StoreFrontData__sv_instance = jr_swap(StoreFrontData__sv_instance, v)
     return v
 }
 fn StoreFrontData__clinit(): int {
     if (StoreFrontData__sinit != 0) {
+        if (StoreFrontData__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontData)
+        }
         return 0
     }
     StoreFrontData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StoreFrontData__sv_instance = StoreFrontData__new_0()
+    StoreFrontData__sv_instance = jr_swap(StoreFrontData__sv_instance, StoreFrontData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontData__initFields(this: int): int {

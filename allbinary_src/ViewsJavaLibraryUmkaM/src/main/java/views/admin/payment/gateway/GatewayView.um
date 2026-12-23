@@ -15,13 +15,22 @@
 
 // jclass GatewayView extends PaymentGatewayViewAbstract
 // jfield GatewayView logUtil
+// jfieldref GatewayView logUtil
 var GatewayView__sinit: int = 0
 fn GatewayView__clinit(): int {
     if (GatewayView__sinit != 0) {
+        if (GatewayView__sinit == 2) {
+            return jr_noClassDef(jcid_GatewayView)
+        }
         return 0
     }
     GatewayView__sinit = 1
+    jx0 := jexc
     PaymentGatewayViewAbstract__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GatewayView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GatewayView__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn GatewayView__initFields(this: int): int {
     return 0
 }
 fn GatewayView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         PaymentGatewayViewAbstract__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GatewayView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GatewayView__new_1(p_transformInfoInterface: int): int {
     GatewayView__clinit()
@@ -53,59 +64,62 @@ fn GatewayView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn GatewayView__m_getFormData_1__pO__xHttpServletRequest(this: int, p_request: int): int {
-    var l_request: int = p_request
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
         PaymentGatewayViewAbstract__m_getFormData_1__hO__xHttpServletRequest(this, l_request)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), jm_getName_0(jm_getPaymentGatewayPrimaryKey_0(this)))) && jexc == 0 {
-            jm_setName_1__hS(jm_getPaymentGatewayPrimaryKey_0(this), jm_getPaymentMethod_0(jm_getWeblisketSession_0(this)))
+        if jt(jm_isEmpty_1__hS(jr_tmp(StringValidationUtil__s_getInstance_0()), jm_getName_0(jm_getPaymentGatewayPrimaryKey_0(this)))) && jexc == 0 {
+            jm_setName_1__hS(jr_tmp(jm_getPaymentGatewayPrimaryKey_0(this)), jm_getPaymentMethod_0(jm_getWeblisketSession_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GatewayView__m_view_0(this: int): int {
-        var jret_N71567: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71585: int = 0
         for true {
-            var l_paymentGatewayInterface: int = jm_getPaymentGatewayInterface_2__hSU(PaymentGatewayEntityFactory__s_getInstance_0(), jm_getStoreName_0(jm_getPaymentGatewayPrimaryKey_0(this)), jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), jm_getName_0(jm_getPaymentGatewayPrimaryKey_0(this))))
+            var l_paymentGatewayInterface: int = jr_lset(1, jm_getPaymentGatewayInterface_2__hSU(jr_tmp(PaymentGatewayEntityFactory__s_getInstance_0()), jr_tmp(jm_getStoreName_0(jm_getPaymentGatewayPrimaryKey_0(this))), jm_get_1__hS(jr_tmp(BasicPaymentTypeUtil__s_getInstance_0()), jm_getName_0(jm_getPaymentGatewayPrimaryKey_0(this)))))
             if (jexc != 0) {
     break
     }
-            jret_N71567 = jm_view_0(PaymentGatewayComponent__new_2(jm_getTransformInfoInterface_0(this), l_paymentGatewayInterface))
+            jret_N71585 = jm_view_0(PaymentGatewayComponent__new_2(jm_getTransformInfoInterface_0(this), l_paymentGatewayInterface))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(GatewayView__uget_logUtil(this), jgetf_EXCEPTION(GatewayView__uget_commonStrings(this)), this, jr_str("edit()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71567
+    return jr_fret(jret_N71585)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass CommonStateStrings extends Object
 // jfield CommonStateStrings CONTEXT FINISH CREATE START RESTART RESUME PAUSE STOP DESTROY BIND ON_SAVE_INSTANCE_STATE ON_START_COMMAND
+// jfieldref CommonStateStrings CONTEXT FINISH CREATE START RESTART RESUME PAUSE STOP DESTROY BIND ON_SAVE_INSTANCE_STATE ON_START_COMMAND
 var CommonStateStrings__sinit: int = 0
 var CommonStateStrings__sv_instance: int = 0
 fn CommonStateStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommonStateStrings__sget_instance(): int {
 }
 fn CommonStateStrings__sset_instance(v: int): int {
     CommonStateStrings__clinit()
-    CommonStateStrings__sv_instance = v
+    CommonStateStrings__sv_instance = jr_swap(CommonStateStrings__sv_instance, v)
     return v
 }
 fn CommonStateStrings__clinit(): int {
     if (CommonStateStrings__sinit != 0) {
+        if (CommonStateStrings__sinit == 2) {
+            return jr_noClassDef(jcid_CommonStateStrings)
+        }
         return 0
     }
     CommonStateStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommonStateStrings__sv_instance = CommonStateStrings__new_0()
+    CommonStateStrings__sv_instance = jr_swap(CommonStateStrings__sv_instance, CommonStateStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommonStateStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommonStateStrings__initFields(this: int): int {

@@ -15,32 +15,43 @@
 
 // jclass ArrayAI extends BasicAI
 // jfield ArrayAI artificialIntelligenceInterfaceArray
+// jfieldref ArrayAI artificialIntelligenceInterfaceArray
 var ArrayAI__sinit: int = 0
 fn ArrayAI__clinit(): int {
     if (ArrayAI__sinit != 0) {
+        if (ArrayAI__sinit == 2) {
+            return jr_noClassDef(jcid_ArrayAI)
+        }
         return 0
     }
     ArrayAI__sinit = 1
+    jx0 := jexc
     BasicAI__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ArrayAI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ArrayAI__initFields(this: int): int {
     return 0
 }
 fn ArrayAI__init_3(this: int, p_artificialIntelligenceInterface: int, p_ownerLayerInterface: int, p_gameInput: int): int {
-    var l_artificialIntelligenceInterface: int = p_artificialIntelligenceInterface
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_artificialIntelligenceInterface: int = jr_lhold(1, p_artificialIntelligenceInterface)
+    var l_ownerLayerInterface: int = jr_lhold(2, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(3, p_gameInput)
         BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ArrayAI__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ArrayAI__uset_artificialIntelligenceInterfaceArray(this, l_artificialIntelligenceInterface)
-    return 0
+    return jr_fret(0)
 }
 fn ArrayAI__new_3(p_artificialIntelligenceInterface: int, p_ownerLayerInterface: int, p_gameInput: int): int {
     ArrayAI__clinit()
@@ -52,22 +63,25 @@ fn ArrayAI__new_3(p_artificialIntelligenceInterface: int, p_ownerLayerInterface:
     return this
 }
 fn ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
-    var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_allBinaryLayerManager: int = jr_lhold(1, p_allBinaryLayerManager)
         var l_size: int = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70220: bool = true
+            var jfirst_N70233: bool = true
             for true {
-                if (!jfirst_N70220) {
+                if (!jfirst_N70233) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70220 = false
+                jfirst_N70233 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_processAI_1__hO__xAllBinaryLayerManager(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray(this), l_index), l_allBinaryLayerManager)
             if (jexc != 0) {
     break
@@ -75,9 +89,9 @@ fn ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLaye
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ArrayAI__m_getArtificialIntelligenceInterface_0(this: int): int {
         return ArrayAI__uget_artificialIntelligenceInterfaceArray(this)

@@ -15,13 +15,22 @@
 
 // jclass HighScoresHelper2 extends HighScoresHelperBase
 // jfield HighScoresHelper2 circularIndexUtil selectedHighScores
+// jfieldref HighScoresHelper2 circularIndexUtil selectedHighScores
 var HighScoresHelper2__sinit: int = 0
 fn HighScoresHelper2__clinit(): int {
     if (HighScoresHelper2__sinit != 0) {
+        if (HighScoresHelper2__sinit == 2) {
+            return jr_noClassDef(jcid_HighScoresHelper2)
+        }
         return 0
     }
     HighScoresHelper2__sinit = 1
+    jx0 := jexc
     HighScoresHelperBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HighScoresHelper2__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HighScoresHelper2__initFields(this: int): int {
@@ -60,55 +69,60 @@ fn HighScoresHelper2__m_getSelectedHighScores_0(this: int): int {
         return HighScoresHelper2__uget_selectedHighScores(this)
 }
 fn HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA(this: int, p_highScoresArrayP: int): int {
-    var l_highScoresArrayP: int = p_highScoresArrayP
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_highScoresArrayP: int = jr_lhold(1, p_highScoresArrayP)
         HighScoresHelperBase__m_setHighScoresArray_1__hA(this, l_highScoresArrayP)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setSize_1__hI(HighScoresHelper2__uget_circularIndexUtil(this), jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_selectHighScores_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoresHelper2__m_selectHighScores_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         if jt(jb(jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)) == 0)) && jexc == 0 {
             jm_setSelectedHighScores_1__hU(this, NullHighScoresSingletonFactory__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_highScores: int = jr_aget(HighScoresHelper2__uget_highScoresArrayP(this), jm_getIndex_0(HighScoresHelper2__uget_circularIndexUtil(this)))
+        var l_highScores: int = jr_lset(1, jr_aget(jr_tmp(HighScoresHelper2__uget_highScoresArrayP(this)), jm_getIndex_0(HighScoresHelper2__uget_circularIndexUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = 0
         for jt(jb(jt(jb(jm_getTotal_0(l_highScores) < 1)) && jt(jb(l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)))))) && jexc == 0 {
-            l_highScores = jr_aget(HighScoresHelper2__uget_highScoresArrayP(this), jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this)))
+            if jpendN > 0 { jr_safe() }
+            l_highScores = jr_lset(1, jr_aget(jr_tmp(HighScoresHelper2__uget_highScoresArrayP(this)), jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this))))
             if (jexc != 0) {
     break
     }
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setSelectedHighScores_1__hO__xHighScores(this, l_highScores)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

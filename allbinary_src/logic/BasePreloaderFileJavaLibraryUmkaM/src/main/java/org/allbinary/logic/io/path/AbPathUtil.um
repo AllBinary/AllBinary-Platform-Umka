@@ -15,6 +15,7 @@
 
 // jclass AbPathUtil extends Object
 // jfield AbPathUtil NO_ABPATH
+// jfieldref AbPathUtil NO_ABPATH
 var AbPathUtil__sinit: int = 0
 var AbPathUtil__sv_instance: int = 0
 fn AbPathUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbPathUtil__sget_instance(): int {
 }
 fn AbPathUtil__sset_instance(v: int): int {
     AbPathUtil__clinit()
-    AbPathUtil__sv_instance = v
+    AbPathUtil__sv_instance = jr_swap(AbPathUtil__sv_instance, v)
     return v
 }
 fn AbPathUtil__clinit(): int {
     if (AbPathUtil__sinit != 0) {
+        if (AbPathUtil__sinit == 2) {
+            return jr_noClassDef(jcid_AbPathUtil)
+        }
         return 0
     }
     AbPathUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbPathUtil__sv_instance = AbPathUtil__new_0()
+    AbPathUtil__sv_instance = jr_swap(AbPathUtil__sv_instance, AbPathUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbPathUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbPathUtil__initFields(this: int): int {

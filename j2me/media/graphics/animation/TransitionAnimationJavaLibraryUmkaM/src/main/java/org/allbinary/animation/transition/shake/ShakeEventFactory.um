@@ -15,6 +15,7 @@
 
 // jclass ShakeEventFactory extends Object
 // jfield ShakeEventFactory MICRO SMALL MEDIUM LARGE
+// jfieldref ShakeEventFactory MICRO SMALL MEDIUM LARGE
 var ShakeEventFactory__sinit: int = 0
 var ShakeEventFactory__sv_instance: int = 0
 fn ShakeEventFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ShakeEventFactory__sget_instance(): int {
 }
 fn ShakeEventFactory__sset_instance(v: int): int {
     ShakeEventFactory__clinit()
-    ShakeEventFactory__sv_instance = v
+    ShakeEventFactory__sv_instance = jr_swap(ShakeEventFactory__sv_instance, v)
     return v
 }
 fn ShakeEventFactory__clinit(): int {
     if (ShakeEventFactory__sinit != 0) {
+        if (ShakeEventFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ShakeEventFactory)
+        }
         return 0
     }
     ShakeEventFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ShakeEventFactory__sv_instance = ShakeEventFactory__new_0()
+    ShakeEventFactory__sv_instance = jr_swap(ShakeEventFactory__sv_instance, ShakeEventFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ShakeEventFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShakeEventFactory__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD(): int {
 }
 fn VirtualKeyboard__sset_NULL_VIRTUAL_KEYBOARD(v: int): int {
     VirtualKeyboard__clinit()
-    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = v
+    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = jr_swap(VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD, v)
     return v
 }
 fn VirtualKeyboard__clinit(): int {
     if (VirtualKeyboard__sinit != 0) {
+        if (VirtualKeyboard__sinit == 2) {
+            return jr_noClassDef(jcid_VirtualKeyboard)
+        }
         return 0
     }
     VirtualKeyboard__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = VirtualKeyboard__new_0()
+    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD = jr_swap(VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD, VirtualKeyboard__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        VirtualKeyboard__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VirtualKeyboard__initFields(this: int): int {
@@ -54,12 +62,14 @@ fn VirtualKeyboard__new_0(): int {
     return this
 }
 fn VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
-    var l_eventObject: int = p_eventObject
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent(this: int, p_virtualKeyboardEvent: int): int {
     var l_virtualKeyboardEvent: int = p_virtualKeyboardEvent

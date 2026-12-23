@@ -15,10 +15,10 @@
 
 // jclass InitializerDatabase extends Object
 // jfield InitializerDatabase logUtil adminDbUserName adminDbPassword adminJdbcDriver adminSchema adminServer adminPort initDb
+// jfieldref InitializerDatabase logUtil adminDbUserName adminDbPassword adminJdbcDriver adminSchema adminServer adminPort initDb
 var InitializerDatabase__sinit: int = 0
-var InitializerDatabase__sv_MAXDB: int = 0
+var InitializerDatabase__sv_MAXDB: int = 30
 fn InitializerDatabase__sget_MAXDB(): int {
-    InitializerDatabase__clinit()
     return InitializerDatabase__sv_MAXDB
 }
 fn InitializerDatabase__sset_MAXDB(v: int): int {
@@ -26,9 +26,8 @@ fn InitializerDatabase__sset_MAXDB(v: int): int {
     InitializerDatabase__sv_MAXDB = v
     return v
 }
-var InitializerDatabase__sv_MAX: int = 0
+var InitializerDatabase__sv_MAX: int = 16
 fn InitializerDatabase__sget_MAX(): int {
-    InitializerDatabase__clinit()
     return InitializerDatabase__sv_MAX
 }
 fn InitializerDatabase__sset_MAX(v: int): int {
@@ -36,9 +35,8 @@ fn InitializerDatabase__sset_MAX(v: int): int {
     InitializerDatabase__sv_MAX = v
     return v
 }
-var InitializerDatabase__sv_MIN: int = 0
+var InitializerDatabase__sv_MIN: int = 4
 fn InitializerDatabase__sget_MIN(): int {
-    InitializerDatabase__clinit()
     return InitializerDatabase__sv_MIN
 }
 fn InitializerDatabase__sset_MIN(v: int): int {
@@ -48,7 +46,6 @@ fn InitializerDatabase__sset_MIN(v: int): int {
 }
 var InitializerDatabase__sv_MINPASSWORD: int = 0
 fn InitializerDatabase__sget_MINPASSWORD(): int {
-    InitializerDatabase__clinit()
     return InitializerDatabase__sv_MINPASSWORD
 }
 fn InitializerDatabase__sset_MINPASSWORD(v: int): int {
@@ -58,14 +55,22 @@ fn InitializerDatabase__sset_MINPASSWORD(v: int): int {
 }
 fn InitializerDatabase__clinit(): int {
     if (InitializerDatabase__sinit != 0) {
+        if (InitializerDatabase__sinit == 2) {
+            return jr_noClassDef(jcid_InitializerDatabase)
+        }
         return 0
     }
     InitializerDatabase__sinit = 1
+    jx0 := jexc
     Object__clinit()
     InitializerDatabase__sv_MAXDB = 30
     InitializerDatabase__sv_MAX = 16
     InitializerDatabase__sv_MIN = 4
     InitializerDatabase__sv_MINPASSWORD = 0
+    if (jexc != 0 && jx0 == 0) {
+        InitializerDatabase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitializerDatabase__initFields(this: int): int {
@@ -76,52 +81,55 @@ fn InitializerDatabase__initFields(this: int): int {
     return 0
 }
 fn InitializerDatabase__init_2(this: int, p_abeClientInformation: int, p_map: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_map: int = p_map
+    jr_fenter3(0, 9, 0)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_map: int = jr_lhold(2, p_map)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InitializerDatabase__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_lset(3, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+        var l_hashMap: int = jr_lset(4, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keys: int = jm_keySet_0(l_map)
+        var l_keys: int = jr_lset(5, jm_keySet_0(l_map))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyArray: int = jm_toArray_0(l_keys)
+        var l_keyArray: int = jr_lset(6, jm_toArray_0(l_keys))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_keyArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71900: bool = true
+            var jfirst_N71932: bool = true
             for true {
-                if (!jfirst_N71900) {
+                if (!jfirst_N71932) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71900 = false
+                jfirst_N71932 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_key: int = jr_aget(l_keyArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_key: int = jr_lset(7, jr_aget(l_keyArray, l_index))
             if (jexc != 0) {
     break
     }
-            var l_values: int = jm_get_1__hS(l_map, l_key)
+            var l_values: int = jr_lset(8, jm_get_1__hS(l_map, l_key))
             if (jexc != 0) {
     break
     }
@@ -149,20 +157,20 @@ fn InitializerDatabase__init_2(this: int, p_abeClientInformation: int, p_map: in
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(InitializerDatabase__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("getFormData()"))
+            jm_putF_3__hSOS(jr_tmp(InitializerDatabase__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("getFormData()"))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getFormData_2__hOO__xAbeClientInformationInterface_HashMap(this, l_abeClientInformation, l_hashMap)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__new_2(p_abeClientInformation: int, p_map: int): int {
     InitializerDatabase__clinit()
@@ -174,21 +182,23 @@ fn InitializerDatabase__new_2(p_abeClientInformation: int, p_map: int): int {
     return this
 }
 fn InitializerDatabase__init_b_2(this: int, p_abeClientInformation: int, p_initHashMap: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_initHashMap: int = p_initHashMap
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_initHashMap: int = jr_lhold(2, p_initHashMap)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InitializerDatabase__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_getFormData_2__hOO__xAbeClientInformationInterface_HashMap(this, l_abeClientInformation, l_initHashMap)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__new_b_2(p_abeClientInformation: int, p_initHashMap: int): int {
     InitializerDatabase__clinit()
@@ -200,42 +210,44 @@ fn InitializerDatabase__new_b_2(p_abeClientInformation: int, p_initHashMap: int)
     return this
 }
 fn InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap(this: int, p_abeClientInformation: int, p_hashMap: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_hashMap: int = p_hashMap
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_hashMap: int = jr_lhold(2, p_hashMap)
         for true {
-            var l_initializerData: int = InitializerData__s_getInstance_0()
+            var l_initializerData: int = jr_lset(3, InitializerData__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            jm_setAdminDbUserName_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_DBUSER(l_initializerData)))
+            jm_setAdminDbUserName_1__hS(this, jr_cast(jm_get_1__hS(l_hashMap, jgetf_DBUSER(l_initializerData)), jccid_String))
             if (jexc != 0) {
     break
     }
-            jm_setAdminDbPassword_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_DBPASSWORD(l_initializerData)))
+            jm_setAdminDbPassword_1__hS(this, jr_cast(jm_get_1__hS(l_hashMap, jgetf_DBPASSWORD(l_initializerData)), jccid_String))
             if (jexc != 0) {
     break
     }
-            jm_setAdminJdbcDriver_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_ADMINJDBCDRIVER(l_initializerData)))
+            jm_setAdminJdbcDriver_1__hS(this, jr_cast(jm_get_1__hS(l_hashMap, jgetf_ADMINJDBCDRIVER(l_initializerData)), jccid_String))
             if (jexc != 0) {
     break
     }
-            jm_setAdminSchema_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_ADMINSCHEMA(l_initializerData)))
+            jm_setAdminSchema_1__hS(this, jr_cast(jm_get_1__hS(l_hashMap, jgetf_ADMINSCHEMA(l_initializerData)), jccid_String))
             if (jexc != 0) {
     break
     }
-            jm_setAdminServer_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_ADMINSERVER(l_initializerData)))
+            jm_setAdminServer_1__hS(this, jr_cast(jm_get_1__hS(l_hashMap, jgetf_ADMINSERVER(l_initializerData)), jccid_String))
             if (jexc != 0) {
     break
     }
-            jm_setAdminPort_1__hS(this, jm_get_1__hS(l_hashMap, jgetf_ADMINPORT(l_initializerData)))
+            jm_setAdminPort_1__hS(this, jr_cast(jm_get_1__hS(l_hashMap, jgetf_ADMINPORT(l_initializerData)), jccid_String))
             if (jexc != 0) {
     break
     }
-            var l_dbConnectionInfo: int = DbConnectionInfo__new_0()
+            var l_dbConnectionInfo: int = jr_lset(4, DbConnectionInfo__new_0())
             if (jexc != 0) {
     break
     }
-            var l_adminDbName: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            var l_adminDbName: int = jr_lset(5, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -267,251 +279,260 @@ fn InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_Has
             if (jexc != 0) {
     break
     }
-            InitializerDatabase__uset_initDb(this, DynamicInitDb__new_2(l_abeClientInformation, l_dbConnectionInfo))
+            InitializerDatabase__uset_initDb(this, DynamicInitDb__new_2(l_abeClientInformation, jr_cast(l_dbConnectionInfo, jccid_DatabaseConnectionInfoInterface)))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to get form data"), this, jr_str("getFormData()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__m_isJdbcDriverValid_1__pS(this: int, p_jdbcDriverClassPathString: int): int {
-    var l_jdbcDriverClassPathString: int = p_jdbcDriverClassPathString
-        var jret_N73636: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_jdbcDriverClassPathString: int = jr_lhold(1, p_jdbcDriverClassPathString)
+        var jret_N73728: int = 0
         for true {
             jm_newInstance_0(Class__s_forName_1__hS(l_jdbcDriverClassPathString))
             if (jexc != 0) {
     break
     }
-            jret_N73636 = 1
+            jret_N73728 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_IS_VALID(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73636
+    return jr_fret(jret_N73728)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__m_isValid_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         var l_isValid: int = 1
         if jt(jnot(jm_isJdbcDriverValid_1__hS(this, InitializerDatabase__uget_adminJdbcDriver(this)))) && jexc == 0 {
             l_isValid = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+        var l_stringValidationUtil: int = jr_lset(1, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbUserName(this), InitializerDatabase__sget_MIN(), InitializerDatabase__sget_MAX()))) && jexc == 0 {
             l_isValid = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbPassword(this), InitializerDatabase__sget_MINPASSWORD(), InitializerDatabase__sget_MAX()))) && jexc == 0 {
             l_isValid = 0
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_isValid
+        return jr_fret(l_isValid)
 }
 fn InitializerDatabase__m_getJdbcDriverValidationInfo_1__pS(this: int, p_jdbcDriver: int): int {
-    var l_jdbcDriver: int = p_jdbcDriver
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_jdbcDriver: int = jr_lhold(2, p_jdbcDriver)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("The JDBC driver ("))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_jdbcDriver)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(") you have provided is not valid.<br/>"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn InitializerDatabase__m_getInvalidInfo_0(this: int): int {
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
         var l_isValid: int = 1
         var l_isJdbcDriversValid: int = 1
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isJdbcDriverValid_1__hS(this, InitializerDatabase__uget_adminJdbcDriver(this)))) && jexc == 0 {
             l_isJdbcDriversValid = 0
             jm_append_1__hS(l_stringBuffer, jm_getJdbcDriverValidationInfo_1__hS(this, jm_getAdminJdbcDriver_0(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+        var l_stringValidationUtil: int = jr_lset(2, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbUserName(this), InitializerDatabase__sget_MIN(), InitializerDatabase__sget_MAX()))) && jexc == 0 {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Admin username should be < "), jr_strOfLong(InitializerDatabase__sget_MAX())), jr_str(" and > ")), jr_strOfLong(InitializerDatabase__sget_MIN())), jr_str(" characters in length.<br />")))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("Admin username should be < "), jr_strOfLong(InitializerDatabase__sget_MAX()), 0, 1), jr_str(" and > "), 1, 0), jr_strOfLong(InitializerDatabase__sget_MIN()), 1, 1), jr_str(" characters in length.<br />"), 1, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, InitializerDatabase__uget_adminDbPassword(this), InitializerDatabase__sget_MINPASSWORD(), InitializerDatabase__sget_MAX()))) && jexc == 0 {
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Admin password should be < "), jr_strOfLong(InitializerDatabase__sget_MAX())), jr_str(" and > ")), jr_strOfLong(InitializerDatabase__sget_MINPASSWORD())), jr_str(" characters in length.<br />")))
+            jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_str("Admin password should be < "), jr_strOfLong(InitializerDatabase__sget_MAX()), 0, 1), jr_str(" and > "), 1, 0), jr_strOfLong(InitializerDatabase__sget_MINPASSWORD()), 1, 1), jr_str(" characters in length.<br />"), 1, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(l_isJdbcDriversValid)) {
             jm_append_1__hS(l_stringBuffer, jm_getJdbcDriverSolutionInfo_0(InitializerData__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn InitializerDatabase__m_createUsers_0(this: int): int {
-        var jret_N75278: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N75413: int = 0
         for true {
             jm_addUsers_0(InitializerDatabase__uget_initDb(this))
             if (jexc != 0) {
     break
     }
-            jret_N75278 = 1
+            jret_N75413 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to Create Users"), this, jr_str("createUsers()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75278
+    return jr_fret(jret_N75413)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__m_createDatabases_0(this: int): int {
-        var jret_N75435: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N75576: int = 0
         for true {
             jm_addDatabases_0(InitializerDatabase__uget_initDb(this))
             if (jexc != 0) {
     break
     }
-            jret_N75435 = 1
+            jret_N75576 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to Create Databases"), this, jr_str("createDatabases()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75435
+    return jr_fret(jret_N75576)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__m_createTables_0(this: int): int {
-        var jret_N75588: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N75735: int = 0
         for true {
             jm_addTables_0(InitializerDatabase__uget_initDb(this))
             if (jexc != 0) {
     break
     }
-            jret_N75588 = 1
+            jret_N75735 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(InitializerDatabase__uget_logUtil(this), jr_str("Unable to Create Tables"), this, jr_str("createTables()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75588
+    return jr_fret(jret_N75735)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitializerDatabase__m_getAdminDbUserName_0(this: int): int {
         return InitializerDatabase__uget_adminDbUserName(this)

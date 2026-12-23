@@ -17,10 +17,18 @@
 var Tracking__sinit: int = 0
 fn Tracking__clinit(): int {
     if (Tracking__sinit != 0) {
+        if (Tracking__sinit == 2) {
+            return jr_noClassDef(jcid_Tracking)
+        }
         return 0
     }
     Tracking__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Tracking__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Tracking__initFields(this: int): int {

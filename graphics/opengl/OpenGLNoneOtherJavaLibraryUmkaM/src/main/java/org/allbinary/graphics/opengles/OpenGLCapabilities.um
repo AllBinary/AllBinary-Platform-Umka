@@ -15,6 +15,7 @@
 
 // jclass OpenGLCapabilities extends Object
 // jfield OpenGLCapabilities CUSTOM_GL_SURFACE_VIEW VERSION_1_0 VERSION_1_1 VERSION_2_0 VERSION_3_0 VERSION_3_1 VERSION_3_2 VERSION_HIGHER_THAN_EXISTS glVersion shaderVersion glInstanceVersion maxTextureSize
+// jfieldref OpenGLCapabilities VERSION_1_0 VERSION_1_1 VERSION_2_0 VERSION_3_0 VERSION_3_1 VERSION_3_2 VERSION_HIGHER_THAN_EXISTS glVersion glInstanceVersion
 var OpenGLCapabilities__sinit: int = 0
 var OpenGLCapabilities__sv_instance: int = 0
 fn OpenGLCapabilities__sget_instance(): int {
@@ -23,16 +24,24 @@ fn OpenGLCapabilities__sget_instance(): int {
 }
 fn OpenGLCapabilities__sset_instance(v: int): int {
     OpenGLCapabilities__clinit()
-    OpenGLCapabilities__sv_instance = v
+    OpenGLCapabilities__sv_instance = jr_swap(OpenGLCapabilities__sv_instance, v)
     return v
 }
 fn OpenGLCapabilities__clinit(): int {
     if (OpenGLCapabilities__sinit != 0) {
+        if (OpenGLCapabilities__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLCapabilities)
+        }
         return 0
     }
     OpenGLCapabilities__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLCapabilities__sv_instance = OpenGLCapabilities__new_0()
+    OpenGLCapabilities__sv_instance = jr_swap(OpenGLCapabilities__sv_instance, OpenGLCapabilities__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLCapabilities__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLCapabilities__initFields(this: int): int {

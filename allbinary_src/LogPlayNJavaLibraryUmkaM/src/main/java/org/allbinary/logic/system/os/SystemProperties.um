@@ -15,6 +15,7 @@
 
 // jclass SystemProperties extends Object
 // jfield SystemProperties OS_NAME OS_ARCH OS_VERSION
+// jfieldref SystemProperties OS_NAME OS_ARCH OS_VERSION
 var SystemProperties__sinit: int = 0
 var SystemProperties__sv_instance: int = 0
 fn SystemProperties__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SystemProperties__sget_instance(): int {
 }
 fn SystemProperties__sset_instance(v: int): int {
     SystemProperties__clinit()
-    SystemProperties__sv_instance = v
+    SystemProperties__sv_instance = jr_swap(SystemProperties__sv_instance, v)
     return v
 }
 fn SystemProperties__clinit(): int {
     if (SystemProperties__sinit != 0) {
+        if (SystemProperties__sinit == 2) {
+            return jr_noClassDef(jcid_SystemProperties)
+        }
         return 0
     }
     SystemProperties__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SystemProperties__sv_instance = SystemProperties__new_0()
+    SystemProperties__sv_instance = jr_swap(SystemProperties__sv_instance, SystemProperties__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SystemProperties__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SystemProperties__initFields(this: int): int {
@@ -84,10 +93,12 @@ fn SystemProperties__m_getVersion_0(this: int): int {
         return SystemProperties__uget_OS_VERSION(this)
 }
 fn SystemProperties__m_getUserHomePath_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass ItemInfo extends Object
 // jfield ItemInfo type view data creationDate lastModified
+// jfieldref ItemInfo type view data creationDate lastModified
 var ItemInfo__sinit: int = 0
 fn ItemInfo__clinit(): int {
     if (ItemInfo__sinit != 0) {
+        if (ItemInfo__sinit == 2) {
+            return jr_noClassDef(jcid_ItemInfo)
+        }
         return 0
     }
     ItemInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ItemInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ItemInfo__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn ContextConfigurationInterfaceFactory__sget_instance(): int {
 }
 fn ContextConfigurationInterfaceFactory__sset_instance(v: int): int {
     ContextConfigurationInterfaceFactory__clinit()
-    ContextConfigurationInterfaceFactory__sv_instance = v
+    ContextConfigurationInterfaceFactory__sv_instance = jr_swap(ContextConfigurationInterfaceFactory__sv_instance, v)
     return v
 }
 fn ContextConfigurationInterfaceFactory__clinit(): int {
     if (ContextConfigurationInterfaceFactory__sinit != 0) {
+        if (ContextConfigurationInterfaceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ContextConfigurationInterfaceFactory)
+        }
         return 0
     }
     ContextConfigurationInterfaceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ContextConfigurationInterfaceFactory__sv_instance = ContextConfigurationInterfaceFactory__new_0()
+    ContextConfigurationInterfaceFactory__sv_instance = jr_swap(ContextConfigurationInterfaceFactory__sv_instance, ContextConfigurationInterfaceFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ContextConfigurationInterfaceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ContextConfigurationInterfaceFactory__initFields(this: int): int {
@@ -62,35 +70,39 @@ fn ContextConfigurationInterfaceFactory__new_0(): int {
     return this
 }
 fn ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_contextConfigurationData: int = ContextConfigurationData__s_getInstance_0()
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_document: int = jr_lhold(2, p_document)
+        var l_contextConfigurationData: int = jr_lset(3, ContextConfigurationData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_contextConfigurationNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(l_contextConfigurationData), jm_getChildNodes_0(l_document))
+        var l_contextConfigurationNode: int = jr_lset(4, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_NAME(l_contextConfigurationData)), jm_getChildNodes_0(l_document)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1(l_contextConfigurationNode))
+        return jr_fret(jm_getContextConfigurationInterface_0(jr_hold(0, ContextConfigurationView__new_1(l_contextConfigurationNode))))
 }
 fn ContextConfigurationInterfaceFactory__m_getInstance_1__pS(this: int, p_contextName: int): int {
-    var l_contextName: int = p_contextName
-        var l_abPath: int = ContextConfigurationPathUtil__s_getAbPath_1__hS(l_contextName)
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_contextName: int = jr_lhold(1, p_contextName)
+        var l_abPath: int = jr_lset(2, ContextConfigurationPathUtil__s_getAbPath_1__hS(l_contextName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_contextConfigurationData: int = ContextConfigurationData__s_getInstance_0()
+        var l_contextConfigurationData: int = jr_lset(3, ContextConfigurationData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_documentString: int = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_contextConfigurationData), jgetf_ENCRYPTED_EXTENSION(l_contextConfigurationData)), l_abPath)
+        var l_documentString: int = jr_lset(4, jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_contextConfigurationData), jgetf_ENCRYPTED_EXTENSION(l_contextConfigurationData)), l_abPath))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_document: int = DomDocumentHelper__s_create_1__hS(l_documentString)
+        var l_document: int = jr_lset(5, DomDocumentHelper__s_create_1__hS(l_documentString))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getInstance_1__hO__xDocument(this, l_document)
+        return jr_fret(jm_getInstance_1__hO__xDocument(this, l_document))
 }
 

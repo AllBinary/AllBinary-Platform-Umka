@@ -17,10 +17,18 @@
 var CollidableHelperFactory__sinit: int = 0
 fn CollidableHelperFactory__clinit(): int {
     if (CollidableHelperFactory__sinit != 0) {
+        if (CollidableHelperFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CollidableHelperFactory)
+        }
         return 0
     }
     CollidableHelperFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CollidableHelperFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CollidableHelperFactory__initFields(this: int): int {
@@ -44,7 +52,7 @@ fn CollidableHelperFactory__new_0(): int {
 }
 fn CollidableHelperFactory__s_getInstance_0(): int {
     CollidableHelperFactory__clinit()
-        if jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0()))) && jexc == 0 {
+        if jt(jm_isFeature_1__hU(jr_tmp(Features__s_getInstance_0()), jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0()))) && jexc == 0 {
             return CollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())
         } else if jexc == 0 {
             return SourceCollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())

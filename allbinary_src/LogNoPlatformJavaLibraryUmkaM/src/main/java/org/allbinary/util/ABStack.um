@@ -17,10 +17,18 @@
 var ABStack__sinit: int = 0
 fn ABStack__clinit(): int {
     if (ABStack__sinit != 0) {
+        if (ABStack__sinit == 2) {
+            return jr_noClassDef(jcid_ABStack)
+        }
         return 0
     }
     ABStack__sinit = 1
+    jx0 := jexc
     Stack__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABStack__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABStack__initFields(this: int): int {

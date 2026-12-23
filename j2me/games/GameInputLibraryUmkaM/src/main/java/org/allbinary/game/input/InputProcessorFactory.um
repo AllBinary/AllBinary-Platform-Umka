@@ -15,6 +15,7 @@
 
 // jclass InputProcessorFactory extends Object
 // jfield InputProcessorFactory inputProcessor
+// jfieldref InputProcessorFactory inputProcessor
 var InputProcessorFactory__sinit: int = 0
 var InputProcessorFactory__sv_instance: int = 0
 fn InputProcessorFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InputProcessorFactory__sget_instance(): int {
 }
 fn InputProcessorFactory__sset_instance(v: int): int {
     InputProcessorFactory__clinit()
-    InputProcessorFactory__sv_instance = v
+    InputProcessorFactory__sv_instance = jr_swap(InputProcessorFactory__sv_instance, v)
     return v
 }
 fn InputProcessorFactory__clinit(): int {
     if (InputProcessorFactory__sinit != 0) {
+        if (InputProcessorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_InputProcessorFactory)
+        }
         return 0
     }
     InputProcessorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InputProcessorFactory__sv_instance = InputProcessorFactory__new_0()
+    InputProcessorFactory__sv_instance = jr_swap(InputProcessorFactory__sv_instance, InputProcessorFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InputProcessorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputProcessorFactory__initFields(this: int): int {

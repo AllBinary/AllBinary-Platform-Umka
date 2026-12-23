@@ -22,16 +22,24 @@ fn AdminConfigurationData__sget_CONTEXTNAME(): int {
 }
 fn AdminConfigurationData__sset_CONTEXTNAME(v: int): int {
     AdminConfigurationData__clinit()
-    AdminConfigurationData__sv_CONTEXTNAME = v
+    AdminConfigurationData__sv_CONTEXTNAME = jr_swap(AdminConfigurationData__sv_CONTEXTNAME, v)
     return v
 }
 fn AdminConfigurationData__clinit(): int {
     if (AdminConfigurationData__sinit != 0) {
+        if (AdminConfigurationData__sinit == 2) {
+            return jr_noClassDef(jcid_AdminConfigurationData)
+        }
         return 0
     }
     AdminConfigurationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AdminConfigurationData__sv_CONTEXTNAME = jr_str("Admin")
+    AdminConfigurationData__sv_CONTEXTNAME = jr_swap(AdminConfigurationData__sv_CONTEXTNAME, jr_str("Admin"))
+    if (jexc != 0 && jx0 == 0) {
+        AdminConfigurationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AdminConfigurationData__initFields(this: int): int {

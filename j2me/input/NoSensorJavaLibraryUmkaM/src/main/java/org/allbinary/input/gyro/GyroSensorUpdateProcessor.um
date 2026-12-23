@@ -17,10 +17,18 @@
 var GyroSensorUpdateProcessor__sinit: int = 0
 fn GyroSensorUpdateProcessor__clinit(): int {
     if (GyroSensorUpdateProcessor__sinit != 0) {
+        if (GyroSensorUpdateProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_GyroSensorUpdateProcessor)
+        }
         return 0
     }
     GyroSensorUpdateProcessor__sinit = 1
+    jx0 := jexc
     Processor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GyroSensorUpdateProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GyroSensorUpdateProcessor__initFields(this: int): int {

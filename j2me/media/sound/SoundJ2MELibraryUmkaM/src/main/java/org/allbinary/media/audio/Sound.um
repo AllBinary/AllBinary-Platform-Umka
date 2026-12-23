@@ -15,13 +15,22 @@
 
 // jclass Sound extends Object implements SoundInterface Runnable
 // jfield Sound resource player
+// jfieldref Sound resource player
 var Sound__sinit: int = 0
 fn Sound__clinit(): int {
     if (Sound__sinit != 0) {
+        if (Sound__sinit == 2) {
+            return jr_noClassDef(jcid_Sound)
+        }
         return 0
     }
     Sound__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Sound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Sound__initFields(this: int): int {
@@ -71,6 +80,8 @@ fn Sound__m_getDuration_0(this: int): int {
         return (-1)
 }
 fn Sound__m_run_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
             jm_start_0(Sound__uget_player(this))
             if (jexc != 0) {
@@ -79,20 +90,19 @@ fn Sound__m_run_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

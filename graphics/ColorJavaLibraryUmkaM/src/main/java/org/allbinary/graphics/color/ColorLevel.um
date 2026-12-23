@@ -67,15 +67,23 @@ fn ColorLevel__sset_HIGH(v: int): int {
 }
 fn ColorLevel__clinit(): int {
     if (ColorLevel__sinit != 0) {
+        if (ColorLevel__sinit == 2) {
+            return jr_noClassDef(jcid_ColorLevel)
+        }
         return 0
     }
     ColorLevel__sinit = 1
+    jx0 := jexc
     Object__clinit()
     ColorLevel__sv_COLOR_MASK = 0x00FFFFFF
     ColorLevel__sv_MIN = 0x44
     ColorLevel__sv_AVG = 0x77
     ColorLevel__sv_LIGHT = 0xAA
     ColorLevel__sv_HIGH = 0xEE
+    if (jexc != 0 && jx0 == 0) {
+        ColorLevel__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ColorLevel__initFields(this: int): int {

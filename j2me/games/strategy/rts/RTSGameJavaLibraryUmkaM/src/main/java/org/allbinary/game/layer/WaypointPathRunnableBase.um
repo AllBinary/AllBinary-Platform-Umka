@@ -15,13 +15,22 @@
 
 // jclass WaypointPathRunnableBase extends Object implements RunnableInterface PriorityRunnable
 // jfield WaypointPathRunnableBase layerDistanceUtil pathFindingLayer targetPathFindingLayer priorityP runningP
+// jfieldref WaypointPathRunnableBase layerDistanceUtil pathFindingLayer targetPathFindingLayer
 var WaypointPathRunnableBase__sinit: int = 0
 fn WaypointPathRunnableBase__clinit(): int {
     if (WaypointPathRunnableBase__sinit != 0) {
+        if (WaypointPathRunnableBase__sinit == 2) {
+            return jr_noClassDef(jcid_WaypointPathRunnableBase)
+        }
         return 0
     }
     WaypointPathRunnableBase__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        WaypointPathRunnableBase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WaypointPathRunnableBase__initFields(this: int): int {
@@ -72,26 +81,30 @@ fn WaypointPathRunnableBase__m_setThread_1__pO__xThread(this: int, p_thread: int
     return 0
 }
 fn WaypointPathRunnableBase__m_setTargetLayer_1__pO__xPathFindingLayerInterface(this: int, p_waypointLayer: int): int {
-    var l_waypointLayer: int = p_waypointLayer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_waypointLayer: int = jr_lhold(1, p_waypointLayer)
         WaypointPathRunnableBase__uset_targetPathFindingLayer(this, l_waypointLayer)
         jm_setPriority_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointPathRunnableBase__m_setPriority_0(this: int): int {
-        var l_pathFindingLayer: int = WaypointPathRunnableBase__uget_pathFindingLayer(this)
-        var l_targetLayer: int = WaypointPathRunnableBase__uget_targetPathFindingLayer(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_pathFindingLayer: int = jr_lset(1, WaypointPathRunnableBase__uget_pathFindingLayer(this))
+        var l_targetLayer: int = jr_lset(2, WaypointPathRunnableBase__uget_targetPathFindingLayer(this))
         if jt(jb(l_targetLayer != 0)) {
             var l_distance: int = jm_getDistance_2__hOO__xAllBinaryLayer_AllBinaryLayer(WaypointPathRunnableBase__uget_layerDistanceUtil(this), l_targetLayer, l_pathFindingLayer)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_distanceCategory: int = jidiv(l_distance, 70)
             WaypointPathRunnableBase__uset_priorityP(this, l_distanceCategory)
         }
-    return 0
+    return jr_fret(0)
 }
 fn WaypointPathRunnableBase__m_getTargetLayer_0(this: int): int {
         return WaypointPathRunnableBase__uget_targetPathFindingLayer(this)

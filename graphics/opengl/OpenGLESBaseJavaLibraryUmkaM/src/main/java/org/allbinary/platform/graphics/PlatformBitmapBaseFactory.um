@@ -22,16 +22,24 @@ fn PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(): int {
 }
 fn PlatformBitmapBaseFactory__sset_NULL_PLATFORM_BITMAP_BASE_FACTORY(v: int): int {
     PlatformBitmapBaseFactory__clinit()
-    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = v
+    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = jr_swap(PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY, v)
     return v
 }
 fn PlatformBitmapBaseFactory__clinit(): int {
     if (PlatformBitmapBaseFactory__sinit != 0) {
+        if (PlatformBitmapBaseFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PlatformBitmapBaseFactory)
+        }
         return 0
     }
     PlatformBitmapBaseFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = PlatformBitmapBaseFactory__new_0()
+    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY = jr_swap(PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformBitmapBaseFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlatformBitmapBaseFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlatformBitmapBaseFactory__initFields(this: int): int {

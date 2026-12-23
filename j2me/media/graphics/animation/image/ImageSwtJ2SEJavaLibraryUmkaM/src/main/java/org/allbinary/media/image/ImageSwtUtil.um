@@ -22,16 +22,24 @@ fn ImageSwtUtil__sget_instance(): int {
 }
 fn ImageSwtUtil__sset_instance(v: int): int {
     ImageSwtUtil__clinit()
-    ImageSwtUtil__sv_instance = v
+    ImageSwtUtil__sv_instance = jr_swap(ImageSwtUtil__sv_instance, v)
     return v
 }
 fn ImageSwtUtil__clinit(): int {
     if (ImageSwtUtil__sinit != 0) {
+        if (ImageSwtUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageSwtUtil)
+        }
         return 0
     }
     ImageSwtUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageSwtUtil__sv_instance = ImageSwtUtil__new_0()
+    ImageSwtUtil__sv_instance = jr_swap(ImageSwtUtil__sv_instance, ImageSwtUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageSwtUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageSwtUtil__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass AbeClassLoader extends ClassLoader
 // jfield AbeClassLoader logUtil abCryptUtil LOAD_CLASS ENCRYPTED_EXTENSION key
+// jfieldref AbeClassLoader logUtil abCryptUtil LOAD_CLASS ENCRYPTED_EXTENSION key
 var AbeClassLoader__sinit: int = 0
 var AbeClassLoader__sv_classes: int = 0
 fn AbeClassLoader__sget_classes(): int {
@@ -23,7 +24,7 @@ fn AbeClassLoader__sget_classes(): int {
 }
 fn AbeClassLoader__sset_classes(v: int): int {
     AbeClassLoader__clinit()
-    AbeClassLoader__sv_classes = v
+    AbeClassLoader__sv_classes = jr_swap(AbeClassLoader__sv_classes, v)
     return v
 }
 var AbeClassLoader__sv_PATH: int = 0
@@ -33,16 +34,24 @@ fn AbeClassLoader__sget_PATH(): int {
 }
 fn AbeClassLoader__sset_PATH(v: int): int {
     AbeClassLoader__clinit()
-    AbeClassLoader__sv_PATH = v
+    AbeClassLoader__sv_PATH = jr_swap(AbeClassLoader__sv_PATH, v)
     return v
 }
 fn AbeClassLoader__clinit(): int {
     if (AbeClassLoader__sinit != 0) {
+        if (AbeClassLoader__sinit == 2) {
+            return jr_noClassDef(jcid_AbeClassLoader)
+        }
         return 0
     }
     AbeClassLoader__sinit = 1
+    jx0 := jexc
     ClassLoader__clinit()
-    AbeClassLoader__sv_classes = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    AbeClassLoader__sv_classes = jr_swap(AbeClassLoader__sv_classes, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        AbeClassLoader__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeClassLoader__initFields(this: int): int {
@@ -65,22 +74,24 @@ fn AbeClassLoader__initFields(this: int): int {
     return 0
 }
 fn AbeClassLoader__init_2(this: int, p_parent: int, p_key: int): int {
-    var l_parent: int = p_parent
-    var l_key: int = p_key
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_parent: int = jr_lhold(1, p_parent)
+    var l_key: int = jr_lhold(2, p_key)
         ClassLoader__init_1(this, l_parent)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbeClassLoader__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbeClassLoader__uset_key(this, l_key)
         AbeClassLoader__sset_PATH(jr_concat(URLGLOBALS__s_getWebappPath_0(), jr_str("WEB-INF/classes/")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeClassLoader__new_2(p_parent: int, p_key: int): int {
     AbeClassLoader__clinit()
@@ -92,36 +103,42 @@ fn AbeClassLoader__new_2(p_parent: int, p_key: int): int {
     return this
 }
 fn AbeClassLoader__m_findLoadedClass1_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        return jm_get_1__hS(AbeClassLoader__sget_classes(), l_name)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        return jr_fret(jm_get_1__hS(AbeClassLoader__sget_classes(), l_name))
 }
 fn AbeClassLoader__m_loadClass_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        return jm_loadClass_2__hSZ(this, l_name, 0)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        return jr_fret(jm_loadClass_2__hSZ(this, l_name, 0))
 }
 fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): int {
-    var l_name: int = p_name
+    jr_fenter2(0, 11)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
     var l_resolve: int = p_resolve
-        var l_loadedWith: int = jr_str("findLoadedClass1")
-        var l_logBuffer: int = LogBuffer__new_0()
+        var l_loadedWith: int = jr_lset(2, jr_str("findLoadedClass1"))
+        var l_logBuffer: int = jr_lset(3, LogBuffer__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N71146: int = 0
+        var jret_N71192: int = 0
         for true {
-            var l_myClass: int = jm_findLoadedClass1_1__hS(this, l_name)
+            var l_myClass: int = jr_lset(4, jm_findLoadedClass1_1__hS(this, l_name))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_myClass == 0)) {
                 for true {
-                    l_loadedWith = jr_str("super.loadClass")
-                    var l_normalClass: int = ClassLoader__m_loadClass_2__hSZ(this, l_name, l_resolve)
+                    l_loadedWith = jr_lset(2, jr_str("super.loadClass"))
+                    var l_normalClass: int = jr_lset(5, ClassLoader__m_loadClass_2__hSZ(this, l_name, l_resolve))
                     if (jexc != 0) {
     break
     }
                     if jt(jb(l_normalClass != 0)) {
-                        jret_N71146 = l_normalClass
+                        jret_N71192 = l_normalClass
                         if (jexc == 0) {
     jexc = -1
     }
@@ -130,23 +147,20 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
                     break
                 }
                 if (jexc != 0 && (jr_catch(jcid_ClassNotFoundException))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    jm_add_1__hU(l_logBuffer, LogFactory__s_getInstance_4__hSOSU(jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), l_name), jr_str("\nwith: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this), l_e))
+                    var l_e: int = jr_catchTake(6)
+                    jm_add_1__hU(l_logBuffer, LogFactory__s_getInstance_4__hSOSU(jr_concatF(jr_concatF(jr_concat(jr_str("Failed to Load Class: "), l_name), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this), l_e))
                     if (jexc != 0) {
     break
     }
                 } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    jm_add_1__hU(l_logBuffer, LogFactory__s_getInstance_4__hSOSU(jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), l_name), jr_str("\nwith: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this), l_e))
+                    var l_e: int = jr_catchTake(7)
+                    jm_add_1__hU(l_logBuffer, LogFactory__s_getInstance_4__hSOSU(jr_concatF(jr_concatF(jr_concat(jr_str("Failed to Load Class: "), l_name), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this), l_e))
                     if (jexc != 0) {
     break
     }
                 } else if (jexc != 0 && (jr_catch(jcid_NoClassDefFoundError))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    jm_add_1__hU(l_logBuffer, LogFactory__s_getInstanceF_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str("\nwith: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this)))
+                    var l_e: int = jr_catchTake(8)
+                    jm_add_1__hU(l_logBuffer, LogFactory__s_getInstanceF_3__hSOS(jr_concatF(jr_concatF(jr_concat(jr_str("NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this)))
                     if (jexc != 0) {
     break
     }
@@ -154,22 +168,22 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
                 if (jexc != 0) {
     break
     }
-                var l_classBytes: int = jm_loadClassBytesFromFile_1__hS(this, l_name)
+                var l_classBytes: int = jr_lset(9, jm_loadClassBytesFromFile_1__hS(this, l_name))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_classBytes == 0)) {
-                    jthrow(ClassNotFoundException__new_1(jr_concat(jr_concat(jr_concat(jr_str("My Bytes not loaded for: "), l_name), jr_str("\nwith: ")), jr_str("loadClassBytes"))))
+                    jthrow(ClassNotFoundException__new_1(jr_concatF(jr_concatF(jr_concat(jr_str("My Bytes not loaded for: "), l_name), jr_str("\nwith: "), 1, 0), jr_str("loadClassBytes"), 1, 0)))
                     if (jexc != 0) {
     break
     }
                 }
-                l_myClass = jr_keep(AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes)), l_myClass)
+                l_myClass = jr_lset(4, jr_keep(AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes)), l_myClass))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_myClass == 0)) {
-                    jthrow(ClassNotFoundException__new_1(jr_concat(jr_concat(jr_concat(jr_str("My Class Not Defineable for: "), l_name), jr_str("\nwith: ")), jr_str("loadClassBytes"))))
+                    jthrow(ClassNotFoundException__new_1(jr_concatF(jr_concatF(jr_concat(jr_str("My Class Not Defineable for: "), l_name), jr_str("\nwith: "), 1, 0), jr_str("loadClassBytes"), 1, 0)))
                     if (jexc != 0) {
     break
     }
@@ -179,7 +193,7 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
     break
     }
             } else {
-                jm_add_1__hU(l_logBuffer, LogFactory__s_getInstanceF_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), l_name), jr_str("\nwith: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this)))
+                jm_add_1__hU(l_logBuffer, LogFactory__s_getInstanceF_3__hSOS(jr_concatF(jr_concatF(jr_concat(jr_str("Already Loaded: "), l_name), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this)))
                 if (jexc != 0) {
     break
     }
@@ -188,137 +202,137 @@ fn AbeClassLoader__m_loadClass_2__pSZ(this: int, p_name: int, p_resolve: int): i
             if (jexc != 0) {
     break
     }
-            jret_N71146 = l_myClass
+            jret_N71192 = l_myClass
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(10)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_logAll_0(l_logBuffer)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_put_4__hSOSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failure loading: "), l_name), jr_str("\nwith: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this), l_e)
+                jm_put_4__hSOSU(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Failure loading: "), l_name), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71146
+    return jr_fret(jret_N71192)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeClassLoader__m_loadClassBytesFromFile_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        var l_in: int = 0
-        var l_cname: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        var l_in: int = jr_lset(2, 0)
+        var l_cname: int = jr_lset(3, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N72656: int = 0
+        var jret_N72735: int = 0
         for true {
-            l_cname = jr_keep(jr_concat(jr_concat(AbeClassLoader__sget_PATH(), String__m_replaceChar_2(l_name, 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0()))), AbeClassLoader__uget_ENCRYPTED_EXTENSION(this)), l_cname)
+            l_cname = jr_lset(3, jr_keep(jr_concatF(jr_concat(jr_tmp(AbeClassLoader__sget_PATH()), String__m_replaceChar_2(l_name, 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0()))), AbeClassLoader__uget_ENCRYPTED_EXTENSION(this), 1, 0), l_cname))
             if (jexc != 0) {
     break
     }
-            l_in = jr_keep(FileInputStream__new_1(l_cname), l_in)
+            l_in = jr_lset(2, jr_keep(FileInputStream__new_1(l_cname), l_in))
             if (jexc != 0) {
     break
     }
-            var l_decrypted: int = jm_decrypt_2__hOS__xFileInputStream_String(AbeClassLoader__uget_abCryptUtil(this), l_in, AbeClassLoader__uget_key(this))
+            var l_decrypted: int = jr_lset(4, jm_decrypt_2__hOS__xFileInputStream_String(AbeClassLoader__uget_abCryptUtil(this), l_in, AbeClassLoader__uget_key(this)))
             if (jexc != 0) {
     break
     }
-            jret_N72656 = l_decrypted
+            jret_N72735 = l_decrypted
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSSSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failure loading Encrypted: "), l_name), jr_str(" File: ")), l_cname), jr_str("AbeClassLoader"), jr_str("loadClassBytes"), l_e)
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSSSU(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("(Before LogBuffer Output) Failure loading Encrypted: "), l_name), jr_str(" File: "), 1, 0), l_cname, 1, 0), jr_str("AbeClassLoader"), jr_str("loadClassBytes"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xFileInputStream(StreamUtil__s_getInstance_0(), l_in)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_loadedWith: int = jr_str("loadClassBytes")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failed to Loaded Class: "), l_name), jr_str(" File: ")), l_cname), jr_str("\nwith: ")), l_loadedWith), this, jr_str("loadClassBytes"), l_e)
+            var l_e: int = jr_catchTake(6)
+            var l_loadedWith: int = jr_lset(7, jr_str("loadClassBytes"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concat(jr_str("(Before LogBuffer Output) Failed to Loaded Class: "), l_name), jr_str(" File: "), 1, 0), l_cname, 1, 0), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, jr_str("loadClassBytes"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_NoClassDefFoundError))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_loadedWith: int = jr_str("loadClassBytes")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str(" File: ")), l_cname), jr_str("\nwith: ")), l_loadedWith), this, jr_str("loadClassBytes"))
+            var l_e: int = jr_catchTake(8)
+            var l_loadedWith: int = jr_lset(9, jr_str("loadClassBytes"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concatF(jr_concatF(jr_concat(jr_str("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str(" File: "), 1, 0), l_cname, 1, 0), jr_str("\nwith: "), 1, 0), l_loadedWith, 1, 0), this, jr_str("loadClassBytes"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72656
+    return jr_fret(jret_N72735)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int): int {
-    var l_name: int = p_name
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
     var l_resolve: int = p_resolve
-        var l_loadedWith: int = jr_str("findLoadedClass1")
-        var jret_N73696: int = 0
+        var l_loadedWith: int = jr_lset(2, jr_str("findLoadedClass1"))
+        var jret_N73798: int = 0
         for true {
-            var l_myClass: int = jm_findLoadedClass1_1__hS(this, l_name)
+            var l_myClass: int = jr_lset(3, jm_findLoadedClass1_1__hS(this, l_name))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_myClass == 0)) {
                 for true {
-                    l_loadedWith = jr_str("super.loadClass")
-                    var l_normalClass: int = ClassLoader__m_loadClass_2__hSZ(this, l_name, l_resolve)
+                    l_loadedWith = jr_lset(2, jr_str("super.loadClass"))
+                    var l_normalClass: int = jr_lset(4, ClassLoader__m_loadClass_2__hSZ(this, l_name, l_resolve))
                     if (jexc != 0) {
     break
     }
                     if jt(jb(l_normalClass != 0)) {
-                        jret_N73696 = l_normalClass
+                        jret_N73798 = l_normalClass
                         if (jexc == 0) {
     jexc = -1
     }
@@ -327,10 +341,9 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
                     break
                 }
                 if (jexc != 0 && (jr_catch(jcid_ClassNotFoundException))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
+                    var l_e: int = jr_catchTake(5)
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this))
                         if (jexc != 0) {
     break
     }
@@ -339,10 +352,9 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
                 } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
+                    var l_e: int = jr_catchTake(6)
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this))
                         if (jexc != 0) {
     break
     }
@@ -351,10 +363,9 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
                 } else if (jexc != 0 && (jr_catch(jcid_NoClassDefFoundError))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
+                    var l_e: int = jr_catchTake(7)
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this))
                         if (jexc != 0) {
     break
     }
@@ -366,8 +377,8 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
                 if (jexc != 0) {
     break
     }
-                l_loadedWith = jr_str("loadClassBytes")
-                var l_classBytes: int = jm_loadClassBytesFromFile_1__hS(this, l_name)
+                l_loadedWith = jr_lset(2, jr_str("loadClassBytes"))
+                var l_classBytes: int = jr_lset(8, jm_loadClassBytesFromFile_1__hS(this, l_name))
                 if (jexc != 0) {
     break
     }
@@ -377,7 +388,7 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
                 }
-                l_myClass = jr_keep(AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes)), l_myClass)
+                l_myClass = jr_lset(3, jr_keep(AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes)), l_myClass))
                 if (jexc != 0) {
     break
     }
@@ -392,8 +403,8 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
     break
     }
             } else {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), l_name), jr_str(" with: ")), l_loadedWith), this, AbeClassLoader__uget_LOAD_CLASS(this))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(AbeClassLoader__uget_logUtil(this), jr_concatF(jr_concatF(jr_concat(jr_str("Already Loaded: "), l_name), jr_str(" with: "), 1, 0), l_loadedWith, 1, 0), this, AbeClassLoader__uget_LOAD_CLASS(this))
                     if (jexc != 0) {
     break
     }
@@ -406,33 +417,32 @@ fn AbeClassLoader__m_oldLoadClass_2__pSZ(this: int, p_name: int, p_resolve: int)
             if (jexc != 0) {
     break
     }
-            jret_N73696 = l_myClass
+            jret_N73798 = l_myClass
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(AbeClassLoader__uget_logUtil(this), jr_concat(jr_str("Failure loading: "), l_name), jr_str("AbeClassLoader"), AbeClassLoader__uget_LOAD_CLASS(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73696
+    return jr_fret(jret_N73798)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

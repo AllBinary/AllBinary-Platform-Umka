@@ -18,10 +18,18 @@
 var BaseSoundsFactory__sinit: int = 0
 fn BaseSoundsFactory__clinit(): int {
     if (BaseSoundsFactory__sinit != 0) {
+        if (BaseSoundsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BaseSoundsFactory)
+        }
         return 0
     }
     BaseSoundsFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BaseSoundsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseSoundsFactory__initFields(this: int): int {
@@ -47,7 +55,7 @@ fn BaseSoundsFactory__m_init_0(this: int): int {
     return 0
 }
 fn BaseSoundsFactory__m_getSoundInterfaceArray_0(this: int): int {
-        return jr_newArray(0)
+        return jr_newArrayR(0)
 }
 fn BaseSoundsFactory__m_setInitialized_1__pZ(this: int, p_initialized: int): int {
     var l_initialized: int = p_initialized

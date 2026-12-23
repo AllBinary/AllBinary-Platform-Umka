@@ -22,16 +22,24 @@ fn NotificationUtil__sget_SINGLETON(): int {
 }
 fn NotificationUtil__sset_SINGLETON(v: int): int {
     NotificationUtil__clinit()
-    NotificationUtil__sv_SINGLETON = v
+    NotificationUtil__sv_SINGLETON = jr_swap(NotificationUtil__sv_SINGLETON, v)
     return v
 }
 fn NotificationUtil__clinit(): int {
     if (NotificationUtil__sinit != 0) {
+        if (NotificationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_NotificationUtil)
+        }
         return 0
     }
     NotificationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NotificationUtil__sv_SINGLETON = NotificationUtil__new_0()
+    NotificationUtil__sv_SINGLETON = jr_swap(NotificationUtil__sv_SINGLETON, NotificationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NotificationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NotificationUtil__initFields(this: int): int {

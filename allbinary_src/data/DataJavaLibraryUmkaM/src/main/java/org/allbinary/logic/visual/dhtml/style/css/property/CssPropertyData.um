@@ -15,6 +15,7 @@
 
 // jclass CssPropertyData extends Object
 // jfield CssPropertyData NAME VALUES
+// jfieldref CssPropertyData NAME VALUES
 var CssPropertyData__sinit: int = 0
 var CssPropertyData__sv_instance: int = 0
 fn CssPropertyData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CssPropertyData__sget_instance(): int {
 }
 fn CssPropertyData__sset_instance(v: int): int {
     CssPropertyData__clinit()
-    CssPropertyData__sv_instance = v
+    CssPropertyData__sv_instance = jr_swap(CssPropertyData__sv_instance, v)
     return v
 }
 fn CssPropertyData__clinit(): int {
     if (CssPropertyData__sinit != 0) {
+        if (CssPropertyData__sinit == 2) {
+            return jr_noClassDef(jcid_CssPropertyData)
+        }
         return 0
     }
     CssPropertyData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CssPropertyData__sv_instance = CssPropertyData__new_0()
+    CssPropertyData__sv_instance = jr_swap(CssPropertyData__sv_instance, CssPropertyData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CssPropertyData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CssPropertyData__initFields(this: int): int {

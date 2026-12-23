@@ -15,6 +15,7 @@
 
 // jclass LogFormatUtil extends Object
 // jfield LogFormatUtil timeStampUtil commonSeps NONE LOG_ERROR EMPTY STACK_TRACE TIME CLASS_NAME FUNCTION_CALL SPECIAL_MESSAGE stringUtil exceptionUtil nullUtil
+// jfieldref LogFormatUtil timeStampUtil commonSeps NONE LOG_ERROR EMPTY STACK_TRACE TIME CLASS_NAME FUNCTION_CALL SPECIAL_MESSAGE stringUtil exceptionUtil nullUtil
 var LogFormatUtil__sinit: int = 0
 var LogFormatUtil__sv_instance: int = 0
 fn LogFormatUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LogFormatUtil__sget_instance(): int {
 }
 fn LogFormatUtil__sset_instance(v: int): int {
     LogFormatUtil__clinit()
-    LogFormatUtil__sv_instance = v
+    LogFormatUtil__sv_instance = jr_swap(LogFormatUtil__sv_instance, v)
     return v
 }
 fn LogFormatUtil__clinit(): int {
     if (LogFormatUtil__sinit != 0) {
+        if (LogFormatUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LogFormatUtil)
+        }
         return 0
     }
     LogFormatUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogFormatUtil__sv_instance = LogFormatUtil__new_0()
+    LogFormatUtil__sv_instance = jr_swap(LogFormatUtil__sv_instance, LogFormatUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogFormatUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogFormatUtil__initFields(this: int): int {
@@ -115,131 +124,139 @@ fn LogFormatUtil__new_0(): int {
     return this
 }
 fn LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any(this: int, p_className: int, p_functionName: int, p_specialMessage: int, p_exception: int): int {
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-    var l_specialMessage: int = p_specialMessage
-    var l_exception: int = p_exception
-        var l_stringBuffer: int = jm_getF_2__hSS(this, l_className, l_functionName)
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_className: int = jr_lhold(1, p_className)
+    var l_functionName: int = jr_lhold(2, p_functionName)
+    var l_specialMessage: int = jr_lhold(3, p_specialMessage)
+    var l_exception: int = jr_lhold(4, p_exception)
+        var l_stringBuffer: int = jr_lset(5, jm_getF_2__hSS(this, l_className, l_functionName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getO_1__hO__xAny(this, l_exception))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_SPECIAL_MESSAGE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_specialMessage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn LogFormatUtil__m_getS_3__pSSS(this: int, p_className: int, p_functionName: int, p_specialMessage: int): int {
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-    var l_specialMessage: int = p_specialMessage
-        var l_stringBuffer: int = jm_getF_2__hSS(this, l_className, l_functionName)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_className: int = jr_lhold(1, p_className)
+    var l_functionName: int = jr_lhold(2, p_functionName)
+    var l_specialMessage: int = jr_lhold(3, p_specialMessage)
+        var l_stringBuffer: int = jr_lset(4, jm_getF_2__hSS(this, l_className, l_functionName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_SPECIAL_MESSAGE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_specialMessage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn LogFormatUtil__m_getF_2__pSS(this: int, p_className: int, p_functionName: int): int {
-    var l_className: int = p_className
-    var l_functionName: int = p_functionName
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_className: int = jr_lhold(1, p_className)
+    var l_functionName: int = jr_lhold(2, p_functionName)
+        var l_stringBuffer: int = jr_lset(3, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_TIME(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getAsString_0(LogFormatUtil__uget_timeStampUtil(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_CLASS_NAME(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_className)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_FUNCTION_CALL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_functionName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_stringBuffer
+        return jr_fret(l_stringBuffer)
 }
 fn LogFormatUtil__m_getO_1__pO__xAny(this: int, p_exception: int): int {
-    var l_exception: int = p_exception
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_exception: int = jr_lhold(2, p_exception)
         if jt(jb(l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this)))) && jexc == 0 {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_LOG_ERROR(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_exceptionAsString: int = jm_toString_0(l_exception)
+            var l_exceptionAsString: int = jr_lset(3, jm_toString_0(l_exception))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, l_exceptionAsString)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_STACK_TRACE(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this)))) && jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jm_getStackTrace_1__hO__xThrowable(LogFormatUtil__uget_exceptionUtil(this), l_exception))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 {
                 jm_append_1__hS(l_stringBuffer, jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jm_toString_0(l_stringBuffer)
+            return jr_fret(jm_toString_0(l_stringBuffer))
         } else if jexc == 0 {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

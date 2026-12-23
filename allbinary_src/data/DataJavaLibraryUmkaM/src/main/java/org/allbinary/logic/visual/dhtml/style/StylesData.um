@@ -15,6 +15,7 @@
 
 // jclass StylesData extends Object
 // jfield StylesData NAME
+// jfieldref StylesData NAME
 var StylesData__sinit: int = 0
 var StylesData__sv_instance: int = 0
 fn StylesData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn StylesData__sget_instance(): int {
 }
 fn StylesData__sset_instance(v: int): int {
     StylesData__clinit()
-    StylesData__sv_instance = v
+    StylesData__sv_instance = jr_swap(StylesData__sv_instance, v)
     return v
 }
 fn StylesData__clinit(): int {
     if (StylesData__sinit != 0) {
+        if (StylesData__sinit == 2) {
+            return jr_noClassDef(jcid_StylesData)
+        }
         return 0
     }
     StylesData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StylesData__sv_instance = StylesData__new_0()
+    StylesData__sv_instance = jr_swap(StylesData__sv_instance, StylesData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StylesData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StylesData__initFields(this: int): int {

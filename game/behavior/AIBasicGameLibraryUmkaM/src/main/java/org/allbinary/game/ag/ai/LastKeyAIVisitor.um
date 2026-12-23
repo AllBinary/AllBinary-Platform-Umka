@@ -15,13 +15,22 @@
 
 // jclass LastKeyAIVisitor extends Visitor
 // jfield LastKeyAIVisitor logUtil TRUE
+// jfieldref LastKeyAIVisitor logUtil TRUE
 var LastKeyAIVisitor__sinit: int = 0
 fn LastKeyAIVisitor__clinit(): int {
     if (LastKeyAIVisitor__sinit != 0) {
+        if (LastKeyAIVisitor__sinit == 2) {
+            return jr_noClassDef(jcid_LastKeyAIVisitor)
+        }
         return 0
     }
     LastKeyAIVisitor__sinit = 1
+    jx0 := jexc
     Visitor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LastKeyAIVisitor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LastKeyAIVisitor__initFields(this: int): int {
@@ -56,9 +65,11 @@ fn LastKeyAIVisitor__new_0(): int {
     return this
 }
 fn LastKeyAIVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
         for true {
-            var l_basicAI: int = l_anyType
+            var l_basicAI: int = jr_lset(2, jr_cast(l_anyType, jccid_BasicAI))
             var l_key: int = jm_getLastKey_0(l_basicAI)
             if (jexc != 0) {
     break
@@ -72,20 +83,19 @@ fn LastKeyAIVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(LastKeyAIVisitor__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_VISIT(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return LastKeyAIVisitor__uget_TRUE(this)
+        return jr_fret(LastKeyAIVisitor__uget_TRUE(this))
 }
 

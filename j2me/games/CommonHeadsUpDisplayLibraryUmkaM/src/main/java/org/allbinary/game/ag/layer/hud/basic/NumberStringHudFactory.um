@@ -15,6 +15,7 @@
 
 // jclass NumberStringHudFactory extends Object
 // jfield NumberStringHudFactory NULL_NUMBER_STRING_HUD
+// jfieldref NumberStringHudFactory NULL_NUMBER_STRING_HUD
 var NumberStringHudFactory__sinit: int = 0
 var NumberStringHudFactory__sv_instance: int = 0
 fn NumberStringHudFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn NumberStringHudFactory__sget_instance(): int {
 }
 fn NumberStringHudFactory__sset_instance(v: int): int {
     NumberStringHudFactory__clinit()
-    NumberStringHudFactory__sv_instance = v
+    NumberStringHudFactory__sv_instance = jr_swap(NumberStringHudFactory__sv_instance, v)
     return v
 }
 fn NumberStringHudFactory__clinit(): int {
     if (NumberStringHudFactory__sinit != 0) {
+        if (NumberStringHudFactory__sinit == 2) {
+            return jr_noClassDef(jcid_NumberStringHudFactory)
+        }
         return 0
     }
     NumberStringHudFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NumberStringHudFactory__sv_instance = NullUtil__s_getInstance_0()
+    NumberStringHudFactory__sv_instance = jr_swap(NumberStringHudFactory__sv_instance, NullUtil__s_getInstance_0())
+    if (jexc != 0 && jx0 == 0) {
+        NumberStringHudFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NumberStringHudFactory__initFields(this: int): int {
@@ -60,7 +69,7 @@ fn NumberStringHudFactory__new_0(): int {
 }
 fn NumberStringHudFactory__s_getInstance_0(): int {
     NumberStringHudFactory__clinit()
-        if jt(jb(NumberStringHudFactory__sget_instance() == NullUtil__s_getInstance_0())) && jexc == 0 {
+        if jt(jb(jr_tmp(NumberStringHudFactory__sget_instance()) == NullUtil__s_getInstance_0())) && jexc == 0 {
             NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0())
             if (jexc != 0) {
     return 0
@@ -72,41 +81,42 @@ fn NumberStringHudFactory__s_getInstance_0(): int {
         return NumberStringHudFactory__sget_instance()
 }
 fn NumberStringHudFactory__m_createHud_0(this: int): int {
-        var jret_N69433: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N69439: int = 0
         for true {
-            jret_N69433 = NumberStringHud__new_6(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0()), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()))
+            jret_N69439 = NumberStringHud__new_6(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0()), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_logUtil: int = LogUtil__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_logUtil: int = jr_lset(2, LogUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69433
+    return jr_fret(jret_N69439)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

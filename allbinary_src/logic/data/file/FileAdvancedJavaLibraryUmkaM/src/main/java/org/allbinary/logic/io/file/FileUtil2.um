@@ -15,6 +15,7 @@
 
 // jclass FileUtil2 extends Object
 // jfield FileUtil2 logUtil commonStrings streamUtil
+// jfieldref FileUtil2 logUtil commonStrings streamUtil
 var FileUtil2__sinit: int = 0
 var FileUtil2__sv_instance: int = 0
 fn FileUtil2__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FileUtil2__sget_instance(): int {
 }
 fn FileUtil2__sset_instance(v: int): int {
     FileUtil2__clinit()
-    FileUtil2__sv_instance = v
+    FileUtil2__sv_instance = jr_swap(FileUtil2__sv_instance, v)
     return v
 }
 fn FileUtil2__clinit(): int {
     if (FileUtil2__sinit != 0) {
+        if (FileUtil2__sinit == 2) {
+            return jr_noClassDef(jcid_FileUtil2)
+        }
         return 0
     }
     FileUtil2__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileUtil2__sv_instance = FileUtil2__new_0()
+    FileUtil2__sv_instance = jr_swap(FileUtil2__sv_instance, FileUtil2__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FileUtil2__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileUtil2__initFields(this: int): int {
@@ -75,28 +84,29 @@ fn FileUtil2__new_0(): int {
     return this
 }
 fn FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA(this: int, p_file: int, p_max: int, p_byteArray1: int): int {
-    var l_file: int = p_file
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
     var l_max: int = p_max
-    var l_byteArray1: int = p_byteArray1
-        var l_inputStream: int = 0
+    var l_byteArray1: int = jr_lhold(2, p_byteArray1)
+        var l_inputStream: int = jr_lset(3, 0)
         for true {
-            l_inputStream = jr_keep(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_inputStream)
+            l_inputStream = jr_lset(3, jr_keep(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file), l_inputStream))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_put_4__hSOSU(FileUtil2__uget_logUtil(this), jgetf_EXCEPTION(FileUtil2__uget_commonStrings(this)), this, jgetf_ADD(FileUtil2__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_loadFileAsList_3__hOIA(SimpleFileUtil__s_getInstance_0(), l_inputStream, l_max, l_byteArray1)
+        return jr_fret(jm_loadFileAsList_3__hOIA(SimpleFileUtil__s_getInstance_0(), l_inputStream, l_max, l_byteArray1))
 }
 

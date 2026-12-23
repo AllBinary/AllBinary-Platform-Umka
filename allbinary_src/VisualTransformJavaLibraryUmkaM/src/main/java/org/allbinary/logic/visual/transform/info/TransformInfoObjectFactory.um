@@ -15,6 +15,7 @@
 
 // jclass TransformInfoObjectFactory extends Object
 // jfield TransformInfoObjectFactory logUtil
+// jfieldref TransformInfoObjectFactory logUtil
 var TransformInfoObjectFactory__sinit: int = 0
 var TransformInfoObjectFactory__sv_instance: int = 0
 fn TransformInfoObjectFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TransformInfoObjectFactory__sget_instance(): int {
 }
 fn TransformInfoObjectFactory__sset_instance(v: int): int {
     TransformInfoObjectFactory__clinit()
-    TransformInfoObjectFactory__sv_instance = v
+    TransformInfoObjectFactory__sv_instance = jr_swap(TransformInfoObjectFactory__sv_instance, v)
     return v
 }
 fn TransformInfoObjectFactory__clinit(): int {
     if (TransformInfoObjectFactory__sinit != 0) {
+        if (TransformInfoObjectFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TransformInfoObjectFactory)
+        }
         return 0
     }
     TransformInfoObjectFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransformInfoObjectFactory__sv_instance = TransformInfoObjectFactory__new_0()
+    TransformInfoObjectFactory__sv_instance = jr_swap(TransformInfoObjectFactory__sv_instance, TransformInfoObjectFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TransformInfoObjectFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformInfoObjectFactory__initFields(this: int): int {
@@ -67,16 +76,18 @@ fn TransformInfoObjectFactory__new_0(): int {
     return this
 }
 fn TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface(this: int, p_abeClientInformation: int, p_transformInfoInterface: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_transformInfoInterface: int = p_transformInfoInterface
-        var jret_N70247: int = 0
+    jr_fenter2(1, 14)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_transformInfoInterface: int = jr_lhold(3, p_transformInfoInterface)
+        var jret_N70251: int = 0
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(TransformInfoObjectFactory__uget_logUtil(this), jr_concat(jr_str("Creating View: "), jm_getName_0(l_transformInfoInterface)), this, jgetf_GET_INSTANCE(l_commonStrings))
+                jm_putF_3__hSOS(jr_tmp(TransformInfoObjectFactory__uget_logUtil(this)), jr_concat(jr_str("Creating View: "), jm_getName_0(l_transformInfoInterface)), this, jgetf_GET_INSTANCE(l_commonStrings))
                 if (jexc != 0) {
     break
     }
@@ -84,11 +95,11 @@ fn TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterf
             if (jexc != 0) {
     break
     }
-            var l_params: int = jr_newArray(1)
+            var l_params: int = jr_lset(5, jr_newArrayR(1))
             if (jexc != 0) {
     break
     }
-            var l_classes: int = jr_newArray(1)
+            var l_classes: int = jr_lset(6, jr_newArrayR(1))
             if (jexc != 0) {
     break
     }
@@ -100,13 +111,13 @@ fn TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterf
             if (jexc != 0) {
     break
     }
-            var l_anyType: int = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, jm_getObjectFile_0(l_transformInfoInterface), l_classes, l_params)
+            var l_anyType: int = jr_lset(7, jr_cast(jm_getInstance_4__hOSAA(jr_tmp(AbeFactory__s_getInstance_0()), l_abeClientInformation, jm_getObjectFile_0(l_transformInfoInterface), l_classes, l_params), jccid_TransformInterface))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_anyType == 0)) {
                 if jt(jb(l_transformInfoInterface != 0)) {
-                    var l_stringBuffer: int = StringMaker__new_0()
+                    var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                     if (jexc != 0) {
     break
     }
@@ -137,74 +148,72 @@ fn TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterf
     }
                 }
             }
-            jret_N70247 = l_anyType
+            jret_N70251 = l_anyType
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed To Get Instance: ")
+            var l_e: int = jr_catchTake(8)
+            var l_error: int = jr_lset(9, jr_str("Failed To Get Instance: "))
             if jt(jb(l_transformInfoInterface != 0)) {
-                l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
+                l_error = jr_lset(9, jr_concat(l_error, jm_getName_0(l_transformInfoInterface)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(10, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil(this), l_error, this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed To Get Instance: ")
+            var l_e: int = jr_catchTake(11)
+            var l_error: int = jr_lset(12, jr_str("Failed To Get Instance: "))
             if jt(jb(l_transformInfoInterface != 0)) {
-                l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
+                l_error = jr_lset(12, jr_concat(l_error, jm_getName_0(l_transformInfoInterface)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(13, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil(this), l_error, this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70247
+    return jr_fret(jret_N70251)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

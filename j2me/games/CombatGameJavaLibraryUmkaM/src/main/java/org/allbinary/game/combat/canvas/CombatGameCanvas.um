@@ -22,36 +22,46 @@ fn CombatGameCanvas__sget_basicLayerProcessor(): int {
 }
 fn CombatGameCanvas__sset_basicLayerProcessor(v: int): int {
     CombatGameCanvas__clinit()
-    CombatGameCanvas__sv_basicLayerProcessor = v
+    CombatGameCanvas__sv_basicLayerProcessor = jr_swap(CombatGameCanvas__sv_basicLayerProcessor, v)
     return v
 }
 fn CombatGameCanvas__clinit(): int {
     if (CombatGameCanvas__sinit != 0) {
+        if (CombatGameCanvas__sinit == 2) {
+            return jr_noClassDef(jcid_CombatGameCanvas)
+        }
         return 0
     }
     CombatGameCanvas__sinit = 1
+    jx0 := jexc
     AllBinaryGameCanvas__clinit()
-    CombatGameCanvas__sv_basicLayerProcessor = jr_newArray(0)
+    CombatGameCanvas__sv_basicLayerProcessor = jr_swap(CombatGameCanvas__sv_basicLayerProcessor, jr_newArrayR(0))
+    if (jexc != 0 && jx0 == 0) {
+        CombatGameCanvas__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CombatGameCanvas__initFields(this: int): int {
     return 0
 }
 fn CombatGameCanvas__init_5(this: int, p_cmdListener: int, p_gameLayerManager: int, p_highScoresFactoryInterface: int, p_gameInitializationInterfaceFactoryInterface: int, p_buffered: int): int {
-    var l_cmdListener: int = p_cmdListener
-    var l_gameLayerManager: int = p_gameLayerManager
-    var l_highScoresFactoryInterface: int = p_highScoresFactoryInterface
-    var l_gameInitializationInterfaceFactoryInterface: int = p_gameInitializationInterfaceFactoryInterface
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_cmdListener: int = jr_lhold(1, p_cmdListener)
+    var l_gameLayerManager: int = jr_lhold(2, p_gameLayerManager)
+    var l_highScoresFactoryInterface: int = jr_lhold(3, p_highScoresFactoryInterface)
+    var l_gameInitializationInterfaceFactoryInterface: int = jr_lhold(4, p_gameInitializationInterfaceFactoryInterface)
     var l_buffered: int = p_buffered
         AllBinaryGameCanvas__init_5(this, l_cmdListener, l_gameLayerManager, l_highScoresFactoryInterface, l_gameInitializationInterfaceFactoryInterface, l_buffered)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CombatGameCanvas__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CombatGameCanvas__new_5(p_cmdListener: int, p_gameLayerManager: int, p_highScoresFactoryInterface: int, p_gameInitializationInterfaceFactoryInterface: int, p_buffered: int): int {
     CombatGameCanvas__clinit()
@@ -63,87 +73,96 @@ fn CombatGameCanvas__new_5(p_cmdListener: int, p_gameLayerManager: int, p_highSc
     return this
 }
 fn CombatGameCanvas__m_CombatGameCanvas_init_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_init_1__hO(DestroyEventCircularStaticPool__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str("Destroy Events"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
         jm_CombatGameCanvas_init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AllBinaryGameCanvas__m_initApp_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CombatGameCanvas__m_initConfigurablePortion_1__pI(this: int, p_portion: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
     var l_portion: int = p_portion
         DestroyedLayerProcessor__s_init_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), l_portion, jr_str("Basic Processors"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(1, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameFeatureFactory: int = GameFeatureFactory__s_getInstance_0()
+        var l_gameFeatureFactory: int = jr_lset(2, GameFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jm_isFeature_1__hU(l_features, jgetf_DROPPED_ITEMS(l_gameFeatureFactory))) && jt(jm_isFeature_1__hU(l_features, jgetf_DROPPED_ITEMS_FROM_DEATH(l_gameFeatureFactory))))) && jexc == 0 {
-            CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(2))
+            CombatGameCanvas__sset_basicLayerProcessor(jr_newArrayR(2))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_aset(CombatGameCanvas__sget_basicLayerProcessor(), 0, DestroyedLayerProcessor__s_getInstance_0())
+            jr_aset(jr_tmp(CombatGameCanvas__sget_basicLayerProcessor()), 0, DestroyedLayerProcessor__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_aset(CombatGameCanvas__sget_basicLayerProcessor(), 1, DropLayerProcessor__s_getInstance_0())
+            jr_aset(jr_tmp(CombatGameCanvas__sget_basicLayerProcessor()), 1, DropLayerProcessor__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(1))
+            CombatGameCanvas__sset_basicLayerProcessor(jr_newArrayR(1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_aset(CombatGameCanvas__sget_basicLayerProcessor(), 0, DestroyedLayerProcessor__s_getInstance_0())
+            jr_aset(jr_tmp(CombatGameCanvas__sget_basicLayerProcessor()), 0, DestroyedLayerProcessor__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CombatGameCanvas__m_processPlayingGame_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         AllBinaryGameCanvas__m_processPlayingGame_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = jr_alen(CombatGameCanvas__sget_basicLayerProcessor())
-            var jfirst_N84518: bool = true
+            var jfirst_N84579: bool = true
             for jexc == 0 {
-                jfirst_N84518 = false
+                jfirst_N84579 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_process_1__hU(jr_aget(CombatGameCanvas__sget_basicLayerProcessor(), l_index), CombatGameCanvas__uget_gameLayerManager(this))
             if (jexc != 0) {
     break
@@ -151,23 +170,26 @@ fn CombatGameCanvas__m_processPlayingGame_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CombatGameCanvas__m_cleanupGame_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         AllBinaryGameCanvas__m_cleanupGame_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = jr_alen(CombatGameCanvas__sget_basicLayerProcessor())
-            var jfirst_N84720: bool = true
+            var jfirst_N84785: bool = true
             for jexc == 0 {
-                jfirst_N84720 = false
+                jfirst_N84785 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_clear_0(jm_getList_0(jr_aget(CombatGameCanvas__sget_basicLayerProcessor(), l_index)))
             if (jexc != 0) {
     break
@@ -175,31 +197,33 @@ fn CombatGameCanvas__m_cleanupGame_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(GroupLayerManagerListener__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_log_0(GroupLayerManagerListener__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_removeAllListeners_0(DestroyedEventHandler__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_cleanupManager_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CombatGameCanvas__m_cleanupManager_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_cleanup_0(CombatGameCanvas__uget_gameLayerManager(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

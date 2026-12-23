@@ -17,26 +17,36 @@
 var BasicArrayListResetablePool__sinit: int = 0
 fn BasicArrayListResetablePool__clinit(): int {
     if (BasicArrayListResetablePool__sinit != 0) {
+        if (BasicArrayListResetablePool__sinit == 2) {
+            return jr_noClassDef(jcid_BasicArrayListResetablePool)
+        }
         return 0
     }
     BasicArrayListResetablePool__sinit = 1
+    jx0 := jexc
     AbstractArrayListPool__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicArrayListResetablePool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicArrayListResetablePool__initFields(this: int): int {
     return 0
 }
 fn BasicArrayListResetablePool__init_1(this: int, p_cacheableInterfaceFactoryInterface: int): int {
-    var l_cacheableInterfaceFactoryInterface: int = p_cacheableInterfaceFactoryInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_cacheableInterfaceFactoryInterface: int = jr_lhold(1, p_cacheableInterfaceFactoryInterface)
         AbstractArrayListPool__init_1(this, l_cacheableInterfaceFactoryInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicArrayListResetablePool__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicArrayListResetablePool__new_1(p_cacheableInterfaceFactoryInterface: int): int {
     BasicArrayListResetablePool__clinit()
@@ -51,16 +61,18 @@ fn BasicArrayListResetablePool__m_clear_0(this: int): int {
     return 0
 }
 fn BasicArrayListResetablePool__m_remove_1__pO__xAny(this: int, p_key: int): int {
-    var l_key: int = p_key
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
         var l_size: int = jm_size_0(BasicArrayListResetablePool__uget_buffers(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_size > 0)) {
-            return jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers(this), ji(l_size - 1))
+            return jr_fret(jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers(this), ji(l_size - 1)))
         } else {
-            return jm_getInstance_1__hO__xAny(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface(this), l_key)
+            return jr_fret(jm_getInstance_1__hO__xAny(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface(this), l_key))
         }
-    return 0
+    return jr_fret(0)
 }
 

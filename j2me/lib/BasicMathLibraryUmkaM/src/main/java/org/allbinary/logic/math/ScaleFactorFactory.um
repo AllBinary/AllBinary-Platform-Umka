@@ -23,16 +23,24 @@ fn ScaleFactorFactory__sget_instance(): int {
 }
 fn ScaleFactorFactory__sset_instance(v: int): int {
     ScaleFactorFactory__clinit()
-    ScaleFactorFactory__sv_instance = v
+    ScaleFactorFactory__sv_instance = jr_swap(ScaleFactorFactory__sv_instance, v)
     return v
 }
 fn ScaleFactorFactory__clinit(): int {
     if (ScaleFactorFactory__sinit != 0) {
+        if (ScaleFactorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ScaleFactorFactory)
+        }
         return 0
     }
     ScaleFactorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ScaleFactorFactory__sv_instance = ScaleFactorFactory__new_0()
+    ScaleFactorFactory__sv_instance = jr_swap(ScaleFactorFactory__sv_instance, ScaleFactorFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ScaleFactorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScaleFactorFactory__initFields(this: int): int {

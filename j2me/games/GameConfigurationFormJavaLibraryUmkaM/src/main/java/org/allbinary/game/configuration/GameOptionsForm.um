@@ -15,13 +15,22 @@
 
 // jclass GameOptionsForm extends CommandForm
 // jfield GameOptionsForm meUtil
+// jfieldref GameOptionsForm meUtil
 var GameOptionsForm__sinit: int = 0
 fn GameOptionsForm__clinit(): int {
     if (GameOptionsForm__sinit != 0) {
+        if (GameOptionsForm__sinit == 2) {
+            return jr_noClassDef(jcid_GameOptionsForm)
+        }
         return 0
     }
     GameOptionsForm__sinit = 1
+    jx0 := jexc
     CommandForm__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameOptionsForm__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameOptionsForm__initFields(this: int): int {
@@ -32,51 +41,53 @@ fn GameOptionsForm__initFields(this: int): int {
     return 0
 }
 fn GameOptionsForm__init_4(this: int, p_commandListener: int, p_title: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_commandListener: int = p_commandListener
-    var l_title: int = p_title
-    var l_backgrounBasicColor: int = p_backgrounBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    jr_fenter3(0, 6, 0)
+    jr_lhold(0, this)
+    var l_commandListener: int = jr_lhold(1, p_commandListener)
+    var l_title: int = jr_lhold(2, p_title)
+    var l_backgrounBasicColor: int = jr_lhold(3, p_backgrounBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(4, p_foregroundBasicColor)
         CommandForm__init_4(this, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameOptionsForm__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(GameOptionsForm__uget_logUtil(this), jgetf_START(GameOptionsForm__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(GameOptionsForm__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addConfiguration_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameFeatureFormUtil: int = GameFeatureFormUtil__s_getInstance_0()
+        var l_gameFeatureFormUtil: int = jr_lset(5, GameFeatureFormUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addChoiceGroup_3__hOUI(l_gameFeatureFormUtil, this, jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()), Choice__sget_EXCLUSIVE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addChoiceGroup_3__hOUI(l_gameFeatureFormUtil, this, jm_get_0(GameFeatureChoiceGroups__s_getMultipleInstance_0()), Choice__sget_MULTIPLE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_initCommands_1__hO__xCommandListener(this, l_commandListener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setItemStateListener_1__hO__xGameFeatureItemStateListener(this, GameFeatureItemStateListener__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addTextFieldsIfSimulated_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameOptionsForm__new_4(p_commandListener: int, p_title: int, p_backgrounBasicColor: int, p_foregroundBasicColor: int): int {
     GameOptionsForm__clinit()
@@ -88,77 +99,84 @@ fn GameOptionsForm__new_4(p_commandListener: int, p_title: int, p_backgrounBasic
     return this
 }
 fn GameOptionsForm__m_closeClientInformation_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
         CommandForm__m_close_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_save_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameOptionsForm__m_addTextFieldsIfSimulated_0(this: int): int {
-        var l_key: int = jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0())
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var l_key: int = jr_lset(1, jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashtable: int = jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0())
+        var l_hashtable: int = jr_lset(2, jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_hashtable != 0)) {
-            var l_listCanBeNull: int = jm_get_1__hS(l_hashtable, l_key)
+            var l_listCanBeNull: int = jr_lset(3, jm_get_1__hS(l_hashtable, l_key))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_listCanBeNull != 0)) {
-                var l_list: int = l_listCanBeNull
+                var l_list: int = jr_lset(4, l_listCanBeNull)
                 if jt(jm_contains_1__hU(l_list, jgetf_SIMULATED_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_addTextFields_0(this)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-    return 0
+    return jr_fret(0)
 }
 fn GameOptionsForm__m_addTextFields_0(this: int): int {
-        var l_hashtable: int = GameConfigurationTextInput__s_getHashtable_0()
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var l_hashtable: int = jr_lset(1, GameConfigurationTextInput__s_getHashtable_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_hashtable)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_objectArray: int = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable)
+        var l_objectArray: int = jr_lset(2, jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameConfigurationTextInput: int = 0
-        var l_textField: int = 0
+        var l_gameConfigurationTextInput: int = jr_lset(3, 0)
+        var l_textField: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N83545: bool = true
+            var jfirst_N83617: bool = true
             for true {
-                if (!jfirst_N83545) {
+                if (!jfirst_N83617) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N83545 = false
+                jfirst_N83617 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_gameConfigurationTextInput = jm_get_1__hO__xAny(l_hashtable, jr_aget(l_objectArray, l_index))
+            if jpendN > 0 { jr_safe() }
+            l_gameConfigurationTextInput = jr_lset(3, jm_get_1__hO__xAny(l_hashtable, jr_aget(l_objectArray, l_index)))
             if (jexc != 0) {
     break
     }
-            l_textField = TextField__new_4(jm_getLabel_0(l_gameConfigurationTextInput), jm_getText_0(l_gameConfigurationTextInput), 30, TextField__sget_ANY())
+            l_textField = jr_lset(4, TextField__new_4(jr_tmp(jm_getLabel_0(l_gameConfigurationTextInput)), jm_getText_0(l_gameConfigurationTextInput), 30, TextField__sget_ANY()))
             if (jexc != 0) {
     break
     }
@@ -169,43 +187,46 @@ fn GameOptionsForm__m_addTextFields_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameOptionsForm__m_addConfiguration_0(this: int): int {
-        var l_METHOD_NAME: int = jr_str("addConfiguration")
-        var l_NAME: int = jr_str("Name: ")
-        var l_list: int = jm_getOptionsBasicArrayList_0(GameConfigurationSingleton__s_getInstance_0())
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+        var l_METHOD_NAME: int = jr_lset(2, jr_str("addConfiguration"))
+        var l_NAME: int = jr_lset(3, jr_str("Name: "))
+        var l_list: int = jr_lset(4, jm_getOptionsBasicArrayList_0(GameConfigurationSingleton__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_GAUGE_CHANGE: int = jgetf_GAUGE_CHANGE(MyCommandsFactory__s_getInstance_0())
+        var l_GAUGE_CHANGE: int = jr_lset(5, jgetf_GAUGE_CHANGE(MyCommandsFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringMaker: int = StringMaker__new_0()
+        var l_stringMaker: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameConfiguration: int = 0
-        var l_gauge: int = 0
+        var l_gameConfiguration: int = jr_lset(6, 0)
+        var l_gauge: int = jr_lset(7, 0)
         {
             var l_index: int = 0
-            var jfirst_N84195: bool = true
+            var jfirst_N84289: bool = true
             for true {
-                if (!jfirst_N84195) {
+                if (!jfirst_N84289) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N84195 = false
+                jfirst_N84289 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_gameConfiguration = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_gameConfiguration = jr_lset(6, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
@@ -213,11 +234,11 @@ fn GameOptionsForm__m_addConfiguration_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(GameOptionsForm__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_NAME), jm_toString_0(l_gameConfiguration))), this, l_METHOD_NAME)
+            jm_putF_3__hSOS(jr_tmp(GameOptionsForm__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(l_stringMaker, l_NAME)), jm_toString_0(l_gameConfiguration))), this, l_METHOD_NAME)
             if (jexc != 0) {
     break
     }
-            l_gauge = GameConfigurationGauge__new_1(l_gameConfiguration)
+            l_gauge = jr_lset(7, GameConfigurationGauge__new_1(l_gameConfiguration))
             if (jexc != 0) {
     break
     }
@@ -236,53 +257,58 @@ fn GameOptionsForm__m_addConfiguration_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameOptionsForm__m_initCommands_1__pO__xCommandListener(this: int, p_cmdListener: int): int {
-    var l_cmdListener: int = p_cmdListener
-        var l_gameCommandsFactory: int = GameCommandsFactory__s_getInstance_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_cmdListener: int = jr_lhold(1, p_cmdListener)
+        var l_gameCommandsFactory: int = jr_lset(2, GameCommandsFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addCommand_1__hU(this, jgetf_CLOSE_OPTIONS(l_gameCommandsFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addCommand_1__hU(this, jgetf_DEFAULT_OPTIONS(l_gameCommandsFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
         var l_size: int = jm_size_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_item: int = 0
+        var l_item: int = jr_lset(2, 0)
         {
             var l_index: int = 0
-            var jfirst_N84950: bool = true
+            var jfirst_N85074: bool = true
             for true {
-                if (!jfirst_N84950) {
+                if (!jfirst_N85074) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N84950 = false
+                jfirst_N85074 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_item = jm_get_1__hI(this, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_item = jr_lset(2, jm_get_1__hI(this, l_index))
             if (jexc != 0) {
     break
     }
@@ -300,61 +326,62 @@ fn GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface(this: int, p_ab
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateCompetitionValue_0(GameConfigurationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashtable: int = jm_createHashtable_0(StdUtil__s_getInstance_0())
+        var l_hashtable: int = jr_lset(3, jm_createHashtable_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_SCALE: int = jgetf_SCALE(GameConfigurationCentral__s_getInstance_0())
+        var l_SCALE: int = jr_lset(4, jgetf_SCALE(GameConfigurationCentral__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jm_getName_0(l_SCALE), jr_strOfLong(jm_intValue_0(jm_getValue_0(l_SCALE))))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jm_getName_0(l_SCALE)), jr_strOfLong(jm_intValue_0(jm_getValue_0(l_SCALE))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyValuePersistance: int = GameConfigurationPersistanceSingleton__s_getInstance_0()
+        var l_keyValuePersistance: int = jr_lset(5, GameConfigurationPersistanceSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(l_keyValuePersistance)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_loadAll_1__hO__xAbeClientInformationInterface(l_keyValuePersistance, l_abeClientInformation)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = jm_getIds_0(l_keyValuePersistance)
+        var l_list: int = jr_lset(6, jm_getIds_0(l_keyValuePersistance))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_save_2__hOO__xAbeClientInformationInterface_ABHashtable(l_keyValuePersistance, l_abeClientInformation, l_hashtable)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size2: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_integer: int = 0
+        var l_integer: int = jr_lset(7, 0)
         {
             var l_index: int = 0
-            var jfirst_N85739: bool = true
+            var jfirst_N85887: bool = true
             for true {
-                if (!jfirst_N85739) {
+                if (!jfirst_N85887) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N85739 = false
+                jfirst_N85887 = false
                 if (!jt(jb(l_index < l_size2))) {
                     break
                 }
-            l_integer = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_integer = jr_lset(7, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
@@ -365,8 +392,8 @@ fn GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface(this: int, p_ab
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

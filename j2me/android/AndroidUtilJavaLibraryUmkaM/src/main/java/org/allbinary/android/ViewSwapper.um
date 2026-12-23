@@ -3,6 +3,7 @@
 
 // jclass ViewSwapper extends Object
 // jfield ViewSwapper rootViewId activity currentMainViewId mainViewArray topViewArray
+// jfieldref ViewSwapper activity mainViewArray topViewArray
 var ViewSwapper__sinit: int = 0
 var ViewSwapper__sv_NULL_VIEW_ARRAY: int = 0
 fn ViewSwapper__sget_NULL_VIEW_ARRAY(): int {
@@ -11,16 +12,24 @@ fn ViewSwapper__sget_NULL_VIEW_ARRAY(): int {
 }
 fn ViewSwapper__sset_NULL_VIEW_ARRAY(v: int): int {
     ViewSwapper__clinit()
-    ViewSwapper__sv_NULL_VIEW_ARRAY = v
+    ViewSwapper__sv_NULL_VIEW_ARRAY = jr_swap(ViewSwapper__sv_NULL_VIEW_ARRAY, v)
     return v
 }
 fn ViewSwapper__clinit(): int {
     if (ViewSwapper__sinit != 0) {
+        if (ViewSwapper__sinit == 2) {
+            return jr_noClassDef(jcid_ViewSwapper)
+        }
         return 0
     }
     ViewSwapper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ViewSwapper__sv_NULL_VIEW_ARRAY = jr_newArray(0)
+    ViewSwapper__sv_NULL_VIEW_ARRAY = jr_swap(ViewSwapper__sv_NULL_VIEW_ARRAY, jr_newArrayR(0))
+    if (jexc != 0 && jx0 == 0) {
+        ViewSwapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ViewSwapper__initFields(this: int): int {
@@ -73,23 +82,26 @@ fn ViewSwapper__m_setTopViewArray_1__pA__xViewA(this: int, p_topViewArray: int):
     return 0
 }
 fn ViewSwapper__m_setMainView_1__pI(this: int, p_id: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_id: int = p_id
-        var l_viewGroup: int = jm_findViewById_1__hI(ViewSwapper__uget_activity(this), ViewSwapper__uget_rootViewId(this))
+        var l_viewGroup: int = jr_lset(1, jm_findViewById_1__hI(ViewSwapper__uget_activity(this), ViewSwapper__uget_rootViewId(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_id != ViewSwapper__uget_currentMainViewId(this))) {
             {
                 var l_index: int = 0
-                var jfirst_N66415: bool = true
+                var jfirst_N66421: bool = true
                 for true {
-                    if (!jfirst_N66415) {
+                    if (!jfirst_N66421) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N66415 = false
+                    jfirst_N66421 = false
                     if (!jt(jb(l_index < jr_alen(ViewSwapper__uget_topViewArray(this)))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(this), l_index))
                 if (jexc != 0) {
     break
@@ -97,19 +109,20 @@ fn ViewSwapper__m_setMainView_1__pI(this: int, p_id: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N66554: bool = true
+                var jfirst_N66561: bool = true
                 for true {
-                    if (!jfirst_N66554) {
+                    if (!jfirst_N66561) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N66554 = false
+                    jfirst_N66561 = false
                     if (!jt(jb(l_index < jr_alen(ViewSwapper__uget_mainViewArray(this)))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jb(l_id != jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this), l_index)))) && jexc == 0 {
                     jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(this), l_index))
                     if (jexc != 0) {
@@ -122,19 +135,20 @@ fn ViewSwapper__m_setMainView_1__pI(this: int, p_id: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N66752: bool = true
+                var jfirst_N66760: bool = true
                 for true {
-                    if (!jfirst_N66752) {
+                    if (!jfirst_N66760) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N66752 = false
+                    jfirst_N66760 = false
                     if (!jt(jb(l_index < jr_alen(ViewSwapper__uget_mainViewArray(this)))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jb(l_id == jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this), l_index)))) && jexc == 0 {
                     jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(this), l_index))
                     if (jexc != 0) {
@@ -148,19 +162,20 @@ fn ViewSwapper__m_setMainView_1__pI(this: int, p_id: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N66981: bool = true
+                var jfirst_N66990: bool = true
                 for true {
-                    if (!jfirst_N66981) {
+                    if (!jfirst_N66990) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N66981 = false
+                    jfirst_N66990 = false
                     if (!jt(jb(l_index < jr_alen(ViewSwapper__uget_topViewArray(this)))) || jexc != 0) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(this), l_index))
                 if (jexc != 0) {
     break
@@ -168,9 +183,9 @@ fn ViewSwapper__m_setMainView_1__pI(this: int, p_id: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 

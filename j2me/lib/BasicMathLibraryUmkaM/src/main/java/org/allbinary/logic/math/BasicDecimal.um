@@ -23,16 +23,24 @@ fn BasicDecimal__sget_ZERO_BIGDECIMAL(): int {
 }
 fn BasicDecimal__sset_ZERO_BIGDECIMAL(v: int): int {
     BasicDecimal__clinit()
-    BasicDecimal__sv_ZERO_BIGDECIMAL = v
+    BasicDecimal__sv_ZERO_BIGDECIMAL = jr_swap(BasicDecimal__sv_ZERO_BIGDECIMAL, v)
     return v
 }
 fn BasicDecimal__clinit(): int {
     if (BasicDecimal__sinit != 0) {
+        if (BasicDecimal__sinit == 2) {
+            return jr_noClassDef(jcid_BasicDecimal)
+        }
         return 0
     }
     BasicDecimal__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicDecimal__sv_ZERO_BIGDECIMAL = BasicDecimal__new_1(0)
+    BasicDecimal__sv_ZERO_BIGDECIMAL = jr_swap(BasicDecimal__sv_ZERO_BIGDECIMAL, BasicDecimal__new_1(0))
+    if (jexc != 0 && jx0 == 0) {
+        BasicDecimal__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicDecimal__initFields(this: int): int {
@@ -47,26 +55,29 @@ fn BasicDecimal__initFields(this: int): int {
     return 0
 }
 fn BasicDecimal__s_createBigDecimal_1__pO(p_bigDecimal: int): int {
+    jr_fenter2(0, 1)
     BasicDecimal__clinit()
-    var l_bigDecimal: int = p_bigDecimal
-        return BasicDecimal__new_1(jm_getUnscaled_0(l_bigDecimal))
+    var l_bigDecimal: int = jr_lhold(0, p_bigDecimal)
+        return jr_fret(BasicDecimal__new_1(jm_getUnscaled_0(l_bigDecimal)))
 }
 fn BasicDecimal__init_1(this: int, p_units: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_units: int = p_units
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BasicDecimal__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         BasicDecimal__uset_units(this, l_units)
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__new_1(p_units: int): int {
     BasicDecimal__clinit()
@@ -78,160 +89,190 @@ fn BasicDecimal__new_1(p_units: int): int {
     return this
 }
 fn BasicDecimal__m_setint_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, l_value)
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_setlong_1__pL(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, l_value)
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_set_1__pO__xBasicDecimal(this: int, p_bigDecimal: int): int {
-    var l_bigDecimal: int = p_bigDecimal
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bigDecimal: int = jr_lhold(1, p_bigDecimal)
         BasicDecimal__uset_units(this, jm_getUnscaled_0(l_bigDecimal))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_addint_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), l_value))
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_addlong_1__pL(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), l_value))
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_add_1__pO__xBasicDecimal(this: int, p_bigDecimal: int): int {
-    var l_bigDecimal: int = p_bigDecimal
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bigDecimal: int = jr_lhold(1, p_bigDecimal)
         BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), jm_getUnscaled_0(l_bigDecimal)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_subtractint_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), l_value))
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_subtractlong_1__pL(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), l_value))
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_subtract_1__pO__xBasicDecimal(this: int, p_bigDecimal: int): int {
-    var l_bigDecimal: int = p_bigDecimal
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bigDecimal: int = jr_lhold(1, p_bigDecimal)
         BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), jm_getUnscaled_0(l_bigDecimal)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_multiplyint_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), l_value))
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_multiplylong_1__pL(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), l_value))
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_multiply_1__pO__xBasicDecimal(this: int, p_bigDecimal: int): int {
-    var l_bigDecimal: int = p_bigDecimal
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bigDecimal: int = jr_lhold(1, p_bigDecimal)
         BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), jm_getUnscaled_0(l_bigDecimal)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_divideint_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_dividelong_1__pL(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
         BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_divide_1__pO__xBasicDecimal(this: int, p_bigDecimal: int): int {
-    var l_bigDecimal: int = p_bigDecimal
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bigDecimal: int = jr_lhold(1, p_bigDecimal)
         BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), jm_getUnscaled_0(l_bigDecimal)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_updateScaled_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicDecimal__m_getUnscaled_0(this: int): int {
         return BasicDecimal__uget_units(this)
@@ -247,7 +288,9 @@ fn BasicDecimal__m_getScaled_0(this: int): int {
         return BasicDecimal__uget_scaled(this)
 }
 fn BasicDecimal__m_toString_0(this: int): int {
-        return jr_strOfLong(BasicDecimal__uget_units(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_strOfLong(BasicDecimal__uget_units(this)))
 }
 fn BasicDecimal__m_getScaledFactor_0(this: int): int {
         return BasicDecimal__uget_factor(this)

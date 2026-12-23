@@ -15,6 +15,7 @@
 
 // jclass ThreedObjResources extends Object
 // jfield ThreedObjResources hashtable
+// jfieldref ThreedObjResources hashtable
 var ThreedObjResources__sinit: int = 0
 var ThreedObjResources__sv_instance: int = 0
 fn ThreedObjResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ThreedObjResources__sget_instance(): int {
 }
 fn ThreedObjResources__sset_instance(v: int): int {
     ThreedObjResources__clinit()
-    ThreedObjResources__sv_instance = v
+    ThreedObjResources__sv_instance = jr_swap(ThreedObjResources__sv_instance, v)
     return v
 }
 fn ThreedObjResources__clinit(): int {
     if (ThreedObjResources__sinit != 0) {
+        if (ThreedObjResources__sinit == 2) {
+            return jr_noClassDef(jcid_ThreedObjResources)
+        }
         return 0
     }
     ThreedObjResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThreedObjResources__sv_instance = ThreedObjResources__new_0()
+    ThreedObjResources__sv_instance = jr_swap(ThreedObjResources__sv_instance, ThreedObjResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThreedObjResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThreedObjResources__initFields(this: int): int {
@@ -63,14 +72,16 @@ fn ThreedObjResources__s_getInstance_0(): int {
         return ThreedObjResources__sget_instance()
 }
 fn ThreedObjResources__m_get_1__pS(this: int, p_resourceName: int): int {
-    var l_resourceName: int = p_resourceName
-        var l_resourceName2: int = jm_get_1__hS(ThreedObjResources__uget_hashtable(this), l_resourceName)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_resourceName: int = jr_lhold(1, p_resourceName)
+        var l_resourceName2: int = jr_lset(2, jm_get_1__hS(ThreedObjResources__uget_hashtable(this), l_resourceName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_resourceName2 != 0)) {
-            return l_resourceName2
+            return jr_fret(l_resourceName2)
         }
-        return l_resourceName
+        return jr_fret(l_resourceName)
 }
 

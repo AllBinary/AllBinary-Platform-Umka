@@ -15,13 +15,22 @@
 
 // jclass InputPersistance extends BasicPersitance
 // jfield InputPersistance tsUtil hashtableUtil
+// jfieldref InputPersistance tsUtil hashtableUtil
 var InputPersistance__sinit: int = 0
 fn InputPersistance__clinit(): int {
     if (InputPersistance__sinit != 0) {
+        if (InputPersistance__sinit == 2) {
+            return jr_noClassDef(jcid_InputPersistance)
+        }
         return 0
     }
     InputPersistance__sinit = 1
+    jx0 := jexc
     BasicPersitance__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InputPersistance__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputPersistance__initFields(this: int): int {
@@ -36,16 +45,18 @@ fn InputPersistance__initFields(this: int): int {
     return 0
 }
 fn InputPersistance__init_1(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
         BasicPersitance__init_1(this, l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InputPersistance__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputPersistance__new_1(p_name: int): int {
     InputPersistance__clinit()
@@ -57,46 +68,49 @@ fn InputPersistance__new_1(p_name: int): int {
     return this
 }
 fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-        var l_recordStore: int = NullRecordStore__sget_NULL_RECORD_STORE()
+    jr_fenter2(1, 17)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+        var l_recordStore: int = jr_lset(3, NullRecordStore__sget_NULL_RECORD_STORE())
         for true {
-            l_recordStore = jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1), l_recordStore)
+            l_recordStore = jr_lset(3, jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1), l_recordStore))
             if (jexc != 0) {
     break
     }
-            var l_recordEnum: int = jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1)
+            var l_recordEnum: int = jr_lset(4, jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1))
             if (jexc != 0) {
     break
     }
             var l_gameActionInputId: int = 0
             var l_inputId: int = 0
-            var l_gameActionInput: int = 0
-            var l_input: int = 0
-            var l_hashtable: int = 0
-            var l_gameKeyFactory: int = GameKeyMappingFactory__s_getInstance_0()
+            var l_gameActionInput: int = jr_lset(5, 0)
+            var l_input: int = jr_lset(6, 0)
+            var l_hashtable: int = jr_lset(7, 0)
+            var l_gameKeyFactory: int = jr_lset(8, GameKeyMappingFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
-            var l_inputFactory: int = InputFactory__s_getInstance_0()
+            var l_inputFactory: int = jr_lset(9, InputFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_smallIntegerSingletonFactory: int = SmallIntegerSingletonFactory__s_getInstance_0()
+            var l_smallIntegerSingletonFactory: int = jr_lset(10, SmallIntegerSingletonFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_stdUtil: int = StdUtil__s_getInstance_0()
+            var l_stdUtil: int = jr_lset(11, StdUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_recordAsBytes: int = 0
-            var l_byteArrayInputStream: int = 0
-            var l_inputStream: int = 0
+            var l_recordAsBytes: int = jr_lset(12, 0)
+            var l_byteArrayInputStream: int = jr_lset(13, 0)
+            var l_inputStream: int = jr_lset(14, 0)
             for jt(jm_hasNextElement_0(l_recordEnum)) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 var l_id: int = jm_nextRecordId_0(l_recordEnum)
                 if (jexc != 0) {
     break
@@ -105,30 +119,31 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(InputPersistance__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(InputPersistance__uget_persistanceStrings(this))), l_id)), this, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)))
+                jm_putF_3__hSOS(jr_tmp(InputPersistance__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(InputPersistance__uget_persistanceStrings(this))), l_id)), this, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)))
                 if (jexc != 0) {
     break
     }
-                l_recordAsBytes = jr_keep(jm_getRecord_2__hOI__xRecordStore_int(InputPersistance__uget_tsUtil(this), l_recordStore, l_id), l_recordAsBytes)
+                l_recordAsBytes = jr_lset(12, jr_keep(jm_getRecord_2__hOI__xRecordStore_int(InputPersistance__uget_tsUtil(this), l_recordStore, l_id), l_recordAsBytes))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_recordAsBytes != 0)) {
-                    l_byteArrayInputStream = jr_keep(ByteArrayInputStream__new_1(l_recordAsBytes), l_byteArrayInputStream)
+                    l_byteArrayInputStream = jr_lset(13, jr_keep(ByteArrayInputStream__new_1(l_recordAsBytes), l_byteArrayInputStream))
                     if (jexc != 0) {
     break
     }
-                    l_inputStream = jr_keep(DataInputStream__new_1(l_byteArrayInputStream), l_inputStream)
+                    l_inputStream = jr_lset(14, jr_keep(DataInputStream__new_1(l_byteArrayInputStream), l_inputStream))
                     if (jexc != 0) {
     break
     }
-                    l_hashtable = jr_keep(jm_createHashtable_0(l_stdUtil), l_hashtable)
+                    l_hashtable = jr_lset(7, jr_keep(jm_createHashtable_0(l_stdUtil), l_hashtable))
                     if (jexc != 0) {
     break
     }
                     var l_value: int = 0
                     for jt(jb(jm_available_0(l_inputStream) > 0)) && jexc == 0 {
-                        var l_gameActionInputIdAsString: int = jm_readUTF_0(l_inputStream)
+                        if jpendN > 0 { jr_safe() }
+                        var l_gameActionInputIdAsString: int = jr_lset(15, jm_readUTF_0(l_inputStream))
                         if (jexc != 0) {
     break
     }
@@ -146,11 +161,11 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
     break
     }
                         l_inputId = l_value
-                        l_gameActionInput = jr_keep(jm_getGameKey_1__hI(l_gameKeyFactory, ji(l_gameActionInputId)), l_gameActionInput)
+                        l_gameActionInput = jr_lset(5, jr_keep(jm_getGameKey_1__hI(l_gameKeyFactory, ji(l_gameActionInputId)), l_gameActionInput))
                         if (jexc != 0) {
     break
     }
-                        l_input = jr_keep(jm_getInstanceById_1__hI(l_inputFactory, ji(l_inputId)), l_input)
+                        l_input = jr_lset(6, jr_keep(jm_getInstanceById_1__hI(l_inputFactory, ji(l_inputId)), l_input))
                         if (jexc != 0) {
     break
     }
@@ -227,7 +242,7 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
                     if (jexc != 0) {
     break
     }
-                    jm_add_1__hU(InputPersistance__uget_idList(this), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id))
+                    jm_add_1__hU(jr_tmp(InputPersistance__uget_idList(this)), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id))
                     if (jexc != 0) {
     break
     }
@@ -240,8 +255,7 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(16)
             for true {
             jthrow(l_e)
             if (jexc != 0) {
@@ -251,65 +265,67 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
             }
         }
         {
-            var jsave_N72893: int = jexc
+            var jsave_N72925: int = jexc
             jexc = 0
             if jt(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this)), this, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N72893
+    jexc = jsave_N72925
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(this: int, p_abeClientInformation: int, p_hashtable: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_hashtable: int = p_hashtable
-        var l_recordStore: int = NullRecordStore__sget_NULL_RECORD_STORE()
+    jr_fenter2(1, 17)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_hashtable: int = jr_lhold(3, p_hashtable)
+        var l_recordStore: int = jr_lset(4, NullRecordStore__sget_NULL_RECORD_STORE())
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_SAVING(InputPersistance__uget_persistanceStrings(this))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(l_stringBuffer, jgetf_SAVING(InputPersistance__uget_persistanceStrings(this)))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
-            l_recordStore = jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1), l_recordStore)
+            l_recordStore = jr_lset(4, jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1), l_recordStore))
             if (jexc != 0) {
     break
     }
-            var l_byteArrayOutputStream: int = ByteArrayOutputStream__new_0()
+            var l_byteArrayOutputStream: int = jr_lset(5, ByteArrayOutputStream__new_0())
             if (jexc != 0) {
     break
     }
-            var l_outputStream: int = DataOutputStream__new_1(l_byteArrayOutputStream)
+            var l_outputStream: int = jr_lset(6, DataOutputStream__new_1(l_byteArrayOutputStream))
             if (jexc != 0) {
     break
     }
-            var l_gameActionInput: int = 0
-            var l_list: int = 0
-            var l_input: int = 0
-            var l_savedGameBytes: int = 0
-            var l_commonSeps: int = CommonSeps__s_getInstance_0()
+            var l_gameActionInput: int = jr_lset(7, 0)
+            var l_list: int = jr_lset(8, 0)
+            var l_input: int = jr_lset(9, 0)
+            var l_savedGameBytes: int = jr_lset(10, 0)
+            var l_commonSeps: int = jr_lset(11, CommonSeps__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_smallIntegerSingletonFactory: int = SmallIntegerSingletonFactory__s_getInstance_0()
+            var l_smallIntegerSingletonFactory: int = jr_lset(12, SmallIntegerSingletonFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_inputObjectArray: int = jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable)
+            var l_inputObjectArray: int = jr_lset(13, jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable))
             if (jexc != 0) {
     break
     }
@@ -319,35 +335,37 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
     }
             {
                 var l_index: int = 0
-                var jfirst_N76274: bool = true
+                var jfirst_N76413: bool = true
                 for true {
-                    if (!jfirst_N76274) {
+                    if (!jfirst_N76413) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N76274 = false
+                    jfirst_N76413 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_gameActionInput = jr_keep(jr_aget(l_inputObjectArray, l_index), l_gameActionInput)
+                if jpendN > 0 { jr_safe() }
+                l_gameActionInput = jr_lset(7, jr_keep(jr_cast(jr_aget(l_inputObjectArray, l_index), jccid_Input), l_gameActionInput))
                 if (jexc != 0) {
     break
     }
-                l_list = jr_keep(jm_get_1__hO__xAny(l_hashtable, jr_aget(l_inputObjectArray, l_index)), l_list)
+                l_list = jr_lset(8, jr_keep(jr_cast(jm_get_1__hO__xAny(l_hashtable, jr_aget(l_inputObjectArray, l_index)), jccid_BasicArrayList), l_list))
                 if (jexc != 0) {
     break
     }
                 {
                     var l_index2: int = 0
-                    var jfirst_N76415: bool = true
+                    var jfirst_N76559: bool = true
                     for true {
-                        if (!jfirst_N76415) {
+                        if (!jfirst_N76559) {
                             l_index2 = ji(l_index2 + 1)
                         }
-                        jfirst_N76415 = false
+                        jfirst_N76559 = false
                         if (!jt(jb(l_index2 < jm_size_0(l_list))) || jexc != 0) {
                             break
                         }
-                    var l_gameActionInputIdAsString: int = jm_toString_0(jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getId_0(l_gameActionInput)))
+                    if jpendN > 0 { jr_safe() }
+                    var l_gameActionInputIdAsString: int = jr_lset(14, jm_toString_0(jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getId_0(l_gameActionInput))))
                     if (jexc != 0) {
     break
     }
@@ -359,11 +377,11 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
                     if (jexc != 0) {
     break
     }
-                    l_input = jr_keep(jr_aget(jgetf_objectArray(l_list), l_index2), l_input)
+                    l_input = jr_lset(9, jr_keep(jr_cast(jr_aget(jgetf_objectArray(l_list), l_index2), jccid_Input), l_input))
                     if (jexc != 0) {
     break
     }
-                    var l_inputIdAsString: int = jm_toString_0(jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getId_0(l_input)))
+                    var l_inputIdAsString: int = jr_lset(15, jm_toString_0(jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getId_0(l_input))))
                     if (jexc != 0) {
     break
     }
@@ -381,7 +399,7 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
             if (jexc != 0) {
     break
     }
-            l_savedGameBytes = jr_keep(jm_toByteArray_0(l_byteArrayOutputStream), l_savedGameBytes)
+            l_savedGameBytes = jr_lset(10, jr_keep(jm_toByteArray_0(l_byteArrayOutputStream), l_savedGameBytes))
             if (jexc != 0) {
     break
     }
@@ -392,8 +410,7 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(16)
             for true {
             jthrow(l_e)
             if (jexc != 0) {
@@ -403,25 +420,25 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
             }
         }
         {
-            var jsave_N75475: int = jexc
+            var jsave_N75591: int = jexc
             jexc = 0
             if jt(jb(l_recordStore != 0)) {
                 PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this)), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_closeRecordStore_0(l_recordStore)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N75475
+    jexc = jsave_N75591
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

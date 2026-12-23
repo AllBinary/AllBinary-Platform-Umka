@@ -15,6 +15,7 @@
 
 // jclass KeySpecFactory extends Object
 // jfield KeySpecFactory DES DESEDE BLOWFISH
+// jfieldref KeySpecFactory DES DESEDE BLOWFISH
 var KeySpecFactory__sinit: int = 0
 var KeySpecFactory__sv_instance: int = 0
 fn KeySpecFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn KeySpecFactory__sget_instance(): int {
 }
 fn KeySpecFactory__sset_instance(v: int): int {
     KeySpecFactory__clinit()
-    KeySpecFactory__sv_instance = v
+    KeySpecFactory__sv_instance = jr_swap(KeySpecFactory__sv_instance, v)
     return v
 }
 fn KeySpecFactory__clinit(): int {
     if (KeySpecFactory__sinit != 0) {
+        if (KeySpecFactory__sinit == 2) {
+            return jr_noClassDef(jcid_KeySpecFactory)
+        }
         return 0
     }
     KeySpecFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    KeySpecFactory__sv_instance = KeySpecFactory__new_0()
+    KeySpecFactory__sv_instance = jr_swap(KeySpecFactory__sv_instance, KeySpecFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        KeySpecFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn KeySpecFactory__initFields(this: int): int {
@@ -75,22 +84,24 @@ fn KeySpecFactory__new_0(): int {
     return this
 }
 fn KeySpecFactory__m_getInstance_2__pSA__xString_byteA(this: int, p_algorithm: int, p_keyData: int): int {
-    var l_algorithm: int = p_algorithm
-    var l_keyData: int = p_keyData
-        var jret_N66861: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_algorithm: int = jr_lhold(1, p_algorithm)
+    var l_keyData: int = jr_lhold(2, p_keyData)
+        var jret_N66865: int = 0
         for true {
-            var l_tsUtil: int = TsUtil__s_getInstance_0()
+            var l_tsUtil: int = jr_lset(3, TsUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(this)) == 0)) && jexc == 0 {
-                jret_N66861 = DESKeySpec__new_1(l_keyData)
+                jret_N66865 = DESKeySpec__new_1(l_keyData)
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else if jexc == 0 && jt(jb(jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this)) == 0)) && jexc == 0 {
-                jret_N66861 = DESedeKeySpec__new_1(l_keyData)
+                jret_N66865 = DESedeKeySpec__new_1(l_keyData)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -107,28 +118,27 @@ fn KeySpecFactory__m_getInstance_2__pSA__xString_byteA(this: int, p_algorithm: i
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(4)
+            var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N66861
+    return jr_fret(jret_N66865)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

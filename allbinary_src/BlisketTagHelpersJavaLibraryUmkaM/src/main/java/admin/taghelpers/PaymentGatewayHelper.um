@@ -15,13 +15,22 @@
 
 // jclass PaymentGatewayHelper extends BasicTable
 // jfield PaymentGatewayHelper logUtil weblisketSession httpServletRequest portion
+// jfieldref PaymentGatewayHelper logUtil weblisketSession httpServletRequest portion
 var PaymentGatewayHelper__sinit: int = 0
 fn PaymentGatewayHelper__clinit(): int {
     if (PaymentGatewayHelper__sinit != 0) {
+        if (PaymentGatewayHelper__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentGatewayHelper)
+        }
         return 0
     }
     PaymentGatewayHelper__sinit = 1
+    jx0 := jexc
     BasicTable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PaymentGatewayHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentGatewayHelper__initFields(this: int): int {
@@ -32,22 +41,24 @@ fn PaymentGatewayHelper__initFields(this: int): int {
     return 0
 }
 fn PaymentGatewayHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     BasicTable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PaymentGatewayHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
             PaymentGatewayHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_pageContext))
             if (jexc != 0) {
     break
     }
-            PaymentGatewayHelper__uset_httpServletRequest(this, jm_getRequest_0(l_pageContext))
+            PaymentGatewayHelper__uset_httpServletRequest(this, jr_cast(jm_getRequest_0(l_pageContext), jccid_HttpServletRequest))
             if (jexc != 0) {
     break
     }
@@ -58,26 +69,25 @@ fn PaymentGatewayHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): 
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(PaymentGatewayHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     PaymentGatewayHelper__clinit()
@@ -89,9 +99,11 @@ fn PaymentGatewayHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn PaymentGatewayHelper__m_insert_0(this: int): int {
-        var jret_N71707: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N71726: int = 0
         for true {
-            var l_paymentGatewayInterface: int = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this))
+            var l_paymentGatewayInterface: int = jr_lset(1, jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this)))
             if (jexc != 0) {
     break
     }
@@ -103,8 +115,8 @@ fn PaymentGatewayHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_str("Successfully Added New Payment Gateway")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(2, jr_str("Successfully Added New Payment Gateway"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
                 if (jexc != 0) {
     break
@@ -113,40 +125,41 @@ fn PaymentGatewayHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71707 = jr_concat(l_success, jr_str("<br/>"))
+            jret_N71726 = jr_concat(l_success, jr_str("<br/>"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to add")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to add"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("add()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71707
+    return jr_fret(jret_N71726)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_update_0(this: int): int {
-        var jret_N72293: int = 0
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+        var jret_N72326: int = 0
         for true {
-            var l_paymentGatewayInterface: int = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this))
+            var l_paymentGatewayInterface: int = jr_lset(2, jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this)))
             if (jexc != 0) {
     break
     }
@@ -154,8 +167,8 @@ fn PaymentGatewayHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_stringBuffer: int = StringMaker__new_0()
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
     break
     }
@@ -175,7 +188,7 @@ fn PaymentGatewayHelper__m_update_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("update()"))
+                jm_putF_3__hSOS(jr_tmp(PaymentGatewayHelper__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("update()"))
                 if (jexc != 0) {
     break
     }
@@ -187,8 +200,8 @@ fn PaymentGatewayHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_str("Successfully Updated Payment Gateway information")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(3, jr_str("Successfully Updated Payment Gateway information"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
                 if (jexc != 0) {
     break
@@ -197,40 +210,41 @@ fn PaymentGatewayHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72293 = jr_concat(l_success, jr_str("<br/>"))
+            jret_N72326 = jr_concat(l_success, jr_str("<br/>"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to update payment gateway information")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            var l_error: int = jr_lset(5, jr_str("Failed to update payment gateway information"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br/>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br/>"), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72293
+    return jr_fret(jret_N72326)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_delete_0(this: int): int {
-        var jret_N73180: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+        var jret_N73238: int = 0
         for true {
-            var l_paymentGatewayInterface: int = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this))
+            var l_paymentGatewayInterface: int = jr_lset(2, jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this)))
             if (jexc != 0) {
     break
     }
@@ -238,19 +252,19 @@ fn PaymentGatewayHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_storeName: int = jm_getStoreName_0(l_paymentGatewayInterface)
+            var l_storeName: int = jr_lset(3, jm_getStoreName_0(l_paymentGatewayInterface))
             if (jexc != 0) {
     break
     }
-            var l_gatewayName: int = jm_getName_0(l_paymentGatewayInterface)
+            var l_gatewayName: int = jr_lset(4, jm_getName_0(l_paymentGatewayInterface))
             if (jexc != 0) {
     break
     }
-            jm_remove_2__hSU(PaymentGatewayEntityFactory__s_getInstance_0(), l_storeName, jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), l_gatewayName))
+            jm_remove_2__hSU(jr_tmp(PaymentGatewayEntityFactory__s_getInstance_0()), l_storeName, jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), l_gatewayName))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -270,11 +284,11 @@ fn PaymentGatewayHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jm_toString_0(l_stringBuffer)
+            var l_success: int = jr_lset(5, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
                 if (jexc != 0) {
     break
@@ -283,44 +297,45 @@ fn PaymentGatewayHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73180 = jr_concat(l_success, jr_str("<br/>"))
+            jret_N73238 = jr_concat(l_success, jr_str("<br/>"))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to remove payment gateway from table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(6)
+            var l_error: int = jr_lset(7, jr_str("Failed to remove payment gateway from table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("remove()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")), jr_strOf(l_e)), jr_str("<br>"))
+            return jr_fret(jr_concatF(jr_concatF(jr_concatF(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: "), 1, 0), jr_strOf(l_e), 1, 0), jr_str("<br>"), 1, 0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73180
+    return jr_fret(jret_N73238)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_drop_0(this: int): int {
-        var jret_N74061: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N74144: int = 0
         for true {
-            var l_success: int = jm_dropTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
+            var l_success: int = jr_lset(1, jm_dropTable_0(PaymentGatewayEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -329,44 +344,45 @@ fn PaymentGatewayHelper__m_drop_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N74061 = l_success
+            jret_N74144 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to drop payment transaction result table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to drop payment transaction result table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74061
+    return jr_fret(jret_N74144)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_create_0(this: int): int {
-        var jret_N74503: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N74596: int = 0
         for true {
-            var l_success: int = jm_createTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
+            var l_success: int = jr_lset(1, jm_createTable_0(PaymentGatewayEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
                 if (jexc != 0) {
     break
@@ -375,45 +391,46 @@ fn PaymentGatewayHelper__m_create_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N74503 = l_success
+            jret_N74596 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to create payment transaction result table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to create payment transaction result table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("create()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74503
+    return jr_fret(jret_N74596)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_restore_0(this: int): int {
-        var jret_N74913: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N75016: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0(), PaymentGatewayEntityFactory__s_getInstance_0(), PaymentGatewayHelper__uget_portion(this))
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_restoreTable_2__hUO(jr_tmp(AbSqlTableUtil__s_getInstance_0()), PaymentGatewayEntityFactory__s_getInstance_0(), PaymentGatewayHelper__uget_portion(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
                 if (jexc != 0) {
     break
@@ -422,45 +439,46 @@ fn PaymentGatewayHelper__m_restore_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N74913 = l_result
+            jret_N75016 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to restore backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to restore backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("restore()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74913
+    return jr_fret(jret_N75016)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewayHelper__m_backup_0(this: int): int {
-        var jret_N75398: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N75513: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0(), PaymentGatewayEntityFactory__s_getInstance_0())
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_backupTable_1__hU(jr_tmp(AbSqlTableUtil__s_getInstance_0()), PaymentGatewayEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
                 if (jexc != 0) {
     break
@@ -469,34 +487,33 @@ fn PaymentGatewayHelper__m_backup_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N75398 = l_result
+            jret_N75513 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to make backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to make backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N75398
+    return jr_fret(jret_N75513)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

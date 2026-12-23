@@ -23,16 +23,24 @@ fn ImageRotationUtil__sget_instance(): int {
 }
 fn ImageRotationUtil__sset_instance(v: int): int {
     ImageRotationUtil__clinit()
-    ImageRotationUtil__sv_instance = v
+    ImageRotationUtil__sv_instance = jr_swap(ImageRotationUtil__sv_instance, v)
     return v
 }
 fn ImageRotationUtil__clinit(): int {
     if (ImageRotationUtil__sinit != 0) {
+        if (ImageRotationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageRotationUtil)
+        }
         return 0
     }
     ImageRotationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+    ImageRotationUtil__sv_instance = jr_swap(ImageRotationUtil__sv_instance, ImageRotationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageRotationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageRotationUtil__initFields(this: int): int {

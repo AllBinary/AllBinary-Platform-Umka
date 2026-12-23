@@ -23,16 +23,24 @@ fn GameDifficultyFactory__sget_instance(): int {
 }
 fn GameDifficultyFactory__sset_instance(v: int): int {
     GameDifficultyFactory__clinit()
-    GameDifficultyFactory__sv_instance = v
+    GameDifficultyFactory__sv_instance = jr_swap(GameDifficultyFactory__sv_instance, v)
     return v
 }
 fn GameDifficultyFactory__clinit(): int {
     if (GameDifficultyFactory__sinit != 0) {
+        if (GameDifficultyFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameDifficultyFactory)
+        }
         return 0
     }
     GameDifficultyFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameDifficultyFactory__sv_instance = GameDifficultyFactory__new_0()
+    GameDifficultyFactory__sv_instance = jr_swap(GameDifficultyFactory__sv_instance, GameDifficultyFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameDifficultyFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameDifficultyFactory__initFields(this: int): int {

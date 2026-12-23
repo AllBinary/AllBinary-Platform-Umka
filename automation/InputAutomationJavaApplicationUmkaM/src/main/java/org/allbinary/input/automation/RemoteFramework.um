@@ -20,9 +20,17 @@
 var RemoteFramework__sinit: int = 0
 fn RemoteFramework__clinit(): int {
     if (RemoteFramework__sinit != 0) {
+        if (RemoteFramework__sinit == 2) {
+            return jr_noClassDef(jcid_RemoteFramework)
+        }
         return 0
     }
     RemoteFramework__sinit = 1
+    jx0 := jexc
+    if (jexc != 0 && jx0 == 0) {
+        RemoteFramework__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 

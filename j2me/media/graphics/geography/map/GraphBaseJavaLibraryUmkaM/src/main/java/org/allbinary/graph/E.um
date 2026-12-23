@@ -10,16 +10,24 @@ fn E__sget_e(): int {
 }
 fn E__sset_e(v: int): int {
     E__clinit()
-    E__sv_e = v
+    E__sv_e = jr_swap(E__sv_e, v)
     return v
 }
 fn E__clinit(): int {
     if (E__sinit != 0) {
+        if (E__sinit == 2) {
+            return jr_noClassDef(jcid_E)
+        }
         return 0
     }
     E__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    E__sv_e = E__new_0()
+    E__sv_e = jr_swap(E__sv_e, E__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        E__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn E__initFields(this: int): int {

@@ -22,31 +22,41 @@ fn GameYouWinSound__sget_soundInterface(): int {
 }
 fn GameYouWinSound__sset_soundInterface(v: int): int {
     GameYouWinSound__clinit()
-    GameYouWinSound__sv_soundInterface = v
+    GameYouWinSound__sv_soundInterface = jr_swap(GameYouWinSound__sv_soundInterface, v)
     return v
 }
 fn GameYouWinSound__clinit(): int {
     if (GameYouWinSound__sinit != 0) {
+        if (GameYouWinSound__sinit == 2) {
+            return jr_noClassDef(jcid_GameYouWinSound)
+        }
         return 0
     }
     GameYouWinSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    GameYouWinSound__sv_soundInterface = GameYouWinSound__new_0()
+    GameYouWinSound__sv_soundInterface = jr_swap(GameYouWinSound__sv_soundInterface, GameYouWinSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameYouWinSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameYouWinSound__initFields(this: int): int {
     return 0
 }
 fn GameYouWinSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/youwin.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameYouWinSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameYouWinSound__new_0(): int {
     GameYouWinSound__clinit()

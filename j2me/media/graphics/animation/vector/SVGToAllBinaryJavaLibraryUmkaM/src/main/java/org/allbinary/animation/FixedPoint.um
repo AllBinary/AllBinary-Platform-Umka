@@ -11,16 +11,24 @@ fn FixedPoint__sget_instance(): int {
 }
 fn FixedPoint__sset_instance(v: int): int {
     FixedPoint__clinit()
-    FixedPoint__sv_instance = v
+    FixedPoint__sv_instance = jr_swap(FixedPoint__sv_instance, v)
     return v
 }
 fn FixedPoint__clinit(): int {
     if (FixedPoint__sinit != 0) {
+        if (FixedPoint__sinit == 2) {
+            return jr_noClassDef(jcid_FixedPoint)
+        }
         return 0
     }
     FixedPoint__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FixedPoint__sv_instance = FixedPoint__new_0()
+    FixedPoint__sv_instance = jr_swap(FixedPoint__sv_instance, FixedPoint__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FixedPoint__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FixedPoint__initFields(this: int): int {
@@ -50,11 +58,11 @@ fn FixedPoint__s_getInstance_0(): int {
     FixedPoint__clinit()
         return FixedPoint__sget_instance()
 }
-fn FixedPoint__m_toFixed_1__pD__xdouble(this: int, p_val: int): int {
+fn FixedPoint__m_toFixed_1__pD(this: int, p_val: int): int {
     var l_val: int = p_val
         return jr_d2i((jd(jf(l_val) * jf(jd(65536.0)))))
 }
-fn FixedPoint__m_toFixed_1__pD__xfloat(this: int, p_val: int): int {
+fn FixedPoint__m_toFixed_1__pF(this: int, p_val: int): int {
     var l_val: int = p_val
         return jr_d2i((jd2f(jd(jf(l_val) * jf(jd(65536.0))))))
 }

@@ -15,6 +15,7 @@
 
 // jclass HudResources extends Object
 // jfield HudResources RESOURCE_LIFE RESOURCE_HEALTH
+// jfieldref HudResources RESOURCE_LIFE RESOURCE_HEALTH
 var HudResources__sinit: int = 0
 var HudResources__sv_instance: int = 0
 fn HudResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HudResources__sget_instance(): int {
 }
 fn HudResources__sset_instance(v: int): int {
     HudResources__clinit()
-    HudResources__sv_instance = v
+    HudResources__sv_instance = jr_swap(HudResources__sv_instance, v)
     return v
 }
 fn HudResources__clinit(): int {
     if (HudResources__sinit != 0) {
+        if (HudResources__sinit == 2) {
+            return jr_noClassDef(jcid_HudResources)
+        }
         return 0
     }
     HudResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HudResources__sv_instance = HudResources__new_0()
+    HudResources__sv_instance = jr_swap(HudResources__sv_instance, HudResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HudResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HudResources__initFields(this: int): int {

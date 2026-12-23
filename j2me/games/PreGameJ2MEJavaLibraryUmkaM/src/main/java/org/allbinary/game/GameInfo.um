@@ -15,6 +15,7 @@
 
 // jclass GameInfo extends Object
 // jfield GameInfo logUtil gameInfoData gameType gameMode playerType highestLevel currentLevel NEW_LEVEL SET_CURRENT_LEVEL NEXT_GAME_LEVEL
+// jfieldref GameInfo logUtil gameInfoData gameType gameMode playerType NEW_LEVEL SET_CURRENT_LEVEL NEXT_GAME_LEVEL
 var GameInfo__sinit: int = 0
 var GameInfo__sv_NONE: int = 0
 fn GameInfo__sget_NONE(): int {
@@ -23,7 +24,7 @@ fn GameInfo__sget_NONE(): int {
 }
 fn GameInfo__sset_NONE(v: int): int {
     GameInfo__clinit()
-    GameInfo__sv_NONE = v
+    GameInfo__sv_NONE = jr_swap(GameInfo__sv_NONE, v)
     return v
 }
 var GameInfo__sv_LEVEL_NAME: int = 0
@@ -33,17 +34,25 @@ fn GameInfo__sget_LEVEL_NAME(): int {
 }
 fn GameInfo__sset_LEVEL_NAME(v: int): int {
     GameInfo__clinit()
-    GameInfo__sv_LEVEL_NAME = v
+    GameInfo__sv_LEVEL_NAME = jr_swap(GameInfo__sv_LEVEL_NAME, v)
     return v
 }
 fn GameInfo__clinit(): int {
     if (GameInfo__sinit != 0) {
+        if (GameInfo__sinit == 2) {
+            return jr_noClassDef(jcid_GameInfo)
+        }
         return 0
     }
     GameInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameInfo__sv_NONE = GameInfo__new_5(jgetf_NONE(GameTypeFactory__s_getInstance_0()), GameMode__sget_NONE(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), (-1), (-1))
-    GameInfo__sv_LEVEL_NAME = jr_str("LEVEL")
+    GameInfo__sv_NONE = jr_swap(GameInfo__sv_NONE, GameInfo__new_5(jr_tmp(jgetf_NONE(GameTypeFactory__s_getInstance_0())), jr_tmp(GameMode__sget_NONE()), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), (-1), (-1)))
+    GameInfo__sv_LEVEL_NAME = jr_swap(GameInfo__sv_LEVEL_NAME, jr_str("LEVEL"))
+    if (jexc != 0 && jx0 == 0) {
+        GameInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInfo__initFields(this: int): int {
@@ -70,28 +79,30 @@ fn GameInfo__initFields(this: int): int {
     return 0
 }
 fn GameInfo__init_5(this: int, p_gameType: int, p_gameMode: int, p_playerType: int, p_highestLevel: int, p_currentLevel: int): int {
-    var l_gameType: int = p_gameType
-    var l_gameMode: int = p_gameMode
-    var l_playerType: int = p_playerType
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_gameType: int = jr_lhold(1, p_gameType)
+    var l_gameMode: int = jr_lhold(2, p_gameMode)
+    var l_playerType: int = jr_lhold(3, p_playerType)
     var l_highestLevel: int = p_highestLevel
     var l_currentLevel: int = p_currentLevel
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GameInfo__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         GameInfo__uset_gameType(this, l_gameType)
         GameInfo__uset_gameMode(this, l_gameMode)
         jm_setHighestLevel_1__hI(this, l_highestLevel)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameInfo__uset_currentLevel(this, l_currentLevel)
         GameInfo__uset_playerType(this, l_playerType)
-    return 0
+    return jr_fret(0)
 }
 fn GameInfo__new_5(p_gameType: int, p_gameMode: int, p_playerType: int, p_highestLevel: int, p_currentLevel: int): int {
     GameInfo__clinit()
@@ -123,159 +134,171 @@ fn GameInfo__m_getCurrentLevel_0(this: int): int {
         return GameInfo__uget_currentLevel(this)
 }
 fn GameInfo__m_setCurrentLevel_1__pI(this: int, p_currentLevel: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
     var l_currentLevel: int = p_currentLevel
         GameInfo__uset_currentLevel(this, l_currentLevel)
-        jm_putF_3__hSOS(GameInfo__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), GameInfo__uget_NEW_LEVEL(this)), jm_getCurrentLevel_0(this))), this, GameInfo__uget_SET_CURRENT_LEVEL(this))
+        jm_putF_3__hSOS(jr_tmp(GameInfo__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), GameInfo__uget_NEW_LEVEL(this))), jm_getCurrentLevel_0(this))), this, GameInfo__uget_SET_CURRENT_LEVEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInfo__m_nextGameLevel_0(this: int): int {
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
         if jt(jb(jm_getCurrentLevel_0(this) < jm_getHighestLevel_0(this))) && jexc == 0 {
             GameInfo__uset_currentLevel(this, ji(GameInfo__uget_currentLevel(this) + 1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(GameInfo__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this)), jm_getCurrentLevel_0(this))), this, GameInfo__uget_NEXT_GAME_LEVEL(this))
+        jm_putF_3__hSOS(jr_tmp(GameInfo__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NEXT(CommonLabels__s_getInstance_0()))), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this))), jm_getCurrentLevel_0(this))), this, GameInfo__uget_NEXT_GAME_LEVEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInfo__m_previousGameLevel_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jm_getCurrentLevel_0(this) > 1)) && jexc == 0 {
             GameInfo__uset_currentLevel(this, ji(GameInfo__uget_currentLevel(this) - 1))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInfo__m_isLastLevel_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jm_getCurrentLevel_0(this) >= jm_getHighestLevel_0(this))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInfo__m_toHashtable_0(this: int): int {
-        var l_hashtable: int = jm_createHashtable_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_hashtable: int = jr_lset(1, jm_createHashtable_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this)), jm_toString_0(jm_getGameType_0(this)))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this))), jm_toString_0(jm_getGameType_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this)), jm_toString_0(GameInfo__uget_gameMode(this)))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this))), jm_toString_0(GameInfo__uget_gameMode(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this)), jm_toString_0(GameInfo__uget_playerType(this)))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this))), jm_toString_0(GameInfo__uget_playerType(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this)), jr_strOfLong(jm_getHighestLevel_0(this)))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this))), jr_strOfLong(jm_getHighestLevel_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashtable, jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this)), jr_strOfLong(GameInfo__uget_currentLevel(this)))
+        jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this))), jr_strOfLong(GameInfo__uget_currentLevel(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashtable
+        return jr_fret(l_hashtable)
 }
 fn GameInfo__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(2, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameType_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(GameInfo__uget_gameMode(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), GameInfo__uget_playerType(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getHighestLevel_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, GameInfo__uget_currentLevel(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -3,6 +3,7 @@
 
 // jclass GameAdStateFactory extends Object implements GameAdStateFactoryInterface
 // jfield GameAdStateFactory gameAdStateArray gameAdState
+// jfieldref GameAdStateFactory gameAdStateArray gameAdState
 var GameAdStateFactory__sinit: int = 0
 var GameAdStateFactory__sv_instance: int = 0
 fn GameAdStateFactory__sget_instance(): int {
@@ -11,20 +12,28 @@ fn GameAdStateFactory__sget_instance(): int {
 }
 fn GameAdStateFactory__sset_instance(v: int): int {
     GameAdStateFactory__clinit()
-    GameAdStateFactory__sv_instance = v
+    GameAdStateFactory__sv_instance = jr_swap(GameAdStateFactory__sv_instance, v)
     return v
 }
 fn GameAdStateFactory__clinit(): int {
     if (GameAdStateFactory__sinit != 0) {
+        if (GameAdStateFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameAdStateFactory)
+        }
         return 0
     }
     GameAdStateFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameAdStateFactory__sv_instance = GameAdStateFactory__new_0()
+    GameAdStateFactory__sv_instance = jr_swap(GameAdStateFactory__sv_instance, GameAdStateFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameAdStateFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameAdStateFactory__initFields(this: int): int {
-    GameAdStateFactory__uset_gameAdStateArray(this, jr_arrayOf([]int{GameAdState__new_1(AppNameLicensingAdConfiguration__new_0())}))
+    GameAdStateFactory__uset_gameAdStateArray(this, jr_arrayOfR([]int{GameAdState__new_1(AppNameLicensingAdConfiguration__new_0())}))
     if (jexc != 0) {
         return 0
     }

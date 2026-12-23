@@ -15,6 +15,7 @@
 
 // jclass CanvasStrings extends Object
 // jfield CanvasStrings CONSTRUCTOR PAUSE UN_PAUSE SET_FULL_SCREEN_MODE SIZE_CHANGED SCALED_IMAGES PAINT ON_DISPLAY_CHANGE_EVENT UPDATE_MEASUREMENT FD_WIDTH FD_HEIGHT EMPTY_CHILD_NAME_LIST ABOUT OPTIONS FONT_ATLAS OBJ_MODEL MD2_MODEL _PNG
+// jfieldref CanvasStrings CONSTRUCTOR PAUSE UN_PAUSE SET_FULL_SCREEN_MODE SIZE_CHANGED SCALED_IMAGES PAINT ON_DISPLAY_CHANGE_EVENT UPDATE_MEASUREMENT FD_WIDTH FD_HEIGHT EMPTY_CHILD_NAME_LIST ABOUT OPTIONS FONT_ATLAS OBJ_MODEL MD2_MODEL _PNG
 var CanvasStrings__sinit: int = 0
 var CanvasStrings__sv_instance: int = 0
 fn CanvasStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CanvasStrings__sget_instance(): int {
 }
 fn CanvasStrings__sset_instance(v: int): int {
     CanvasStrings__clinit()
-    CanvasStrings__sv_instance = v
+    CanvasStrings__sv_instance = jr_swap(CanvasStrings__sv_instance, v)
     return v
 }
 fn CanvasStrings__clinit(): int {
     if (CanvasStrings__sinit != 0) {
+        if (CanvasStrings__sinit == 2) {
+            return jr_noClassDef(jcid_CanvasStrings)
+        }
         return 0
     }
     CanvasStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CanvasStrings__sv_instance = CanvasStrings__new_0()
+    CanvasStrings__sv_instance = jr_swap(CanvasStrings__sv_instance, CanvasStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CanvasStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CanvasStrings__initFields(this: int): int {

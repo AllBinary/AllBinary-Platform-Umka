@@ -27,11 +27,19 @@ fn ProcessingFrameIndexFactory__sset_currentFrame(v: int): int {
 }
 fn ProcessingFrameIndexFactory__clinit(): int {
     if (ProcessingFrameIndexFactory__sinit != 0) {
+        if (ProcessingFrameIndexFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ProcessingFrameIndexFactory)
+        }
         return 0
     }
     ProcessingFrameIndexFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
     ProcessingFrameIndexFactory__sv_currentFrame = 0
+    if (jexc != 0 && jx0 == 0) {
+        ProcessingFrameIndexFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProcessingFrameIndexFactory__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn LockedUtil__sget_instance(): int {
 }
 fn LockedUtil__sset_instance(v: int): int {
     LockedUtil__clinit()
-    LockedUtil__sv_instance = v
+    LockedUtil__sv_instance = jr_swap(LockedUtil__sv_instance, v)
     return v
 }
 fn LockedUtil__clinit(): int {
     if (LockedUtil__sinit != 0) {
+        if (LockedUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LockedUtil)
+        }
         return 0
     }
     LockedUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LockedUtil__sv_instance = LockedUtil__new_0()
+    LockedUtil__sv_instance = jr_swap(LockedUtil__sv_instance, LockedUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LockedUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LockedUtil__initFields(this: int): int {

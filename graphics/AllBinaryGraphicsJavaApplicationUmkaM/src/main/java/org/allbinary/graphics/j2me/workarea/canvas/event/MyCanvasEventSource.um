@@ -15,13 +15,22 @@
 
 // jclass MyCanvasEventSource extends Object
 // jfield MyCanvasEventSource command treeNode angle
+// jfieldref MyCanvasEventSource command treeNode
 var MyCanvasEventSource__sinit: int = 0
 fn MyCanvasEventSource__clinit(): int {
     if (MyCanvasEventSource__sinit != 0) {
+        if (MyCanvasEventSource__sinit == 2) {
+            return jr_noClassDef(jcid_MyCanvasEventSource)
+        }
         return 0
     }
     MyCanvasEventSource__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MyCanvasEventSource__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MyCanvasEventSource__initFields(this: int): int {
@@ -56,24 +65,26 @@ fn MyCanvasEventSource__new_2(p_command: int, p_treeNode: int): int {
     return this
 }
 fn MyCanvasEventSource__init_3(this: int, p_command: int, p_angle: int, p_treeNode: int): int {
-    var l_command: int = p_command
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_command: int = jr_lhold(1, p_command)
     var l_angle: int = p_angle
-    var l_treeNode: int = p_treeNode
+    var l_treeNode: int = jr_lhold(2, p_treeNode)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     MyCanvasEventSource__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         MyCanvasEventSource__uset_command(this, l_command)
         MyCanvasEventSource__uset_treeNode(this, l_treeNode)
         jm_setAngle_1__hD(this, l_angle)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MyCanvasEventSource__new_3(p_command: int, p_angle: int, p_treeNode: int): int {
     MyCanvasEventSource__clinit()

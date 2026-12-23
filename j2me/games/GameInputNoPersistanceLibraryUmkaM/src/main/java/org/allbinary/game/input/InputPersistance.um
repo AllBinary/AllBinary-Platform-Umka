@@ -15,13 +15,22 @@
 
 // jclass InputPersistance extends BasicPersitance
 // jfield InputPersistance hashtableUtil
+// jfieldref InputPersistance hashtableUtil
 var InputPersistance__sinit: int = 0
 fn InputPersistance__clinit(): int {
     if (InputPersistance__sinit != 0) {
+        if (InputPersistance__sinit == 2) {
+            return jr_noClassDef(jcid_InputPersistance)
+        }
         return 0
     }
     InputPersistance__sinit = 1
+    jx0 := jexc
     BasicPersitance__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InputPersistance__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputPersistance__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn InputPersistance__initFields(this: int): int {
     return 0
 }
 fn InputPersistance__init_1(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
         BasicPersitance__init_1(this, l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         InputPersistance__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputPersistance__new_1(p_name: int): int {
     InputPersistance__clinit()
@@ -53,26 +64,29 @@ fn InputPersistance__new_1(p_name: int): int {
     return this
 }
 fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-        var l_recordStore: int = RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1)
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+        var l_recordStore: int = jr_lset(3, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_recordEnum: int = jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1)
+        var l_recordEnum: int = jr_lset(4, jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashtable: int = 0
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_hashtable: int = jr_lset(5, 0)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_smallIntegerSingletonFactory: int = SmallIntegerSingletonFactory__s_getInstance_0()
+        var l_smallIntegerSingletonFactory: int = jr_lset(6, SmallIntegerSingletonFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_id: int = 0
         for jt(jm_hasNextElement_0(l_recordEnum)) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             l_id = jm_nextRecordId_0(l_recordEnum)
             if (jexc != 0) {
     break
@@ -81,11 +95,11 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(InputPersistance__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(InputPersistance__uget_persistanceStrings(this))), l_id)), this, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(InputPersistance__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(InputPersistance__uget_persistanceStrings(this))), l_id)), this, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)))
             if (jexc != 0) {
     break
     }
-            l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
+            l_hashtable = jr_lset(5, jm_createHashtable_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -93,73 +107,77 @@ fn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface(this: int, 
             if (jexc != 0) {
     break
     }
-            jm_add_1__hU(InputPersistance__uget_idList(this), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id))
+            jm_add_1__hU(jr_tmp(InputPersistance__uget_idList(this)), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id))
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_closeRecordStore_0(l_recordStore)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(this: int, p_abeClientInformation: int, p_hashtable: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_hashtable: int = p_hashtable
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_hashtable: int = jr_lhold(3, p_hashtable)
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this)))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable))), this, jgetf_SAVE(InputPersistance__uget_commonStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_recordStore: int = RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1)
+        var l_recordStore: int = jr_lset(4, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameActionInput: int = 0
-        var l_list: int = 0
-        var l_input: int = 0
-        var l_inputObjectArray: int = jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable)
+        var l_gameActionInput: int = jr_lset(5, 0)
+        var l_list: int = jr_lset(6, 0)
+        var l_input: int = jr_lset(7, 0)
+        var l_inputObjectArray: int = jr_lset(8, jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_inputObjectArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71360: bool = true
+            var jfirst_N71431: bool = true
             for true {
-                if (!jfirst_N71360) {
+                if (!jfirst_N71431) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71360 = false
+                jfirst_N71431 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_gameActionInput = jr_aget(l_inputObjectArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_gameActionInput = jr_lset(5, jr_aget(l_inputObjectArray, l_index))
             if (jexc != 0) {
     break
     }
-            l_list = jm_get_1__hO(l_hashtable, jr_aget(l_inputObjectArray, l_index))
+            l_list = jr_lset(6, jm_get_1__hO(l_hashtable, jr_aget(l_inputObjectArray, l_index)))
             if (jexc != 0) {
     break
     }
             {
                 var l_index2: int = 0
-                var jfirst_N71489: bool = true
+                var jfirst_N71565: bool = true
                 for true {
-                    if (!jfirst_N71489) {
+                    if (!jfirst_N71565) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N71489 = false
+                    jfirst_N71565 = false
                     if (!jt(jb(l_index2 < jm_size_0(l_list))) || jexc != 0) {
                         break
                     }
-                l_input = jm_get_1__hI(l_list, l_index2)
+                if jpendN > 0 { jr_safe() }
+                l_input = jr_lset(7, jm_get_1__hI(l_list, l_index2))
                 if (jexc != 0) {
     break
     }
@@ -171,12 +189,12 @@ fn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable(t
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_closeRecordStore_0(l_recordStore)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

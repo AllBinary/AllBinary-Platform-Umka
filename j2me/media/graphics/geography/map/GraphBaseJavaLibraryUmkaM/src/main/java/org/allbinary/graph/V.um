@@ -5,10 +5,18 @@
 var V__sinit: int = 0
 fn V__clinit(): int {
     if (V__sinit != 0) {
+        if (V__sinit == 2) {
+            return jr_noClassDef(jcid_V)
+        }
         return 0
     }
     V__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        V__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn V__initFields(this: int): int {

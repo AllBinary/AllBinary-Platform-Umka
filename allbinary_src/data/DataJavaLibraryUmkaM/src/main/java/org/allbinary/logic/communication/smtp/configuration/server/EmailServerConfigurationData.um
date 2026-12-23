@@ -22,7 +22,7 @@ fn EmailServerConfigurationData__sget_NAME(): int {
 }
 fn EmailServerConfigurationData__sset_NAME(v: int): int {
     EmailServerConfigurationData__clinit()
-    EmailServerConfigurationData__sv_NAME = v
+    EmailServerConfigurationData__sv_NAME = jr_swap(EmailServerConfigurationData__sv_NAME, v)
     return v
 }
 var EmailServerConfigurationData__sv_SERVER: int = 0
@@ -32,7 +32,7 @@ fn EmailServerConfigurationData__sget_SERVER(): int {
 }
 fn EmailServerConfigurationData__sset_SERVER(v: int): int {
     EmailServerConfigurationData__clinit()
-    EmailServerConfigurationData__sv_SERVER = v
+    EmailServerConfigurationData__sv_SERVER = jr_swap(EmailServerConfigurationData__sv_SERVER, v)
     return v
 }
 var EmailServerConfigurationData__sv_ACCOUNT: int = 0
@@ -42,7 +42,7 @@ fn EmailServerConfigurationData__sget_ACCOUNT(): int {
 }
 fn EmailServerConfigurationData__sset_ACCOUNT(v: int): int {
     EmailServerConfigurationData__clinit()
-    EmailServerConfigurationData__sv_ACCOUNT = v
+    EmailServerConfigurationData__sv_ACCOUNT = jr_swap(EmailServerConfigurationData__sv_ACCOUNT, v)
     return v
 }
 var EmailServerConfigurationData__sv_PASSWORD: int = 0
@@ -52,19 +52,27 @@ fn EmailServerConfigurationData__sget_PASSWORD(): int {
 }
 fn EmailServerConfigurationData__sset_PASSWORD(v: int): int {
     EmailServerConfigurationData__clinit()
-    EmailServerConfigurationData__sv_PASSWORD = v
+    EmailServerConfigurationData__sv_PASSWORD = jr_swap(EmailServerConfigurationData__sv_PASSWORD, v)
     return v
 }
 fn EmailServerConfigurationData__clinit(): int {
     if (EmailServerConfigurationData__sinit != 0) {
+        if (EmailServerConfigurationData__sinit == 2) {
+            return jr_noClassDef(jcid_EmailServerConfigurationData)
+        }
         return 0
     }
     EmailServerConfigurationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EmailServerConfigurationData__sv_NAME = jr_str("EMAIL_SERVER_CONFIGURATION_NAME")
-    EmailServerConfigurationData__sv_SERVER = jr_str("EMAIL_SERVER_CONFIGURATION_SERVER")
-    EmailServerConfigurationData__sv_ACCOUNT = jr_str("EMAIL_SERVER_CONFIGURATION_ACCOUNT")
-    EmailServerConfigurationData__sv_PASSWORD = jr_str("EMAIL_SERVER_CONFIGURATION_PASSWORD")
+    EmailServerConfigurationData__sv_NAME = jr_swap(EmailServerConfigurationData__sv_NAME, jr_str("EMAIL_SERVER_CONFIGURATION_NAME"))
+    EmailServerConfigurationData__sv_SERVER = jr_swap(EmailServerConfigurationData__sv_SERVER, jr_str("EMAIL_SERVER_CONFIGURATION_SERVER"))
+    EmailServerConfigurationData__sv_ACCOUNT = jr_swap(EmailServerConfigurationData__sv_ACCOUNT, jr_str("EMAIL_SERVER_CONFIGURATION_ACCOUNT"))
+    EmailServerConfigurationData__sv_PASSWORD = jr_swap(EmailServerConfigurationData__sv_PASSWORD, jr_str("EMAIL_SERVER_CONFIGURATION_PASSWORD"))
+    if (jexc != 0 && jx0 == 0) {
+        EmailServerConfigurationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EmailServerConfigurationData__initFields(this: int): int {

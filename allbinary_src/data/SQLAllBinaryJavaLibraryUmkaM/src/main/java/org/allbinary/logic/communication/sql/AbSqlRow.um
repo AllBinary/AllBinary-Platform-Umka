@@ -15,13 +15,22 @@
 
 // jclass AbSqlRow extends AbSqlColumn
 // jfield AbSqlRow logUtil EQUAL_QUOTE ESCAPE_QUOTES GET_ROW METHOD_GET_ROW METHOD_GET_ROWS METHOD_GET_ALL_ROWS METHOD_UPDATE_WHERE METHOD_GET_ROWS_WHERE_BETWEEN METHOD_DELETE_WHERE ROW_VALUE_LABEL ROW_VALUES_LABEL NO_RESULTS_IN_RESULT_SET COLUMN_NAME_LABEL INSERT_END
+// jfieldref AbSqlRow logUtil EQUAL_QUOTE ESCAPE_QUOTES GET_ROW METHOD_GET_ROW METHOD_GET_ROWS METHOD_GET_ALL_ROWS METHOD_UPDATE_WHERE METHOD_GET_ROWS_WHERE_BETWEEN METHOD_DELETE_WHERE ROW_VALUE_LABEL ROW_VALUES_LABEL NO_RESULTS_IN_RESULT_SET COLUMN_NAME_LABEL INSERT_END
 var AbSqlRow__sinit: int = 0
 fn AbSqlRow__clinit(): int {
     if (AbSqlRow__sinit != 0) {
+        if (AbSqlRow__sinit == 2) {
+            return jr_noClassDef(jcid_AbSqlRow)
+        }
         return 0
     }
     AbSqlRow__sinit = 1
+    jx0 := jexc
     AbSqlColumn__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbSqlRow__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbSqlRow__initFields(this: int): int {
@@ -88,16 +97,18 @@ fn AbSqlRow__initFields(this: int): int {
     return 0
 }
 fn AbSqlRow__init_1(this: int, p_databaseConnectionInfoInterface: int): int {
-    var l_databaseConnectionInfoInterface: int = p_databaseConnectionInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_databaseConnectionInfoInterface: int = jr_lhold(1, p_databaseConnectionInfoInterface)
         AbSqlColumn__init_1(this, l_databaseConnectionInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbSqlRow__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__new_1(p_databaseConnectionInfoInterface: int): int {
     AbSqlRow__clinit()
@@ -109,39 +120,43 @@ fn AbSqlRow__new_1(p_databaseConnectionInfoInterface: int): int {
     return this
 }
 fn AbSqlRow__m_getValue_1__pS(this: int, p_value: int): int {
-    var l_value: int = p_value
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_value: int = jr_lhold(1, p_value)
         if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_value)) && jexc == 0 {
-            return jgetf_EMPTY_STRING(AbSqlRow__uget_stringUtil(this))
+            return jr_fret(jgetf_EMPTY_STRING(AbSqlRow__uget_stringUtil(this)))
         } else if jexc == 0 {
-            return l_value
+            return jr_fret(l_value)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int, p_value: int, p_updatedKeyValuePairs: int): int {
-    var l_key: int = p_key
-    var l_value: int = p_value
-    var l_updatedKeyValuePairs: int = p_updatedKeyValuePairs
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
+    var l_value: int = jr_lhold(2, p_value)
+    var l_updatedKeyValuePairs: int = jr_lhold(3, p_updatedKeyValuePairs)
+        var l_stringBuffer: int = jr_lset(4, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_UPDATE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SET(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_keyArray: int = jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs))
+            var l_keyArray: int = jr_lset(5, jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs)))
             if (jexc != 0) {
     break
     }
@@ -151,16 +166,17 @@ fn AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int
     }
             {
                 var l_i: int = 0
-                var jfirst_N72697: bool = true
+                var jfirst_N72718: bool = true
                 for true {
-                    if (!jfirst_N72697) {
+                    if (!jfirst_N72718) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N72697 = false
+                    jfirst_N72718 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
-                var l_columnName: int = jm_toString_0(jr_aget(l_keyArray, l_i))
+                if jpendN > 0 { jr_safe() }
+                var l_columnName: int = jr_lset(6, jm_toString_0(jr_aget(l_keyArray, l_i)))
                 if (jexc != 0) {
     break
     }
@@ -176,17 +192,17 @@ fn AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int
                 if (jexc != 0) {
     break
     }
-                var l_columnValue: int = jm_get_1__hS(l_updatedKeyValuePairs, l_columnName)
+                var l_columnValue: int = jr_lset(7, jr_cast(jm_get_1__hS(l_updatedKeyValuePairs, l_columnName), jccid_String))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_columnValue == 0)) {
-                    l_columnValue = jr_keep(jgetf_EMPTY_STRING(AbSqlRow__uget_stringUtil(this)), l_columnValue)
+                    l_columnValue = jr_lset(7, jr_keep(jgetf_EMPTY_STRING(AbSqlRow__uget_stringUtil(this)), l_columnValue))
                     if (jexc != 0) {
     break
     }
                 } else {
-                    l_columnValue = jr_keep(jm_all_1__hS(Replace__new_2(jgetf_CLOSE_QUOTE(AbSqlRow__uget_sqlStrings(this)), AbSqlRow__uget_ESCAPE_QUOTES(this)), l_columnValue), l_columnValue)
+                    l_columnValue = jr_lset(7, jr_keep(jm_all_1__hS(Replace__new_2(jgetf_CLOSE_QUOTE(AbSqlRow__uget_sqlStrings(this)), AbSqlRow__uget_ESCAPE_QUOTES(this)), l_columnValue), l_columnValue))
                     if (jexc != 0) {
     break
     }
@@ -230,7 +246,7 @@ fn AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(8, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -238,7 +254,7 @@ fn AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlRow__uget_METHOD_UPDATE_WHERE(this))
                 if (jexc != 0) {
     break
@@ -250,44 +266,45 @@ fn AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap(this: int, p_key: int
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_UPDATE_WHERE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePairs: int, p_updatedKeyValuePairs: int): int {
-    var l_whereKeyValuePairs: int = p_whereKeyValuePairs
-    var l_updatedKeyValuePairs: int = p_updatedKeyValuePairs
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+    var l_whereKeyValuePairs: int = jr_lhold(1, p_whereKeyValuePairs)
+    var l_updatedKeyValuePairs: int = jr_lhold(2, p_updatedKeyValuePairs)
+        var l_stringBuffer: int = jr_lset(3, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_UPDATE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SET(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_keyArray: int = jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs))
+            var l_keyArray: int = jr_lset(4, jm_toArray_0(jm_keySet_0(l_updatedKeyValuePairs)))
             if (jexc != 0) {
     break
     }
@@ -297,16 +314,17 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
     }
             {
                 var l_i: int = 0
-                var jfirst_N74336: bool = true
+                var jfirst_N74394: bool = true
                 for true {
-                    if (!jfirst_N74336) {
+                    if (!jfirst_N74394) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N74336 = false
+                    jfirst_N74394 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
-                var l_columnName: int = jm_toString_0(jr_aget(l_keyArray, l_i))
+                if jpendN > 0 { jr_safe() }
+                var l_columnName: int = jr_lset(5, jm_toString_0(jr_aget(l_keyArray, l_i)))
                 if (jexc != 0) {
     break
     }
@@ -322,7 +340,7 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_COLUMN_NAME_LABEL(this), l_columnName), this, AbSqlRow__uget_METHOD_UPDATE_WHERE(this))
                     if (jexc != 0) {
     break
@@ -331,17 +349,17 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
                 if (jexc != 0) {
     break
     }
-                var l_columnValue: int = jm_get_1__hS(l_updatedKeyValuePairs, l_columnName)
+                var l_columnValue: int = jr_lset(6, jr_cast(jm_get_1__hS(l_updatedKeyValuePairs, l_columnName), jccid_String))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_columnValue == 0)) {
-                    l_columnValue = jr_keep(jgetf_EMPTY_STRING(AbSqlRow__uget_stringUtil(this)), l_columnValue)
+                    l_columnValue = jr_lset(6, jr_keep(jgetf_EMPTY_STRING(AbSqlRow__uget_stringUtil(this)), l_columnValue))
                     if (jexc != 0) {
     break
     }
                 } else {
-                    l_columnValue = jr_keep(jm_all_1__hS(Replace__new_2(jgetf_CLOSE_QUOTE(AbSqlRow__uget_sqlStrings(this)), AbSqlRow__uget_ESCAPE_QUOTES(this)), l_columnValue), l_columnValue)
+                    l_columnValue = jr_lset(6, jr_keep(jm_all_1__hS(Replace__new_2(jgetf_CLOSE_QUOTE(AbSqlRow__uget_sqlStrings(this)), AbSqlRow__uget_ESCAPE_QUOTES(this)), l_columnValue), l_columnValue))
                     if (jexc != 0) {
     break
     }
@@ -369,11 +387,11 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
             if (jexc != 0) {
     break
     }
-            var l_set: int = jm_keySet_0(l_whereKeyValuePairs)
+            var l_set: int = jr_lset(7, jm_keySet_0(l_whereKeyValuePairs))
             if (jexc != 0) {
     break
     }
-            var l_keyArray2: int = jm_toArray_0(l_set)
+            var l_keyArray2: int = jr_lset(8, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -383,20 +401,21 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
     }
             {
                 var l_i: int = 0
-                var jfirst_N75326: bool = true
+                var jfirst_N75402: bool = true
                 for true {
-                    if (!jfirst_N75326) {
+                    if (!jfirst_N75402) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N75326 = false
+                    jfirst_N75402 = false
                     if (!jt(jb(l_i < l_size2))) {
                         break
                     }
-                var l_key: int = jr_aget(l_keyArray2, l_i)
+                if jpendN > 0 { jr_safe() }
+                var l_key: int = jr_lset(9, jr_cast(jr_aget(l_keyArray2, l_i), jccid_String))
                 if (jexc != 0) {
     break
     }
-                var l_value: int = jm_get_1__hS(l_whereKeyValuePairs, l_key)
+                var l_value: int = jr_lset(10, jr_cast(jm_get_1__hS(l_whereKeyValuePairs, l_key), jccid_String))
                 if (jexc != 0) {
     break
     }
@@ -429,7 +448,7 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(11, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -437,7 +456,7 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlRow__uget_METHOD_UPDATE_WHERE(this))
                 if (jexc != 0) {
     break
@@ -449,68 +468,69 @@ fn AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap(this: int, p_whereKeyValuePa
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(12)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_UPDATE_WHERE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_deleteWhere_2__pSS(this: int, p_key: int, p_value: int): int {
-    var l_key: int = p_key
-    var l_value: int = p_value
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_key: int = jr_lhold(2, p_key)
+    var l_value: int = jr_lhold(3, p_value)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DELETE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_key)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_EQUAL_QUOTE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_value)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_CLOSE_QUOTE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(4, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -518,7 +538,7 @@ fn AbSqlRow__m_deleteWhere_2__pSS(this: int, p_key: int, p_value: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlRow__uget_METHOD_DELETE_WHERE(this))
                 if (jexc != 0) {
     break
@@ -530,51 +550,52 @@ fn AbSqlRow__m_deleteWhere_2__pSS(this: int, p_key: int, p_value: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jm_toString_0(l_stringBuffer)), this, AbSqlRow__uget_METHOD_DELETE_WHERE(this), l_e)
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_FAILED_SQL_STATEMENT(this)), jm_toString_0(l_stringBuffer)), this, AbSqlRow__uget_METHOD_DELETE_WHERE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_deleteWhere_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
-    var l_keysAndValues: int = p_keysAndValues
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_keysAndValues: int = jr_lhold(2, p_keysAndValues)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DELETE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_set: int = jm_keySet_0(l_keysAndValues)
+            var l_set: int = jr_lset(3, jm_keySet_0(l_keysAndValues))
             if (jexc != 0) {
     break
     }
-            var l_keyArray: int = jm_toArray_0(l_set)
+            var l_keyArray: int = jr_lset(4, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -584,20 +605,21 @@ fn AbSqlRow__m_deleteWhere_1__pO__xHashMap(this: int, p_keysAndValues: int): int
     }
             {
                 var l_i: int = 0
-                var jfirst_N77504: bool = true
+                var jfirst_N77637: bool = true
                 for true {
-                    if (!jfirst_N77504) {
+                    if (!jfirst_N77637) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N77504 = false
+                    jfirst_N77637 = false
                     if (!jt(jb(l_i < l_size))) {
                         break
                     }
-                var l_key: int = jr_aget(l_keyArray, l_i)
+                if jpendN > 0 { jr_safe() }
+                var l_key: int = jr_lset(5, jr_cast(jr_aget(l_keyArray, l_i), jccid_String))
                 if (jexc != 0) {
     break
     }
-                var l_value: int = jr_newString1(jm_get_1__hS(l_keysAndValues, l_key))
+                var l_value: int = jr_lset(6, jr_newString1(jr_cast(jm_get_1__hS(l_keysAndValues, l_key), jccid_String)))
                 if (jexc != 0) {
     break
     }
@@ -628,7 +650,7 @@ fn AbSqlRow__m_deleteWhere_1__pO__xHashMap(this: int, p_keysAndValues: int): int
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(7, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -636,7 +658,7 @@ fn AbSqlRow__m_deleteWhere_1__pO__xHashMap(this: int, p_keysAndValues: int): int
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlRow__uget_METHOD_DELETE_WHERE(this))
                 if (jexc != 0) {
     break
@@ -648,58 +670,60 @@ fn AbSqlRow__m_deleteWhere_1__pO__xHashMap(this: int, p_keysAndValues: int): int
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jm_toString_0(l_stringBuffer)), this, AbSqlRow__uget_METHOD_DELETE_WHERE(this), l_e)
+            var l_e: int = jr_catchTake(8)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_FAILED_SQL_STATEMENT(this)), jm_toString_0(l_stringBuffer)), this, AbSqlRow__uget_METHOD_DELETE_WHERE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
-    var l_values: int = p_values
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_values: int = jr_lhold(2, p_values)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INSERT_INTO(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_VALUES(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
             {
                 var l_i: int = 0
-                var jfirst_N78603: bool = true
+                var jfirst_N78763: bool = true
                 for true {
-                    if (!jfirst_N78603) {
+                    if (!jfirst_N78763) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N78603 = false
+                    jfirst_N78763 = false
                     if (!jt(jb(l_i < ji(jm_size_0(l_values) - 1))) || jexc != 0) {
                         break
                     }
-                var l_value: int = jm_getValue_1__hS(this, jm_get_1__hI(l_values, l_i))
+                if jpendN > 0 { jr_safe() }
+                var l_value: int = jr_lset(3, jm_getValue_1__hS(this, jr_cast(jm_get_1__hI(l_values, l_i), jccid_String)))
                 if (jexc != 0) {
     break
     }
-                l_value = jr_keep(jm_all_1__hS(Replace__new_2(jgetf_ESCAPE(AbSqlRow__uget_sqlStrings(this)), jgetf_DOUBLE_ESCAPE(AbSqlRow__uget_sqlStrings(this))), l_value), l_value)
+                l_value = jr_lset(3, jr_keep(jm_all_1__hS(Replace__new_2(jgetf_ESCAPE(AbSqlRow__uget_sqlStrings(this)), jgetf_DOUBLE_ESCAPE(AbSqlRow__uget_sqlStrings(this))), l_value), l_value))
                 if (jexc != 0) {
     break
     }
@@ -716,11 +740,11 @@ fn AbSqlRow__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_getValue_1__hS(this, jm_get_1__hI(l_values, ji(jm_size_0(l_values) - 1)))
+            var l_value: int = jr_lset(4, jm_getValue_1__hS(this, jr_cast(jm_get_1__hI(l_values, ji(jm_size_0(l_values) - 1)), jccid_String)))
             if (jexc != 0) {
     break
     }
-            l_value = jr_keep(jm_all_1__hS(Replace__new_2(jgetf_ESCAPE(AbSqlRow__uget_sqlStrings(this)), jgetf_DOUBLE_ESCAPE(AbSqlRow__uget_sqlStrings(this))), l_value), l_value)
+            l_value = jr_lset(4, jr_keep(jm_all_1__hS(Replace__new_2(jgetf_ESCAPE(AbSqlRow__uget_sqlStrings(this)), jgetf_DOUBLE_ESCAPE(AbSqlRow__uget_sqlStrings(this))), l_value), l_value))
             if (jexc != 0) {
     break
     }
@@ -732,7 +756,7 @@ fn AbSqlRow__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(5, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -740,7 +764,7 @@ fn AbSqlRow__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_SUCCESS_SQL_STATEMENT(this), l_sqlStatement), this, AbSqlRow__uget_INSERT(this))
                 if (jexc != 0) {
     break
@@ -752,49 +776,50 @@ fn AbSqlRow__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jm_toString_0(l_stringBuffer)), this, AbSqlRow__uget_INSERT(this), l_e)
+            var l_e: int = jr_catchTake(6)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_FAILED_SQL_STATEMENT(this)), jm_toString_0(l_stringBuffer)), this, AbSqlRow__uget_INSERT(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
-    var l_keysAndValues: int = p_keysAndValues
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 14)
+    jr_lhold(0, this)
+    var l_keysAndValues: int = jr_lhold(1, p_keysAndValues)
+        var l_stringBuffer: int = jr_lset(2, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N79815: int = 0
+        var jret_N80007: int = 0
         for true {
-            var l_result: int = 0
-            var l_set: int = jm_keySet_0(l_keysAndValues)
+            var l_result: int = jr_lset(3, 0)
+            var l_set: int = jr_lset(4, jm_keySet_0(l_keysAndValues))
             if (jexc != 0) {
     break
     }
-            var l_keyArray: int = jm_toArray_0(l_set)
+            var l_keyArray: int = jr_lset(5, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -804,20 +829,21 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N80007: bool = true
+                var jfirst_N80204: bool = true
                 for true {
-                    if (!jfirst_N80007) {
+                    if (!jfirst_N80204) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N80007 = false
+                    jfirst_N80204 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_key: int = jr_aget(l_keyArray, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_key: int = jr_lset(6, jr_cast(jr_aget(l_keyArray, l_index), jccid_String))
                 if (jexc != 0) {
     break
     }
-                var l_value: int = jr_newString1(jm_get_1__hS(l_keysAndValues, l_key))
+                var l_value: int = jr_lset(7, jr_newString1(jr_cast(jm_get_1__hS(l_keysAndValues, l_key), jccid_String)))
                 if (jexc != 0) {
     break
     }
@@ -848,11 +874,11 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(8, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(jgetf_SQL_STATEMENT_LABEL(AbSqlRow__uget_sqlStrings(this)), l_sqlStatement), this, AbSqlRow__uget_METHOD_GET_ROW(this))
                 if (jexc != 0) {
     break
@@ -861,16 +887,17 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(9, jm_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_resultSetMetaData: int = jm_getMetaData_0(l_rset)
+            var l_resultSetMetaData: int = jr_lset(10, jm_getMetaData_0(l_rset))
             if (jexc != 0) {
     break
     }
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                l_result = jr_keep(jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)), l_result)
+                if jpendN > 0 { jr_safe() }
+                l_result = jr_lset(3, jr_keep(jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)), l_result))
                 if (jexc != 0) {
     break
     }
@@ -880,20 +907,21 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
     }
                 {
                     var l_index: int = 1
-                    var jfirst_N80884: bool = true
+                    var jfirst_N81098: bool = true
                     for true {
-                        if (!jfirst_N80884) {
+                        if (!jfirst_N81098) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N80884 = false
+                        jfirst_N81098 = false
                         if (!jt(jb(l_index <= l_columnCount))) {
                             break
                         }
-                    var l_columnName: int = jm_getColumnName_1__hI(l_resultSetMetaData, l_index)
+                    if jpendN > 0 { jr_safe() }
+                    var l_columnName: int = jr_lset(11, jm_getColumnName_1__hI(l_resultSetMetaData, l_index))
                     if (jexc != 0) {
     break
     }
-                    var l_field: int = jm_getString_1__hS(l_rset, l_columnName)
+                    var l_field: int = jr_lset(12, jm_getString_1__hS(l_rset, l_columnName))
                     if (jexc != 0) {
     break
     }
@@ -906,8 +934,8 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_ROW_VALUE_LABEL(this), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ROW(this))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_ROW_VALUE_LABEL(this)), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ROW(this))
                     if (jexc != 0) {
     break
     }
@@ -915,7 +943,7 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N79815 = l_result
+                jret_N80007 = l_result
                 if (jexc == 0) {
     jexc = -1
     }
@@ -924,7 +952,7 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), AbSqlRow__uget_NO_RESULTS_IN_RESULT_SET(this), this, AbSqlRow__uget_METHOD_GET_ROW(this))
                 if (jexc != 0) {
     break
@@ -933,69 +961,72 @@ fn AbSqlRow__m_getRow_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N79815 = 0
+            jret_N80007 = 0
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(13)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ROW(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N79815
+    return jr_fret(jret_N80007)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_getRows_1__pO__xHashMap(this: int, p_keysAndValues: int): int {
-    var l_keysAndValues: int = p_keysAndValues
-        return jm_getRows_2__hOS__xHashMap_String(this, l_keysAndValues, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_keysAndValues: int = jr_lhold(1, p_keysAndValues)
+        return jr_fret(jm_getRows_2__hOS__xHashMap_String(this, l_keysAndValues, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
 }
 fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, p_more: int): int {
-    var l_keysAndValues: int = p_keysAndValues
-    var l_more: int = p_more
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 17)
+    jr_lhold(0, this)
+    var l_keysAndValues: int = jr_lhold(1, p_keysAndValues)
+    var l_more: int = jr_lhold(2, p_more)
+        var l_stringBuffer: int = jr_lset(3, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WHERE(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N81921: int = 0
+        var jret_N82166: int = 0
         for true {
-            var l_rows: int = BasicArrayListD__new_0()
+            var l_rows: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_set: int = jm_keySet_0(l_keysAndValues)
+            var l_set: int = jr_lset(5, jm_keySet_0(l_keysAndValues))
             if (jexc != 0) {
     break
     }
-            var l_keyArray: int = jm_toArray_0(l_set)
+            var l_keyArray: int = jr_lset(6, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -1005,20 +1036,21 @@ fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, 
     }
             {
                 var l_index: int = 0
-                var jfirst_N82129: bool = true
+                var jfirst_N82379: bool = true
                 for true {
-                    if (!jfirst_N82129) {
+                    if (!jfirst_N82379) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82129 = false
+                    jfirst_N82379 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_key: int = jr_aget(l_keyArray, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_key: int = jr_lset(7, jr_cast(jr_aget(l_keyArray, l_index), jccid_String))
                 if (jexc != 0) {
     break
     }
-                var l_value: int = jr_newString1(jm_get_1__hS(l_keysAndValues, l_key))
+                var l_value: int = jr_lset(8, jr_newString1(jr_cast(jm_get_1__hS(l_keysAndValues, l_key), jccid_String)))
                 if (jexc != 0) {
     break
     }
@@ -1049,7 +1081,7 @@ fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, 
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(jgetf_SQL_STATEMENT_LABEL(AbSqlRow__uget_sqlStrings(this)), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ROWS(this))
                 if (jexc != 0) {
     break
@@ -1062,20 +1094,21 @@ fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, 
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(9, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(10, jm_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_resultSetMetaData: int = jm_getMetaData_0(l_rset)
+            var l_resultSetMetaData: int = jr_lset(11, jm_getMetaData_0(l_rset))
             if (jexc != 0) {
     break
     }
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                var l_result: int = jm_createHashMap_0(AbSqlRow__uget_stdUtil(this))
+                if jpendN > 0 { jr_safe() }
+                var l_result: int = jr_lset(12, jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)))
                 if (jexc != 0) {
     break
     }
@@ -1085,20 +1118,21 @@ fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, 
     }
                 {
                     var l_index: int = 1
-                    var jfirst_N83061: bool = true
+                    var jfirst_N83329: bool = true
                     for true {
-                        if (!jfirst_N83061) {
+                        if (!jfirst_N83329) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N83061 = false
+                        jfirst_N83329 = false
                         if (!jt(jb(l_index <= l_columnCount))) {
                             break
                         }
-                    var l_columnName: int = jm_getColumnName_1__hI(l_resultSetMetaData, l_index)
+                    if jpendN > 0 { jr_safe() }
+                    var l_columnName: int = jr_lset(13, jm_getColumnName_1__hI(l_resultSetMetaData, l_index))
                     if (jexc != 0) {
     break
     }
-                    var l_field: int = jm_getString_1__hS(l_rset, l_columnName)
+                    var l_field: int = jr_lset(14, jm_getString_1__hS(l_rset, l_columnName))
                     if (jexc != 0) {
     break
     }
@@ -1111,11 +1145,11 @@ fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, 
                 if (jexc != 0) {
     break
     }
-                var l_resultAsString: int = jm_toString_0(l_result)
+                var l_resultAsString: int = jr_lset(15, jm_toString_0(l_result))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_GET_ROW(this), l_resultAsString), this, AbSqlRow__uget_METHOD_GET_ROWS(this))
                     if (jexc != 0) {
     break
@@ -1132,51 +1166,52 @@ fn AbSqlRow__m_getRows_2__pOS__xHashMap_String(this: int, p_keysAndValues: int, 
             if (jexc != 0) {
     break
     }
-            jret_N81921 = l_rows
+            jret_N82166 = l_rows
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(16)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ROWS(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N81921
+    return jr_fret(jret_N82166)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_getAllRows_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+        var l_stringBuffer: int = jr_lset(1, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N83941: int = 0
+        var jret_N84234: int = 0
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(jgetf_SQL_STATEMENT_LABEL(AbSqlRow__uget_sqlStrings(this)), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ALL_ROWS(this))
                 if (jexc != 0) {
     break
@@ -1185,24 +1220,25 @@ fn AbSqlRow__m_getAllRows_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_rows: int = BasicArrayListD__new_0()
+            var l_rows: int = jr_lset(2, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(3, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(4, jm_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_resultSetMetaData: int = jm_getMetaData_0(l_rset)
+            var l_resultSetMetaData: int = jr_lset(5, jm_getMetaData_0(l_rset))
             if (jexc != 0) {
     break
     }
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                var l_result: int = jm_createHashMap_0(AbSqlRow__uget_stdUtil(this))
+                if jpendN > 0 { jr_safe() }
+                var l_result: int = jr_lset(6, jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)))
                 if (jexc != 0) {
     break
     }
@@ -1212,20 +1248,21 @@ fn AbSqlRow__m_getAllRows_0(this: int): int {
     }
                 {
                     var l_index: int = 1
-                    var jfirst_N84396: bool = true
+                    var jfirst_N84699: bool = true
                     for true {
-                        if (!jfirst_N84396) {
+                        if (!jfirst_N84699) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N84396 = false
+                        jfirst_N84699 = false
                         if (!jt(jb(l_index <= l_columnCount))) {
                             break
                         }
-                    var l_columnName: int = jm_getColumnName_1__hI(l_resultSetMetaData, l_index)
+                    if jpendN > 0 { jr_safe() }
+                    var l_columnName: int = jr_lset(7, jm_getColumnName_1__hI(l_resultSetMetaData, l_index))
                     if (jexc != 0) {
     break
     }
-                    var l_field: int = jm_getString_1__hS(l_rset, l_columnName)
+                    var l_field: int = jr_lset(8, jm_getString_1__hS(l_rset, l_columnName))
                     if (jexc != 0) {
     break
     }
@@ -1238,8 +1275,8 @@ fn AbSqlRow__m_getAllRows_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_ROW_VALUES_LABEL(this), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ALL_ROWS(this))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_ROW_VALUES_LABEL(this)), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ALL_ROWS(this))
                     if (jexc != 0) {
     break
     }
@@ -1255,55 +1292,56 @@ fn AbSqlRow__m_getAllRows_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N83941 = l_rows
+            jret_N84234 = l_rows
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(9)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ALL_ROWS(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N83941
+    return jr_fret(jret_N84234)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this: int, p_whereKeyValuePairs: int, p_betweenColumn: int, p_smallest: int, p_largest: int): int {
-    var l_whereKeyValuePairs: int = p_whereKeyValuePairs
-    var l_betweenColumn: int = p_betweenColumn
-    var l_smallest: int = p_smallest
-    var l_largest: int = p_largest
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 19)
+    jr_lhold(0, this)
+    var l_whereKeyValuePairs: int = jr_lhold(1, p_whereKeyValuePairs)
+    var l_betweenColumn: int = jr_lhold(2, p_betweenColumn)
+    var l_smallest: int = jr_lhold(3, p_smallest)
+    var l_largest: int = jr_lhold(4, p_largest)
+        var l_stringBuffer: int = jr_lset(5, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N85178: int = 0
+        var jret_N85505: int = 0
         for true {
-            var l_rows: int = BasicArrayListD__new_0()
+            var l_rows: int = jr_lset(6, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -1311,13 +1349,13 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
             if (jexc != 0) {
     break
     }
-            var l_set: int = jm_keySet_0(l_whereKeyValuePairs)
+            var l_set: int = jr_lset(7, jm_keySet_0(l_whereKeyValuePairs))
             if (jexc != 0) {
     break
     }
-            var l_key: int = 0
-            var l_value: int = 0
-            var l_keyArray: int = jm_toArray_0(l_set)
+            var l_key: int = jr_lset(8, 0)
+            var l_value: int = jr_lset(9, 0)
+            var l_keyArray: int = jr_lset(10, jm_toArray_0(l_set))
             if (jexc != 0) {
     break
     }
@@ -1327,20 +1365,21 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
     }
             {
                 var l_index: int = 0
-                var jfirst_N85483: bool = true
+                var jfirst_N85818: bool = true
                 for true {
-                    if (!jfirst_N85483) {
+                    if (!jfirst_N85818) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N85483 = false
+                    jfirst_N85818 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_key = jr_keep(jr_aget(l_keyArray, l_index), l_key)
+                if jpendN > 0 { jr_safe() }
+                l_key = jr_lset(8, jr_keep(jr_cast(jr_aget(l_keyArray, l_index), jccid_String), l_key))
                 if (jexc != 0) {
     break
     }
-                l_value = jr_keep(jm_get_1__hS(l_whereKeyValuePairs, l_key), l_value)
+                l_value = jr_lset(9, jr_keep(jr_cast(jm_get_1__hS(l_whereKeyValuePairs, l_key), jccid_String), l_value))
                 if (jexc != 0) {
     break
     }
@@ -1405,11 +1444,11 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(11, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(jgetf_SQL_STATEMENT_LABEL(AbSqlRow__uget_sqlStrings(this)), l_sqlStatement), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this))
                 if (jexc != 0) {
     break
@@ -1418,25 +1457,26 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(12, jm_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_resultSetMetaData: int = jm_getMetaData_0(l_rset)
+            var l_resultSetMetaData: int = jr_lset(13, jm_getMetaData_0(l_rset))
             if (jexc != 0) {
     break
     }
-            var l_result: int = 0
-            var l_columnNames: int = 0
+            var l_result: int = jr_lset(14, 0)
+            var l_columnNames: int = jr_lset(15, 0)
             var l_columnCount: int = 0
-            var l_columnName: int = 0
-            var l_field: int = 0
+            var l_columnName: int = jr_lset(16, 0)
+            var l_field: int = jr_lset(17, 0)
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                l_result = jr_keep(jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)), l_result)
+                if jpendN > 0 { jr_safe() }
+                l_result = jr_lset(14, jr_keep(jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)), l_result))
                 if (jexc != 0) {
     break
     }
-                l_columnNames = jr_keep(BasicArrayListD__new_0(), l_columnNames)
+                l_columnNames = jr_lset(15, jr_keep(BasicArrayListD__new_0(), l_columnNames))
                 if (jexc != 0) {
     break
     }
@@ -1446,20 +1486,21 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
     }
                 {
                     var l_index: int = 1
-                    var jfirst_N86764: bool = true
+                    var jfirst_N87131: bool = true
                     for true {
-                        if (!jfirst_N86764) {
+                        if (!jfirst_N87131) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N86764 = false
+                        jfirst_N87131 = false
                         if (!jt(jb(l_index <= l_columnCount))) {
                             break
                         }
-                    l_columnName = jr_keep(jm_getColumnName_1__hI(l_resultSetMetaData, l_index), l_columnName)
+                    if jpendN > 0 { jr_safe() }
+                    l_columnName = jr_lset(16, jr_keep(jm_getColumnName_1__hI(l_resultSetMetaData, l_index), l_columnName))
                     if (jexc != 0) {
     break
     }
-                    l_field = jr_keep(jm_getString_1__hS(l_rset, l_columnName), l_field)
+                    l_field = jr_lset(17, jr_keep(jm_getString_1__hS(l_rset, l_columnName), l_field))
                     if (jexc != 0) {
     break
     }
@@ -1472,8 +1513,8 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_ROW_VALUE_LABEL(this), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_ROW_VALUE_LABEL(this)), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this))
                     if (jexc != 0) {
     break
     }
@@ -1489,54 +1530,55 @@ fn AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String(this:
             if (jexc != 0) {
     break
     }
-            jret_N85178 = l_rows
+            jret_N85505 = l_rows
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(18)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N85178
+    return jr_fret(jret_N85505)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlRow__m_getRowsWhereBetween_3__pSSS(this: int, p_betweenColumn: int, p_smallest: int, p_largest: int): int {
-    var l_betweenColumn: int = p_betweenColumn
-    var l_smallest: int = p_smallest
-    var l_largest: int = p_largest
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(0, 14)
+    jr_lhold(0, this)
+    var l_betweenColumn: int = jr_lhold(1, p_betweenColumn)
+    var l_smallest: int = jr_lhold(2, p_smallest)
+    var l_largest: int = jr_lhold(3, p_largest)
+        var l_stringBuffer: int = jr_lset(4, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getTableName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N87616: int = 0
+        var jret_N88011: int = 0
         for true {
-            var l_rows: int = BasicArrayListD__new_0()
+            var l_rows: int = jr_lset(5, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -1580,11 +1622,11 @@ fn AbSqlRow__m_getRowsWhereBetween_3__pSSS(this: int, p_betweenColumn: int, p_sm
             if (jexc != 0) {
     break
     }
-            var l_sqlStatement: int = jm_toString_0(l_stringBuffer)
+            var l_sqlStatement: int = jr_lset(6, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(jgetf_SQL_STATEMENT_LABEL(AbSqlRow__uget_sqlStrings(this)), l_sqlStatement), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this))
                 if (jexc != 0) {
     break
@@ -1593,25 +1635,26 @@ fn AbSqlRow__m_getRowsWhereBetween_3__pSSS(this: int, p_betweenColumn: int, p_sm
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_executeSQLStatement_1__hS(this, l_sqlStatement)
+            var l_rset: int = jr_lset(7, jm_executeSQLStatement_1__hS(this, l_sqlStatement))
             if (jexc != 0) {
     break
     }
-            var l_resultSetMetaData: int = jm_getMetaData_0(l_rset)
+            var l_resultSetMetaData: int = jr_lset(8, jm_getMetaData_0(l_rset))
             if (jexc != 0) {
     break
     }
-            var l_columnName: int = 0
-            var l_field: int = 0
-            var l_result: int = 0
-            var l_columnNames: int = 0
+            var l_columnName: int = jr_lset(9, 0)
+            var l_field: int = jr_lset(10, 0)
+            var l_result: int = jr_lset(11, 0)
+            var l_columnNames: int = jr_lset(12, 0)
             var l_columnCount: int = 0
             for jt(jm_next_0(l_rset)) && jexc == 0 {
-                l_result = jr_keep(jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)), l_result)
+                if jpendN > 0 { jr_safe() }
+                l_result = jr_lset(11, jr_keep(jm_createHashMap_0(AbSqlRow__uget_stdUtil(this)), l_result))
                 if (jexc != 0) {
     break
     }
-                l_columnNames = jr_keep(BasicArrayListD__new_0(), l_columnNames)
+                l_columnNames = jr_lset(12, jr_keep(BasicArrayListD__new_0(), l_columnNames))
                 if (jexc != 0) {
     break
     }
@@ -1621,20 +1664,21 @@ fn AbSqlRow__m_getRowsWhereBetween_3__pSSS(this: int, p_betweenColumn: int, p_sm
     }
                 {
                     var l_index: int = 1
-                    var jfirst_N88593: bool = true
+                    var jfirst_N89014: bool = true
                     for true {
-                        if (!jfirst_N88593) {
+                        if (!jfirst_N89014) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N88593 = false
+                        jfirst_N89014 = false
                         if (!jt(jb(l_index <= l_columnCount))) {
                             break
                         }
-                    l_columnName = jr_keep(jm_getColumnName_1__hI(l_resultSetMetaData, l_index), l_columnName)
+                    if jpendN > 0 { jr_safe() }
+                    l_columnName = jr_lset(9, jr_keep(jm_getColumnName_1__hI(l_resultSetMetaData, l_index), l_columnName))
                     if (jexc != 0) {
     break
     }
-                    l_field = jr_keep(jm_getString_1__hS(l_rset, l_columnName), l_field)
+                    l_field = jr_lset(10, jr_keep(jm_getString_1__hS(l_rset, l_columnName), l_field))
                     if (jexc != 0) {
     break
     }
@@ -1647,8 +1691,8 @@ fn AbSqlRow__m_getRowsWhereBetween_3__pSSS(this: int, p_betweenColumn: int, p_sm
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_ROW_VALUE_LABEL(this), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(AbSqlRow__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlRow__uget_ROW_VALUE_LABEL(this)), jm_toString_0(l_result)), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this))
                     if (jexc != 0) {
     break
     }
@@ -1664,33 +1708,32 @@ fn AbSqlRow__m_getRowsWhereBetween_3__pSSS(this: int, p_betweenColumn: int, p_sm
             if (jexc != 0) {
     break
     }
-            jret_N87616 = l_rows
+            jret_N88011 = l_rows
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(13)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlRow__uget_logUtil(this), jr_concat(AbSqlRow__uget_FAILED_SQL_STATEMENT(this), jr_strOf(l_stringBuffer)), this, AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N87616
+    return jr_fret(jret_N88011)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

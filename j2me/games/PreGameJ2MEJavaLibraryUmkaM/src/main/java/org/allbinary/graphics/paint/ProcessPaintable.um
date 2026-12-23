@@ -17,10 +17,18 @@
 var ProcessPaintable__sinit: int = 0
 fn ProcessPaintable__clinit(): int {
     if (ProcessPaintable__sinit != 0) {
+        if (ProcessPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_ProcessPaintable)
+        }
         return 0
     }
     ProcessPaintable__sinit = 1
+    jx0 := jexc
     Paintable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ProcessPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProcessPaintable__initFields(this: int): int {

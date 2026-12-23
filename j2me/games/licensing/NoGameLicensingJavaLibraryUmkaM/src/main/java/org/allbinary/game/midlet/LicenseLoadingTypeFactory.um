@@ -15,6 +15,7 @@
 
 // jclass LicenseLoadingTypeFactory extends Object
 // jfield LicenseLoadingTypeFactory INITIAL_LOADING GAME_START LOGIN OTHER
+// jfieldref LicenseLoadingTypeFactory INITIAL_LOADING GAME_START LOGIN OTHER
 var LicenseLoadingTypeFactory__sinit: int = 0
 var LicenseLoadingTypeFactory__sv_instance: int = 0
 fn LicenseLoadingTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LicenseLoadingTypeFactory__sget_instance(): int {
 }
 fn LicenseLoadingTypeFactory__sset_instance(v: int): int {
     LicenseLoadingTypeFactory__clinit()
-    LicenseLoadingTypeFactory__sv_instance = v
+    LicenseLoadingTypeFactory__sv_instance = jr_swap(LicenseLoadingTypeFactory__sv_instance, v)
     return v
 }
 fn LicenseLoadingTypeFactory__clinit(): int {
     if (LicenseLoadingTypeFactory__sinit != 0) {
+        if (LicenseLoadingTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseLoadingTypeFactory)
+        }
         return 0
     }
     LicenseLoadingTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LicenseLoadingTypeFactory__sv_instance = LicenseLoadingTypeFactory__new_0()
+    LicenseLoadingTypeFactory__sv_instance = jr_swap(LicenseLoadingTypeFactory__sv_instance, LicenseLoadingTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LicenseLoadingTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseLoadingTypeFactory__initFields(this: int): int {

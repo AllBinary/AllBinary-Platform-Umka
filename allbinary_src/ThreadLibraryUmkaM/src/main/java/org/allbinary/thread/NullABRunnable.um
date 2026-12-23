@@ -22,16 +22,24 @@ fn NullABRunnable__sget_instance(): int {
 }
 fn NullABRunnable__sset_instance(v: int): int {
     NullABRunnable__clinit()
-    NullABRunnable__sv_instance = v
+    NullABRunnable__sv_instance = jr_swap(NullABRunnable__sv_instance, v)
     return v
 }
 fn NullABRunnable__clinit(): int {
     if (NullABRunnable__sinit != 0) {
+        if (NullABRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_NullABRunnable)
+        }
         return 0
     }
     NullABRunnable__sinit = 1
+    jx0 := jexc
     ABRunnable__clinit()
-    NullABRunnable__sv_instance = NullABRunnable__new_0()
+    NullABRunnable__sv_instance = jr_swap(NullABRunnable__sv_instance, NullABRunnable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullABRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullABRunnable__initFields(this: int): int {

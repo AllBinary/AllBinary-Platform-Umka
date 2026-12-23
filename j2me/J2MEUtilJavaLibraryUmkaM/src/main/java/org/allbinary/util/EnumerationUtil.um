@@ -22,16 +22,24 @@ fn EnumerationUtil__sget_instance(): int {
 }
 fn EnumerationUtil__sset_instance(v: int): int {
     EnumerationUtil__clinit()
-    EnumerationUtil__sv_instance = v
+    EnumerationUtil__sv_instance = jr_swap(EnumerationUtil__sv_instance, v)
     return v
 }
 fn EnumerationUtil__clinit(): int {
     if (EnumerationUtil__sinit != 0) {
+        if (EnumerationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_EnumerationUtil)
+        }
         return 0
     }
     EnumerationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EnumerationUtil__sv_instance = EnumerationUtil__new_0()
+    EnumerationUtil__sv_instance = jr_swap(EnumerationUtil__sv_instance, EnumerationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        EnumerationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EnumerationUtil__initFields(this: int): int {
@@ -58,28 +66,35 @@ fn EnumerationUtil__s_getInstance_0(): int {
         return EnumerationUtil__sget_instance()
 }
 fn EnumerationUtil__m_hasMoreElements_1__pO__xEnumeration(this: int, p_enumeration: int): int {
-    var l_enumeration: int = p_enumeration
-        return jm_hasMoreElements_0(l_enumeration)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_enumeration: int = jr_lhold(1, p_enumeration)
+        return jr_fret(jm_hasMoreElements_0(l_enumeration))
 }
 fn EnumerationUtil__m_nextElement_1__pO__xEnumeration(this: int, p_enumeration: int): int {
-    var l_enumeration: int = p_enumeration
-        return jm_nextElement_0(l_enumeration)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_enumeration: int = jr_lhold(1, p_enumeration)
+        return jr_fret(jm_nextElement_0(l_enumeration))
 }
 fn EnumerationUtil__m_getAsArray_1__pO__xEnumeration(this: int, p_enumeration: int): int {
-    var l_enumeration: int = p_enumeration
-        var l_basicArrayList: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_enumeration: int = jr_lhold(1, p_enumeration)
+        var l_basicArrayList: int = jr_lset(2, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jt(jm_hasMoreElements_1__hO__xEnumeration(this, l_enumeration)) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             jm_add_1__hO(l_basicArrayList, jm_nextElement_1__hO__xEnumeration(this, l_enumeration))
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toArray_0(l_basicArrayList)
+        return jr_fret(jm_toArray_0(l_basicArrayList))
 }
 

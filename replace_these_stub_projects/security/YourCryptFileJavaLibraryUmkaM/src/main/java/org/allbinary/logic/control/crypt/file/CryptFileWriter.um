@@ -5,10 +5,18 @@
 var CryptFileWriter__sinit: int = 0
 fn CryptFileWriter__clinit(): int {
     if (CryptFileWriter__sinit != 0) {
+        if (CryptFileWriter__sinit == 2) {
+            return jr_noClassDef(jcid_CryptFileWriter)
+        }
         return 0
     }
     CryptFileWriter__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CryptFileWriter__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CryptFileWriter__initFields(this: int): int {

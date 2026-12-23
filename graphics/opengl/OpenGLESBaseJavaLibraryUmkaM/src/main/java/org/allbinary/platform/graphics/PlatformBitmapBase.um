@@ -15,6 +15,7 @@
 
 // jclass PlatformBitmapBase extends Object
 // jfield PlatformBitmapBase alpha basicColor
+// jfieldref PlatformBitmapBase basicColor
 var PlatformBitmapBase__sinit: int = 0
 var PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE: int = 0
 fn PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE(): int {
@@ -23,16 +24,24 @@ fn PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE(): int {
 }
 fn PlatformBitmapBase__sset_NULL_PLATFORM_BITMAP_BASE(v: int): int {
     PlatformBitmapBase__clinit()
-    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = v
+    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = jr_swap(PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE, v)
     return v
 }
 fn PlatformBitmapBase__clinit(): int {
     if (PlatformBitmapBase__sinit != 0) {
+        if (PlatformBitmapBase__sinit == 2) {
+            return jr_noClassDef(jcid_PlatformBitmapBase)
+        }
         return 0
     }
     PlatformBitmapBase__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = PlatformBitmapBase__new_0()
+    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = jr_swap(PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE, PlatformBitmapBase__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlatformBitmapBase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlatformBitmapBase__initFields(this: int): int {

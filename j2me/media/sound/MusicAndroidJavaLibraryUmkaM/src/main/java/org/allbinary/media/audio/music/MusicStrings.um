@@ -15,6 +15,7 @@
 
 // jclass MusicStrings extends Object
 // jfield MusicStrings SONG_EXTRA LEFT_VOLUME RIGHT_VOLUME
+// jfieldref MusicStrings SONG_EXTRA LEFT_VOLUME RIGHT_VOLUME
 var MusicStrings__sinit: int = 0
 var MusicStrings__sv_instance: int = 0
 fn MusicStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MusicStrings__sget_instance(): int {
 }
 fn MusicStrings__sset_instance(v: int): int {
     MusicStrings__clinit()
-    MusicStrings__sv_instance = v
+    MusicStrings__sv_instance = jr_swap(MusicStrings__sv_instance, v)
     return v
 }
 fn MusicStrings__clinit(): int {
     if (MusicStrings__sinit != 0) {
+        if (MusicStrings__sinit == 2) {
+            return jr_noClassDef(jcid_MusicStrings)
+        }
         return 0
     }
     MusicStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MusicStrings__sv_instance = MusicStrings__new_0()
+    MusicStrings__sv_instance = jr_swap(MusicStrings__sv_instance, MusicStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MusicStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MusicStrings__initFields(this: int): int {

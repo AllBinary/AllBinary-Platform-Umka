@@ -22,16 +22,24 @@ fn PropertyInitUtil__sget_instance(): int {
 }
 fn PropertyInitUtil__sset_instance(v: int): int {
     PropertyInitUtil__clinit()
-    PropertyInitUtil__sv_instance = v
+    PropertyInitUtil__sv_instance = jr_swap(PropertyInitUtil__sv_instance, v)
     return v
 }
 fn PropertyInitUtil__clinit(): int {
     if (PropertyInitUtil__sinit != 0) {
+        if (PropertyInitUtil__sinit == 2) {
+            return jr_noClassDef(jcid_PropertyInitUtil)
+        }
         return 0
     }
     PropertyInitUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PropertyInitUtil__sv_instance = PropertyInitUtil__new_0()
+    PropertyInitUtil__sv_instance = jr_swap(PropertyInitUtil__sv_instance, PropertyInitUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PropertyInitUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PropertyInitUtil__initFields(this: int): int {
@@ -54,20 +62,21 @@ fn PropertyInitUtil__new_0(): int {
     return this
 }
 fn PropertyInitUtil__s_getInstance_1__pI(p_value: int): int {
+    jr_fenter2(1, 3)
     PropertyInitUtil__clinit()
     var l_value: int = p_value
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(1, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+        var l_logUtil: int = jr_lset(2, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS__xString_LogUtil_String(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("PropertyInitUtil: ")), l_value)), l_logUtil, jgetf_CONSTRUCTOR(l_commonStrings))
+        jm_putF_3__hSOS__xString_LogUtil_String(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("PropertyInitUtil: ")), l_value)), l_logUtil, jgetf_CONSTRUCTOR(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PropertyInitUtil__sget_instance()
+        return jr_fret(PropertyInitUtil__sget_instance())
 }
 

@@ -15,13 +15,22 @@
 
 // jclass ImageServlet extends HttpServlet
 // jfield ImageServlet logUtil commonStrings
+// jfieldref ImageServlet logUtil commonStrings
 var ImageServlet__sinit: int = 0
 fn ImageServlet__clinit(): int {
     if (ImageServlet__sinit != 0) {
+        if (ImageServlet__sinit == 2) {
+            return jr_noClassDef(jcid_ImageServlet)
+        }
         return 0
     }
     ImageServlet__sinit = 1
+    jx0 := jexc
     HttpServlet__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageServlet__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageServlet__initFields(this: int): int {
@@ -52,31 +61,33 @@ fn ImageServlet__new_0(): int {
     return this
 }
 fn ImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse(this: int, p_request: int, p_response: int): int {
-    var l_request: int = p_request
-    var l_response: int = p_response
-        var l_inputStream: int = 0
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+    var l_response: int = jr_lhold(2, p_response)
+        var l_inputStream: int = jr_lset(3, 0)
         for true {
             jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0(), l_request)
             if (jexc != 0) {
     break
     }
-            var l_requestURI: int = jm_getRequestURI_0(l_request)
+            var l_requestURI: int = jr_lset(4, jm_getRequestURI_0(l_request))
             if (jexc != 0) {
     break
     }
-            var l_file: int = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_requestURI))
+            var l_file: int = jr_lset(5, AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_requestURI)))
             if (jexc != 0) {
     break
     }
-            l_inputStream = jr_keep(jm_getFileLocal_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file), l_inputStream)
+            l_inputStream = jr_lset(3, jr_keep(jm_getFileLocal_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file), l_inputStream))
             if (jexc != 0) {
     break
     }
-            var l_outputStream: int = ByteArrayOutputStream__new_1(8000)
+            var l_outputStream: int = jr_lset(6, ByteArrayOutputStream__new_1(8000))
             if (jexc != 0) {
     break
     }
-            var l_byteArray: int = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(StreamUtil__s_getInstance_0(), l_inputStream, l_outputStream, jr_newArray(16384))
+            var l_byteArray: int = jr_lset(7, jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(StreamUtil__s_getInstance_0(), l_inputStream, l_outputStream, jr_newArray(16384)))
             if (jexc != 0) {
     break
     }
@@ -91,10 +102,9 @@ fn ImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRespons
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(ImageServlet__uget_logUtil(this), jgetf_EXCEPTION(ImageServlet__uget_commonStrings(this)), this, jr_str("processRequest()"), l_e)
                 if (jexc != 0) {
     break
@@ -107,47 +117,51 @@ fn ImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletRespons
             }
         }
         {
-            var jsave_N71279: int = jexc
+            var jsave_N71284: int = jexc
             jexc = 0
-            jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
+            jm_close_1__hU(jr_tmp(StreamUtil__s_getInstance_0()), jm_getOutputStream_0(l_response))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream))) && jexc == 0 {
                 jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N71279
+    jexc = jsave_N71284
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse(this: int, p_request: int, p_response: int): int {
-    var l_request: int = p_request
-    var l_response: int = p_response
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+    var l_response: int = jr_lhold(2, p_response)
         jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this, l_request, l_response)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse(this: int, p_request: int, p_response: int): int {
-    var l_request: int = p_request
-    var l_response: int = p_response
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_request: int = jr_lhold(1, p_request)
+    var l_response: int = jr_lhold(2, p_response)
         jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this, l_request, l_response)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageServlet__m_getServletInfo_0(this: int): int {
         return jr_str("Serves Up Image")

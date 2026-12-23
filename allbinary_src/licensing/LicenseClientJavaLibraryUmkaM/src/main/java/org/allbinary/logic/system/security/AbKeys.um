@@ -15,6 +15,7 @@
 
 // jclass AbKeys extends Object
 // jfield AbKeys logUtil
+// jfieldref AbKeys logUtil
 var AbKeys__sinit: int = 0
 var AbKeys__sv_instance: int = 0
 fn AbKeys__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbKeys__sget_instance(): int {
 }
 fn AbKeys__sset_instance(v: int): int {
     AbKeys__clinit()
-    AbKeys__sv_instance = v
+    AbKeys__sv_instance = jr_swap(AbKeys__sv_instance, v)
     return v
 }
 fn AbKeys__clinit(): int {
     if (AbKeys__sinit != 0) {
+        if (AbKeys__sinit == 2) {
+            return jr_noClassDef(jcid_AbKeys)
+        }
         return 0
     }
     AbKeys__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbKeys__sv_instance = AbKeys__new_0()
+    AbKeys__sv_instance = jr_swap(AbKeys__sv_instance, AbKeys__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbKeys__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbKeys__initFields(this: int): int {
@@ -67,16 +76,18 @@ fn AbKeys__new_0(): int {
     return this
 }
 fn AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String(this: int, p_abeClientInformation: int, p_keyName: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_keyName: int = p_keyName
-        var jret_N68330: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_keyName: int = jr_lhold(2, p_keyName)
+        var jret_N68334: int = 0
         for true {
             jm_putF_3__hSOS(AbKeys__uget_logUtil(this), jr_concat(jr_str("Getting Key: "), l_keyName), this, jr_str("getKey"))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(jt(jb(jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX 8")) == 0)) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("DirectX")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("Low Level")) == 0)))) || jt(jb(jm_compareTo_1__hS(l_keyName, jr_str("System Drivers")) == 0)))) && jexc == 0 {
-                jret_N68330 = jr_str("Temp For Input Library")
+                jret_N68334 = jr_str("Temp For Input Library")
                 if (jexc == 0) {
     jexc = -1
     }
@@ -85,38 +96,36 @@ fn AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String(this: int, p_a
             if (jexc != 0) {
     break
     }
-            jret_N68330 = jm_getKey_1__hS(jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName)
+            jret_N68334 = jm_getKey_1__hS(jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_put_4__hSOSU(AbKeys__uget_logUtil(this), jr_str("Licensing Failure"), this, jr_str("getKey()"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(LicensingException__new_1(jr_str("Unknown License Failure")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68330
+    return jr_fret(jret_N68334)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass WebAppUrlGlobals extends UrlGlobalsInterface
 // jfield WebAppUrlGlobals path isWebappPathSet
+// jfieldref WebAppUrlGlobals path
 var WebAppUrlGlobals__sinit: int = 0
 fn WebAppUrlGlobals__clinit(): int {
     if (WebAppUrlGlobals__sinit != 0) {
+        if (WebAppUrlGlobals__sinit == 2) {
+            return jr_noClassDef(jcid_WebAppUrlGlobals)
+        }
         return 0
     }
     WebAppUrlGlobals__sinit = 1
+    jx0 := jexc
     UrlGlobalsInterface__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        WebAppUrlGlobals__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn WebAppUrlGlobals__initFields(this: int): int {
@@ -48,7 +57,9 @@ fn WebAppUrlGlobals__new_0(): int {
     return this
 }
 fn WebAppUrlGlobals__m_isTestingMode_0(this: int): int {
-        return jm_isTesting_0(InitInfo__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_isTesting_0(InitInfo__s_getInstance_0()))
 }
 fn WebAppUrlGlobals__m_getWebappPath_0(this: int): int {
         return WebAppUrlGlobals__uget_path(this)
@@ -60,26 +71,30 @@ fn WebAppUrlGlobals__m_setWebappPath_1__pS(this: int, p_path: int): int {
     return 0
 }
 fn WebAppUrlGlobals__m_getTestHtmlPath_0(this: int): int {
-        return jm_getTestHtmlPath_0(InitInfo__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getTestHtmlPath_0(InitInfo__s_getInstance_0()))
 }
 fn WebAppUrlGlobals__m_getMainPath_0(this: int): int {
-        var l_mainPath: int = jm_getMainPath_0(InitInfo__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_mainPath: int = jr_lset(1, jm_getMainPath_0(InitInfo__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mainPath))) && jexc == 0 {
-            return l_mainPath
+            return jr_fret(l_mainPath)
         } else if jexc == 0 && jt(WebAppUrlGlobals__uget_isWebappPathSet(this)) {
-            return jm_getWebappPath_0(this)
+            return jr_fret(jm_getWebappPath_0(this))
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Webapp Path is not set")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

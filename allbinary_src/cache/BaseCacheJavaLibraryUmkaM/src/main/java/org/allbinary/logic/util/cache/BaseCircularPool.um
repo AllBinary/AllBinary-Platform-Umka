@@ -15,13 +15,22 @@
 
 // jclass BaseCircularPool extends Object
 // jfield BaseCircularPool circularIndexUtil OBJECT_ARRAY
+// jfieldref BaseCircularPool circularIndexUtil OBJECT_ARRAY
 var BaseCircularPool__sinit: int = 0
 fn BaseCircularPool__clinit(): int {
     if (BaseCircularPool__sinit != 0) {
+        if (BaseCircularPool__sinit == 2) {
+            return jr_noClassDef(jcid_BaseCircularPool)
+        }
         return 0
     }
     BaseCircularPool__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BaseCircularPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseCircularPool__initFields(this: int): int {
@@ -52,47 +61,52 @@ fn BaseCircularPool__new_0(): int {
     return this
 }
 fn BaseCircularPool__m_getNextInstance_0(this: int): int {
-        var l_anyType: int = jr_aget(BaseCircularPool__uget_OBJECT_ARRAY(this), jm_getIndex_0(BaseCircularPool__uget_circularIndexUtil(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_anyType: int = jr_lset(1, jr_aget(jr_tmp(BaseCircularPool__uget_OBJECT_ARRAY(this)), jm_getIndex_0(BaseCircularPool__uget_circularIndexUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_next_0(BaseCircularPool__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_anyType
+        return jr_fret(l_anyType)
 }
 fn BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface(this: int, p_allBinaryObjectFactoryInterface: int): int {
-    var l_allBinaryObjectFactoryInterface: int = p_allBinaryObjectFactoryInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_allBinaryObjectFactoryInterface: int = jr_lhold(1, p_allBinaryObjectFactoryInterface)
         jm_setIndex_1__hI(BaseCircularPool__uget_circularIndexUtil(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_getSize_0(BaseCircularPool__uget_circularIndexUtil(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N66715: bool = true
+            var jfirst_N66726: bool = true
             for true {
-                if (!jfirst_N66715) {
+                if (!jfirst_N66726) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66715 = false
+                jfirst_N66726 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            jr_aset(BaseCircularPool__uget_OBJECT_ARRAY(this), l_index, jm_getInstance_0(l_allBinaryObjectFactoryInterface))
+            if jpendN > 0 { jr_safe() }
+            jr_aset(jr_tmp(BaseCircularPool__uget_OBJECT_ARRAY(this)), l_index, jm_getInstance_0(l_allBinaryObjectFactoryInterface))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BaseCircularPool__m_getInstance_1__pI(this: int, p_index: int): int {
     var l_index: int = p_index

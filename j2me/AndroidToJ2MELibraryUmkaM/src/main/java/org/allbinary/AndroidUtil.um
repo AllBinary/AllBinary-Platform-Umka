@@ -22,7 +22,7 @@ fn AndroidUtil__sget_NULL_ACTIVITY(): int {
 }
 fn AndroidUtil__sset_NULL_ACTIVITY(v: int): int {
     AndroidUtil__clinit()
-    AndroidUtil__sv_NULL_ACTIVITY = v
+    AndroidUtil__sv_NULL_ACTIVITY = jr_swap(AndroidUtil__sv_NULL_ACTIVITY, v)
     return v
 }
 var AndroidUtil__sv_version: int = 0
@@ -37,12 +37,20 @@ fn AndroidUtil__sset_version(v: int): int {
 }
 fn AndroidUtil__clinit(): int {
     if (AndroidUtil__sinit != 0) {
+        if (AndroidUtil__sinit == 2) {
+            return jr_noClassDef(jcid_AndroidUtil)
+        }
         return 0
     }
     AndroidUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AndroidUtil__sv_NULL_ACTIVITY = Activity__new_0()
+    AndroidUtil__sv_NULL_ACTIVITY = jr_swap(AndroidUtil__sv_NULL_ACTIVITY, Activity__new_0())
     AndroidUtil__sv_version = Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()))
+    if (jexc != 0 && jx0 == 0) {
+        AndroidUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AndroidUtil__initFields(this: int): int {

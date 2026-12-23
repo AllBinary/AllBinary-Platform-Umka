@@ -3,6 +3,7 @@
 
 // jclass ThreadObjectUtil extends Object
 // jfield ThreadObjectUtil NULL_PRIORITY_RUNNABLE
+// jfieldref ThreadObjectUtil NULL_PRIORITY_RUNNABLE
 var ThreadObjectUtil__sinit: int = 0
 var ThreadObjectUtil__sv_instance: int = 0
 fn ThreadObjectUtil__sget_instance(): int {
@@ -11,16 +12,24 @@ fn ThreadObjectUtil__sget_instance(): int {
 }
 fn ThreadObjectUtil__sset_instance(v: int): int {
     ThreadObjectUtil__clinit()
-    ThreadObjectUtil__sv_instance = v
+    ThreadObjectUtil__sv_instance = jr_swap(ThreadObjectUtil__sv_instance, v)
     return v
 }
 fn ThreadObjectUtil__clinit(): int {
     if (ThreadObjectUtil__sinit != 0) {
+        if (ThreadObjectUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ThreadObjectUtil)
+        }
         return 0
     }
     ThreadObjectUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThreadObjectUtil__sv_instance = ThreadObjectUtil__new_0()
+    ThreadObjectUtil__sv_instance = jr_swap(ThreadObjectUtil__sv_instance, ThreadObjectUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThreadObjectUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThreadObjectUtil__initFields(this: int): int {
@@ -64,11 +73,13 @@ fn ThreadObjectUtil__m_waitObjectFor_2__pOL__xAny_long(this: int, p_anyType: int
     return 0
 }
 fn ThreadObjectUtil__m_processThread_1__pO__xRunnable(this: int, p_runnable: int): int {
-    var l_runnable: int = p_runnable
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_runnable: int = jr_lhold(1, p_runnable)
         jm_run_0(l_runnable)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

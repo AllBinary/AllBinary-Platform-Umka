@@ -22,16 +22,24 @@ fn AdvertisementsEntityFactory__sget_CLASSNAME(): int {
 }
 fn AdvertisementsEntityFactory__sset_CLASSNAME(v: int): int {
     AdvertisementsEntityFactory__clinit()
-    AdvertisementsEntityFactory__sv_CLASSNAME = v
+    AdvertisementsEntityFactory__sv_CLASSNAME = jr_swap(AdvertisementsEntityFactory__sv_CLASSNAME, v)
     return v
 }
 fn AdvertisementsEntityFactory__clinit(): int {
     if (AdvertisementsEntityFactory__sinit != 0) {
+        if (AdvertisementsEntityFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AdvertisementsEntityFactory)
+        }
         return 0
     }
     AdvertisementsEntityFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AdvertisementsEntityFactory__sv_CLASSNAME = jr_str("org.allbinary.data.tables.AdvertisementEntity")
+    AdvertisementsEntityFactory__sv_CLASSNAME = jr_swap(AdvertisementsEntityFactory__sv_CLASSNAME, jr_str("org.allbinary.data.tables.AdvertisementEntity"))
+    if (jexc != 0 && jx0 == 0) {
+        AdvertisementsEntityFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AdvertisementsEntityFactory__initFields(this: int): int {
@@ -58,44 +66,44 @@ fn AdvertisementsEntityFactory__new_0(): int {
     return this
 }
 fn AdvertisementsEntityFactory__s_getInstance_0(): int {
+    jr_fenter2(0, 3)
     AdvertisementsEntityFactory__clinit()
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+        var l_logUtil: int = jr_lset(0, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N71053: int = 0
+        var jret_N71057: int = 0
         for true {
-            jret_N71053 = AdvertisementsEntity__new_0()
+            jret_N71057 = jr_cast(AdvertisementsEntity__new_0(), jccid_AdvertisementsEntityInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("AdvertisementEntityFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71053
+    return jr_fret(jret_N71057)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

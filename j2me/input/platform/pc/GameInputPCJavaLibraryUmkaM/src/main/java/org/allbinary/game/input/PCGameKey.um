@@ -17,37 +17,47 @@
 var PCGameKey__sinit: int = 0
 fn PCGameKey__clinit(): int {
     if (PCGameKey__sinit != 0) {
+        if (PCGameKey__sinit == 2) {
+            return jr_noClassDef(jcid_PCGameKey)
+        }
         return 0
     }
     PCGameKey__sinit = 1
+    jx0 := jexc
     Input__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PCGameKey__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PCGameKey__initFields(this: int): int {
     return 0
 }
 fn PCGameKey__init_2(this: int, p_keyCode: int, p_name: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     var l_keyCode: int = p_keyCode
-    var l_name: int = p_name
+    var l_name: int = jr_lhold(1, p_name)
         Input__init_2(this, l_keyCode, l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PCGameKey__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_id: int = jm_getId_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_id >= 0)) {
             jm_add_2__hIO(InputFactory__s_getInstance_0(), l_id, this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn PCGameKey__new_2(p_keyCode: int, p_name: int): int {
     PCGameKey__clinit()
@@ -59,20 +69,23 @@ fn PCGameKey__new_2(p_keyCode: int, p_name: int): int {
     return this
 }
 fn PCGameKey__m_toString_0(this: int): int {
-        return jr_concat(jr_str("PCGameKey: "), Input__m_toString_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_concat(jr_str("PCGameKey: "), Input__m_toString_0(this)))
 }
 fn PCGameKey__s_getString_1__pI(p_keyCode: int): int {
+    jr_fenter2(0, 1)
     PCGameKey__clinit()
     var l_keyCode: int = p_keyCode
-        var l_input: int = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
+        var l_input: int = jr_lset(0, jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_input != 0)) {
-            return jm_getName_0(l_input)
+            return jr_fret(jm_getName_0(l_input))
         } else {
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
-    return 0
+    return jr_fret(0)
 }
 

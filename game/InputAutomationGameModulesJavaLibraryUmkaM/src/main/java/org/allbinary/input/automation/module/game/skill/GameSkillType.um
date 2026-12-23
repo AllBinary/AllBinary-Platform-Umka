@@ -15,6 +15,7 @@
 
 // jclass GameSkillType extends Object
 // jfield GameSkillType SPELL_GAME_SKILL_TYPE name
+// jfieldref GameSkillType SPELL_GAME_SKILL_TYPE name
 var GameSkillType__sinit: int = 0
 var GameSkillType__sv_MANA: int = 0
 fn GameSkillType__sget_MANA(): int {
@@ -23,7 +24,7 @@ fn GameSkillType__sget_MANA(): int {
 }
 fn GameSkillType__sset_MANA(v: int): int {
     GameSkillType__clinit()
-    GameSkillType__sv_MANA = v
+    GameSkillType__sv_MANA = jr_swap(GameSkillType__sv_MANA, v)
     return v
 }
 var GameSkillType__sv_REPLENISH: int = 0
@@ -33,7 +34,7 @@ fn GameSkillType__sget_REPLENISH(): int {
 }
 fn GameSkillType__sset_REPLENISH(v: int): int {
     GameSkillType__clinit()
-    GameSkillType__sv_REPLENISH = v
+    GameSkillType__sv_REPLENISH = jr_swap(GameSkillType__sv_REPLENISH, v)
     return v
 }
 var GameSkillType__sv_TIMED: int = 0
@@ -43,7 +44,7 @@ fn GameSkillType__sget_TIMED(): int {
 }
 fn GameSkillType__sset_TIMED(v: int): int {
     GameSkillType__clinit()
-    GameSkillType__sv_TIMED = v
+    GameSkillType__sv_TIMED = jr_swap(GameSkillType__sv_TIMED, v)
     return v
 }
 var GameSkillType__sv_ATTACK: int = 0
@@ -53,7 +54,7 @@ fn GameSkillType__sget_ATTACK(): int {
 }
 fn GameSkillType__sset_ATTACK(v: int): int {
     GameSkillType__clinit()
-    GameSkillType__sv_ATTACK = v
+    GameSkillType__sv_ATTACK = jr_swap(GameSkillType__sv_ATTACK, v)
     return v
 }
 var GameSkillType__sv_TRANSPORT: int = 0
@@ -63,20 +64,28 @@ fn GameSkillType__sget_TRANSPORT(): int {
 }
 fn GameSkillType__sset_TRANSPORT(v: int): int {
     GameSkillType__clinit()
-    GameSkillType__sv_TRANSPORT = v
+    GameSkillType__sv_TRANSPORT = jr_swap(GameSkillType__sv_TRANSPORT, v)
     return v
 }
 fn GameSkillType__clinit(): int {
     if (GameSkillType__sinit != 0) {
+        if (GameSkillType__sinit == 2) {
+            return jr_noClassDef(jcid_GameSkillType)
+        }
         return 0
     }
     GameSkillType__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameSkillType__sv_MANA = GameSkillType__new_1(jr_str("Mana"))
-    GameSkillType__sv_REPLENISH = GameSkillType__new_1(jr_str("Replenish"))
-    GameSkillType__sv_TIMED = GameSkillType__new_1(jr_str("Timed"))
-    GameSkillType__sv_ATTACK = GameSkillType__new_1(jr_str("Attack"))
-    GameSkillType__sv_TRANSPORT = GameSkillType__new_1(jr_str("Transport"))
+    GameSkillType__sv_MANA = jr_swap(GameSkillType__sv_MANA, GameSkillType__new_1(jr_str("Mana")))
+    GameSkillType__sv_REPLENISH = jr_swap(GameSkillType__sv_REPLENISH, GameSkillType__new_1(jr_str("Replenish")))
+    GameSkillType__sv_TIMED = jr_swap(GameSkillType__sv_TIMED, GameSkillType__new_1(jr_str("Timed")))
+    GameSkillType__sv_ATTACK = jr_swap(GameSkillType__sv_ATTACK, GameSkillType__new_1(jr_str("Attack")))
+    GameSkillType__sv_TRANSPORT = jr_swap(GameSkillType__sv_TRANSPORT, GameSkillType__new_1(jr_str("Transport")))
+    if (jexc != 0 && jx0 == 0) {
+        GameSkillType__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameSkillType__initFields(this: int): int {
@@ -87,20 +96,22 @@ fn GameSkillType__initFields(this: int): int {
     return 0
 }
 fn GameSkillType__init_1(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GameSkillType__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setName_1__hS(this, l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameSkillType__new_1(p_name: int): int {
     GameSkillType__clinit()
@@ -120,6 +131,8 @@ fn GameSkillType__m_setName_1__pS(this: int, p_name: int): int {
     return 0
 }
 fn GameSkillType__m_toString_0(this: int): int {
-        return jr_concat(GameSkillType__uget_SPELL_GAME_SKILL_TYPE(this), jm_getName_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_concat(jr_tmp(GameSkillType__uget_SPELL_GAME_SKILL_TYPE(this)), jm_getName_0(this)))
 }
 

@@ -15,6 +15,7 @@
 
 // jclass TouchScreenFactory extends Object
 // jfield TouchScreenFactory multiTouch touch touchScreenType
+// jfieldref TouchScreenFactory touchScreenType
 var TouchScreenFactory__sinit: int = 0
 var TouchScreenFactory__sv_SINGLETON: int = 0
 fn TouchScreenFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn TouchScreenFactory__sget_SINGLETON(): int {
 }
 fn TouchScreenFactory__sset_SINGLETON(v: int): int {
     TouchScreenFactory__clinit()
-    TouchScreenFactory__sv_SINGLETON = v
+    TouchScreenFactory__sv_SINGLETON = jr_swap(TouchScreenFactory__sv_SINGLETON, v)
     return v
 }
 fn TouchScreenFactory__clinit(): int {
     if (TouchScreenFactory__sinit != 0) {
+        if (TouchScreenFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TouchScreenFactory)
+        }
         return 0
     }
     TouchScreenFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TouchScreenFactory__sv_SINGLETON = TouchScreenFactory__new_0()
+    TouchScreenFactory__sv_SINGLETON = jr_swap(TouchScreenFactory__sv_SINGLETON, TouchScreenFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TouchScreenFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TouchScreenFactory__initFields(this: int): int {

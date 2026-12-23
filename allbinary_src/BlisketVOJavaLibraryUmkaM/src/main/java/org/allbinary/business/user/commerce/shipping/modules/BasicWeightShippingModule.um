@@ -15,13 +15,22 @@
 
 // jclass BasicWeightShippingModule extends Object implements ShippingInterface
 // jfield BasicWeightShippingModule commonStrings name description
+// jfieldref BasicWeightShippingModule commonStrings name description
 var BasicWeightShippingModule__sinit: int = 0
 fn BasicWeightShippingModule__clinit(): int {
     if (BasicWeightShippingModule__sinit != 0) {
+        if (BasicWeightShippingModule__sinit == 2) {
+            return jr_noClassDef(jcid_BasicWeightShippingModule)
+        }
         return 0
     }
     BasicWeightShippingModule__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicWeightShippingModule__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicWeightShippingModule__initFields(this: int): int {
@@ -60,28 +69,30 @@ fn BasicWeightShippingModule__new_0(): int {
     return this
 }
 fn BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface(this: int, p_order: int): int {
-    var l_order: int = p_order
-        var l_basket: int = jm_getBasket_0(l_order)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_order: int = jr_lhold(1, p_order)
+        var l_basket: int = jr_lset(2, jm_getBasket_0(l_order))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_money: int = Money__new_0()
+        var l_money: int = jr_lset(3, Money__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_money, jm_getTotalWeight_0(l_basket))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_multiply_1__hI(l_money, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hS(l_money, jr_str("3.50"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_money
+        return jr_fret(l_money)
 }
 fn BasicWeightShippingModule__m_getDescription_0(this: int): int {
         return BasicWeightShippingModule__uget_description(this)

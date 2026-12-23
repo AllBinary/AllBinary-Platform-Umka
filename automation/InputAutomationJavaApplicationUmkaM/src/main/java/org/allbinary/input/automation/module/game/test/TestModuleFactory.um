@@ -15,6 +15,7 @@
 
 // jclass TestModuleFactory extends AbstractInputAutomationFactory
 // jfield TestModuleFactory blankModuleConfigurationJPanel
+// jfieldref TestModuleFactory blankModuleConfigurationJPanel
 var TestModuleFactory__sinit: int = 0
 var TestModuleFactory__sv_NAME: int = 0
 fn TestModuleFactory__sget_NAME(): int {
@@ -23,31 +24,41 @@ fn TestModuleFactory__sget_NAME(): int {
 }
 fn TestModuleFactory__sset_NAME(v: int): int {
     TestModuleFactory__clinit()
-    TestModuleFactory__sv_NAME = v
+    TestModuleFactory__sv_NAME = jr_swap(TestModuleFactory__sv_NAME, v)
     return v
 }
 fn TestModuleFactory__clinit(): int {
     if (TestModuleFactory__sinit != 0) {
+        if (TestModuleFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TestModuleFactory)
+        }
         return 0
     }
     TestModuleFactory__sinit = 1
+    jx0 := jexc
     AbstractInputAutomationFactory__clinit()
-    TestModuleFactory__sv_NAME = jr_concat(jr_str("Test New Game"), InputAutomationModuleData__sget_MODULE_NAME_END())
+    TestModuleFactory__sv_NAME = jr_swap(TestModuleFactory__sv_NAME, jr_concat(jr_str("Test New Game"), InputAutomationModuleData__sget_MODULE_NAME_END()))
+    if (jexc != 0 && jx0 == 0) {
+        TestModuleFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TestModuleFactory__initFields(this: int): int {
     return 0
 }
 fn TestModuleFactory__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         AbstractInputAutomationFactory__init_2(this, TestModuleFactory__uget_NAME(this), BlankModuleConfigurationJPanel__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TestModuleFactory__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TestModuleFactory__new_0(): int {
     TestModuleFactory__clinit()

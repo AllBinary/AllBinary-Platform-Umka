@@ -22,16 +22,24 @@ fn TiledLayerUtil__sget_instance(): int {
 }
 fn TiledLayerUtil__sset_instance(v: int): int {
     TiledLayerUtil__clinit()
-    TiledLayerUtil__sv_instance = v
+    TiledLayerUtil__sv_instance = jr_swap(TiledLayerUtil__sv_instance, v)
     return v
 }
 fn TiledLayerUtil__clinit(): int {
     if (TiledLayerUtil__sinit != 0) {
+        if (TiledLayerUtil__sinit == 2) {
+            return jr_noClassDef(jcid_TiledLayerUtil)
+        }
         return 0
     }
     TiledLayerUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TiledLayerUtil__sv_instance = TiledLayerUtil__new_0()
+    TiledLayerUtil__sv_instance = jr_swap(TiledLayerUtil__sv_instance, TiledLayerUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TiledLayerUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TiledLayerUtil__initFields(this: int): int {
@@ -58,14 +66,16 @@ fn TiledLayerUtil__s_getInstance_0(): int {
         return TiledLayerUtil__sget_instance()
 }
 fn TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII__xAllBinaryTiledLayer_int_int_int(this: int, p_terrainTiledLayer: int, p_x: int, p_width: int, p_mapBorderBufferWidth: int): int {
-    var l_terrainTiledLayer: int = p_terrainTiledLayer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_terrainTiledLayer: int = jr_lhold(1, p_terrainTiledLayer)
     var l_x: int = p_x
     var l_width: int = p_width
     var l_mapBorderBufferWidth: int = p_mapBorderBufferWidth
         var l_newX: int = l_x
         var l_maxRight: int = ji(ji(jm_getWidth_0(l_terrainTiledLayer) - l_width) - l_mapBorderBufferWidth)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ji(l_x + l_width) > l_maxRight)) {
             l_newX = l_maxRight
@@ -73,17 +83,19 @@ fn TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII__xAllBinaryTiledLayer_int_int_in
         if jt(jb(l_x < l_mapBorderBufferWidth)) {
             l_newX = l_mapBorderBufferWidth
         }
-        return l_newX
+        return jr_fret(l_newX)
 }
 fn TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII__xAllBinaryTiledLayer_int_int_int(this: int, p_terrainTiledLayer: int, p_y: int, p_height: int, p_mapBorderBufferHeight: int): int {
-    var l_terrainTiledLayer: int = p_terrainTiledLayer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_terrainTiledLayer: int = jr_lhold(1, p_terrainTiledLayer)
     var l_y: int = p_y
     var l_height: int = p_height
     var l_mapBorderBufferHeight: int = p_mapBorderBufferHeight
         var l_newY: int = l_y
         var l_maxBottom: int = ji(ji(jm_getHeight_0(l_terrainTiledLayer) - l_height) - l_mapBorderBufferHeight)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ji(l_y + l_height) > l_maxBottom)) {
             l_newY = l_maxBottom
@@ -91,16 +103,18 @@ fn TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII__xAllBinaryTiledLayer_int_int_in
         if jt(jb(l_y < l_mapBorderBufferHeight)) {
             l_newY = l_mapBorderBufferHeight
         }
-        return l_newY
+        return jr_fret(l_newY)
 }
 fn TiledLayerUtil__m_keepOnMapX_3__pOII__xAllBinaryTiledLayer_int_int(this: int, p_terrainTiledLayer: int, p_x: int, p_width: int): int {
-    var l_terrainTiledLayer: int = p_terrainTiledLayer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_terrainTiledLayer: int = jr_lhold(1, p_terrainTiledLayer)
     var l_x: int = p_x
     var l_width: int = p_width
         var l_newX: int = l_x
         var l_maxRight: int = ji(jm_getWidth_0(l_terrainTiledLayer) - l_width)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_x >= l_maxRight)) {
             l_newX = l_maxRight
@@ -108,16 +122,18 @@ fn TiledLayerUtil__m_keepOnMapX_3__pOII__xAllBinaryTiledLayer_int_int(this: int,
         if jt(jb(l_x < 0)) {
             l_newX = 0
         }
-        return l_newX
+        return jr_fret(l_newX)
 }
 fn TiledLayerUtil__m_keepOnMapY_3__pOII__xAllBinaryTiledLayer_int_int(this: int, p_terrainTiledLayer: int, p_y: int, p_height: int): int {
-    var l_terrainTiledLayer: int = p_terrainTiledLayer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_terrainTiledLayer: int = jr_lhold(1, p_terrainTiledLayer)
     var l_y: int = p_y
     var l_height: int = p_height
         var l_newY: int = l_y
         var l_maxBottom: int = ji(jm_getHeight_0(l_terrainTiledLayer) - l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_y >= l_maxBottom)) {
             l_newY = l_maxBottom
@@ -125,6 +141,6 @@ fn TiledLayerUtil__m_keepOnMapY_3__pOII__xAllBinaryTiledLayer_int_int(this: int,
         if jt(jb(l_y < 0)) {
             l_newY = 0
         }
-        return l_newY
+        return jr_fret(l_newY)
 }
 

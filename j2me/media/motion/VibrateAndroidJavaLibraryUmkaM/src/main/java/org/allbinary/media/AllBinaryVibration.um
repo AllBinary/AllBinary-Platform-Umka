@@ -15,6 +15,7 @@
 
 // jclass AllBinaryVibration extends AllBinaryVibrationME
 // jfield AllBinaryVibration vibrator
+// jfieldref AllBinaryVibration vibrator
 var AllBinaryVibration__sinit: int = 0
 var AllBinaryVibration__sv_VIBRATION: int = 0
 fn AllBinaryVibration__sget_VIBRATION(): int {
@@ -23,16 +24,24 @@ fn AllBinaryVibration__sget_VIBRATION(): int {
 }
 fn AllBinaryVibration__sset_VIBRATION(v: int): int {
     AllBinaryVibration__clinit()
-    AllBinaryVibration__sv_VIBRATION = v
+    AllBinaryVibration__sv_VIBRATION = jr_swap(AllBinaryVibration__sv_VIBRATION, v)
     return v
 }
 fn AllBinaryVibration__clinit(): int {
     if (AllBinaryVibration__sinit != 0) {
+        if (AllBinaryVibration__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinaryVibration)
+        }
         return 0
     }
     AllBinaryVibration__sinit = 1
+    jx0 := jexc
     AllBinaryVibrationME__clinit()
-    AllBinaryVibration__sv_VIBRATION = AllBinaryNoVibration__sget_NO_VIBRATION()
+    AllBinaryVibration__sv_VIBRATION = jr_swap(AllBinaryVibration__sv_VIBRATION, AllBinaryNoVibration__sget_NO_VIBRATION())
+    if (jexc != 0 && jx0 == 0) {
+        AllBinaryVibration__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinaryVibration__initFields(this: int): int {
@@ -82,13 +91,15 @@ fn AllBinaryVibration__s_init_0(): int {
     return 0
 }
 fn AllBinaryVibration__m_vibrate_3__pIII(this: int, p_duration: int, p_type: int, p_volume: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_duration: int = p_duration
     var l_type: int = p_type
     var l_volume: int = p_volume
         jm_vibrate_1__hL(AllBinaryVibration__uget_vibrator(this), l_duration)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

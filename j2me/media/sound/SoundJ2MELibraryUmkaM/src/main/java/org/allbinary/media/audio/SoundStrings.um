@@ -15,6 +15,7 @@
 
 // jclass SoundStrings extends Object
 // jfield SoundStrings STOP_ALL CLOSE_ALL SOUND INIT_SOUND STOPPING_SOUND CLOSING_SOUND
+// jfieldref SoundStrings STOP_ALL CLOSE_ALL SOUND INIT_SOUND STOPPING_SOUND CLOSING_SOUND
 var SoundStrings__sinit: int = 0
 var SoundStrings__sv_instance: int = 0
 fn SoundStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SoundStrings__sget_instance(): int {
 }
 fn SoundStrings__sset_instance(v: int): int {
     SoundStrings__clinit()
-    SoundStrings__sv_instance = v
+    SoundStrings__sv_instance = jr_swap(SoundStrings__sv_instance, v)
     return v
 }
 fn SoundStrings__clinit(): int {
     if (SoundStrings__sinit != 0) {
+        if (SoundStrings__sinit == 2) {
+            return jr_noClassDef(jcid_SoundStrings)
+        }
         return 0
     }
     SoundStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SoundStrings__sv_instance = SoundStrings__new_0()
+    SoundStrings__sv_instance = jr_swap(SoundStrings__sv_instance, SoundStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SoundStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SoundStrings__initFields(this: int): int {

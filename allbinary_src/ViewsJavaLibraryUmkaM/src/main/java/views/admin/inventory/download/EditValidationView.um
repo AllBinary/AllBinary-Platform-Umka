@@ -15,33 +15,44 @@
 
 // jclass EditValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface
 // jfield EditValidationView downloadItemId
+// jfieldref EditValidationView downloadItemId
 var EditValidationView__sinit: int = 0
 fn EditValidationView__clinit(): int {
     if (EditValidationView__sinit != 0) {
+        if (EditValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_EditValidationView)
+        }
         return 0
     }
     EditValidationView__sinit = 1
+    jx0 := jexc
     DownloadableInventoryItemView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        EditValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EditValidationView__initFields(this: int): int {
     return 0
 }
 fn EditValidationView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         DownloadableInventoryItemView__init_2(this, l_transformInfoInterface, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         EditValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getFormData_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn EditValidationView__new_1(p_transformInfoInterface: int): int {
     EditValidationView__clinit()
@@ -53,67 +64,71 @@ fn EditValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn EditValidationView__m_getFormData_0(this: int): int {
-        var l_hashMap: int = jm_toHashMap_0(RequestParams__new_1(EditValidationView__uget_request(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_hashMap: int = jr_lset(1, jm_toHashMap_0(RequestParams__new_1(EditValidationView__uget_request(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_hashMap == 0)) {
             jthrow(Exception__new_1(jr_str("No Request Params Found")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         EditValidationView__uset_id(this, jm_get_1__hS(l_hashMap, jgetf_ID(EditValidationView__uget_basicItemData(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         EditValidationView__uset_downloadItemId(this, jm_get_1__hS(l_hashMap, DownloadItemData__sget_ID()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn EditValidationView__m_isValid_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         if jt(jb(jt(jb(EditValidationView__uget_id(this) == 0)) || jt(jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), EditValidationView__uget_id(this)))))) && jexc == 0 {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         EditValidationView__uset_itemInterface(this, jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), EditValidationView__uget_id(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(EditValidationView__uget_itemInterface(this) == 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         var l_downloadable: int = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_downloadable != 0)) {
-            var l_downloadItemsEntity: int = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0())
+            var l_downloadItemsEntity: int = jr_lset(1, jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_vector: int = jm_getForItem_2__hSS(l_downloadItemsEntity, EditValidationView__uget_id(this), EditValidationView__uget_downloadItemId(this))
+            var l_vector: int = jr_lset(2, jm_getForItem_2__hSS(l_downloadItemsEntity, EditValidationView__uget_id(this), EditValidationView__uget_downloadItemId(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jm_size_0(l_vector) != 1)) && jexc == 0 {
-                return Boolean__s_valueOf_1__hZ(0)
+                return jr_fret(Boolean__s_valueOf_1__hZ(0))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             EditValidationView__uset_downloadableItem(this, jm_get_1__hI(l_vector, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
-        return Boolean__s_valueOf_1__hZ(1)
+        return jr_fret(Boolean__s_valueOf_1__hZ(1))
 }
 fn EditValidationView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -123,48 +138,52 @@ fn EditValidationView__m_toValidationInfoNode_1__pO__xDocument(this: int, p_docu
         return 0
 }
 fn EditValidationView__m_validationInfo_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(EditValidationView__uget_id(this) == 0)) || jt(jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), EditValidationView__uget_id(this)))))) && jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jr_str("Id is not valid.<br />"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), EditValidationView__uget_id(this)) == 0)) && jexc == 0 {
             jm_append_1__hS(l_stringBuffer, jr_str("Item does not exist.<br />"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_downloadable: int = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_downloadable != 0)) {
             if jt(jb(EditValidationView__uget_downloadableItem(this) == 0)) {
                 jm_append_1__hS(l_stringBuffer, jr_str("DownloadableItem does not exist for item.<br />"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else {
             jm_append_1__hS(l_stringBuffer, jr_str("Item should not have DownloadableItem.<br />"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn EditValidationView__m_getTransformInfoInterface_0(this: int): int {
-        return DownloadableInventoryItemView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(DownloadableInventoryItemView__m_getTransformInfoInterface_0(this))
 }
 

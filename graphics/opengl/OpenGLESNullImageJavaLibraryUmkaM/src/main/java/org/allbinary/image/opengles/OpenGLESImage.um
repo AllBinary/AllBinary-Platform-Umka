@@ -15,6 +15,7 @@
 
 // jclass OpenGLESImage extends Image implements OpenGLSurfaceChangedInterface
 // jfield OpenGLESImage commonStrings textureFactory openGLBitmap openGLESImageProperties imageProcessor openGLESImageTranslate
+// jfieldref OpenGLESImage commonStrings textureFactory openGLBitmap openGLESImageProperties imageProcessor openGLESImageTranslate
 var OpenGLESImage__sinit: int = 0
 var OpenGLESImage__sv_NULL_OPENGL_IMAGE: int = 0
 fn OpenGLESImage__sget_NULL_OPENGL_IMAGE(): int {
@@ -23,7 +24,7 @@ fn OpenGLESImage__sget_NULL_OPENGL_IMAGE(): int {
 }
 fn OpenGLESImage__sset_NULL_OPENGL_IMAGE(v: int): int {
     OpenGLESImage__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE = v
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = jr_swap(OpenGLESImage__sv_NULL_OPENGL_IMAGE, v)
     return v
 }
 var OpenGLESImage__sv_texture2dList: int = 0
@@ -33,12 +34,11 @@ fn OpenGLESImage__sget_texture2dList(): int {
 }
 fn OpenGLESImage__sset_texture2dList(v: int): int {
     OpenGLESImage__clinit()
-    OpenGLESImage__sv_texture2dList = v
+    OpenGLESImage__sv_texture2dList = jr_swap(OpenGLESImage__sv_texture2dList, v)
     return v
 }
-var OpenGLESImage__sv_TYPE: int = 0
+var OpenGLESImage__sv_TYPE: int = 4
 fn OpenGLESImage__sget_TYPE(): int {
-    OpenGLESImage__clinit()
     return OpenGLESImage__sv_TYPE
 }
 fn OpenGLESImage__sset_TYPE(v: int): int {
@@ -48,13 +48,21 @@ fn OpenGLESImage__sset_TYPE(v: int): int {
 }
 fn OpenGLESImage__clinit(): int {
     if (OpenGLESImage__sinit != 0) {
+        if (OpenGLESImage__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLESImage)
+        }
         return 0
     }
     OpenGLESImage__sinit = 1
+    jx0 := jexc
     Image__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE = OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY())
-    OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0()
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = jr_swap(OpenGLESImage__sv_NULL_OPENGL_IMAGE, OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY()))
+    OpenGLESImage__sv_texture2dList = jr_swap(OpenGLESImage__sv_texture2dList, BasicArrayListD__new_0())
     OpenGLESImage__sv_TYPE = 4
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLESImage__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLESImage__initFields(this: int): int {
@@ -77,23 +85,25 @@ fn OpenGLESImage__initFields(this: int): int {
     return 0
 }
 fn OpenGLESImage__init_3(this: int, p_image: int, p_bitmapFactory: int, p_textureFactory: int): int {
-    var l_image: int = p_image
-    var l_bitmapFactory: int = p_bitmapFactory
-    var l_textureFactory: int = p_textureFactory
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_bitmapFactory: int = jr_lhold(2, p_bitmapFactory)
+    var l_textureFactory: int = jr_lhold(3, p_textureFactory)
     Image__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     OpenGLESImage__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         OpenGLESImage__uset_openGLBitmap(this, jm_createBitmap_1__hO__xImage(l_bitmapFactory, l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OpenGLESImage__uset_textureFactory(this, l_textureFactory)
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLESImage__new_3(p_image: int, p_bitmapFactory: int, p_textureFactory: int): int {
     OpenGLESImage__clinit()
@@ -105,18 +115,20 @@ fn OpenGLESImage__new_3(p_image: int, p_bitmapFactory: int, p_textureFactory: in
     return this
 }
 fn OpenGLESImage__m_set_1__pO__xGL(this: int, p_gl: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: int, p_gl: int): int {
     var l_gl: int = p_gl
         return 0
 }
-fn OpenGLESImage__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int(this: int, p_gl: int, p_viewHeight: int, p_x_src: int, p_y_src: int, p_width: int, p_height: int, p_x: int, p_y: int, p_z: int): int {
+fn OpenGLESImage__m_drawRegion_9__pOIFFFFIII__xGL10_int_float_float_float_float_int_int_int(this: int, p_gl: int, p_viewHeight: int, p_x_src: int, p_y_src: int, p_width: int, p_height: int, p_x: int, p_y: int, p_z: int): int {
     var l_gl: int = p_gl
     var l_viewHeight: int = p_viewHeight
     var l_x_src: int = p_x_src

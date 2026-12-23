@@ -22,16 +22,24 @@ fn TouchScreenTypeFactory__sget_instance(): int {
 }
 fn TouchScreenTypeFactory__sset_instance(v: int): int {
     TouchScreenTypeFactory__clinit()
-    TouchScreenTypeFactory__sv_instance = v
+    TouchScreenTypeFactory__sv_instance = jr_swap(TouchScreenTypeFactory__sv_instance, v)
     return v
 }
 fn TouchScreenTypeFactory__clinit(): int {
     if (TouchScreenTypeFactory__sinit != 0) {
+        if (TouchScreenTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TouchScreenTypeFactory)
+        }
         return 0
     }
     TouchScreenTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TouchScreenTypeFactory__sv_instance = TouchScreenTypeFactory__new_0()
+    TouchScreenTypeFactory__sv_instance = jr_swap(TouchScreenTypeFactory__sv_instance, TouchScreenTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TouchScreenTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TouchScreenTypeFactory__initFields(this: int): int {
@@ -58,74 +66,76 @@ fn TouchScreenTypeFactory__s_getInstance_0(): int {
         return TouchScreenTypeFactory__sget_instance()
 }
 fn TouchScreenTypeFactory__m_update_1__pO__xActivity(this: int, p_activity: int): int {
-    var l_activity: int = p_activity
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_activity: int = jr_lhold(1, p_activity)
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_touchScreenFactory: int = TouchScreenFactory__s_getInstance_0()
+        var l_touchScreenFactory: int = jr_lset(3, TouchScreenFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_touchScreenTypesFactory: int = TouchScreenTypesFactory__s_getInstance_0()
+        var l_touchScreenTypesFactory: int = jr_lset(4, TouchScreenTypesFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_configuration: int = jm_getConfiguration_0(jm_getResources_0(l_activity))
+        var l_configuration: int = jr_lset(5, jm_getConfiguration_0(jm_getResources_0(l_activity)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_touchScreen: int = jgetf_touchscreen(l_configuration)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_touchScreen == Configuration__sget_TOUCHSCREEN_FINGER())) {
             jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_FINGER(l_touchScreenTypesFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(jm_isTouch_0(l_touchScreenFactory))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSOS(jr_str("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it"), this, jgetf_PROCESS(l_commonStrings))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setTouch_1__hZ(l_touchScreenFactory, 1)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(l_touchScreen == Configuration__sget_TOUCHSCREEN_STYLUS())) {
             jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_STYLUS(l_touchScreenTypesFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(jm_isTouch_0(l_touchScreenFactory))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSOS(jr_str("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it"), this, jgetf_PROCESS(l_commonStrings))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setTouch_1__hZ(l_touchScreenFactory, 1)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(l_touchScreen == Configuration__sget_TOUCHSCREEN_NOTOUCH())) {
             jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_NOTOUCH(l_touchScreenTypesFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(l_touchScreen == Configuration__sget_TOUCHSCREEN_UNDEFINED())) {
             jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_UNDEFINED(l_touchScreenTypesFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 

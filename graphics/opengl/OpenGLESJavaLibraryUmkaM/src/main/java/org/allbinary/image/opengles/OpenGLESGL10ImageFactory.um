@@ -17,10 +17,18 @@
 var OpenGLESGL10ImageFactory__sinit: int = 0
 fn OpenGLESGL10ImageFactory__clinit(): int {
     if (OpenGLESGL10ImageFactory__sinit != 0) {
+        if (OpenGLESGL10ImageFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLESGL10ImageFactory)
+        }
         return 0
     }
     OpenGLESGL10ImageFactory__sinit = 1
+    jx0 := jexc
     OpenGLImageFactory__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLESGL10ImageFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLESGL10ImageFactory__initFields(this: int): int {
@@ -43,9 +51,11 @@ fn OpenGLESGL10ImageFactory__new_0(): int {
     return this
 }
 fn OpenGLESGL10ImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory(this: int, p_image: int, p_bitmapFactory: int, p_textureFactory: int): int {
-    var l_image: int = p_image
-    var l_bitmapFactory: int = p_bitmapFactory
-    var l_textureFactory: int = p_textureFactory
-        return OpenGLESGL10Image__new_3(l_image, l_bitmapFactory, l_textureFactory)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_bitmapFactory: int = jr_lhold(2, p_bitmapFactory)
+    var l_textureFactory: int = jr_lhold(3, p_textureFactory)
+        return jr_fret(OpenGLESGL10Image__new_3(l_image, l_bitmapFactory, l_textureFactory))
 }
 

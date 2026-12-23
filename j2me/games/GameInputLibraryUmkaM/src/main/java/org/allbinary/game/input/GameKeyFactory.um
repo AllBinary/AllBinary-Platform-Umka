@@ -15,6 +15,7 @@
 
 // jclass GameKeyFactory extends Object
 // jfield GameKeyFactory NONE UP DOWN LEFT RIGHT KEY_POUND KEY_STAR KEY_NUM0 KEY_NUM1 KEY_NUM2 KEY_NUM3 KEY_NUM4 KEY_NUM5 KEY_NUM6 KEY_NUM7 KEY_NUM8 KEY_NUM9 GAME_A GAME_B GAME_C GAME_D FIRE LEVEL_DOWN LEVEL_UP
+// jfieldref GameKeyFactory NONE UP DOWN LEFT RIGHT KEY_POUND KEY_STAR KEY_NUM0 KEY_NUM1 KEY_NUM2 KEY_NUM3 KEY_NUM4 KEY_NUM5 KEY_NUM6 KEY_NUM7 KEY_NUM8 KEY_NUM9 GAME_A GAME_B GAME_C GAME_D FIRE LEVEL_DOWN LEVEL_UP
 var GameKeyFactory__sinit: int = 0
 var GameKeyFactory__sv_instance: int = 0
 fn GameKeyFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameKeyFactory__sget_instance(): int {
 }
 fn GameKeyFactory__sset_instance(v: int): int {
     GameKeyFactory__clinit()
-    GameKeyFactory__sv_instance = v
+    GameKeyFactory__sv_instance = jr_swap(GameKeyFactory__sv_instance, v)
     return v
 }
 fn GameKeyFactory__clinit(): int {
     if (GameKeyFactory__sinit != 0) {
+        if (GameKeyFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameKeyFactory)
+        }
         return 0
     }
     GameKeyFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameKeyFactory__sv_instance = jr_swap(GameKeyFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameKeyFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameKeyFactory__initFields(this: int): int {
@@ -152,7 +161,7 @@ fn GameKeyFactory__new_0(): int {
 }
 fn GameKeyFactory__s_getInstance_0(): int {
     GameKeyFactory__clinit()
-        if jt(jb(GameKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GameKeyFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GameKeyFactory__sset_instance(GameKeyFactory__new_0())
             if (jexc != 0) {
     return 0

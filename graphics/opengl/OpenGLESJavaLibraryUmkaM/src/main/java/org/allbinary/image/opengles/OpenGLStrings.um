@@ -3,6 +3,7 @@
 
 // jclass OpenGLStrings extends Object
 // jfield OpenGLStrings GL_ERROR_LABEL SET
+// jfieldref OpenGLStrings GL_ERROR_LABEL SET
 var OpenGLStrings__sinit: int = 0
 var OpenGLStrings__sv_instance: int = 0
 fn OpenGLStrings__sget_instance(): int {
@@ -11,16 +12,24 @@ fn OpenGLStrings__sget_instance(): int {
 }
 fn OpenGLStrings__sset_instance(v: int): int {
     OpenGLStrings__clinit()
-    OpenGLStrings__sv_instance = v
+    OpenGLStrings__sv_instance = jr_swap(OpenGLStrings__sv_instance, v)
     return v
 }
 fn OpenGLStrings__clinit(): int {
     if (OpenGLStrings__sinit != 0) {
+        if (OpenGLStrings__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLStrings)
+        }
         return 0
     }
     OpenGLStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLStrings__sv_instance = OpenGLStrings__new_0()
+    OpenGLStrings__sv_instance = jr_swap(OpenGLStrings__sv_instance, OpenGLStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLStrings__initFields(this: int): int {

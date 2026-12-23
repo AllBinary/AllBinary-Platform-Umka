@@ -21,31 +21,41 @@ fn DowngradeSound__sget_soundInterface(): int {
 }
 fn DowngradeSound__sset_soundInterface(v: int): int {
     DowngradeSound__clinit()
-    DowngradeSound__sv_soundInterface = v
+    DowngradeSound__sv_soundInterface = jr_swap(DowngradeSound__sv_soundInterface, v)
     return v
 }
 fn DowngradeSound__clinit(): int {
     if (DowngradeSound__sinit != 0) {
+        if (DowngradeSound__sinit == 2) {
+            return jr_noClassDef(jcid_DowngradeSound)
+        }
         return 0
     }
     DowngradeSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    DowngradeSound__sv_soundInterface = DowngradeSound__new_0()
+    DowngradeSound__sv_soundInterface = jr_swap(DowngradeSound__sv_soundInterface, DowngradeSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DowngradeSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DowngradeSound__initFields(this: int): int {
     return 0
 }
 fn DowngradeSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/downgrade.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DowngradeSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DowngradeSound__new_0(): int {
     DowngradeSound__clinit()

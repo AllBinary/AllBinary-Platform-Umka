@@ -22,16 +22,24 @@ fn InventoryData__sget_INVENTORY(): int {
 }
 fn InventoryData__sset_INVENTORY(v: int): int {
     InventoryData__clinit()
-    InventoryData__sv_INVENTORY = v
+    InventoryData__sv_INVENTORY = jr_swap(InventoryData__sv_INVENTORY, v)
     return v
 }
 fn InventoryData__clinit(): int {
     if (InventoryData__sinit != 0) {
+        if (InventoryData__sinit == 2) {
+            return jr_noClassDef(jcid_InventoryData)
+        }
         return 0
     }
     InventoryData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InventoryData__sv_INVENTORY = jr_str("INVENTORY")
+    InventoryData__sv_INVENTORY = jr_swap(InventoryData__sv_INVENTORY, jr_str("INVENTORY"))
+    if (jexc != 0 && jx0 == 0) {
+        InventoryData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InventoryData__initFields(this: int): int {

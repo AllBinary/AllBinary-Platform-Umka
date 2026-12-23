@@ -15,6 +15,7 @@
 
 // jclass GameNotificationHud extends BasicHud implements GameNotificationListenerInterface
 // jfield GameNotificationHud METHOD_NAME lastGameNotificationEvent
+// jfieldref GameNotificationHud METHOD_NAME lastGameNotificationEvent
 var GameNotificationHud__sinit: int = 0
 var GameNotificationHud__sv_NULL_GAME_NOTIFICATION: int = 0
 fn GameNotificationHud__sget_NULL_GAME_NOTIFICATION(): int {
@@ -23,16 +24,24 @@ fn GameNotificationHud__sget_NULL_GAME_NOTIFICATION(): int {
 }
 fn GameNotificationHud__sset_NULL_GAME_NOTIFICATION(v: int): int {
     GameNotificationHud__clinit()
-    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = v
+    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = jr_swap(GameNotificationHud__sv_NULL_GAME_NOTIFICATION, v)
     return v
 }
 fn GameNotificationHud__clinit(): int {
     if (GameNotificationHud__sinit != 0) {
+        if (GameNotificationHud__sinit == 2) {
+            return jr_noClassDef(jcid_GameNotificationHud)
+        }
         return 0
     }
     GameNotificationHud__sinit = 1
+    jx0 := jexc
     BasicHud__clinit()
-    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = GameNotificationHud__new_4(jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 0, jgetf_RED(BasicColorFactory__s_getInstance_0()))
+    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = jr_swap(GameNotificationHud__sv_NULL_GAME_NOTIFICATION, GameNotificationHud__new_4(jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 0, jgetf_RED(BasicColorFactory__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        GameNotificationHud__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameNotificationHud__initFields(this: int): int {
@@ -47,19 +56,21 @@ fn GameNotificationHud__initFields(this: int): int {
     return 0
 }
 fn GameNotificationHud__init_4(this: int, p_location: int, p_direction: int, p_bufferZone: int, p_basicColor: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     var l_location: int = p_location
     var l_direction: int = p_direction
     var l_bufferZone: int = p_bufferZone
-    var l_basicColor: int = p_basicColor
+    var l_basicColor: int = jr_lhold(1, p_basicColor)
         BasicHud__init_4(this, l_location, l_direction, l_bufferZone, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameNotificationHud__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameNotificationHud__new_4(p_location: int, p_direction: int, p_bufferZone: int, p_basicColor: int): int {
     GameNotificationHud__clinit()
@@ -71,27 +82,31 @@ fn GameNotificationHud__new_4(p_location: int, p_direction: int, p_bufferZone: i
     return this
 }
 fn GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
-    var l_eventObject: int = p_eventObject
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
         ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent(this: int, p_gameNotificationEvent: int): int {
-    var l_gameNotificationEvent: int = p_gameNotificationEvent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameNotificationEvent: int = jr_lhold(1, p_gameNotificationEvent)
         if jt(jb(GameNotificationHud__uget_lastGameNotificationEvent(this) != l_gameNotificationEvent)) {
             GameNotificationHud__uset_lastGameNotificationEvent(this, l_gameNotificationEvent)
-            jm_putF_3__hSOS(GameNotificationHud__uget_logUtil(this), jm_getString_0(l_gameNotificationEvent), this, GameNotificationHud__uget_METHOD_NAME(this))
+            jm_putF_3__hSOS(jr_tmp(GameNotificationHud__uget_logUtil(this)), jm_getString_0(l_gameNotificationEvent), this, GameNotificationHud__uget_METHOD_NAME(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        jm_add_4__hSUUU(this, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent))
+        jm_add_4__hSUUU(this, jr_tmp(jm_getString_0(l_gameNotificationEvent)), jr_tmp(jm_getSeconds_0(l_gameNotificationEvent)), jr_tmp(jm_getBasicColorP_0(l_gameNotificationEvent)), jm_getPermanent_0(l_gameNotificationEvent))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean(this: int, p_string: int, p_seconds: int, p_basicColor: int, p_permanent: int): int {
     var l_string: int = p_string

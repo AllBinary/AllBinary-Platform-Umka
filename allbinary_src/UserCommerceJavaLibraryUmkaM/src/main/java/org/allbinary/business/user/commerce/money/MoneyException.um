@@ -17,10 +17,18 @@
 var MoneyException__sinit: int = 0
 fn MoneyException__clinit(): int {
     if (MoneyException__sinit != 0) {
+        if (MoneyException__sinit == 2) {
+            return jr_noClassDef(jcid_MoneyException)
+        }
         return 0
     }
     MoneyException__sinit = 1
+    jx0 := jexc
     Exception__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MoneyException__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MoneyException__initFields(this: int): int {

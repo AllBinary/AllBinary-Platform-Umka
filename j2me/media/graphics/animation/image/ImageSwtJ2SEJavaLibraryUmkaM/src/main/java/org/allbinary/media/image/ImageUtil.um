@@ -15,6 +15,7 @@
 
 // jclass ImageUtil extends Object
 // jfield ImageUtil logUtil commonStrings commonSeps IIOIMAGE_POOL_NAME CREATE_BUFFERED_IMAGE
+// jfieldref ImageUtil logUtil commonStrings commonSeps IIOIMAGE_POOL_NAME CREATE_BUFFERED_IMAGE
 var ImageUtil__sinit: int = 0
 var ImageUtil__sv_instance: int = 0
 fn ImageUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImageUtil__sget_instance(): int {
 }
 fn ImageUtil__sset_instance(v: int): int {
     ImageUtil__clinit()
-    ImageUtil__sv_instance = v
+    ImageUtil__sv_instance = jr_swap(ImageUtil__sv_instance, v)
     return v
 }
 fn ImageUtil__clinit(): int {
     if (ImageUtil__sinit != 0) {
+        if (ImageUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageUtil)
+        }
         return 0
     }
     ImageUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageUtil__sv_instance = ImageUtil__new_0()
+    ImageUtil__sv_instance = jr_swap(ImageUtil__sv_instance, ImageUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageUtil__initFields(this: int): int {
@@ -63,13 +72,15 @@ fn ImageUtil__s_getInstance_0(): int {
         return ImageUtil__sget_instance()
 }
 fn ImageUtil__init_0(this: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ImageUtil__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
             jm_putF_3__hSOS(ImageUtil__uget_logUtil(this), jgetf_START(ImageUtil__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(ImageUtil__uget_commonStrings(this)))
@@ -79,17 +90,16 @@ fn ImageUtil__init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(ImageUtil__uget_logUtil(this), jgetf_EXCEPTION(ImageUtil__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(ImageUtil__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageUtil__new_0(): int {
     ImageUtil__clinit()
@@ -101,44 +111,49 @@ fn ImageUtil__new_0(): int {
     return this
 }
 fn ImageUtil__m_create_2__pII(this: int, p_width: int, p_height: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_display: int = jm_getDisplay_0(BareMain__sget_shell())
+        var l_display: int = jr_lset(1, jm_getDisplay_0(BareMain__sget_shell()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return SwtGraphicsImage__new_3(l_display, l_width, l_height)
+        return jr_fret(SwtGraphicsImage__new_3(l_display, l_width, l_height))
 }
 fn ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean(this: int, p_bufferedImageArray: int, p_percent: int, p_scale: int): int {
-    var l_bufferedImageArray: int = p_bufferedImageArray
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_bufferedImageArray: int = jr_lhold(1, p_bufferedImageArray)
     var l_percent: int = p_percent
     var l_scale: int = p_scale
         var l_size: int = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_scaledBufferedImageArray: int = jr_newArray(l_size)
+        var l_scaledBufferedImageArray: int = jr_lset(2, jr_newArrayR(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImage: int = 0
-        var l_imageData: int = 0
+        var l_bufferedImage: int = jr_lset(3, 0)
+        var l_imageData: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N97041: bool = true
+            var jfirst_N97087: bool = true
             for true {
-                if (!jfirst_N97041) {
+                if (!jfirst_N97087) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N97041 = false
+                jfirst_N97087 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_bufferedImage = jr_lset(3, jr_aget(l_bufferedImageArray, l_index))
             if (jexc != 0) {
     break
     }
-            l_imageData = jm_getImageData_0(l_bufferedImage)
+            l_imageData = jr_lset(4, jm_getImageData_0(l_bufferedImage))
             if (jexc != 0) {
     break
     }
@@ -157,40 +172,43 @@ fn ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean(this
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledBufferedImageArray
+        return jr_fret(l_scaledBufferedImageArray)
 }
-fn ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean(this: int, p_bufferedImageArray: int, p_percent: int, p_scale: int): int {
-    var l_bufferedImageArray: int = p_bufferedImageArray
+fn ImageUtil__m_createBufferedImage2_3__pAFZ__xSwtGraphicsImageA_float_boolean(this: int, p_bufferedImageArray: int, p_percent: int, p_scale: int): int {
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_bufferedImageArray: int = jr_lhold(1, p_bufferedImageArray)
     var l_percent: int = p_percent
     var l_scale: int = p_scale
         var l_size: int = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_scaledBufferedImageArray: int = jr_newArray(l_size)
+        var l_scaledBufferedImageArray: int = jr_lset(2, jr_newArrayR(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImage: int = 0
-        var l_imageData: int = 0
+        var l_bufferedImage: int = jr_lset(3, 0)
+        var l_imageData: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N97745: bool = true
+            var jfirst_N97807: bool = true
             for true {
-                if (!jfirst_N97745) {
+                if (!jfirst_N97807) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N97745 = false
+                jfirst_N97807 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_bufferedImage = jr_lset(3, jr_aget(l_bufferedImageArray, l_index))
             if (jexc != 0) {
     break
     }
-            l_imageData = jm_getImageData_0(l_bufferedImage)
+            l_imageData = jr_lset(4, jm_getImageData_0(l_bufferedImage))
             if (jexc != 0) {
     break
     }
@@ -209,34 +227,37 @@ fn ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean(t
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledBufferedImageArray
+        return jr_fret(l_scaledBufferedImageArray)
 }
 fn ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolean(this: int, p_bufferedImageArray: int, p_width: int, p_height: int, p_scale: int): int {
-    var l_bufferedImageArray: int = p_bufferedImageArray
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_bufferedImageArray: int = jr_lhold(1, p_bufferedImageArray)
     var l_width: int = p_width
     var l_height: int = p_height
     var l_scale: int = p_scale
         var l_size: int = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_scaledBufferedImageArray: int = jr_newArray(l_size)
+        var l_scaledBufferedImageArray: int = jr_lset(2, jr_newArrayR(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N98375: bool = true
+            var jfirst_N98451: bool = true
             for true {
-                if (!jfirst_N98375) {
+                if (!jfirst_N98451) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N98375 = false
+                jfirst_N98451 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_scaledBufferedImageArray, l_index, jm_createBufferedImage5_4__hOIIZ(this, jr_aget(l_bufferedImageArray, l_index), l_width, l_height, l_scale))
             if (jexc != 0) {
     break
@@ -244,40 +265,46 @@ fn ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolea
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledBufferedImageArray
+        return jr_fret(l_scaledBufferedImageArray)
 }
 fn ImageUtil__m_createBufferedImage4_3__pOII__xSwtGraphicsImage_int_int(this: int, p_bufferedImage: int, p_newWidth: int, p_newHeight: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bufferedImage: int = jr_lhold(1, p_bufferedImage)
     var l_newWidth: int = p_newWidth
     var l_newHeight: int = p_newHeight
-        return jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean(this, l_bufferedImage, l_newWidth, l_newHeight, 1)
+        return jr_fret(jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean(this, l_bufferedImage, l_newWidth, l_newHeight, 1))
 }
 fn ImageUtil__m_createBufferedImage5_4__pOIIZ__xSwtGraphicsImage_int_int_boolean(this: int, p_bufferedImage: int, p_newWidth: int, p_newHeight: int, p_scale: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_bufferedImage: int = jr_lhold(1, p_bufferedImage)
     var l_newWidth: int = p_newWidth
     var l_newHeight: int = p_newHeight
     var l_scale: int = p_scale
-        return jm_createBufferedImage6_5__hOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean(this, l_bufferedImage, l_newWidth, l_newHeight, l_scale, 0)
+        return jr_fret(jm_createBufferedImage6_5__hOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean(this, l_bufferedImage, l_newWidth, l_newHeight, l_scale, 0))
 }
 fn ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean(this: int, p_bufferedImage: int, p_newWidth: int, p_newHeight: int, p_scale: int, p_allowTranslate: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter2(2, 8)
+    jr_lhold(2, this)
+    var l_bufferedImage: int = jr_lhold(3, p_bufferedImage)
     var l_newWidth: int = p_newWidth
     var l_newHeight: int = p_newHeight
     var l_scale: int = p_scale
     var l_allowTranslate: int = p_allowTranslate
-        var l_imageData: int = jm_getImageData_0(l_bufferedImage)
+        var l_imageData: int = jr_lset(4, jm_getImageData_0(l_bufferedImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_width: int = jd2f(jl2d(jgetf_width(l_imageData)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_height: int = jd2f(jl2d(jgetf_height(l_imageData)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_d_newWidth: int = jd2f(jl2d(l_newWidth))
         var l_d_newHeight: int = jd2f(jl2d(l_newHeight))
@@ -289,126 +316,131 @@ fn ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolea
             l_ratioX = l_widthRatio
             l_ratioY = l_heightRatio
         }
-        jm_putF_3__hSOS(ImageUtil__uget_logUtil(this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(StringMaker__new_0(), l_width), jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this))), l_height), jgetf_COLON(ImageUtil__uget_commonSeps(this))), l_newWidth), jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this))), l_newHeight), jgetf_COLON(ImageUtil__uget_commonSeps(this))), l_widthRatio), jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this))), l_heightRatio)), this, ImageUtil__uget_CREATE_BUFFERED_IMAGE(this))
+        jm_putF_3__hSOS(jr_tmp(ImageUtil__uget_logUtil(this)), jm_toString_0(jm_appendfloat_1__hF(jm_append_1__hS(jm_appendfloat_1__hF(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendfloat_1__hF(jm_append_1__hS(jm_appendfloat_1__hF(jr_hold(0, StringMaker__new_0()), l_width), jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this))), l_height), jgetf_COLON(ImageUtil__uget_commonSeps(this))), l_newWidth), jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this))), l_newHeight), jgetf_COLON(ImageUtil__uget_commonSeps(this))), l_widthRatio), jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this))), l_heightRatio)), this, ImageUtil__uget_CREATE_BUFFERED_IMAGE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_dx: int = jd(0.0)
         var l_dy: int = jd(0.0)
         if jt(jb(jt(jnot(l_scale)) && jt(l_allowTranslate))) {
             l_dx = jd2f(jd(jr_ddiv(jf((jd2f(jd(jf(jd2f(jl2d(l_newWidth))) - jf(l_width))))), jf(jd(2.0)))))
             l_dy = jd2f(jd(jr_ddiv(jf((jd2f(jd(jf(jd2f(jl2d(l_newHeight))) - jf(l_height))))), jf(jd(2.0)))))
-            jm_putF_3__hSOS(ImageUtil__uget_logUtil(this), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(StringMaker__new_0(), jr_str("Translate dx: ")), l_dx), jr_str(" dy: ")), l_dy)), this, ImageUtil__uget_CREATE_BUFFERED_IMAGE(this))
+            jm_putF_3__hSOS(jr_tmp(ImageUtil__uget_logUtil(this)), jm_toString_0(jm_appendfloat_1__hF(jm_append_1__hS(jm_appendfloat_1__hF(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), jr_str("Translate dx: ")), l_dx), jr_str(" dy: ")), l_dy)), this, ImageUtil__uget_CREATE_BUFFERED_IMAGE(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        var l_newBufferedImage: int = SwtGraphicsImage__new_3(jm_getDisplay_0(BareMain__sget_shell()), l_newWidth, l_newHeight)
+        var l_newBufferedImage: int = jr_lset(5, SwtGraphicsImage__new_3(jm_getDisplay_0(BareMain__sget_shell()), l_newWidth, l_newHeight))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gc: int = GC__new_1(l_newBufferedImage)
+        var l_gc: int = jr_lset(6, GC__new_1(l_newBufferedImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_affineTransform: int = Transform__new_1(jm_getDevice_0(l_gc))
+        var l_affineTransform: int = jr_lset(7, Transform__new_1(jm_getDevice_0(l_gc)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_scale_2__hDD(l_affineTransform, l_ratioX, l_ratioY)
+        jm_scale_2__hFF(l_affineTransform, l_ratioX, l_ratioY)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_translate_2__hDD(l_affineTransform, l_dx, l_dy)
+        jm_translate_2__hFF(l_affineTransform, l_dx, l_dy)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTransform_1__hO__xTransform(l_gc, l_affineTransform)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setAntialias_1__hI(l_gc, SWT__sget_ON())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setInterpolation_1__hI(l_gc, SWT__sget_HIGH())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int(l_gc, l_bufferedImage, 0, 0, jgetf_width(jm_getBounds_0(l_bufferedImage)), jgetf_height(jm_getBounds_0(l_bufferedImage)), 0, 0, l_newWidth, l_newHeight)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_dispose_0(l_gc)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newBufferedImage
+        return jr_fret(l_newBufferedImage)
 }
 fn ImageUtil__m_drawTransformedImage_6__pOOIIII__xSwtGraphicsImage_Composite_int_int_int_int(this: int, p_image: int, p_parent: int, p_dx: int, p_dy: int, p_width: int, p_height: int): int {
-    var l_image: int = p_image
-    var l_parent: int = p_parent
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_parent: int = jr_lhold(2, p_parent)
     var l_dx: int = p_dx
     var l_dy: int = p_dy
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_imageCanvas: int = SwtWidgetsCanvas__new_2(l_parent, SWT__sget_NONE())
+        var l_imageCanvas: int = jr_lset(3, SwtWidgetsCanvas__new_2(l_parent, SWT__sget_NONE()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addPaintListener_1__hO__xPaintListener(l_imageCanvas, ImageUtil_1__new_6(this, l_dx, l_dy, l_image, l_width, l_height))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageCanvas
+        return jr_fret(l_imageCanvas)
 }
 fn ImageUtil__m_toString_1__pO__xSwtGraphicsImage(this: int, p_bufferedImage: int): int {
-    var l_bufferedImage: int = p_bufferedImage
-        var l_commonLabels: int = CommonLabels__s_getInstance_0()
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_bufferedImage: int = jr_lhold(2, p_bufferedImage)
+        var l_commonLabels: int = jr_lset(3, CommonLabels__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_imageData: int = jm_getImageData_0(l_bufferedImage)
+        var l_imageData: int = jr_lset(4, jm_getImageData_0(l_bufferedImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" org.eclipse.swt.graphics.Image: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(l_commonLabels))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jgetf_width(l_imageData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jgetf_height(l_imageData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Type: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jgetf_type(l_imageData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 
 // jclass ImageUtil_1 extends PaintListener
 // jfield ImageUtil_1 jouter c_dx c_dy c_image c_width c_height
+// jfieldref ImageUtil_1 jouter c_image
 // jouter ImageUtil_1 ImageUtil
 fn ImageUtil_1__clinit(): int {
     return 0
@@ -435,31 +467,33 @@ fn ImageUtil_1__new_6(p_jouter: int, p_c_dx: int, p_c_dy: int, p_c_image: int, p
     return this
 }
 fn ImageUtil_1__m_paintControl_1__pO__xPaintEvent(this: int, p_event: int): int {
-    var l_event: int = p_event
-                var l_gc: int = jgetf_gc(l_event)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_event: int = jr_lhold(1, p_event)
+                var l_gc: int = jr_lset(2, jgetf_gc(l_event))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_affineTransform: int = Transform__new_1(jm_getDevice_0(l_gc))
+                var l_affineTransform: int = jr_lset(3, Transform__new_1(jm_getDevice_0(l_gc)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_translate_2__hDD(l_affineTransform, jd2f(jl2d(ImageUtil_1__uget_c_dx(this))), jd2f(jl2d(ImageUtil_1__uget_c_dy(this))))
+                jm_translate_2__hFF(l_affineTransform, jd2f(jl2d(ImageUtil_1__uget_c_dx(this))), jd2f(jl2d(ImageUtil_1__uget_c_dy(this))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setAntialias_1__hI(l_gc, SWT__sget_ON())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setInterpolation_1__hI(l_gc, SWT__sget_HIGH())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int(l_gc, ImageUtil_1__uget_c_image(this), 0, 0, jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), 0, 0, ImageUtil_1__uget_c_width(this), ImageUtil_1__uget_c_height(this))
+                jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int(l_gc, jr_tmp(ImageUtil_1__uget_c_image(this)), 0, 0, jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image(this))), 0, 0, ImageUtil_1__uget_c_width(this), ImageUtil_1__uget_c_height(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

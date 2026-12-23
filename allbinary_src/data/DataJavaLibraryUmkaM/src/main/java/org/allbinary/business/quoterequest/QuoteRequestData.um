@@ -15,6 +15,7 @@
 
 // jclass QuoteRequestData extends Object
 // jfield QuoteRequestData ID PROJECT_INFO CUSTOMER_COMMENTS BUDGET TIMEFRAME COMMENTS
+// jfieldref QuoteRequestData ID PROJECT_INFO CUSTOMER_COMMENTS BUDGET TIMEFRAME COMMENTS
 var QuoteRequestData__sinit: int = 0
 var QuoteRequestData__sv_instance: int = 0
 fn QuoteRequestData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn QuoteRequestData__sget_instance(): int {
 }
 fn QuoteRequestData__sset_instance(v: int): int {
     QuoteRequestData__clinit()
-    QuoteRequestData__sv_instance = v
+    QuoteRequestData__sv_instance = jr_swap(QuoteRequestData__sv_instance, v)
     return v
 }
 fn QuoteRequestData__clinit(): int {
     if (QuoteRequestData__sinit != 0) {
+        if (QuoteRequestData__sinit == 2) {
+            return jr_noClassDef(jcid_QuoteRequestData)
+        }
         return 0
     }
     QuoteRequestData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    QuoteRequestData__sv_instance = QuoteRequestData__new_0()
+    QuoteRequestData__sv_instance = jr_swap(QuoteRequestData__sv_instance, QuoteRequestData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        QuoteRequestData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn QuoteRequestData__initFields(this: int): int {

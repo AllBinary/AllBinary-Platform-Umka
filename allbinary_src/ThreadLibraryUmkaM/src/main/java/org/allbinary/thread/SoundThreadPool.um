@@ -22,16 +22,24 @@ fn SoundThreadPool__sget_instance(): int {
 }
 fn SoundThreadPool__sset_instance(v: int): int {
     SoundThreadPool__clinit()
-    SoundThreadPool__sv_instance = v
+    SoundThreadPool__sv_instance = jr_swap(SoundThreadPool__sv_instance, v)
     return v
 }
 fn SoundThreadPool__clinit(): int {
     if (SoundThreadPool__sinit != 0) {
+        if (SoundThreadPool__sinit == 2) {
+            return jr_noClassDef(jcid_SoundThreadPool)
+        }
         return 0
     }
     SoundThreadPool__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SoundThreadPool__sv_instance = ThreadPool__new_3(jr_str("Sound"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    SoundThreadPool__sv_instance = jr_swap(SoundThreadPool__sv_instance, ThreadPool__new_3(jr_str("Sound"), 1, ThreadPool__sget_NORMAL_PRIORITY()))
+    if (jexc != 0 && jx0 == 0) {
+        SoundThreadPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SoundThreadPool__initFields(this: int): int {

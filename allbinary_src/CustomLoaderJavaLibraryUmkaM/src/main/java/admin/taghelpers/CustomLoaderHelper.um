@@ -15,13 +15,22 @@
 
 // jclass CustomLoaderHelper extends Object
 // jfield CustomLoaderHelper logUtil commonStrings
+// jfieldref CustomLoaderHelper logUtil commonStrings
 var CustomLoaderHelper__sinit: int = 0
 fn CustomLoaderHelper__clinit(): int {
     if (CustomLoaderHelper__sinit != 0) {
+        if (CustomLoaderHelper__sinit == 2) {
+            return jr_noClassDef(jcid_CustomLoaderHelper)
+        }
         return 0
     }
     CustomLoaderHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CustomLoaderHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomLoaderHelper__initFields(this: int): int {
@@ -78,32 +87,35 @@ fn CustomLoaderHelper__new_0(): int {
     return this
 }
 fn CustomLoaderHelper__m_getWebappPath_0(this: int): int {
-        var jret_N68489: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N68493: int = 0
         for true {
-            jret_N68489 = URLGLOBALS__s_getWebappPath_0()
+            jret_N68493 = URLGLOBALS__s_getWebappPath_0()
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            return 0
+            var l_e: int = jr_catchTake(1)
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68489
+    return jr_fret(jret_N68493)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CustomLoaderHelper__m_setWebappPath_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
         for true {
-            var l_urlGlobals: int = AppUrlGlobals__new_0()
+            var l_urlGlobals: int = jr_lset(2, AppUrlGlobals__new_0())
             if (jexc != 0) {
     break
     }
@@ -118,21 +130,20 @@ fn CustomLoaderHelper__m_setWebappPath_1__pS(this: int, p_path: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CustomLoaderHelper__uget_logUtil(this), jgetf_EXCEPTION(CustomLoaderHelper__uget_commonStrings(this)), this, jr_str("setWebappPath()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

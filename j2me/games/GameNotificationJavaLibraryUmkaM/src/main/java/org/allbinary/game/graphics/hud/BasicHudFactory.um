@@ -15,6 +15,7 @@
 
 // jclass BasicHudFactory extends Object
 // jfield BasicHudFactory DIRECTION_EXCEPTION VERTICAL HORIZONTAL BOTTOMLEFT BOTTOMRIGHT TOPLEFT TOPRIGHT BOTTOMCENTER TOPCENTER ABSOLUTE
+// jfieldref BasicHudFactory DIRECTION_EXCEPTION
 var BasicHudFactory__sinit: int = 0
 var BasicHudFactory__sv_instance: int = 0
 fn BasicHudFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicHudFactory__sget_instance(): int {
 }
 fn BasicHudFactory__sset_instance(v: int): int {
     BasicHudFactory__clinit()
-    BasicHudFactory__sv_instance = v
+    BasicHudFactory__sv_instance = jr_swap(BasicHudFactory__sv_instance, v)
     return v
 }
 fn BasicHudFactory__clinit(): int {
     if (BasicHudFactory__sinit != 0) {
+        if (BasicHudFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicHudFactory)
+        }
         return 0
     }
     BasicHudFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicHudFactory__sv_instance = BasicHudFactory__new_0()
+    BasicHudFactory__sv_instance = jr_swap(BasicHudFactory__sv_instance, BasicHudFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicHudFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicHudFactory__initFields(this: int): int {

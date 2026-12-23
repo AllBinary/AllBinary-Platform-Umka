@@ -15,6 +15,7 @@
 
 // jclass DestroyedEventHandler extends BasicEventHandler
 // jfield DestroyedEventHandler list
+// jfieldref DestroyedEventHandler list
 var DestroyedEventHandler__sinit: int = 0
 var DestroyedEventHandler__sv_instance: int = 0
 fn DestroyedEventHandler__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DestroyedEventHandler__sget_instance(): int {
 }
 fn DestroyedEventHandler__sset_instance(v: int): int {
     DestroyedEventHandler__clinit()
-    DestroyedEventHandler__sv_instance = v
+    DestroyedEventHandler__sv_instance = jr_swap(DestroyedEventHandler__sv_instance, v)
     return v
 }
 fn DestroyedEventHandler__clinit(): int {
     if (DestroyedEventHandler__sinit != 0) {
+        if (DestroyedEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_DestroyedEventHandler)
+        }
         return 0
     }
     DestroyedEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    DestroyedEventHandler__sv_instance = DestroyedEventHandler__new_0()
+    DestroyedEventHandler__sv_instance = jr_swap(DestroyedEventHandler__sv_instance, DestroyedEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DestroyedEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DestroyedEventHandler__initFields(this: int): int {
@@ -67,66 +76,74 @@ fn DestroyedEventHandler__new_0(): int {
     return this
 }
 fn DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer(this: int, p_collidableDestroyableDamageableLayer: int): int {
-    var l_collidableDestroyableDamageableLayer: int = p_collidableDestroyableDamageableLayer
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_collidableDestroyableDamageableLayer: int = jr_lhold(1, p_collidableDestroyableDamageableLayer)
         if jt(jnot(jm_contains_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list(this), l_collidableDestroyableDamageableLayer))) && jexc == 0 {
             jm_add_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list(this), l_collidableDestroyableDamageableLayer)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DestroyedEventHandler__m_removeAllListeners_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_clear_0(DestroyedEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xEventListenerInterface(DestroyedEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
-    var l_eventObject: int = p_eventObject
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
         {
             var l_index: int = jm_size_0(DestroyedEventHandler__uget_list(this))
-            var jfirst_N74355: bool = true
+            var jfirst_N74377: bool = true
             for jexc == 0 {
-                jfirst_N74355 = false
+                jfirst_N74377 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             for true {
-                var l_collidableDestroyableDamageableLayer: int = jr_aget(jgetf_objectArray(DestroyedEventHandler__uget_list(this)), l_index)
+                var l_collidableDestroyableDamageableLayer: int = jr_lset(2, jr_cast(jr_aget(jgetf_objectArray(DestroyedEventHandler__uget_list(this)), l_index), jccid_CollidableDestroyableDamageableLayer))
                 if (jexc != 0) {
     break
     }
-                jm_onDestroyed_1__hO__xDestroyedEvent(l_collidableDestroyableDamageableLayer, l_eventObject)
+                jm_onDestroyed_1__hO__xDestroyedEvent(l_collidableDestroyableDamageableLayer, jr_cast(l_eventObject, jccid_DestroyedEvent))
                 if (jexc != 0) {
     break
     }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                jm_put_4__hSOSU(DestroyedEventHandler__uget_logUtil(this), jgetf_EXCEPTION(DestroyedEventHandler__uget_commonStrings(this)), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+                var l_e: int = jr_catchTake(3)
+                jm_put_4__hSOSU(jr_tmp(DestroyedEventHandler__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(DestroyedEventHandler__uget_commonStrings(this))), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
                 if (jexc != 0) {
     break
     }
@@ -137,22 +154,24 @@ fn DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DestroyedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_destroyedEventListenerInterface: int = l_eventListenerInterface
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_destroyedEventListenerInterface: int = jr_lset(3, l_eventListenerInterface)
         jm_onDestroyed_1__hO__xDestroyedEvent(l_destroyedEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

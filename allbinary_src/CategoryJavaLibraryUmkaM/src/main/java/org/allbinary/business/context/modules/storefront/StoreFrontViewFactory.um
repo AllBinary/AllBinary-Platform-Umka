@@ -15,13 +15,22 @@
 
 // jclass StoreFrontViewFactory extends Object
 // jfield StoreFrontViewFactory logUtil
+// jfieldref StoreFrontViewFactory logUtil
 var StoreFrontViewFactory__sinit: int = 0
 fn StoreFrontViewFactory__clinit(): int {
     if (StoreFrontViewFactory__sinit != 0) {
+        if (StoreFrontViewFactory__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontViewFactory)
+        }
         return 0
     }
     StoreFrontViewFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontViewFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontViewFactory__initFields(this: int): int {
@@ -52,49 +61,49 @@ fn StoreFrontViewFactory__new_0(): int {
     return this
 }
 fn StoreFrontViewFactory__s_getInstance_1__pS(p_storeName: int): int {
+    jr_fenter2(0, 5)
     StoreFrontViewFactory__clinit()
-    var l_storeName: int = p_storeName
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_storeName: int = jr_lhold(0, p_storeName)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N72630: int = 0
+        var jret_N72634: int = 0
         for true {
-            var l_storeFronts: int = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+            var l_storeFronts: int = jr_lset(2, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            jret_N72630 = StoreFrontView__new_1(jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName))
+            jret_N72634 = jr_cast(StoreFrontView__new_1(jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName)), jccid_DomNodeInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("StoreFrontFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72630
+    return jr_fret(jret_N72634)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

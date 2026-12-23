@@ -15,6 +15,7 @@
 
 // jclass StoreCustomizerComponentUtil extends Object
 // jfield StoreCustomizerComponentUtil logUtil
+// jfieldref StoreCustomizerComponentUtil logUtil
 var StoreCustomizerComponentUtil__sinit: int = 0
 var StoreCustomizerComponentUtil__sv_instance: int = 0
 fn StoreCustomizerComponentUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn StoreCustomizerComponentUtil__sget_instance(): int {
 }
 fn StoreCustomizerComponentUtil__sset_instance(v: int): int {
     StoreCustomizerComponentUtil__clinit()
-    StoreCustomizerComponentUtil__sv_instance = v
+    StoreCustomizerComponentUtil__sv_instance = jr_swap(StoreCustomizerComponentUtil__sv_instance, v)
     return v
 }
 fn StoreCustomizerComponentUtil__clinit(): int {
     if (StoreCustomizerComponentUtil__sinit != 0) {
+        if (StoreCustomizerComponentUtil__sinit == 2) {
+            return jr_noClassDef(jcid_StoreCustomizerComponentUtil)
+        }
         return 0
     }
     StoreCustomizerComponentUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StoreCustomizerComponentUtil__sv_instance = StoreCustomizerComponentUtil__new_0()
+    StoreCustomizerComponentUtil__sv_instance = jr_swap(StoreCustomizerComponentUtil__sv_instance, StoreCustomizerComponentUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StoreCustomizerComponentUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreCustomizerComponentUtil__initFields(this: int): int {
@@ -67,50 +76,53 @@ fn StoreCustomizerComponentUtil__new_0(): int {
     return this
 }
 fn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterface_TransformInfoInterface(this: int, p_abeClientInformation: int, p_transformInfoInterface: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_transformInfoInterface: int = p_transformInfoInterface
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("Generating Modified Views For: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("generateModifiedViews()"))
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_transformInfoInterface: int = jr_lhold(2, p_transformInfoInterface)
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(StoreCustomizerComponentUtil__uget_logUtil(this)), jr_concat(jr_str("Generating Modified Views For: "), jm_getName_0(l_transformInfoInterface)), this, jr_str("generateModifiedViews()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_customizerUtil: int = CustomizerUtil__s_getInstance_0()
+        var l_customizerUtil: int = jr_lset(3, CustomizerUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_allCustomizedViews: int = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface(l_customizerUtil, l_transformInfoInterface)
+        var l_allCustomizedViews: int = jr_lset(4, jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface(l_customizerUtil, l_transformInfoInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_allCustomizedViews)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70663: bool = true
+            var jfirst_N70675: bool = true
             for true {
-                if (!jfirst_N70663) {
+                if (!jfirst_N70675) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70663 = false
+                jfirst_N70675 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_nextTransformInfoInterface: int = jm_get_1__hI(l_allCustomizedViews, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_nextTransformInfoInterface: int = jr_lset(5, jm_get_1__hI(l_allCustomizedViews, l_index))
             if (jexc != 0) {
     break
     }
-            var l_allViewsToBeModified: int = jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO__xTransformInfoInterface_TransformInfo(l_customizerUtil, l_transformInfoInterface, l_nextTransformInfoInterface)
+            var l_allViewsToBeModified: int = jr_lset(6, jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO__xTransformInfoInterface_TransformInfo(l_customizerUtil, l_transformInfoInterface, l_nextTransformInfoInterface))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("View or component that was modified by a Customizer: "), jm_getName_0(l_nextTransformInfoInterface)), this, jr_str("generateModifiedViews()"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(StoreCustomizerComponentUtil__uget_logUtil(this)), jr_concat(jr_str("View or component that was modified by a Customizer: "), jm_getName_0(l_nextTransformInfoInterface)), this, jr_str("generateModifiedViews()"))
                 if (jexc != 0) {
     break
     }
@@ -125,43 +137,46 @@ fn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterfa
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList(this: int, p_abeClientInformation: int, p_transformInfoInterface: int, p_allViewsToBeModifiedVector: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_transformInfoInterface: int = p_transformInfoInterface
-    var l_allViewsToBeModifiedVector: int = p_allViewsToBeModifiedVector
-        var l_customizerUtil: int = CustomizerUtil__s_getInstance_0()
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_transformInfoInterface: int = jr_lhold(2, p_transformInfoInterface)
+    var l_allViewsToBeModifiedVector: int = jr_lhold(3, p_allViewsToBeModifiedVector)
+        var l_customizerUtil: int = jr_lset(4, CustomizerUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_allViewsToBeModifiedVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71251: bool = true
+            var jfirst_N71283: bool = true
             for true {
-                if (!jfirst_N71251) {
+                if (!jfirst_N71283) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71251 = false
+                jfirst_N71283 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_nextTransformInfoInterface: int = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_nextTransformInfoInterface: int = jr_lset(5, jm_get_1__hI(l_allViewsToBeModifiedVector, l_index))
             if (jexc != 0) {
     break
     }
-            var l_specifiedTransformInfoInterface: int = jm_getTransformInfoInterfaceToCustomize_2__hOO__xTransformInfoInterface_TransformInfo(l_customizerUtil, l_transformInfoInterface, l_nextTransformInfoInterface)
+            var l_specifiedTransformInfoInterface: int = jr_lset(6, jm_getTransformInfoInterfaceToCustomize_2__hOO__xTransformInfoInterface_TransformInfo(l_customizerUtil, l_transformInfoInterface, l_nextTransformInfoInterface))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil(this), jr_concat(jr_str("Retrieved: "), jm_getName_0(l_specifiedTransformInfoInterface)), this, jr_str("generateModifiedViews()"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(StoreCustomizerComponentUtil__uget_logUtil(this)), jr_concat(jr_str("Retrieved: "), jm_getName_0(l_specifiedTransformInfoInterface)), this, jr_str("generateModifiedViews()"))
                 if (jexc != 0) {
     break
     }
@@ -176,8 +191,8 @@ fn StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterf
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

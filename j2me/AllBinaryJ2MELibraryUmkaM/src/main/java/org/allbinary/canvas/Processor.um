@@ -22,16 +22,24 @@ fn Processor__sget_SINGLETON(): int {
 }
 fn Processor__sset_SINGLETON(v: int): int {
     Processor__clinit()
-    Processor__sv_SINGLETON = v
+    Processor__sv_SINGLETON = jr_swap(Processor__sv_SINGLETON, v)
     return v
 }
 fn Processor__clinit(): int {
     if (Processor__sinit != 0) {
+        if (Processor__sinit == 2) {
+            return jr_noClassDef(jcid_Processor)
+        }
         return 0
     }
     Processor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Processor__sv_SINGLETON = Processor__new_0()
+    Processor__sv_SINGLETON = jr_swap(Processor__sv_SINGLETON, Processor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        Processor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Processor__initFields(this: int): int {

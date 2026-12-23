@@ -15,6 +15,7 @@
 
 // jclass RegistrationConfiguration extends Object
 // jfield RegistrationConfiguration registrationCode NAME
+// jfieldref RegistrationConfiguration registrationCode NAME
 var RegistrationConfiguration__sinit: int = 0
 var RegistrationConfiguration__sv_SINGLETON: int = 0
 fn RegistrationConfiguration__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn RegistrationConfiguration__sget_SINGLETON(): int {
 }
 fn RegistrationConfiguration__sset_SINGLETON(v: int): int {
     RegistrationConfiguration__clinit()
-    RegistrationConfiguration__sv_SINGLETON = v
+    RegistrationConfiguration__sv_SINGLETON = jr_swap(RegistrationConfiguration__sv_SINGLETON, v)
     return v
 }
 fn RegistrationConfiguration__clinit(): int {
     if (RegistrationConfiguration__sinit != 0) {
+        if (RegistrationConfiguration__sinit == 2) {
+            return jr_noClassDef(jcid_RegistrationConfiguration)
+        }
         return 0
     }
     RegistrationConfiguration__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RegistrationConfiguration__sv_SINGLETON = RegistrationConfiguration__new_0()
+    RegistrationConfiguration__sv_SINGLETON = jr_swap(RegistrationConfiguration__sv_SINGLETON, RegistrationConfiguration__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RegistrationConfiguration__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RegistrationConfiguration__initFields(this: int): int {
@@ -77,7 +86,9 @@ fn RegistrationConfiguration__m_write_0(this: int): int {
     return 0
 }
 fn RegistrationConfiguration__m_toString_0(this: int): int {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Registration Code: ")), jm_getRegistrationCode_0(this)))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Registration Code: "))), jm_getRegistrationCode_0(this))))
 }
 fn RegistrationConfiguration__m_setRegistrationCode_1__pS(this: int, p_registrationCode: int): int {
     var l_registrationCode: int = p_registrationCode

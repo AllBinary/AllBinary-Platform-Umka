@@ -15,6 +15,7 @@
 
 // jclass InputTypeData extends Object
 // jfield InputTypeData NAME
+// jfieldref InputTypeData NAME
 var InputTypeData__sinit: int = 0
 var InputTypeData__sv_instance: int = 0
 fn InputTypeData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InputTypeData__sget_instance(): int {
 }
 fn InputTypeData__sset_instance(v: int): int {
     InputTypeData__clinit()
-    InputTypeData__sv_instance = v
+    InputTypeData__sv_instance = jr_swap(InputTypeData__sv_instance, v)
     return v
 }
 fn InputTypeData__clinit(): int {
     if (InputTypeData__sinit != 0) {
+        if (InputTypeData__sinit == 2) {
+            return jr_noClassDef(jcid_InputTypeData)
+        }
         return 0
     }
     InputTypeData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InputTypeData__sv_instance = InputTypeData__new_0()
+    InputTypeData__sv_instance = jr_swap(InputTypeData__sv_instance, InputTypeData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InputTypeData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputTypeData__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass PickedUpLayerTypeFactory extends Object
 // jfield PickedUpLayerTypeFactory NONE BEAM MINE PROJECTILE ENHANCEMENT MORPH PART HEAL LIFE POINTS
+// jfieldref PickedUpLayerTypeFactory NONE BEAM MINE PROJECTILE ENHANCEMENT MORPH PART HEAL LIFE POINTS
 var PickedUpLayerTypeFactory__sinit: int = 0
 var PickedUpLayerTypeFactory__sv_instance: int = 0
 fn PickedUpLayerTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PickedUpLayerTypeFactory__sget_instance(): int {
 }
 fn PickedUpLayerTypeFactory__sset_instance(v: int): int {
     PickedUpLayerTypeFactory__clinit()
-    PickedUpLayerTypeFactory__sv_instance = v
+    PickedUpLayerTypeFactory__sv_instance = jr_swap(PickedUpLayerTypeFactory__sv_instance, v)
     return v
 }
 fn PickedUpLayerTypeFactory__clinit(): int {
     if (PickedUpLayerTypeFactory__sinit != 0) {
+        if (PickedUpLayerTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PickedUpLayerTypeFactory)
+        }
         return 0
     }
     PickedUpLayerTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PickedUpLayerTypeFactory__sv_instance = PickedUpLayerTypeFactory__new_0()
+    PickedUpLayerTypeFactory__sv_instance = jr_swap(PickedUpLayerTypeFactory__sv_instance, PickedUpLayerTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PickedUpLayerTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PickedUpLayerTypeFactory__initFields(this: int): int {

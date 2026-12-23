@@ -15,6 +15,7 @@
 
 // jclass GraphicsStrings extends Object
 // jfield GraphicsStrings ANIMATION ANGLE MOVEMENT_ANGLE ROTATION OPACITY HTML WIDTH HEIGHT
+// jfieldref GraphicsStrings ANIMATION ANGLE MOVEMENT_ANGLE ROTATION OPACITY HTML WIDTH HEIGHT
 var GraphicsStrings__sinit: int = 0
 var GraphicsStrings__sv_instance: int = 0
 fn GraphicsStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GraphicsStrings__sget_instance(): int {
 }
 fn GraphicsStrings__sset_instance(v: int): int {
     GraphicsStrings__clinit()
-    GraphicsStrings__sv_instance = v
+    GraphicsStrings__sv_instance = jr_swap(GraphicsStrings__sv_instance, v)
     return v
 }
 fn GraphicsStrings__clinit(): int {
     if (GraphicsStrings__sinit != 0) {
+        if (GraphicsStrings__sinit == 2) {
+            return jr_noClassDef(jcid_GraphicsStrings)
+        }
         return 0
     }
     GraphicsStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GraphicsStrings__sv_instance = GraphicsStrings__new_0()
+    GraphicsStrings__sv_instance = jr_swap(GraphicsStrings__sv_instance, GraphicsStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GraphicsStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GraphicsStrings__initFields(this: int): int {

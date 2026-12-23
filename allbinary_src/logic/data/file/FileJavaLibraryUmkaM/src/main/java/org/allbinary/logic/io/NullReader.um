@@ -22,16 +22,24 @@ fn NullReader__sget_NULL_READER(): int {
 }
 fn NullReader__sset_NULL_READER(v: int): int {
     NullReader__clinit()
-    NullReader__sv_NULL_READER = v
+    NullReader__sv_NULL_READER = jr_swap(NullReader__sv_NULL_READER, v)
     return v
 }
 fn NullReader__clinit(): int {
     if (NullReader__sinit != 0) {
+        if (NullReader__sinit == 2) {
+            return jr_noClassDef(jcid_NullReader)
+        }
         return 0
     }
     NullReader__sinit = 1
+    jx0 := jexc
     Reader__clinit()
-    NullReader__sv_NULL_READER = NullReader__new_0()
+    NullReader__sv_NULL_READER = jr_swap(NullReader__sv_NULL_READER, NullReader__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullReader__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullReader__initFields(this: int): int {

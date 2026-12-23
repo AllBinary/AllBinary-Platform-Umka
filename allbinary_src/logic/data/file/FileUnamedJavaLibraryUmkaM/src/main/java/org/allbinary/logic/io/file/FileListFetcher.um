@@ -15,6 +15,7 @@
 
 // jclass FileListFetcher extends Object
 // jfield FileListFetcher subDirectory
+// jfieldref FileListFetcher subDirectory
 var FileListFetcher__sinit: int = 0
 var FileListFetcher__sv_instance: int = 0
 fn FileListFetcher__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FileListFetcher__sget_instance(): int {
 }
 fn FileListFetcher__sset_instance(v: int): int {
     FileListFetcher__clinit()
-    FileListFetcher__sv_instance = v
+    FileListFetcher__sv_instance = jr_swap(FileListFetcher__sv_instance, v)
     return v
 }
 fn FileListFetcher__clinit(): int {
     if (FileListFetcher__sinit != 0) {
+        if (FileListFetcher__sinit == 2) {
+            return jr_noClassDef(jcid_FileListFetcher)
+        }
         return 0
     }
     FileListFetcher__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileListFetcher__sv_instance = FileListFetcher__new_0()
+    FileListFetcher__sv_instance = jr_swap(FileListFetcher__sv_instance, FileListFetcher__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FileListFetcher__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileListFetcher__initFields(this: int): int {
@@ -63,46 +72,49 @@ fn FileListFetcher__s_getInstance_0(): int {
         return FileListFetcher__sget_instance()
 }
 fn FileListFetcher__m_getFiles_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        var jret_N68931: int = 0
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+        var jret_N68935: int = 0
         for true {
-            var l_files: int = jm_search_1__hU(FileListFetcher__uget_subDirectory(this), AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(3, jm_search_1__hU(jr_tmp(FileListFetcher__uget_subDirectory(this)), AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N68931 = l_files
+            jret_N68935 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68931
+    return jr_fret(jret_N68935)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getFiles_2__pSA__xString_StringA(this: int, p_path: int, p_includeExtensions: int): int {
-    var l_path: int = p_path
-    var l_includeExtensions: int = p_includeExtensions
-        var jret_N69228: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+    var l_includeExtensions: int = jr_lhold(3, p_includeExtensions)
+        var jret_N69246: int = 0
         for true {
-            var l_includeExtensionBasicArrayList: int = BasicArrayListD__new_0()
+            var l_includeExtensionBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -112,15 +124,16 @@ fn FileListFetcher__m_getFiles_2__pSA__xString_StringA(this: int, p_path: int, p
     }
             {
                 var l_index: int = 0
-                var jfirst_N69330: bool = true
+                var jfirst_N69349: bool = true
                 for true {
-                    if (!jfirst_N69330) {
+                    if (!jfirst_N69349) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69330 = false
+                    jfirst_N69349 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index))
                 if (jexc != 0) {
     break
@@ -130,47 +143,48 @@ fn FileListFetcher__m_getFiles_2__pSA__xString_StringA(this: int, p_path: int, p
             if (jexc != 0) {
     break
     }
-            var l_visitorFileFilter: int = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+            var l_visitorFileFilter: int = jr_lset(5, VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList)))
             if (jexc != 0) {
     break
     }
-            var l_files: int = jm_search_2__hOU(FileListFetcher__uget_subDirectory(this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(6, jm_search_2__hOU(jr_tmp(FileListFetcher__uget_subDirectory(this)), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N69228 = l_files
+            jret_N69246 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69228
+    return jr_fret(jret_N69246)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getFiles_2__pSS(this: int, p_path: int, p_includeExtension: int): int {
-    var l_path: int = p_path
-    var l_includeExtension: int = p_includeExtension
-        var jret_N69861: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+    var l_includeExtension: int = jr_lhold(3, p_includeExtension)
+        var jret_N69899: int = 0
         for true {
-            var l_includeExtensionBasicArrayList: int = BasicArrayListD__new_0()
+            var l_includeExtensionBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -178,48 +192,49 @@ fn FileListFetcher__m_getFiles_2__pSS(this: int, p_path: int, p_includeExtension
             if (jexc != 0) {
     break
     }
-            var l_visitorFileFilter: int = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+            var l_visitorFileFilter: int = jr_lset(5, VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList)))
             if (jexc != 0) {
     break
     }
-            var l_files: int = jm_search_2__hOU(FileListFetcher__uget_subDirectory(this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(6, jm_search_2__hOU(jr_tmp(FileListFetcher__uget_subDirectory(this)), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N69861 = l_files
+            jret_N69899 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69861
+    return jr_fret(jret_N69899)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getFiles_3__pSSS(this: int, p_path: int, p_pathIncludes: int, p_includeExtension: int): int {
-    var l_path: int = p_path
-    var l_pathIncludes: int = p_pathIncludes
-    var l_includeExtension: int = p_includeExtension
-        var jret_N70348: int = 0
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+    var l_pathIncludes: int = jr_lhold(3, p_pathIncludes)
+    var l_includeExtension: int = jr_lhold(4, p_includeExtension)
+        var jret_N70406: int = 0
         for true {
-            var l_includeExtensionBasicArrayList: int = BasicArrayListD__new_0()
+            var l_includeExtensionBasicArrayList: int = jr_lset(5, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -227,47 +242,48 @@ fn FileListFetcher__m_getFiles_3__pSSS(this: int, p_path: int, p_pathIncludes: i
             if (jexc != 0) {
     break
     }
-            var l_visitorFileFilter: int = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(l_includeExtensionBasicArrayList, l_pathIncludes))
+            var l_visitorFileFilter: int = jr_lset(6, VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(l_includeExtensionBasicArrayList, l_pathIncludes)))
             if (jexc != 0) {
     break
     }
-            var l_files: int = jm_search_2__hOU(FileListFetcher__uget_subDirectory(this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(7, jm_search_2__hOU(jr_tmp(FileListFetcher__uget_subDirectory(this)), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N70348 = l_files
+            jret_N70406 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70348
+    return jr_fret(jret_N70406)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA(this: int, p_path: int, p_includeExtensions: int): int {
-    var l_path: int = p_path
-    var l_includeExtensions: int = p_includeExtensions
-        var jret_N70868: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+    var l_includeExtensions: int = jr_lhold(3, p_includeExtensions)
+        var jret_N70947: int = 0
         for true {
-            var l_includeExtensionBasicArrayList: int = BasicArrayListD__new_0()
+            var l_includeExtensionBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -277,15 +293,16 @@ fn FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA(this: int, p_path:
     }
             {
                 var l_index: int = 0
-                var jfirst_N70970: bool = true
+                var jfirst_N71050: bool = true
                 for true {
-                    if (!jfirst_N70970) {
+                    if (!jfirst_N71050) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N70970 = false
+                    jfirst_N71050 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index))
                 if (jexc != 0) {
     break
@@ -295,47 +312,48 @@ fn FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA(this: int, p_path:
             if (jexc != 0) {
     break
     }
-            var l_visitorFileFilter: int = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+            var l_visitorFileFilter: int = jr_lset(5, VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList)))
             if (jexc != 0) {
     break
     }
-            var l_files: int = jm_search_2__hOU(FileListFetcher__uget_subDirectory(this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(6, jm_search_2__hOU(jr_tmp(FileListFetcher__uget_subDirectory(this)), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N70868 = l_files
+            jret_N70947 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70868
+    return jr_fret(jret_N70947)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getTrackedFiles_2__pSS(this: int, p_path: int, p_includeExtension: int): int {
-    var l_path: int = p_path
-    var l_includeExtension: int = p_includeExtension
-        var jret_N71501: int = 0
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+    var l_includeExtension: int = jr_lhold(3, p_includeExtension)
+        var jret_N71600: int = 0
         for true {
-            var l_includeExtensionBasicArrayList: int = BasicArrayListD__new_0()
+            var l_includeExtensionBasicArrayList: int = jr_lset(4, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -343,78 +361,78 @@ fn FileListFetcher__m_getTrackedFiles_2__pSS(this: int, p_path: int, p_includeEx
             if (jexc != 0) {
     break
     }
-            var l_visitorFileFilter: int = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+            var l_visitorFileFilter: int = jr_lset(5, VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList)))
             if (jexc != 0) {
     break
     }
-            var l_files: int = jm_search_2__hOU(FileListFetcher__uget_subDirectory(this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(6, jm_search_2__hOU(jr_tmp(FileListFetcher__uget_subDirectory(this)), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N71501 = l_files
+            jret_N71600 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(7)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71501
+    return jr_fret(jret_N71600)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn FileListFetcher__m_getDirectories_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        var jret_N71988: int = 0
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_path: int = jr_lhold(2, p_path)
+        var jret_N72107: int = 0
         for true {
-            var l_visitorFileFilter: int = VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0())
+            var l_visitorFileFilter: int = jr_lset(3, VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0()))
             if (jexc != 0) {
     break
     }
-            var l_files: int = jm_search_2__hOU(FileListFetcher__uget_subDirectory(this), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path))
+            var l_files: int = jr_lset(4, jm_search_2__hOU(jr_tmp(FileListFetcher__uget_subDirectory(this)), l_visitorFileFilter, AbFile__s_createAbFile_1__hS(l_path)))
             if (jexc != 0) {
     break
     }
-            jret_N71988 = l_files
+            jret_N72107 = l_files
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: ")), jm_getMessage_0(l_e)))
+            jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\nMsg: "), 1, 0), jm_getMessage_0(l_e), 1, 0)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71988
+    return jr_fret(jret_N72107)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 

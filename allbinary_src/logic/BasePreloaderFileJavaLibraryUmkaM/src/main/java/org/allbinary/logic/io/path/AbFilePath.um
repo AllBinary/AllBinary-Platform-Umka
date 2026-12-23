@@ -17,46 +17,56 @@
 var AbFilePath__sinit: int = 0
 fn AbFilePath__clinit(): int {
     if (AbFilePath__sinit != 0) {
+        if (AbFilePath__sinit == 2) {
+            return jr_noClassDef(jcid_AbFilePath)
+        }
         return 0
     }
     AbFilePath__sinit = 1
+    jx0 := jexc
     AbPath__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbFilePath__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbFilePath__initFields(this: int): int {
     return 0
 }
 fn AbFilePath__init_1(this: int, p_aPath: int): int {
-    var l_aPath: int = p_aPath
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_aPath: int = jr_lhold(1, p_aPath)
         AbPath__init_2(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbFilePath__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pathData: int = AbPathData__s_getInstance_0()
+        var l_pathData: int = jr_lset(2, AbPathData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_abPathUtil: int = PathUtil__s_getInstance_0()
+        var l_abPathUtil: int = jr_lset(3, PathUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbFilePath__uset_schema(this, jm_getSchema_1__hS(this, l_aPath))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setName_1__hS(this, jm_getNameFromPath_1__hS(l_pathData, l_aPath))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setPath_1__hS(this, jm_adjust_1__hS(l_abPathUtil, jm_getPathFromPath_1__hS(this, jm_toString_0(jm_removeNameFromPath_1__hS(l_abPathUtil, l_aPath)))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFilePath__new_1(p_aPath: int): int {
     AbFilePath__clinit()

@@ -22,16 +22,24 @@ fn VectorUtil__sget_instance(): int {
 }
 fn VectorUtil__sset_instance(v: int): int {
     VectorUtil__clinit()
-    VectorUtil__sv_instance = v
+    VectorUtil__sv_instance = jr_swap(VectorUtil__sv_instance, v)
     return v
 }
 fn VectorUtil__clinit(): int {
     if (VectorUtil__sinit != 0) {
+        if (VectorUtil__sinit == 2) {
+            return jr_noClassDef(jcid_VectorUtil)
+        }
         return 0
     }
     VectorUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VectorUtil__sv_instance = VectorUtil__new_0()
+    VectorUtil__sv_instance = jr_swap(VectorUtil__sv_instance, VectorUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        VectorUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VectorUtil__initFields(this: int): int {
@@ -58,14 +66,18 @@ fn VectorUtil__s_getInstance_0(): int {
         return VectorUtil__sget_instance()
 }
 fn VectorUtil__m_getSize_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
-        var l_vector: int = l_anyType
-        return jm_size_0(l_vector)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        var l_vector: int = jr_lset(2, l_anyType)
+        return jr_fret(jm_size_0(l_vector))
 }
 fn VectorUtil__m_elementAt_2__pOI__xAny_int(this: int, p_anyType: int, p_index: int): int {
-    var l_anyType: int = p_anyType
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
     var l_index: int = p_index
-        var l_vector: int = l_anyType
-        return jm_elementAt_1__hI(l_vector, l_index)
+        var l_vector: int = jr_lset(2, l_anyType)
+        return jr_fret(jm_elementAt_1__hI(l_vector, l_index))
 }
 

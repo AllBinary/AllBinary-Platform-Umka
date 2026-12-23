@@ -15,13 +15,22 @@
 
 // jclass ArcedMultiBeamWeaponPart extends BasicWeaponPart
 // jfield ArcedMultiBeamWeaponPart weaponLayerCircularStaticPool total TOTAL_ANGLE
+// jfieldref ArcedMultiBeamWeaponPart weaponLayerCircularStaticPool
 var ArcedMultiBeamWeaponPart__sinit: int = 0
 fn ArcedMultiBeamWeaponPart__clinit(): int {
     if (ArcedMultiBeamWeaponPart__sinit != 0) {
+        if (ArcedMultiBeamWeaponPart__sinit == 2) {
+            return jr_noClassDef(jcid_ArcedMultiBeamWeaponPart)
+        }
         return 0
     }
     ArcedMultiBeamWeaponPart__sinit = 1
+    jx0 := jexc
     BasicWeaponPart__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ArcedMultiBeamWeaponPart__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ArcedMultiBeamWeaponPart__initFields(this: int): int {
@@ -32,24 +41,26 @@ fn ArcedMultiBeamWeaponPart__initFields(this: int): int {
     return 0
 }
 fn ArcedMultiBeamWeaponPart__init_7(this: int, p_animationInterface: int, p_sourceLayerInterface: int, p_weaponLayerCircularStaticPool: int, p_total: int, p_weaponProperties: int, p_scoreableInterface: int, p_relativeRelationship: int): int {
-    var l_animationInterface: int = p_animationInterface
-    var l_sourceLayerInterface: int = p_sourceLayerInterface
-    var l_weaponLayerCircularStaticPool: int = p_weaponLayerCircularStaticPool
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_animationInterface: int = jr_lhold(1, p_animationInterface)
+    var l_sourceLayerInterface: int = jr_lhold(2, p_sourceLayerInterface)
+    var l_weaponLayerCircularStaticPool: int = jr_lhold(3, p_weaponLayerCircularStaticPool)
     var l_total: int = p_total
-    var l_weaponProperties: int = p_weaponProperties
-    var l_scoreableInterface: int = p_scoreableInterface
-    var l_relativeRelationship: int = p_relativeRelationship
+    var l_weaponProperties: int = jr_lhold(4, p_weaponProperties)
+    var l_scoreableInterface: int = jr_lhold(5, p_scoreableInterface)
+    var l_relativeRelationship: int = jr_lhold(6, p_relativeRelationship)
         BasicWeaponPart__init_5(this, l_animationInterface, l_sourceLayerInterface, l_weaponProperties, l_scoreableInterface, l_relativeRelationship)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ArcedMultiBeamWeaponPart__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ArcedMultiBeamWeaponPart__uset_total(this, l_total)
         ArcedMultiBeamWeaponPart__uset_weaponLayerCircularStaticPool(this, l_weaponLayerCircularStaticPool)
-    return 0
+    return jr_fret(0)
 }
 fn ArcedMultiBeamWeaponPart__new_7(p_animationInterface: int, p_sourceLayerInterface: int, p_weaponLayerCircularStaticPool: int, p_total: int, p_weaponProperties: int, p_scoreableInterface: int, p_relativeRelationship: int): int {
     ArcedMultiBeamWeaponPart__clinit()
@@ -61,30 +72,33 @@ fn ArcedMultiBeamWeaponPart__new_7(p_animationInterface: int, p_sourceLayerInter
     return this
 }
 fn ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface(this: int, p_allbinaryLayerManager: int, p_angle: int, p_otherAngle: int, p_weaponProperties: int, p_scoreableInterface: int): int {
-    var l_allbinaryLayerManager: int = p_allbinaryLayerManager
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_allbinaryLayerManager: int = jr_lhold(1, p_allbinaryLayerManager)
     var l_angle: int = p_angle
     var l_otherAngle: int = p_otherAngle
-    var l_weaponProperties: int = p_weaponProperties
-    var l_scoreableInterface: int = p_scoreableInterface
+    var l_weaponProperties: int = jr_lhold(2, p_weaponProperties)
+    var l_scoreableInterface: int = jr_lhold(3, p_scoreableInterface)
         var l_increment: int = jr_i16((jidiv((ji(ArcedMultiBeamWeaponPart__uget_total(this) - 1)), ArcedMultiBeamWeaponPart__uget_TOTAL_ANGLE(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_minAngle: int = jr_i16((ji(l_angle - (jishr((ji(l_increment * ArcedMultiBeamWeaponPart__uget_total(this))), 1)))))
         var l_next: int = 0
-        var l_weaponLayer: int = 0
+        var l_weaponLayer: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N73890: bool = true
+            var jfirst_N73911: bool = true
             for true {
-                if (!jfirst_N73890) {
+                if (!jfirst_N73911) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73890 = false
+                jfirst_N73911 = false
                 if (!jt(jb(l_index < ArcedMultiBeamWeaponPart__uget_total(this)))) {
                     break
                 }
-            l_weaponLayer = jm_getInstanceWeaponLayer_8__hUIIIIIOO(ArcedMultiBeamWeaponPart__uget_weaponLayerCircularStaticPool(this), jm_getOwnerLayerInterface_0(this), jm_getX_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)), jm_getY_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)), 0, (ji(l_minAngle + l_increment)), l_otherAngle, l_weaponProperties, l_scoreableInterface)
+            if jpendN > 0 { jr_safe() }
+            l_weaponLayer = jr_lset(4, jm_getInstanceWeaponLayer_8__hUIIIIIOO(jr_tmp(ArcedMultiBeamWeaponPart__uget_weaponLayerCircularStaticPool(this)), jr_tmp(jm_getOwnerLayerInterface_0(this)), jm_getX_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)), jm_getY_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)), 0, (ji(l_minAngle + l_increment)), l_otherAngle, l_weaponProperties, l_scoreableInterface))
             if (jexc != 0) {
     break
     }
@@ -96,8 +110,8 @@ fn ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_sh
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

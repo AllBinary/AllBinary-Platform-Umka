@@ -17,26 +17,36 @@
 var TaxValidationView__sinit: int = 0
 fn TaxValidationView__clinit(): int {
     if (TaxValidationView__sinit != 0) {
+        if (TaxValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_TaxValidationView)
+        }
         return 0
     }
     TaxValidationView__sinit = 1
+    jx0 := jexc
     ShippingAddressView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TaxValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TaxValidationView__initFields(this: int): int {
     return 0
 }
 fn TaxValidationView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         ShippingAddressView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TaxValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TaxValidationView__new_1(p_transformInfoInterface: int): int {
     TaxValidationView__clinit()
@@ -48,39 +58,42 @@ fn TaxValidationView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn TaxValidationView__m_isValid_0(this: int): int {
-        var l_billingAddressesEntity: int = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_billingAddressesEntity: int = jr_lset(1, ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_streetAddressList: int = jm_get_0(l_billingAddressesEntity)
+        var l_streetAddressList: int = jr_lset(2, jm_get_0(l_billingAddressesEntity))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_streetAddressList == 0)) {
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         var l_size: int = jm_size_0(l_streetAddressList)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N73710: bool = true
+            var jfirst_N73725: bool = true
             for true {
-                if (!jfirst_N73710) {
+                if (!jfirst_N73725) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N73710 = false
+                jfirst_N73725 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_aStreetAddress: int = jm_get_1__hI(l_streetAddressList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_aStreetAddress: int = jr_lset(3, jm_get_1__hI(l_streetAddressList, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0)) && jexc == 0 {
                 TaxValidationView__uset_streetAddress(this, l_aStreetAddress)
-                return Boolean__s_valueOf_1__hZ(1)
+                return jr_fret(Boolean__s_valueOf_1__hZ(1))
             }
             if (jexc != 0) {
     break
@@ -88,12 +101,14 @@ fn TaxValidationView__m_isValid_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Boolean__s_valueOf_1__hZ(0)
+        return jr_fret(Boolean__s_valueOf_1__hZ(0))
 }
 fn TaxValidationView__m_validationInfo_0(this: int): int {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn TaxValidationView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -103,6 +118,8 @@ fn TaxValidationView__m_toValidationInfoNode_1__pO__xDocument(this: int, p_docum
         return 0
 }
 fn TaxValidationView__m_getTransformInfoInterface_0(this: int): int {
-        return ShippingAddressView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ShippingAddressView__m_getTransformInfoInterface_0(this))
 }
 

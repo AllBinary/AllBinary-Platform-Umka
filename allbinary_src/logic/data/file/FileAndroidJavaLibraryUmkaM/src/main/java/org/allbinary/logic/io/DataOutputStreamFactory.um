@@ -22,16 +22,24 @@ fn DataOutputStreamFactory__sget_instance(): int {
 }
 fn DataOutputStreamFactory__sset_instance(v: int): int {
     DataOutputStreamFactory__clinit()
-    DataOutputStreamFactory__sv_instance = v
+    DataOutputStreamFactory__sv_instance = jr_swap(DataOutputStreamFactory__sv_instance, v)
     return v
 }
 fn DataOutputStreamFactory__clinit(): int {
     if (DataOutputStreamFactory__sinit != 0) {
+        if (DataOutputStreamFactory__sinit == 2) {
+            return jr_noClassDef(jcid_DataOutputStreamFactory)
+        }
         return 0
     }
     DataOutputStreamFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DataOutputStreamFactory__sv_instance = DataOutputStreamFactory__new_0()
+    DataOutputStreamFactory__sv_instance = jr_swap(DataOutputStreamFactory__sv_instance, DataOutputStreamFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DataOutputStreamFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DataOutputStreamFactory__initFields(this: int): int {
@@ -58,32 +66,36 @@ fn DataOutputStreamFactory__s_getInstance_0(): int {
         return DataOutputStreamFactory__sget_instance()
 }
 fn DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile(this: int, p_file: int): int {
-    var l_file: int = p_file
-        var l_idFileOutputStream: int = AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+        var l_idFileOutputStream: int = jr_lset(2, AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile(l_file))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_idOutData: int = AbDataOutputStream__new_1(l_idFileOutputStream)
+        var l_idOutData: int = jr_lset(3, AbDataOutputStream__new_1(l_idFileOutputStream))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_idOutData
+        return jr_fret(l_idOutData)
 }
 fn DataOutputStreamFactory__m_getInstance_2__pSS(this: int, p_filePath: int, p_fileName: int): int {
-    var l_filePath: int = p_filePath
-    var l_fileName: int = p_fileName
-        var l_fileStreamFactory: int = FileStreamFactory__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
+    var l_fileName: int = jr_lhold(2, p_fileName)
+        var l_fileStreamFactory: int = jr_lset(3, FileStreamFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_fileOutputStream: int = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, l_filePath, l_fileName)
+        var l_fileOutputStream: int = jr_lset(4, jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, l_filePath, l_fileName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_idOutData: int = AbDataOutputStream__new_1(l_fileOutputStream)
+        var l_idOutData: int = jr_lset(5, AbDataOutputStream__new_1(l_fileOutputStream))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_idOutData
+        return jr_fret(l_idOutData)
 }
 

@@ -17,10 +17,18 @@
 var GameLayerUtil__sinit: int = 0
 fn GameLayerUtil__clinit(): int {
     if (GameLayerUtil__sinit != 0) {
+        if (GameLayerUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameLayerUtil)
+        }
         return 0
     }
     GameLayerUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameLayerUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameLayerUtil__initFields(this: int): int {
@@ -47,17 +55,18 @@ fn GameLayerUtil__new_0(): int {
     return this
 }
 fn GameLayerUtil__s_isOnScreen_1__pO(p_layer: int): int {
+    jr_fenter2(0, 3)
     GameLayerUtil__clinit()
-    var l_layer: int = p_layer
-        var l_displayInfo: int = DisplayInfoSingleton__s_getInstance_0()
+    var l_layer: int = jr_lhold(0, p_layer)
+        var l_displayInfo: int = jr_lset(1, DisplayInfoSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_viewPosition: int = jm_getViewPosition_0(l_layer)
+        var l_viewPosition: int = jr_lset(2, jm_getViewPosition_0(l_layer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return GameLayerUtil__s_isInside_8__hIIIIIIII(jm_getX_0(l_viewPosition), jm_getY_0(l_viewPosition), jm_getX2_0(l_viewPosition), jm_getY2_0(l_viewPosition), 0, 0, jm_getLastWidth_0(l_displayInfo), jm_getLastHeight_0(l_displayInfo))
+        return jr_fret(GameLayerUtil__s_isInside_8__hIIIIIIII(jm_getX_0(l_viewPosition), jm_getY_0(l_viewPosition), jm_getX2_0(l_viewPosition), jm_getY2_0(l_viewPosition), 0, 0, jm_getLastWidth_0(l_displayInfo), jm_getLastHeight_0(l_displayInfo)))
 }
 fn GameLayerUtil__s_isInside_8__pIIIIIIII(p_rectX1: int, p_rectY1: int, p_rectX2: int, p_rectY2: int, p_rect2X1: int, p_rect2Y1: int, p_rect2X2: int, p_rect2Y2: int): int {
     GameLayerUtil__clinit()

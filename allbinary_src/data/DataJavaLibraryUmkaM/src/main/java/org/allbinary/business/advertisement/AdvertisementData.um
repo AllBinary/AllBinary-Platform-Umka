@@ -15,6 +15,7 @@
 
 // jclass AdvertisementData extends Object
 // jfield AdvertisementData NAME DESCRIPTION
+// jfieldref AdvertisementData NAME DESCRIPTION
 var AdvertisementData__sinit: int = 0
 var AdvertisementData__sv_instance: int = 0
 fn AdvertisementData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AdvertisementData__sget_instance(): int {
 }
 fn AdvertisementData__sset_instance(v: int): int {
     AdvertisementData__clinit()
-    AdvertisementData__sv_instance = v
+    AdvertisementData__sv_instance = jr_swap(AdvertisementData__sv_instance, v)
     return v
 }
 fn AdvertisementData__clinit(): int {
     if (AdvertisementData__sinit != 0) {
+        if (AdvertisementData__sinit == 2) {
+            return jr_noClassDef(jcid_AdvertisementData)
+        }
         return 0
     }
     AdvertisementData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AdvertisementData__sv_instance = AdvertisementData__new_0()
+    AdvertisementData__sv_instance = jr_swap(AdvertisementData__sv_instance, AdvertisementData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AdvertisementData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AdvertisementData__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass OpenGLImageCache extends ImageCache
 // jfield OpenGLImageCache imageCache preResourceImageUtil gl lock list renderer
+// jfieldref OpenGLImageCache imageCache preResourceImageUtil gl lock list renderer
 var OpenGLImageCache__sinit: int = 0
 fn OpenGLImageCache__clinit(): int {
     if (OpenGLImageCache__sinit != 0) {
+        if (OpenGLImageCache__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLImageCache)
+        }
         return 0
     }
     OpenGLImageCache__sinit = 1
+    jx0 := jexc
     ImageCache__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLImageCache__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLImageCache__initFields(this: int): int {
@@ -77,21 +86,24 @@ fn OpenGLImageCache__m_addListener_1__pO__xAny(this: int, p_renderer: int): int 
     return 0
 }
 fn OpenGLImageCache__m_update_1__pO__xGL10(this: int, p_gl: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
         OpenGLImageCache__uset_gl(this, l_gl)
         {
             {
                 var l_index: int = ji(jm_size_0(OpenGLImageCache__uget_list(this)) - 1)
-                var jfirst_N77617: bool = true
+                var jfirst_N77623: bool = true
                 for jexc == 0 {
-                    if (!jfirst_N77617) {
+                    if (!jfirst_N77623) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N77617 = false
+                    jfirst_N77623 = false
                     if (!jt(jb(l_index >= 0))) {
                         break
                     }
-                var l_openGLESImage: int = (jr_aget(jgetf_objectArray(OpenGLImageCache__uget_list(this)), l_index))
+                if jpendN > 0 { jr_safe() }
+                var l_openGLESImage: int = jr_lset(2, (jr_aget(jgetf_objectArray(OpenGLImageCache__uget_list(this)), l_index)))
                 if (jexc != 0) {
     break
     }
@@ -104,13 +116,15 @@ fn OpenGLImageCache__m_update_1__pO__xGL10(this: int, p_gl: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLImageCache__m_createImage_3__pSII(this: int, p_caller: int, p_width: int, p_height: int): int {
-    var l_caller: int = p_caller
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_caller: int = jr_lhold(1, p_caller)
     var l_width: int = p_width
     var l_height: int = p_height
         var l_textureSize: int = l_width
@@ -118,54 +132,59 @@ fn OpenGLImageCache__m_createImage_3__pSII(this: int, p_caller: int, p_width: in
             l_textureSize = l_height
         }
         for jt(jb((jirem(l_textureSize, 4)) != 0)) {
+            if jpendN > 0 { jr_safe() }
             l_textureSize = ji(l_textureSize + 1)
         }
         l_width = l_textureSize
         l_height = l_textureSize
-        var l_image2: int = jm_get_3__hSII(OpenGLImageCache__uget_imageCache(this), l_caller, l_width, l_height)
+        var l_image2: int = jr_lset(2, jm_get_3__hSII(OpenGLImageCache__uget_imageCache(this), l_caller, l_width, l_height))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_image: int = jm_encapsulate_1__hO__xImage(OpenGLImageCache__uget_preResourceImageUtil(this), l_image2)
+        var l_image: int = jr_lset(3, jm_encapsulate_1__hO__xImage(OpenGLImageCache__uget_preResourceImageUtil(this), l_image2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             if jt(jb(l_image != NullImage__sget_NULL_IMAGE())) {
                 jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return l_image
+        return jr_fret(l_image)
 }
 fn OpenGLImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream(this: int, p_key: int, p_inputStream: int): int {
-    var l_key: int = p_key
-    var l_inputStream: int = p_inputStream
-        var l_cachedImage: int = jm_getWithKey_1__hO__xAny(OpenGLImageCache__uget_imageCache(this), l_key)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
+    var l_inputStream: int = jr_lhold(2, p_inputStream)
+        var l_cachedImage: int = jr_lset(3, jm_getWithKey_1__hO__xAny(OpenGLImageCache__uget_imageCache(this), l_key))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_image: int = jm_encapsulate_1__hO__xImage(OpenGLImageCache__uget_preResourceImageUtil(this), l_cachedImage)
+        var l_image: int = jr_lset(4, jm_encapsulate_1__hO__xImage(OpenGLImageCache__uget_preResourceImageUtil(this), l_cachedImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             if jt(jb(l_image != NullImage__sget_NULL_IMAGE())) {
                 jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return l_image
+        return jr_fret(l_image)
 }
 fn OpenGLImageCache__m_getGlP_0(this: int): int {
         return OpenGLImageCache__uget_gl(this)
 }
 fn OpenGLImageCache__m_init_1__pO__xImage(this: int, p_image: int): int {
-    var l_image: int = p_image
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
         for true {
             {
                 if jt(jm_contains_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image)) && jexc == 0 {
@@ -189,16 +208,15 @@ fn OpenGLImageCache__m_init_1__pO__xImage(this: int, p_image: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(OpenGLImageCache__uget_logUtil(this), jgetf_EXCEPTION(OpenGLImageCache__uget_commonStrings(this)), this, jgetf_INIT(OpenGLImageCache__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

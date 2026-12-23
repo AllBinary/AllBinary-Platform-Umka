@@ -22,16 +22,24 @@ fn MidletExitProcessorFactory__sget_instance(): int {
 }
 fn MidletExitProcessorFactory__sset_instance(v: int): int {
     MidletExitProcessorFactory__clinit()
-    MidletExitProcessorFactory__sv_instance = v
+    MidletExitProcessorFactory__sv_instance = jr_swap(MidletExitProcessorFactory__sv_instance, v)
     return v
 }
 fn MidletExitProcessorFactory__clinit(): int {
     if (MidletExitProcessorFactory__sinit != 0) {
+        if (MidletExitProcessorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MidletExitProcessorFactory)
+        }
         return 0
     }
     MidletExitProcessorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MidletExitProcessorFactory__sv_instance = MidletExitProcessorFactory__new_0()
+    MidletExitProcessorFactory__sv_instance = jr_swap(MidletExitProcessorFactory__sv_instance, MidletExitProcessorFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MidletExitProcessorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MidletExitProcessorFactory__initFields(this: int): int {
@@ -58,15 +66,17 @@ fn MidletExitProcessorFactory__s_getInstance_0(): int {
         return MidletExitProcessorFactory__sget_instance()
 }
 fn MidletExitProcessorFactory__m_getExitInstance_1__pO__xMIDlet(this: int, p_midlet: int): int {
-    var l_midlet: int = p_midlet
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_midlet: int = jr_lhold(1, p_midlet)
         if jt(jb(jt(AppletUtil__s_isAppletLoader_1__hO__xMIDlet(l_midlet)) || jt(J2MEUtil__s_isJ2ME_0()))) && jexc == 0 {
-            return Processor__s_getInstance_0()
+            return jr_fret(Processor__s_getInstance_0())
         } else if jexc == 0 {
-            return MidletExitProcessor__new_1(l_midlet)
+            return jr_fret(MidletExitProcessor__new_1(l_midlet))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

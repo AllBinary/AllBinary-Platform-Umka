@@ -17,10 +17,18 @@
 var DebugFactory__sinit: int = 0
 fn DebugFactory__clinit(): int {
     if (DebugFactory__sinit != 0) {
+        if (DebugFactory__sinit == 2) {
+            return jr_noClassDef(jcid_DebugFactory)
+        }
         return 0
     }
     DebugFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        DebugFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DebugFactory__initFields(this: int): int {

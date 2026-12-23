@@ -15,11 +15,19 @@ fn SuperCrypt__sset_KEYMAX(v: int): int {
 }
 fn SuperCrypt__clinit(): int {
     if (SuperCrypt__sinit != 0) {
+        if (SuperCrypt__sinit == 2) {
+            return jr_noClassDef(jcid_SuperCrypt)
+        }
         return 0
     }
     SuperCrypt__sinit = 1
+    jx0 := jexc
     Object__clinit()
     SuperCrypt__sv_KEYMAX = 0
+    if (jexc != 0 && jx0 == 0) {
+        SuperCrypt__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SuperCrypt__initFields(this: int): int {

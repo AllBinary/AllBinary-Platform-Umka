@@ -22,7 +22,7 @@ fn EmailData__sget_SERVER(): int {
 }
 fn EmailData__sset_SERVER(v: int): int {
     EmailData__clinit()
-    EmailData__sv_SERVER = v
+    EmailData__sv_SERVER = jr_swap(EmailData__sv_SERVER, v)
     return v
 }
 var EmailData__sv_NAME: int = 0
@@ -32,7 +32,7 @@ fn EmailData__sget_NAME(): int {
 }
 fn EmailData__sset_NAME(v: int): int {
     EmailData__clinit()
-    EmailData__sv_NAME = v
+    EmailData__sv_NAME = jr_swap(EmailData__sv_NAME, v)
     return v
 }
 var EmailData__sv_FROM: int = 0
@@ -42,7 +42,7 @@ fn EmailData__sget_FROM(): int {
 }
 fn EmailData__sset_FROM(v: int): int {
     EmailData__clinit()
-    EmailData__sv_FROM = v
+    EmailData__sv_FROM = jr_swap(EmailData__sv_FROM, v)
     return v
 }
 var EmailData__sv_TO: int = 0
@@ -52,7 +52,7 @@ fn EmailData__sget_TO(): int {
 }
 fn EmailData__sset_TO(v: int): int {
     EmailData__clinit()
-    EmailData__sv_TO = v
+    EmailData__sv_TO = jr_swap(EmailData__sv_TO, v)
     return v
 }
 var EmailData__sv_CC: int = 0
@@ -62,7 +62,7 @@ fn EmailData__sget_CC(): int {
 }
 fn EmailData__sset_CC(v: int): int {
     EmailData__clinit()
-    EmailData__sv_CC = v
+    EmailData__sv_CC = jr_swap(EmailData__sv_CC, v)
     return v
 }
 var EmailData__sv_BCC: int = 0
@@ -72,7 +72,7 @@ fn EmailData__sget_BCC(): int {
 }
 fn EmailData__sset_BCC(v: int): int {
     EmailData__clinit()
-    EmailData__sv_BCC = v
+    EmailData__sv_BCC = jr_swap(EmailData__sv_BCC, v)
     return v
 }
 var EmailData__sv_SUBJECT: int = 0
@@ -82,7 +82,7 @@ fn EmailData__sget_SUBJECT(): int {
 }
 fn EmailData__sset_SUBJECT(v: int): int {
     EmailData__clinit()
-    EmailData__sv_SUBJECT = v
+    EmailData__sv_SUBJECT = jr_swap(EmailData__sv_SUBJECT, v)
     return v
 }
 var EmailData__sv_CONTENT: int = 0
@@ -92,23 +92,31 @@ fn EmailData__sget_CONTENT(): int {
 }
 fn EmailData__sset_CONTENT(v: int): int {
     EmailData__clinit()
-    EmailData__sv_CONTENT = v
+    EmailData__sv_CONTENT = jr_swap(EmailData__sv_CONTENT, v)
     return v
 }
 fn EmailData__clinit(): int {
     if (EmailData__sinit != 0) {
+        if (EmailData__sinit == 2) {
+            return jr_noClassDef(jcid_EmailData)
+        }
         return 0
     }
     EmailData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EmailData__sv_SERVER = jr_str("EMAIL_SERVER")
-    EmailData__sv_NAME = jr_str("EMAIL_NAME")
-    EmailData__sv_FROM = jr_str("EMAIL_FROM")
-    EmailData__sv_TO = jr_str("EMAIL_TO")
-    EmailData__sv_CC = jr_str("EMAIL_CC")
-    EmailData__sv_BCC = jr_str("EMAIL_BCC")
-    EmailData__sv_SUBJECT = jr_str("EMAIL_SUBJECT")
-    EmailData__sv_CONTENT = jr_str("EMAIL_CONTENT")
+    EmailData__sv_SERVER = jr_swap(EmailData__sv_SERVER, jr_str("EMAIL_SERVER"))
+    EmailData__sv_NAME = jr_swap(EmailData__sv_NAME, jr_str("EMAIL_NAME"))
+    EmailData__sv_FROM = jr_swap(EmailData__sv_FROM, jr_str("EMAIL_FROM"))
+    EmailData__sv_TO = jr_swap(EmailData__sv_TO, jr_str("EMAIL_TO"))
+    EmailData__sv_CC = jr_swap(EmailData__sv_CC, jr_str("EMAIL_CC"))
+    EmailData__sv_BCC = jr_swap(EmailData__sv_BCC, jr_str("EMAIL_BCC"))
+    EmailData__sv_SUBJECT = jr_swap(EmailData__sv_SUBJECT, jr_str("EMAIL_SUBJECT"))
+    EmailData__sv_CONTENT = jr_swap(EmailData__sv_CONTENT, jr_str("EMAIL_CONTENT"))
+    if (jexc != 0 && jx0 == 0) {
+        EmailData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EmailData__initFields(this: int): int {

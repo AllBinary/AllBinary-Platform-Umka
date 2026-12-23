@@ -22,16 +22,24 @@ fn DropLayerProcessor__sget_LAYER_PROCESSOR(): int {
 }
 fn DropLayerProcessor__sset_LAYER_PROCESSOR(v: int): int {
     DropLayerProcessor__clinit()
-    DropLayerProcessor__sv_LAYER_PROCESSOR = v
+    DropLayerProcessor__sv_LAYER_PROCESSOR = jr_swap(DropLayerProcessor__sv_LAYER_PROCESSOR, v)
     return v
 }
 fn DropLayerProcessor__clinit(): int {
     if (DropLayerProcessor__sinit != 0) {
+        if (DropLayerProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_DropLayerProcessor)
+        }
         return 0
     }
     DropLayerProcessor__sinit = 1
+    jx0 := jexc
     BasicLayerProcessor__clinit()
-    DropLayerProcessor__sv_LAYER_PROCESSOR = DropLayerProcessor__new_0()
+    DropLayerProcessor__sv_LAYER_PROCESSOR = jr_swap(DropLayerProcessor__sv_LAYER_PROCESSOR, DropLayerProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DropLayerProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DropLayerProcessor__initFields(this: int): int {
@@ -62,34 +70,37 @@ fn DropLayerProcessor__s_getInstance_0(): int {
         return DropLayerProcessor__sget_LAYER_PROCESSOR()
 }
 fn DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
-    var l_allBinaryLayerManager: int = p_allBinaryLayerManager
-        var l_list: int = jm_getList_0(this)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_allBinaryLayerManager: int = jr_lhold(1, p_allBinaryLayerManager)
+        var l_list: int = jr_lset(2, jm_getList_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_layerInterface: int = 0
-        var l_dropLayerInterface: int = 0
+        var l_layerInterface: int = jr_lset(3, 0)
+        var l_dropLayerInterface: int = jr_lset(4, 0)
         {
             var l_index: int = 0
-            var jfirst_N70153: bool = true
+            var jfirst_N70161: bool = true
             for true {
-                if (!jfirst_N70153) {
+                if (!jfirst_N70161) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70153 = false
+                jfirst_N70161 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_layerInterface = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_layerInterface = jr_lset(3, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
-            l_dropLayerInterface = l_layerInterface
-            l_layerInterface = jm_getDroppedLayer_0(l_dropLayerInterface)
+            l_dropLayerInterface = jr_lset(4, l_layerInterface)
+            l_layerInterface = jr_lset(3, jm_getDroppedLayer_0(l_dropLayerInterface))
             if (jexc != 0) {
     break
     }
@@ -100,12 +111,12 @@ fn DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: int, p_allB
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

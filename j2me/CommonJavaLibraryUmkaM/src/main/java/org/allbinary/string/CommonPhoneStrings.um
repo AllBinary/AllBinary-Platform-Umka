@@ -15,6 +15,7 @@
 
 // jclass CommonPhoneStrings extends Object
 // jfield CommonPhoneStrings UP DOWN LEFT RIGHT ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE POUND STAR FIRE
+// jfieldref CommonPhoneStrings UP DOWN LEFT RIGHT ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE POUND STAR FIRE
 var CommonPhoneStrings__sinit: int = 0
 var CommonPhoneStrings__sv_instance: int = 0
 fn CommonPhoneStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommonPhoneStrings__sget_instance(): int {
 }
 fn CommonPhoneStrings__sset_instance(v: int): int {
     CommonPhoneStrings__clinit()
-    CommonPhoneStrings__sv_instance = v
+    CommonPhoneStrings__sv_instance = jr_swap(CommonPhoneStrings__sv_instance, v)
     return v
 }
 fn CommonPhoneStrings__clinit(): int {
     if (CommonPhoneStrings__sinit != 0) {
+        if (CommonPhoneStrings__sinit == 2) {
+            return jr_noClassDef(jcid_CommonPhoneStrings)
+        }
         return 0
     }
     CommonPhoneStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommonPhoneStrings__sv_instance = CommonPhoneStrings__new_0()
+    CommonPhoneStrings__sv_instance = jr_swap(CommonPhoneStrings__sv_instance, CommonPhoneStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommonPhoneStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommonPhoneStrings__initFields(this: int): int {

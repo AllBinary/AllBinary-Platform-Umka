@@ -15,6 +15,7 @@
 
 // jclass JavaHelpUtil extends Object
 // jfield JavaHelpUtil logUtil point dimension contextSensitiveHelpActionEvent commonStrings
+// jfieldref JavaHelpUtil logUtil point dimension contextSensitiveHelpActionEvent commonStrings
 var JavaHelpUtil__sinit: int = 0
 var JavaHelpUtil__sv_instance: int = 0
 fn JavaHelpUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn JavaHelpUtil__sget_instance(): int {
 }
 fn JavaHelpUtil__sset_instance(v: int): int {
     JavaHelpUtil__clinit()
-    JavaHelpUtil__sv_instance = v
+    JavaHelpUtil__sv_instance = jr_swap(JavaHelpUtil__sv_instance, v)
     return v
 }
 fn JavaHelpUtil__clinit(): int {
     if (JavaHelpUtil__sinit != 0) {
+        if (JavaHelpUtil__sinit == 2) {
+            return jr_noClassDef(jcid_JavaHelpUtil)
+        }
         return 0
     }
     JavaHelpUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    JavaHelpUtil__sv_instance = JavaHelpUtil__new_0()
+    JavaHelpUtil__sv_instance = jr_swap(JavaHelpUtil__sv_instance, JavaHelpUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        JavaHelpUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn JavaHelpUtil__initFields(this: int): int {
@@ -83,73 +92,77 @@ fn JavaHelpUtil__new_0(): int {
     return this
 }
 fn JavaHelpUtil__m_getHelpSet_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
-        var jret_N69022: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
+        var jret_N69026: int = 0
         for true {
-            var l_helpSetURI: int = jm_toURI_0(File__new_1(l_filePath))
+            var l_helpSetURI: int = jr_lset(2, jm_toURI_0(File__new_1(l_filePath)))
             if (jexc != 0) {
     break
     }
-            var l_helpSetURL: int = jm_toURL_0(l_helpSetURI)
+            var l_helpSetURL: int = jr_lset(3, jm_toURL_0(l_helpSetURI))
             if (jexc != 0) {
     break
     }
-            jret_N69022 = jm_getHelpSet_1__hO__xURL(this, l_helpSetURL)
+            jret_N69026 = jm_getHelpSet_1__hO__xURL(this, l_helpSetURL)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)), JavaHelpUtil__s_getInstance_0(), jr_str("set"), l_e)
+            var l_e: int = jr_catchTake(4)
+            jm_put_4__hSOSU(jr_tmp(JavaHelpUtil__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this))), JavaHelpUtil__s_getInstance_0(), jr_str("set"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69022
+    return jr_fret(jret_N69026)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn JavaHelpUtil__m_getHelpSet_1__pO__xURL(this: int, p_url: int): int {
-    var l_url: int = p_url
-        var jret_N69315: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_url: int = jr_lhold(1, p_url)
+        var jret_N69332: int = 0
         for true {
-            jret_N69315 = HelpSet__new_2(0, l_url)
+            jret_N69332 = HelpSet__new_2(0, l_url)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)), JavaHelpUtil__s_getInstance_0(), jr_str("set"), l_e)
+            var l_e: int = jr_catchTake(2)
+            jm_put_4__hSOSU(jr_tmp(JavaHelpUtil__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this))), JavaHelpUtil__s_getInstance_0(), jr_str("set"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69315
+    return jr_fret(jret_N69332)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn JavaHelpUtil__m_show_1__pO__xHelpSet(this: int, p_helpSet: int): int {
-    var l_helpSet: int = p_helpSet
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_helpSet: int = jr_lhold(1, p_helpSet)
         for true {
-            var l_helpBroker: int = jm_createHelpBroker_0(l_helpSet)
+            var l_helpBroker: int = jr_lset(2, jm_createHelpBroker_0(l_helpSet))
             if (jexc != 0) {
     break
     }
@@ -165,30 +178,30 @@ fn JavaHelpUtil__m_show_1__pO__xHelpSet(this: int, p_helpSet: int): int {
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(JavaHelpUtil__uget_logUtil(this), jr_str("CSH Action"), JavaHelpUtil__s_getInstance_0(), jr_str("show"))
+            jm_putF_3__hSOS(jr_tmp(JavaHelpUtil__uget_logUtil(this)), jr_str("CSH Action"), JavaHelpUtil__s_getInstance_0(), jr_str("show"))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)), JavaHelpUtil__s_getInstance_0(), jr_str("show"), l_e)
+            var l_e: int = jr_catchTake(3)
+            jm_put_4__hSOSU(jr_tmp(JavaHelpUtil__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this))), JavaHelpUtil__s_getInstance_0(), jr_str("show"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn JavaHelpUtil__s_main_1__pA(p_args: int): int {
+    jr_fenter2(0, 3)
     JavaHelpUtil__clinit()
-    var l_args: int = p_args
+    var l_args: int = jr_lhold(0, p_args)
         for true {
-            var l_javaHelpUtil: int = JavaHelpUtil__s_getInstance_0()
+            var l_javaHelpUtil: int = jr_lset(1, JavaHelpUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -199,12 +212,11 @@ fn JavaHelpUtil__s_main_1__pA(p_args: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

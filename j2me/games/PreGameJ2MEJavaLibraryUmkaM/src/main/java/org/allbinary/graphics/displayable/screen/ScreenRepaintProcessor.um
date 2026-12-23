@@ -15,13 +15,22 @@
 
 // jclass ScreenRepaintProcessor extends Processor
 // jfield ScreenRepaintProcessor displayable
+// jfieldref ScreenRepaintProcessor displayable
 var ScreenRepaintProcessor__sinit: int = 0
 fn ScreenRepaintProcessor__clinit(): int {
     if (ScreenRepaintProcessor__sinit != 0) {
+        if (ScreenRepaintProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenRepaintProcessor)
+        }
         return 0
     }
     ScreenRepaintProcessor__sinit = 1
+    jx0 := jexc
     Processor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ScreenRepaintProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenRepaintProcessor__initFields(this: int): int {
@@ -50,10 +59,12 @@ fn ScreenRepaintProcessor__new_1(p_displayable: int): int {
     return this
 }
 fn ScreenRepaintProcessor__m_process_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         ScreenRepaintUtil__s_repaint_1__hO(ScreenRepaintProcessor__uget_displayable(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -3,6 +3,7 @@
 
 // jclass ArrayUtil extends Object
 // jfield ArrayUtil mathUtil
+// jfieldref ArrayUtil mathUtil
 var ArrayUtil__sinit: int = 0
 var ArrayUtil__sv_instance: int = 0
 fn ArrayUtil__sget_instance(): int {
@@ -11,16 +12,24 @@ fn ArrayUtil__sget_instance(): int {
 }
 fn ArrayUtil__sset_instance(v: int): int {
     ArrayUtil__clinit()
-    ArrayUtil__sv_instance = v
+    ArrayUtil__sv_instance = jr_swap(ArrayUtil__sv_instance, v)
     return v
 }
 fn ArrayUtil__clinit(): int {
     if (ArrayUtil__sinit != 0) {
+        if (ArrayUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ArrayUtil)
+        }
         return 0
     }
     ArrayUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ArrayUtil__sv_instance = ArrayUtil__new_0()
+    ArrayUtil__sv_instance = jr_swap(ArrayUtil__sv_instance, ArrayUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ArrayUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ArrayUtil__initFields(this: int): int {
@@ -51,127 +60,147 @@ fn ArrayUtil__s_getInstance_0(): int {
         return ArrayUtil__sget_instance()
 }
 fn ArrayUtil__m_copyOf_2__pAI__xAnyA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        return jm_copyOfType_3__hAIU(this, l_original, l_newLength, jr_classNameOf(l_original))
+        return jr_fret(jm_copyOfType_3__hAIU(this, l_original, l_newLength, jr_classNameOf(l_original)))
 }
 fn ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class(this: int, p_original: int, p_newLength: int, p_newType: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-    var l_newType: int = p_newType
-        var l_copy: int = jr_newArray(l_newLength)
+    var l_newType: int = jr_lhold(2, p_newType)
+        var l_copy: int = jr_lset(3, jr_newArrayR(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfshort_2__pAI__xshortA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfint_2__pAI__xintA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOflong_2__pAI__xlongA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfchar_2__pAI__xcharA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int(this: int, p_original: int, p_newLength: int): int {
-    var l_original: int = p_original
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_original: int = jr_lhold(1, p_original)
     var l_newLength: int = p_newLength
-        var l_copy: int = jr_newArray(l_newLength)
+        var l_copy: int = jr_lset(2, jr_newArray(l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_arraycopy(l_original, 0, l_copy, 0, jm_min_2__hII(ArrayUtil__uget_mathUtil(this), jr_alen(l_original), l_newLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_copy
+        return jr_fret(l_copy)
 }
 fn ArrayUtil__m_reverse_1__pA__xintA(this: int, p_intArray: int): int {
     var l_intArray: int = p_intArray
@@ -183,12 +212,12 @@ fn ArrayUtil__m_reverse_1__pA__xintA(this: int, p_intArray: int): int {
         var l_size: int = jidiv(l_length, 2)
         {
             var l_index: int = 0
-            var jfirst_N70111: bool = true
+            var jfirst_N70185: bool = true
             for true {
-                if (!jfirst_N70111) {
+                if (!jfirst_N70185) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70111 = false
+                jfirst_N70185 = false
                 if (!jt(jb(l_index <= l_size))) {
                     break
                 }
@@ -221,23 +250,23 @@ fn ArrayUtil__m_flip_3__pAII__xintA_int_int(this: int, p_intArray: int, p_width:
         var l_rowIndex: int = 0
         {
             var l_y: int = 0
-            var jfirst_N70542: bool = true
+            var jfirst_N70616: bool = true
             for true {
-                if (!jfirst_N70542) {
+                if (!jfirst_N70616) {
                     l_y = ji(l_y + 1)
                 }
-                jfirst_N70542 = false
+                jfirst_N70616 = false
                 if (!jt(jb(l_y <= jidiv(l_length, 2)))) {
                     break
                 }
             {
                 var l_x: int = 0
-                var jfirst_N70550: bool = true
+                var jfirst_N70624: bool = true
                 for true {
-                    if (!jfirst_N70550) {
+                    if (!jfirst_N70624) {
                         l_x = ji(l_x + 1)
                     }
-                    jfirst_N70550 = false
+                    jfirst_N70624 = false
                     if (!jt(jb(l_x < l_width))) {
                         break
                     }
@@ -268,49 +297,53 @@ fn ArrayUtil__m_flip_3__pAII__xintA_int_int(this: int, p_intArray: int, p_width:
     return 0
 }
 fn ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA(this: int, p_twoDimensionalIntArray: int): int {
-    var l_twoDimensionalIntArray: int = p_twoDimensionalIntArray
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_twoDimensionalIntArray: int = jr_lhold(2, p_twoDimensionalIntArray)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(3, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_endIndex: int = jr_alen(l_twoDimensionalIntArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_endIndex2: int = jr_alen(jr_aget(l_twoDimensionalIntArray, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71316: bool = true
+            var jfirst_N71397: bool = true
             for true {
-                if (!jfirst_N71316) {
+                if (!jfirst_N71397) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71316 = false
+                jfirst_N71397 = false
                 if (!jt(jb(l_index < l_endIndex))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, jgetf_BRACE_OPEN(l_commonSeps))
             if (jexc != 0) {
     break
     }
             {
                 var l_index2: int = 0
-                var jfirst_N71364: bool = true
+                var jfirst_N71447: bool = true
                 for true {
-                    if (!jfirst_N71364) {
+                    if (!jfirst_N71447) {
                         l_index2 = ji(l_index2 + 1)
                     }
-                    jfirst_N71364 = false
+                    jfirst_N71447 = false
                     if (!jt(jb(l_index2 < l_endIndex2))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_appendint_1__hI(l_stringBuffer, jr_aget(jr_aget(l_twoDimensionalIntArray, l_index), l_index2))
                 if (jexc != 0) {
     break
@@ -335,31 +368,34 @@ fn ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA(this: int, p_twoDim
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA(this: int, p_objectArray: int): int {
-    var l_objectArray: int = p_objectArray
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_objectArray: int = jr_lhold(2, p_objectArray)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(3, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71885: bool = true
+            var jfirst_N71984: bool = true
             for true {
-                if (!jfirst_N71885) {
+                if (!jfirst_N71984) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71885 = false
+                jfirst_N71984 = false
                 if (!jt(jb(l_index < jr_alen(l_objectArray))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jr_aget(l_objectArray, l_index)))
             if (jexc != 0) {
     break
@@ -371,31 +407,34 @@ fn ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA(this: int, p_objectArray: i
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA(this: int, p_byteArray: int): int {
-    var l_byteArray: int = p_byteArray
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_byteArray: int = jr_lhold(2, p_byteArray)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(3, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N72276: bool = true
+            var jfirst_N72387: bool = true
             for true {
-                if (!jfirst_N72276) {
+                if (!jfirst_N72387) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72276 = false
+                jfirst_N72387 = false
                 if (!jt(jb(l_index < jr_alen(l_byteArray))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_appendbyte_1__hI(l_stringBuffer, jr_aget(l_byteArray, l_index))
             if (jexc != 0) {
     break
@@ -407,8 +446,8 @@ fn ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA(this: int, p_byteArray: int)
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

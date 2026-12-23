@@ -15,6 +15,7 @@
 
 // jclass UnitWaypointStrings extends Object
 // jfield UnitWaypointStrings PATHING WANDERING THINKING THINKING_ABOUT_TARGET TARGET KILL STOP WAYPOINT_DESTROYED_SHORT WAYPOINT_DESTROYED ALL_VISITED_SHORT ALL_VISITED ALREADY_THERE_SHORT ALREADY_THERE NEXT_PATH_NODE _ALL_VISITED_SHORT _ALREADY_THERE_SHORT VISITED_MOST_OF_THE_PATH RETURNING_AS_WAYPOINT_PATH_LIST
+// jfieldref UnitWaypointStrings PATHING WANDERING THINKING THINKING_ABOUT_TARGET TARGET KILL STOP WAYPOINT_DESTROYED_SHORT WAYPOINT_DESTROYED ALL_VISITED_SHORT ALL_VISITED ALREADY_THERE_SHORT ALREADY_THERE NEXT_PATH_NODE _ALL_VISITED_SHORT _ALREADY_THERE_SHORT VISITED_MOST_OF_THE_PATH RETURNING_AS_WAYPOINT_PATH_LIST
 var UnitWaypointStrings__sinit: int = 0
 var UnitWaypointStrings__sv_instance: int = 0
 fn UnitWaypointStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn UnitWaypointStrings__sget_instance(): int {
 }
 fn UnitWaypointStrings__sset_instance(v: int): int {
     UnitWaypointStrings__clinit()
-    UnitWaypointStrings__sv_instance = v
+    UnitWaypointStrings__sv_instance = jr_swap(UnitWaypointStrings__sv_instance, v)
     return v
 }
 fn UnitWaypointStrings__clinit(): int {
     if (UnitWaypointStrings__sinit != 0) {
+        if (UnitWaypointStrings__sinit == 2) {
+            return jr_noClassDef(jcid_UnitWaypointStrings)
+        }
         return 0
     }
     UnitWaypointStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UnitWaypointStrings__sv_instance = UnitWaypointStrings__new_0()
+    UnitWaypointStrings__sv_instance = jr_swap(UnitWaypointStrings__sv_instance, UnitWaypointStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        UnitWaypointStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UnitWaypointStrings__initFields(this: int): int {

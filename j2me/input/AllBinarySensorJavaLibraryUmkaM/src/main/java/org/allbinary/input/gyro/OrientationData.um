@@ -15,6 +15,7 @@
 
 // jclass OrientationData extends Object
 // jfield OrientationData ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE
+// jfieldref OrientationData ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE
 var OrientationData__sinit: int = 0
 var OrientationData__sv_SINGLETON: int = 0
 fn OrientationData__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn OrientationData__sget_SINGLETON(): int {
 }
 fn OrientationData__sset_SINGLETON(v: int): int {
     OrientationData__clinit()
-    OrientationData__sv_SINGLETON = v
+    OrientationData__sv_SINGLETON = jr_swap(OrientationData__sv_SINGLETON, v)
     return v
 }
 fn OrientationData__clinit(): int {
     if (OrientationData__sinit != 0) {
+        if (OrientationData__sinit == 2) {
+            return jr_noClassDef(jcid_OrientationData)
+        }
         return 0
     }
     OrientationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OrientationData__sv_SINGLETON = OrientationData__new_0()
+    OrientationData__sv_SINGLETON = jr_swap(OrientationData__sv_SINGLETON, OrientationData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OrientationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OrientationData__initFields(this: int): int {

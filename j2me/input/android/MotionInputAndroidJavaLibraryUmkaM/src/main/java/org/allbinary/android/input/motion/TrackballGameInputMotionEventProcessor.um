@@ -15,6 +15,7 @@
 
 // jclass TrackballGameInputMotionEventProcessor extends MotionEventProcessor
 // jfield TrackballGameInputMotionEventProcessor logUtil listener commonStrings
+// jfieldref TrackballGameInputMotionEventProcessor logUtil listener commonStrings
 var TrackballGameInputMotionEventProcessor__sinit: int = 0
 var TrackballGameInputMotionEventProcessor__sv_PROCESSOR: int = 0
 fn TrackballGameInputMotionEventProcessor__sget_PROCESSOR(): int {
@@ -23,16 +24,24 @@ fn TrackballGameInputMotionEventProcessor__sget_PROCESSOR(): int {
 }
 fn TrackballGameInputMotionEventProcessor__sset_PROCESSOR(v: int): int {
     TrackballGameInputMotionEventProcessor__clinit()
-    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = v
+    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = jr_swap(TrackballGameInputMotionEventProcessor__sv_PROCESSOR, v)
     return v
 }
 fn TrackballGameInputMotionEventProcessor__clinit(): int {
     if (TrackballGameInputMotionEventProcessor__sinit != 0) {
+        if (TrackballGameInputMotionEventProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_TrackballGameInputMotionEventProcessor)
+        }
         return 0
     }
     TrackballGameInputMotionEventProcessor__sinit = 1
+    jx0 := jexc
     MotionEventProcessor__clinit()
-    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = TrackballGameInputMotionEventProcessor__new_0()
+    TrackballGameInputMotionEventProcessor__sv_PROCESSOR = jr_swap(TrackballGameInputMotionEventProcessor__sv_PROCESSOR, TrackballGameInputMotionEventProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TrackballGameInputMotionEventProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TrackballGameInputMotionEventProcessor__initFields(this: int): int {
@@ -75,7 +84,9 @@ fn TrackballGameInputMotionEventProcessor__new_0(): int {
     return this
 }
 fn TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent(this: int, p_motionEvent: int): int {
-    var l_motionEvent: int = p_motionEvent
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_motionEvent: int = jr_lhold(1, p_motionEvent)
         for true {
             var l_x: int = jm_getX_0(l_motionEvent)
             if (jexc != 0) {
@@ -86,23 +97,23 @@ fn TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent(this: i
     break
     }
             if jt(jb(jf(l_x) < jf(jd(0.0)))) {
-                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this), LeftTrackballInputToGameKeyEventAction__s_getInstance_0())
+                jm_onCompleteMotionGestureInputEvent_1__hU(jr_tmp(TrackballGameInputMotionEventProcessor__uget_listener(this)), LeftTrackballInputToGameKeyEventAction__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
             } else if jt(jb(jf(l_x) > jf(jd(0.0)))) {
-                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this), RightTrackballInputToGameKeyEventAction__s_getInstance_0())
+                jm_onCompleteMotionGestureInputEvent_1__hU(jr_tmp(TrackballGameInputMotionEventProcessor__uget_listener(this)), RightTrackballInputToGameKeyEventAction__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
             }
             if jt(jb(jf(l_y) < jf(jd(0.0)))) {
-                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this), UpTrackballInputToGameKeyEventAction__s_getInstance_0())
+                jm_onCompleteMotionGestureInputEvent_1__hU(jr_tmp(TrackballGameInputMotionEventProcessor__uget_listener(this)), UpTrackballInputToGameKeyEventAction__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
             } else if jt(jb(jf(l_y) > jf(jd(0.0)))) {
-                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this), DownTrackballInputToGameKeyEventAction__s_getInstance_0())
+                jm_onCompleteMotionGestureInputEvent_1__hU(jr_tmp(TrackballGameInputMotionEventProcessor__uget_listener(this)), DownTrackballInputToGameKeyEventAction__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
@@ -110,16 +121,15 @@ fn TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent(this: i
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(TrackballGameInputMotionEventProcessor__uget_logUtil(this), jgetf_EXCEPTION(TrackballGameInputMotionEventProcessor__uget_commonStrings(this)), this, jgetf_PROCESS(TrackballGameInputMotionEventProcessor__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

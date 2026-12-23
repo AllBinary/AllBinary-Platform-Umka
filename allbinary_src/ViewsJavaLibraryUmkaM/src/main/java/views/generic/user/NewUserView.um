@@ -15,13 +15,22 @@
 
 // jclass NewUserView extends UserView implements ValidationComponentInterface
 // jfield NewUserView logUtil
+// jfieldref NewUserView logUtil
 var NewUserView__sinit: int = 0
 fn NewUserView__clinit(): int {
     if (NewUserView__sinit != 0) {
+        if (NewUserView__sinit == 2) {
+            return jr_noClassDef(jcid_NewUserView)
+        }
         return 0
     }
     NewUserView__sinit = 1
+    jx0 := jexc
     UserView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NewUserView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NewUserView__initFields(this: int): int {
@@ -32,20 +41,22 @@ fn NewUserView__initFields(this: int): int {
     return 0
 }
 fn NewUserView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         UserView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NewUserView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NewUserView__uset_user(this, NewUserFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewUserView__new_1(p_transformInfoInterface: int): int {
     NewUserView__clinit()
@@ -57,41 +68,44 @@ fn NewUserView__new_1(p_transformInfoInterface: int): int {
     return this
 }
 fn NewUserView__m_isValid_0(this: int): int {
-        var jret_N71648: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N71658: int = 0
         for true {
-            jret_N71648 = Boolean__s_valueOf_1__hZ(1)
+            jret_N71658 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(NewUserView__uget_logUtil(this), jr_str("Failed to validate"), this, jgetf_IS_VALID(NewUserView__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71648
+    return jr_fret(jret_N71658)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewUserView__m_validationInfo_0(this: int): int {
-        var jret_N71884: int = 0
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var jret_N71901: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -99,34 +113,33 @@ fn NewUserView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71884 = jm_toString_0(l_stringBuffer)
+            jret_N71901 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(NewUserView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Getting Validation Info")
+            return jr_fret(jr_str("Error Getting Validation Info"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71884
+    return jr_fret(jret_N71901)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewUserView__m_toValidationInfoDoc_0(this: int): int {
         return 0
@@ -136,6 +149,8 @@ fn NewUserView__m_toValidationInfoNode_1__pO__xDocument(this: int, p_document: i
         return 0
 }
 fn NewUserView__m_getTransformInfoInterface_0(this: int): int {
-        return UserView__m_getTransformInfoInterface_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(UserView__m_getTransformInfoInterface_0(this))
 }
 

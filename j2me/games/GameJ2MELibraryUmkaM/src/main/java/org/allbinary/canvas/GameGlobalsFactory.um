@@ -15,6 +15,7 @@
 
 // jclass GameGlobalsFactory extends Object
 // jfield GameGlobalsFactory newCanvas newDisplaybleTime point
+// jfieldref GameGlobalsFactory point
 var GameGlobalsFactory__sinit: int = 0
 var GameGlobalsFactory__sv_instance: int = 0
 fn GameGlobalsFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameGlobalsFactory__sget_instance(): int {
 }
 fn GameGlobalsFactory__sset_instance(v: int): int {
     GameGlobalsFactory__clinit()
-    GameGlobalsFactory__sv_instance = v
+    GameGlobalsFactory__sv_instance = jr_swap(GameGlobalsFactory__sv_instance, v)
     return v
 }
 fn GameGlobalsFactory__clinit(): int {
     if (GameGlobalsFactory__sinit != 0) {
+        if (GameGlobalsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameGlobalsFactory)
+        }
         return 0
     }
     GameGlobalsFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameGlobalsFactory__sv_instance = GameGlobalsFactory__new_0()
+    GameGlobalsFactory__sv_instance = jr_swap(GameGlobalsFactory__sv_instance, GameGlobalsFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameGlobalsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameGlobalsFactory__initFields(this: int): int {

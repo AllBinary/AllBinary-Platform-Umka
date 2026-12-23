@@ -15,6 +15,7 @@
 
 // jclass AngleIncrementInfoFactory extends Object
 // jfield AngleIncrementInfoFactory angleIncrementInfo
+// jfieldref AngleIncrementInfoFactory angleIncrementInfo
 var AngleIncrementInfoFactory__sinit: int = 0
 var AngleIncrementInfoFactory__sv_instance: int = 0
 fn AngleIncrementInfoFactory__sget_instance(): int {
@@ -23,20 +24,28 @@ fn AngleIncrementInfoFactory__sget_instance(): int {
 }
 fn AngleIncrementInfoFactory__sset_instance(v: int): int {
     AngleIncrementInfoFactory__clinit()
-    AngleIncrementInfoFactory__sv_instance = v
+    AngleIncrementInfoFactory__sv_instance = jr_swap(AngleIncrementInfoFactory__sv_instance, v)
     return v
 }
 fn AngleIncrementInfoFactory__clinit(): int {
     if (AngleIncrementInfoFactory__sinit != 0) {
+        if (AngleIncrementInfoFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AngleIncrementInfoFactory)
+        }
         return 0
     }
     AngleIncrementInfoFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AngleIncrementInfoFactory__sv_instance = AngleIncrementInfoFactory__new_0()
+    AngleIncrementInfoFactory__sv_instance = jr_swap(AngleIncrementInfoFactory__sv_instance, AngleIncrementInfoFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AngleIncrementInfoFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AngleIncrementInfoFactory__initFields(this: int): int {
-    AngleIncrementInfoFactory__uset_angleIncrementInfo(this, jr_newArray(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())))
+    AngleIncrementInfoFactory__uset_angleIncrementInfo(this, jr_newArrayR(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())))
     if (jexc != 0) {
         return 0
     }
@@ -63,26 +72,28 @@ fn AngleIncrementInfoFactory__s_getInstance_0(): int {
         return AngleIncrementInfoFactory__sget_instance()
 }
 fn AngleIncrementInfoFactory__m_getAt_1__pI(this: int, p_angleIncrement: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
     var l_angleIncrement: int = p_angleIncrement
         var l_halfAngleIncrement: int = (jishr(l_angleIncrement, 1))
-        var l_angleIncrementInfo: int = 0
-        var l_angleIncrementInfoCanBeNull: int = jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo(this), l_halfAngleIncrement)
+        var l_angleIncrementInfo: int = jr_lset(1, 0)
+        var l_angleIncrementInfoCanBeNull: int = jr_lset(2, jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo(this), l_halfAngleIncrement))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_angleIncrementInfoCanBeNull == 0)) {
-            l_angleIncrementInfo = AngleIncrementInfo__new_1(l_angleIncrement)
+            l_angleIncrementInfo = jr_lset(1, AngleIncrementInfo__new_1(l_angleIncrement))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(AngleIncrementInfoFactory__uget_angleIncrementInfo(this), l_halfAngleIncrement, l_angleIncrementInfo)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_angleIncrementInfo
+            return jr_fret(l_angleIncrementInfo)
         } else {
-            l_angleIncrementInfo = l_angleIncrementInfoCanBeNull
+            l_angleIncrementInfo = jr_lset(1, l_angleIncrementInfoCanBeNull)
         }
-        return l_angleIncrementInfo
+        return jr_fret(l_angleIncrementInfo)
 }
 

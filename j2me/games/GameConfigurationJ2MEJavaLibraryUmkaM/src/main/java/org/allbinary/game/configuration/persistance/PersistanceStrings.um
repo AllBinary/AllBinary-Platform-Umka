@@ -15,6 +15,7 @@
 
 // jclass PersistanceStrings extends Object
 // jfield PersistanceStrings SAVING NUMBER_OF_RECORDS LOADING_ID LOAD_ALL DELETING_WITH_ID CLOSING_RECORDSTORE NOT_SAVING ERROR_LOADING ERROR_LOADING_ID ID GAME_ACTION_INPUT
+// jfieldref PersistanceStrings SAVING NUMBER_OF_RECORDS LOADING_ID LOAD_ALL DELETING_WITH_ID CLOSING_RECORDSTORE NOT_SAVING ERROR_LOADING ERROR_LOADING_ID ID GAME_ACTION_INPUT
 var PersistanceStrings__sinit: int = 0
 var PersistanceStrings__sv_instance: int = 0
 fn PersistanceStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PersistanceStrings__sget_instance(): int {
 }
 fn PersistanceStrings__sset_instance(v: int): int {
     PersistanceStrings__clinit()
-    PersistanceStrings__sv_instance = v
+    PersistanceStrings__sv_instance = jr_swap(PersistanceStrings__sv_instance, v)
     return v
 }
 fn PersistanceStrings__clinit(): int {
     if (PersistanceStrings__sinit != 0) {
+        if (PersistanceStrings__sinit == 2) {
+            return jr_noClassDef(jcid_PersistanceStrings)
+        }
         return 0
     }
     PersistanceStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PersistanceStrings__sv_instance = PersistanceStrings__new_0()
+    PersistanceStrings__sv_instance = jr_swap(PersistanceStrings__sv_instance, PersistanceStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PersistanceStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PersistanceStrings__initFields(this: int): int {

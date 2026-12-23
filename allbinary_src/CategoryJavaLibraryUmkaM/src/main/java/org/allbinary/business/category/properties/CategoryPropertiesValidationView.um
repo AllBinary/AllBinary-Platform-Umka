@@ -15,13 +15,22 @@
 
 // jclass CategoryPropertiesValidationView extends CategoryPropertiesView implements ValidationInterface
 // jfield CategoryPropertiesValidationView logUtil
+// jfieldref CategoryPropertiesValidationView logUtil
 var CategoryPropertiesValidationView__sinit: int = 0
 fn CategoryPropertiesValidationView__clinit(): int {
     if (CategoryPropertiesValidationView__sinit != 0) {
+        if (CategoryPropertiesValidationView__sinit == 2) {
+            return jr_noClassDef(jcid_CategoryPropertiesValidationView)
+        }
         return 0
     }
     CategoryPropertiesValidationView__sinit = 1
+    jx0 := jexc
     CategoryPropertiesView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CategoryPropertiesValidationView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CategoryPropertiesValidationView__initFields(this: int): int {
@@ -32,16 +41,18 @@ fn CategoryPropertiesValidationView__initFields(this: int): int {
     return 0
 }
 fn CategoryPropertiesValidationView__init_1(this: int, p_categoryPropertiesInterface: int): int {
-    var l_categoryPropertiesInterface: int = p_categoryPropertiesInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_categoryPropertiesInterface: int = jr_lhold(1, p_categoryPropertiesInterface)
         CategoryPropertiesView__init_1(this, l_categoryPropertiesInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         CategoryPropertiesValidationView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryPropertiesValidationView__new_1(p_categoryPropertiesInterface: int): int {
     CategoryPropertiesValidationView__clinit()
@@ -53,12 +64,16 @@ fn CategoryPropertiesValidationView__new_1(p_categoryPropertiesInterface: int): 
     return this
 }
 fn CategoryPropertiesValidationView__m_isValid_0(this: int): int {
-        return jm_isValid_0(CategoryPropertiesValidationView__uget_categoryPropertiesInterface(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_isValid_0(CategoryPropertiesValidationView__uget_categoryPropertiesInterface(this)))
 }
 fn CategoryPropertiesValidationView__m_validationInfo_0(this: int): int {
-        var jret_N70214: int = 0
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var jret_N70228: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -66,34 +81,33 @@ fn CategoryPropertiesValidationView__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70214 = jm_toString_0(l_stringBuffer)
+            jret_N70228 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(CategoryPropertiesValidationView__uget_logUtil(this), jr_str("Failed to generate validation info error"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Data")
+            return jr_fret(jr_str("Error Validating Data"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70214
+    return jr_fret(jret_N70228)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CategoryPropertiesValidationView__m_toValidationInfoDoc_0(this: int): int {
         return 0

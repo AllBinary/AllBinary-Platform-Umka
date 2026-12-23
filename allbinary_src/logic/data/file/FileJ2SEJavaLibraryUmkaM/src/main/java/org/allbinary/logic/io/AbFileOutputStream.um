@@ -17,49 +17,63 @@
 var AbFileOutputStream__sinit: int = 0
 fn AbFileOutputStream__clinit(): int {
     if (AbFileOutputStream__sinit != 0) {
+        if (AbFileOutputStream__sinit == 2) {
+            return jr_noClassDef(jcid_AbFileOutputStream)
+        }
         return 0
     }
     AbFileOutputStream__sinit = 1
+    jx0 := jexc
     FileOutputStream__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbFileOutputStream__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbFileOutputStream__initFields(this: int): int {
     return 0
 }
 fn AbFileOutputStream__s_createFromAbFile_1__pO(p_file: int): int {
+    jr_fenter2(0, 1)
     AbFileOutputStream__clinit()
-    var l_file: int = p_file
-        return AbFileOutputStream__new_2(jm_getPath_0(l_file), 0)
+    var l_file: int = jr_lhold(0, p_file)
+        return jr_fret(AbFileOutputStream__new_2(jm_getPath_0(l_file), 0))
 }
 fn AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file: int, p_append: int): int {
+    jr_fenter2(0, 1)
     AbFileOutputStream__clinit()
-    var l_file: int = p_file
+    var l_file: int = jr_lhold(0, p_file)
     var l_append: int = p_append
-        return AbFileOutputStream__new_2(jm_getPath_0(l_file), l_append)
+        return jr_fret(AbFileOutputStream__new_2(jm_getPath_0(l_file), l_append))
 }
 fn AbFileOutputStream__s_createFromFilePath_1__pS(p_name: int): int {
+    jr_fenter2(0, 1)
     AbFileOutputStream__clinit()
-    var l_name: int = p_name
-        return AbFileOutputStream__new_2(l_name, 0)
+    var l_name: int = jr_lhold(0, p_name)
+        return jr_fret(AbFileOutputStream__new_2(l_name, 0))
 }
 fn AbFileOutputStream__s_createFromFilePathAppend_2__pSZ(p_name: int, p_append: int): int {
+    jr_fenter2(0, 1)
     AbFileOutputStream__clinit()
-    var l_name: int = p_name
+    var l_name: int = jr_lhold(0, p_name)
     var l_append: int = p_append
-        return AbFileOutputStream__new_2(l_name, l_append)
+        return jr_fret(AbFileOutputStream__new_2(l_name, l_append))
 }
 fn AbFileOutputStream__init_2(this: int, p_name: int, p_append: int): int {
-    var l_name: int = p_name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
     var l_append: int = p_append
         FileOutputStream__init_2(this, l_name, l_append)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbFileOutputStream__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileOutputStream__new_2(p_name: int, p_append: int): int {
     AbFileOutputStream__clinit()

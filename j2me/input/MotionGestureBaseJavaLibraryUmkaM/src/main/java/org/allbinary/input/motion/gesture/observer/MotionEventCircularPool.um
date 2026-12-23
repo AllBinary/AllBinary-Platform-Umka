@@ -15,13 +15,22 @@
 
 // jclass MotionEventCircularPool extends Object
 // jfield MotionEventCircularPool MIN eventPool
+// jfieldref MotionEventCircularPool eventPool
 var MotionEventCircularPool__sinit: int = 0
 fn MotionEventCircularPool__clinit(): int {
     if (MotionEventCircularPool__sinit != 0) {
+        if (MotionEventCircularPool__sinit == 2) {
+            return jr_noClassDef(jcid_MotionEventCircularPool)
+        }
         return 0
     }
     MotionEventCircularPool__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MotionEventCircularPool__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MotionEventCircularPool__initFields(this: int): int {
@@ -41,20 +50,22 @@ fn MotionEventCircularPool__s_createPool_1__pI(p_id: int): int {
         return MotionEventCircularPool__new_1(l_id)
 }
 fn MotionEventCircularPool__init_1(this: int, p_id: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     var l_id: int = p_id
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     MotionEventCircularPool__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        jm_initAllBinaryEventCircularPool_1__hO__xMotionEventFactory(MotionEventCircularPool__uget_eventPool(this), MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool(this), l_id))
+        jm_initAllBinaryEventCircularPool_1__hO__xMotionEventFactory(jr_tmp(MotionEventCircularPool__uget_eventPool(this)), MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool(this), l_id))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MotionEventCircularPool__new_1(p_id: int): int {
     MotionEventCircularPool__clinit()
@@ -66,7 +77,9 @@ fn MotionEventCircularPool__new_1(p_id: int): int {
     return this
 }
 fn MotionEventCircularPool__m_getInstance_1__pO__xMotionGestureInput(this: int, p_motionGestureInput: int): int {
-    var l_motionGestureInput: int = p_motionGestureInput
-        return jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool(this), ji(jm_getId_0(l_motionGestureInput) - MotionEventCircularPool__uget_MIN(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_motionGestureInput: int = jr_lhold(1, p_motionGestureInput)
+        return jr_fret(jm_getInstance_1__hI(jr_tmp(MotionEventCircularPool__uget_eventPool(this)), ji(jm_getId_0(l_motionGestureInput) - MotionEventCircularPool__uget_MIN(this))))
 }
 

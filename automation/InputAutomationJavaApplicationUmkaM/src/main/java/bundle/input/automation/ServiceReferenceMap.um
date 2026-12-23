@@ -15,13 +15,22 @@
 
 // jclass ServiceReferenceMap extends Object implements Map
 // jfield ServiceReferenceMap serviceReference
+// jfieldref ServiceReferenceMap serviceReference
 var ServiceReferenceMap__sinit: int = 0
 fn ServiceReferenceMap__clinit(): int {
     if (ServiceReferenceMap__sinit != 0) {
+        if (ServiceReferenceMap__sinit == 2) {
+            return jr_noClassDef(jcid_ServiceReferenceMap)
+        }
         return 0
     }
     ServiceReferenceMap__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ServiceReferenceMap__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ServiceReferenceMap__initFields(this: int): int {
@@ -64,8 +73,10 @@ fn ServiceReferenceMap__m_containsValue_1__pO__xAny(this: int, p_value: int): in
         return 0
 }
 fn ServiceReferenceMap__m_get_1__pO__xAny(this: int, p_key: int): int {
-    var l_key: int = p_key
-        return jm_getProperty_1__hS(ServiceReferenceMap__uget_serviceReference(this), l_key)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
+        return jr_fret(jm_getProperty_1__hS(ServiceReferenceMap__uget_serviceReference(this), l_key))
 }
 fn ServiceReferenceMap__m_put_2__pOO__xAny_Any(this: int, p_key: int, p_value: int): int {
     var l_key: int = p_key
@@ -84,11 +95,13 @@ fn ServiceReferenceMap__m_clear_0(this: int): int {
     return 0
 }
 fn ServiceReferenceMap__m_keySet_0(this: int): int {
-        var l_keyStringArray: int = jm_getPropertyKeys_0(ServiceReferenceMap__uget_serviceReference(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_keyStringArray: int = jr_lset(1, jm_getPropertyKeys_0(ServiceReferenceMap__uget_serviceReference(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn ServiceReferenceMap__m_values_0(this: int): int {
         return 0
@@ -97,12 +110,13 @@ fn ServiceReferenceMap__m_entrySet_0(this: int): int {
         return 0
 }
 fn ServiceReferenceMap__s_toString_1__pO(p_map: int): int {
+    jr_fenter2(1, 2)
     ServiceReferenceMap__clinit()
-    var l_map: int = p_map
-        var l_stringBuffer: int = StringMaker__new_0()
+    var l_map: int = jr_lhold(1, p_map)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

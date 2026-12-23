@@ -5,27 +5,37 @@
 var XmlRpcException__sinit: int = 0
 fn XmlRpcException__clinit(): int {
     if (XmlRpcException__sinit != 0) {
+        if (XmlRpcException__sinit == 2) {
+            return jr_noClassDef(jcid_XmlRpcException)
+        }
         return 0
     }
     XmlRpcException__sinit = 1
+    jx0 := jexc
     Exception__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        XmlRpcException__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn XmlRpcException__initFields(this: int): int {
     return 0
 }
 fn XmlRpcException__init_2(this: int, p_code: int, p_message: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     var l_code: int = p_code
-    var l_message: int = p_message
+    var l_message: int = jr_lhold(1, p_message)
         Exception__init_1(this, l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         XmlRpcException__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn XmlRpcException__new_2(p_code: int, p_message: int): int {
     XmlRpcException__clinit()

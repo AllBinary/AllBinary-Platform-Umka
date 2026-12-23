@@ -10,16 +10,24 @@ fn PolygonRasterizer__sget_instance(): int {
 }
 fn PolygonRasterizer__sset_instance(v: int): int {
     PolygonRasterizer__clinit()
-    PolygonRasterizer__sv_instance = v
+    PolygonRasterizer__sv_instance = jr_swap(PolygonRasterizer__sv_instance, v)
     return v
 }
 fn PolygonRasterizer__clinit(): int {
     if (PolygonRasterizer__sinit != 0) {
+        if (PolygonRasterizer__sinit == 2) {
+            return jr_noClassDef(jcid_PolygonRasterizer)
+        }
         return 0
     }
     PolygonRasterizer__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PolygonRasterizer__sv_instance = PolygonRasterizer__new_0()
+    PolygonRasterizer__sv_instance = jr_swap(PolygonRasterizer__sv_instance, PolygonRasterizer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PolygonRasterizer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PolygonRasterizer__initFields(this: int): int {
@@ -46,27 +54,30 @@ fn PolygonRasterizer__s_getInstance_0(): int {
         return PolygonRasterizer__sget_instance()
 }
 fn PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int(this: int, p_svgPath: int, p_pathX: int, p_pathY: int, p_pixelBuffer: int, p_width: int, p_height: int): int {
-    var l_svgPath: int = p_svgPath
-    var l_pathX: int = p_pathX
-    var l_pathY: int = p_pathY
-    var l_pixelBuffer: int = p_pixelBuffer
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_svgPath: int = jr_lhold(1, p_svgPath)
+    var l_pathX: int = jr_lhold(2, p_pathX)
+    var l_pathY: int = jr_lhold(3, p_pathY)
+    var l_pixelBuffer: int = jr_lhold(4, p_pixelBuffer)
     var l_width: int = p_width
     var l_height: int = p_height
         var l_pointCount: int = PathParser__s_parsePath_4__hSAAI(l_svgPath, l_pathX, l_pathY, jr_alen(l_pathX))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N66163: bool = true
+            var jfirst_N66167: bool = true
             for true {
-                if (!jfirst_N66163) {
+                if (!jfirst_N66167) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N66163 = false
+                jfirst_N66167 = false
                 if (!jt(jb(l_i < jr_alen(l_pixelBuffer))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_pixelBuffer, l_i, ji(0xFFFFFFFF))
             if (jexc != 0) {
     break
@@ -74,50 +85,53 @@ fn PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_fillPolygon_7__hAAIAIII(PolygonRasterizer__s_getInstance_0(), l_pathX, l_pathY, l_pointCount, l_pixelBuffer, l_width, l_height, ji(0xFFFF00FF))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_pixelBuffer
+        return jr_fret(l_pixelBuffer)
 }
 fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int(this: int, p_polyX: int, p_polyY: int, p_numPoints: int, p_buffer: int, p_width: int, p_height: int, p_colorRGB: int): int {
-    var l_polyX: int = p_polyX
-    var l_polyY: int = p_polyY
+    jr_fenter2(3, 8)
+    jr_lhold(3, this)
+    var l_polyX: int = jr_lhold(4, p_polyX)
+    var l_polyY: int = jr_lhold(5, p_polyY)
     var l_numPoints: int = p_numPoints
-    var l_buffer: int = p_buffer
+    var l_buffer: int = jr_lhold(6, p_buffer)
     var l_width: int = p_width
     var l_height: int = p_height
     var l_colorRGB: int = p_colorRGB
         if jt(jb(l_numPoints < 3)) {
-            return 0
+            return jr_fret(0)
         }
-        var l_fixedPoint: int = FixedPoint__s_getInstance_0()
+        var l_fixedPoint: int = jr_lset(7, FixedPoint__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_x: int = jr_newArray(l_numPoints)
+        var l_x: int = jr_hold(1, jr_newArray(l_numPoints))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_y: int = jr_newArray(l_numPoints)
+        var l_y: int = jr_hold(2, jr_newArray(l_numPoints))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_minY: int = l_height
         var l_maxY: int = 0
         {
             var l_i: int = 0
-            var jfirst_N66797: bool = true
+            var jfirst_N66812: bool = true
             for true {
-                if (!jfirst_N66797) {
+                if (!jfirst_N66812) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N66797 = false
+                jfirst_N66812 = false
                 if (!jt(jb(l_i < l_numPoints))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_x, l_i, jm_toInt_1__hI(l_fixedPoint, jr_aget(l_polyX, l_i)))
             if (jexc != 0) {
     break
@@ -147,7 +161,7 @@ fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_minY < 0)) {
             l_minY = 0
@@ -155,33 +169,35 @@ fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int
         if jt(jb(l_maxY >= l_height)) {
             l_maxY = ji(l_height - 1)
         }
-        var l_scanlineX: int = jr_newArray(l_numPoints)
+        var l_scanlineX: int = jr_hold(0, jr_newArray(l_numPoints))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_scanY: int = l_minY
-            var jfirst_N67369: bool = true
+            var jfirst_N67387: bool = true
             for true {
-                if (!jfirst_N67369) {
+                if (!jfirst_N67387) {
                     l_scanY = ji(l_scanY + 1)
                 }
-                jfirst_N67369 = false
+                jfirst_N67387 = false
                 if (!jt(jb(l_scanY <= l_maxY))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             var l_intersectCount: int = 0
             {
                 var l_i: int = 0
-                var jfirst_N67404: bool = true
+                var jfirst_N67422: bool = true
                 for true {
-                    if (!jfirst_N67404) {
+                    if (!jfirst_N67422) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N67404 = false
+                    jfirst_N67422 = false
                     if (!jt(jb(l_i < l_numPoints))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 var l_next: int = jirem((ji(l_i + 1)), l_numPoints)
                 if (jexc != 0) {
     break
@@ -215,26 +231,28 @@ fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int
     }
             {
                 var l_i: int = 0
-                var jfirst_N68070: bool = true
+                var jfirst_N68088: bool = true
                 for true {
-                    if (!jfirst_N68070) {
+                    if (!jfirst_N68088) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N68070 = false
+                    jfirst_N68088 = false
                     if (!jt(jb(l_i < ji(l_intersectCount - 1)))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 {
                     var l_j: int = ji(l_i + 1)
-                    var jfirst_N68078: bool = true
+                    var jfirst_N68096: bool = true
                     for true {
-                        if (!jfirst_N68078) {
+                        if (!jfirst_N68096) {
                             l_j = ji(l_j + 1)
                         }
-                        jfirst_N68078 = false
+                        jfirst_N68096 = false
                         if (!jt(jb(l_j < l_intersectCount))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     if jt(jb(jr_aget(l_scanlineX, l_i) > jr_aget(l_scanlineX, l_j))) && jexc == 0 {
                         var l_temp: int = jr_aget(l_scanlineX, l_i)
                         if (jexc != 0) {
@@ -264,15 +282,16 @@ fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int
     }
             {
                 var l_i: int = 0
-                var jfirst_N68464: bool = true
+                var jfirst_N68482: bool = true
                 for true {
-                    if (!jfirst_N68464) {
+                    if (!jfirst_N68482) {
                         l_i = ji(l_i + 2)
                     }
-                    jfirst_N68464 = false
+                    jfirst_N68482 = false
                     if (!jt(jb(l_i < l_intersectCount))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 if jt(jb(ji(l_i + 1) >= l_intersectCount)) {
                     break
                 }
@@ -293,15 +312,16 @@ fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int
                 var l_rowOffset: int = ji(l_scanY * l_width)
                 {
                     var l_pixelX: int = l_startX
-                    var jfirst_N68774: bool = true
+                    var jfirst_N68792: bool = true
                     for true {
-                        if (!jfirst_N68774) {
+                        if (!jfirst_N68792) {
                             l_pixelX = ji(l_pixelX + 1)
                         }
-                        jfirst_N68774 = false
+                        jfirst_N68792 = false
                         if (!jt(jb(l_pixelX <= l_endX))) {
                             break
                         }
+                    if jpendN > 0 { jr_safe() }
                     jr_aset(l_buffer, ji(l_rowOffset + l_pixelX), l_colorRGB)
                     if (jexc != 0) {
     break
@@ -319,31 +339,33 @@ fn PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PolygonRasterizer__m_main_1__pA__xStringA(this: int, p_args: int): int {
-    var l_args: int = p_args
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_args: int = jr_lhold(1, p_args)
         var l_width: int = 100
         var l_height: int = 100
-        var l_pathX: int = jr_newArray(200)
+        var l_pathX: int = jr_lset(2, jr_newArray(200))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pathY: int = jr_newArray(200)
+        var l_pathY: int = jr_lset(3, jr_newArray(200))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pixelBuffer: int = jr_newArray(ji(l_width * l_height))
+        var l_pixelBuffer: int = jr_lset(4, jr_newArray(ji(l_width * l_height)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_svgPath: int = jr_str("M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z")
+        var l_svgPath: int = jr_lset(5, jr_str("M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z"))
         jm_getPixelBuffer_6__hSAAAII(PolygonRasterizer__s_getInstance_0(), l_svgPath, l_pathX, l_pathY, l_pixelBuffer, l_width, l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

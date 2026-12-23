@@ -22,16 +22,24 @@ fn BaseViewWrapper__sget_NULL_VIEW_WRAPPER(): int {
 }
 fn BaseViewWrapper__sset_NULL_VIEW_WRAPPER(v: int): int {
     BaseViewWrapper__clinit()
-    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = v
+    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = jr_swap(BaseViewWrapper__sv_NULL_VIEW_WRAPPER, v)
     return v
 }
 fn BaseViewWrapper__clinit(): int {
     if (BaseViewWrapper__sinit != 0) {
+        if (BaseViewWrapper__sinit == 2) {
+            return jr_noClassDef(jcid_BaseViewWrapper)
+        }
         return 0
     }
     BaseViewWrapper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = BaseViewWrapper__new_0()
+    BaseViewWrapper__sv_NULL_VIEW_WRAPPER = jr_swap(BaseViewWrapper__sv_NULL_VIEW_WRAPPER, BaseViewWrapper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BaseViewWrapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseViewWrapper__initFields(this: int): int {

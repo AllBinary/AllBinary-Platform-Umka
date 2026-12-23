@@ -15,6 +15,7 @@
 
 // jclass KeyValueFactory extends Object
 // jfield KeyValueFactory MAP
+// jfieldref KeyValueFactory MAP
 var KeyValueFactory__sinit: int = 0
 var KeyValueFactory__sv_instance: int = 0
 fn KeyValueFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn KeyValueFactory__sget_instance(): int {
 }
 fn KeyValueFactory__sset_instance(v: int): int {
     KeyValueFactory__clinit()
-    KeyValueFactory__sv_instance = v
+    KeyValueFactory__sv_instance = jr_swap(KeyValueFactory__sv_instance, v)
     return v
 }
 fn KeyValueFactory__clinit(): int {
     if (KeyValueFactory__sinit != 0) {
+        if (KeyValueFactory__sinit == 2) {
+            return jr_noClassDef(jcid_KeyValueFactory)
+        }
         return 0
     }
     KeyValueFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    KeyValueFactory__sv_instance = KeyValueFactory__new_0()
+    KeyValueFactory__sv_instance = jr_swap(KeyValueFactory__sv_instance, KeyValueFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        KeyValueFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn KeyValueFactory__initFields(this: int): int {
@@ -63,13 +72,15 @@ fn KeyValueFactory__s_getInstance_0(): int {
         return KeyValueFactory__sget_instance()
 }
 fn KeyValueFactory__m_get_1__pS(this: int, p_key: int): int {
-    var l_key: int = p_key
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
         if jt(jnot(jm_containsKey_1__hO__xAny(KeyValueFactory__uget_MAP(this), l_key))) && jexc == 0 {
-            return l_key
+            return jr_fret(l_key)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_1__hO__xAny(KeyValueFactory__uget_MAP(this), l_key)
+        return jr_fret(jm_get_1__hO__xAny(KeyValueFactory__uget_MAP(this), l_key))
 }
 

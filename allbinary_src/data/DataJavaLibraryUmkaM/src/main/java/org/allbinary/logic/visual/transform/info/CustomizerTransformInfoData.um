@@ -22,16 +22,24 @@ fn CustomizerTransformInfoData__sget_NAME(): int {
 }
 fn CustomizerTransformInfoData__sset_NAME(v: int): int {
     CustomizerTransformInfoData__clinit()
-    CustomizerTransformInfoData__sv_NAME = v
+    CustomizerTransformInfoData__sv_NAME = jr_swap(CustomizerTransformInfoData__sv_NAME, v)
     return v
 }
 fn CustomizerTransformInfoData__clinit(): int {
     if (CustomizerTransformInfoData__sinit != 0) {
+        if (CustomizerTransformInfoData__sinit == 2) {
+            return jr_noClassDef(jcid_CustomizerTransformInfoData)
+        }
         return 0
     }
     CustomizerTransformInfoData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CustomizerTransformInfoData__sv_NAME = jr_str("CUSTOMIZER_TRANSFORM_INFO_NAME")
+    CustomizerTransformInfoData__sv_NAME = jr_swap(CustomizerTransformInfoData__sv_NAME, jr_str("CUSTOMIZER_TRANSFORM_INFO_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        CustomizerTransformInfoData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomizerTransformInfoData__initFields(this: int): int {

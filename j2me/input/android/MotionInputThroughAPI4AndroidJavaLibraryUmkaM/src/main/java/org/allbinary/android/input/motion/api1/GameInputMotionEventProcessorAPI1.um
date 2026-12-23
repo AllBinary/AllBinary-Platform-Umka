@@ -15,6 +15,7 @@
 
 // jclass GameInputMotionEventProcessorAPI1 extends BaseGameInputMotionEventProcessor
 // jfield GameInputMotionEventProcessorAPI1 logUtil motionRecognizer
+// jfieldref GameInputMotionEventProcessorAPI1 logUtil motionRecognizer
 var GameInputMotionEventProcessorAPI1__sinit: int = 0
 var GameInputMotionEventProcessorAPI1__sv_instance: int = 0
 fn GameInputMotionEventProcessorAPI1__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameInputMotionEventProcessorAPI1__sget_instance(): int {
 }
 fn GameInputMotionEventProcessorAPI1__sset_instance(v: int): int {
     GameInputMotionEventProcessorAPI1__clinit()
-    GameInputMotionEventProcessorAPI1__sv_instance = v
+    GameInputMotionEventProcessorAPI1__sv_instance = jr_swap(GameInputMotionEventProcessorAPI1__sv_instance, v)
     return v
 }
 fn GameInputMotionEventProcessorAPI1__clinit(): int {
     if (GameInputMotionEventProcessorAPI1__sinit != 0) {
+        if (GameInputMotionEventProcessorAPI1__sinit == 2) {
+            return jr_noClassDef(jcid_GameInputMotionEventProcessorAPI1)
+        }
         return 0
     }
     GameInputMotionEventProcessorAPI1__sinit = 1
+    jx0 := jexc
     BaseGameInputMotionEventProcessor__clinit()
-    GameInputMotionEventProcessorAPI1__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameInputMotionEventProcessorAPI1__sv_instance = jr_swap(GameInputMotionEventProcessorAPI1__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameInputMotionEventProcessorAPI1__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInputMotionEventProcessorAPI1__initFields(this: int): int {
@@ -48,7 +57,7 @@ fn GameInputMotionEventProcessorAPI1__initFields(this: int): int {
 }
 fn GameInputMotionEventProcessorAPI1__s_getInstance_0(): int {
     GameInputMotionEventProcessorAPI1__clinit()
-        if jt(jb(GameInputMotionEventProcessorAPI1__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GameInputMotionEventProcessorAPI1__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GameInputMotionEventProcessorAPI1__sset_instance(GameInputMotionEventProcessorAPI1__new_0())
             if (jexc != 0) {
     return 0
@@ -80,7 +89,9 @@ fn GameInputMotionEventProcessorAPI1__new_0(): int {
     return this
 }
 fn GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent(this: int, p_motionEvent: int): int {
-    var l_motionEvent: int = p_motionEvent
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_motionEvent: int = jr_lhold(1, p_motionEvent)
         for true {
             var l_x: int = ji(jm_getX_0(l_motionEvent))
             if (jexc != 0) {
@@ -95,17 +106,17 @@ fn GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent(this: int, p
     break
     }
             if jt(jb(l_action == MotionEvent__sget_ACTION_DOWN())) {
-                jm_processStartMotionEvent_4__hIIUI(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0)
+                jm_processStartMotionEvent_4__hIIUI(jr_tmp(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this)), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0)
                 if (jexc != 0) {
     break
     }
             } else if jt(jb(jt(jb(l_action == MotionEvent__sget_ACTION_UP())) || jt(jb(l_action == MotionEvent__sget_ACTION_CANCEL())))) {
-                jm_processEndMotionEvent_4__hIIUI(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0)
+                jm_processEndMotionEvent_4__hIIUI(jr_tmp(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this)), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0)
                 if (jexc != 0) {
     break
     }
             } else if jt(jb(l_action == MotionEvent__sget_ACTION_MOVE())) {
-                jm_processDraggedMotionEvent_4__hIIUI(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0)
+                jm_processDraggedMotionEvent_4__hIIUI(jr_tmp(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this)), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0)
                 if (jexc != 0) {
     break
     }
@@ -113,16 +124,15 @@ fn GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent(this: int, p
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(GameInputMotionEventProcessorAPI1__uget_logUtil(this), jgetf_EXCEPTION(GameInputMotionEventProcessorAPI1__uget_commonStrings(this)), this, jgetf_PROCESS(GameInputMotionEventProcessorAPI1__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

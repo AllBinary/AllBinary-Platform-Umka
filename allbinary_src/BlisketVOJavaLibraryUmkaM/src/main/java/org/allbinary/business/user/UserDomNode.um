@@ -15,13 +15,22 @@
 
 // jclass UserDomNode extends Object implements DomNodeInterface
 // jfield UserDomNode dataMappingInterface
+// jfieldref UserDomNode dataMappingInterface
 var UserDomNode__sinit: int = 0
 fn UserDomNode__clinit(): int {
     if (UserDomNode__sinit != 0) {
+        if (UserDomNode__sinit == 2) {
+            return jr_noClassDef(jcid_UserDomNode)
+        }
         return 0
     }
     UserDomNode__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UserDomNode__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserDomNode__initFields(this: int): int {
@@ -50,28 +59,30 @@ fn UserDomNode__new_1(p_dataMappingInterface: int): int {
     return this
 }
 fn UserDomNode__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_EMPTY_STRING: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_EMPTY_STRING: int = jr_lset(2, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashMap: int = jm_toHashMap_0(UserDomNode__uget_dataMappingInterface(this))
+        var l_hashMap: int = jr_lset(3, jm_toHashMap_0(UserDomNode__uget_dataMappingInterface(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_EMPTY_STRING)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, jgetf_ENCRYPTION(EntryData__s_getInstance_0()), l_EMPTY_STRING)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_hashMap, UserData__sget_PASSWORD(), l_EMPTY_STRING)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, UserData__sget_NAME(), l_hashMap)
+        return jr_fret(ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, UserData__sget_NAME(), l_hashMap))
 }
 fn UserDomNode__m_toXmlDoc_0(this: int): int {
         return 0

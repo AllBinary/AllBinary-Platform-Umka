@@ -15,13 +15,22 @@
 
 // jclass BasicItemValidation extends Validation
 // jfield BasicItemValidation logUtil MAXWEIGHT MAXPRICE itemInterface
+// jfieldref BasicItemValidation logUtil itemInterface
 var BasicItemValidation__sinit: int = 0
 fn BasicItemValidation__clinit(): int {
     if (BasicItemValidation__sinit != 0) {
+        if (BasicItemValidation__sinit == 2) {
+            return jr_noClassDef(jcid_BasicItemValidation)
+        }
         return 0
     }
     BasicItemValidation__sinit = 1
+    jx0 := jexc
     Validation__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicItemValidation__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicItemValidation__initFields(this: int): int {
@@ -62,10 +71,12 @@ fn BasicItemValidation__new_1(p_itemInterface: int): int {
     return this
 }
 fn BasicItemValidation__m_isValid_0(this: int): int {
-        var jret_N71212: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71217: int = 0
         for true {
             if jt(jb(jt(jb(jt(jb(jm_getId_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -74,12 +85,12 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+            var l_stringValidationUtil: int = jr_lset(1, StringValidationUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(jm_getId_0(BasicItemValidation__uget_itemInterface(this)) != 0)) && jt(jnot(jm_isNumber_1__hS(l_stringValidationUtil, jm_getId_0(BasicItemValidation__uget_itemInterface(this))))))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -89,7 +100,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -99,7 +110,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this)) != 0)) && jt(jnot(jm_isNumber_1__hS(l_stringValidationUtil, jm_getNumber_0(BasicItemValidation__uget_itemInterface(this))))))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -109,7 +120,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -119,7 +130,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this)) != 0)) && jt(jnot(jm_isNumber_1__hS(l_stringValidationUtil, jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this))))))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -129,7 +140,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this))) > BasicItemValidation__uget_MAXWEIGHT(this))))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -139,7 +150,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this)) != 0)) && jt(jnot(jm_isNumber_1__hS(l_stringValidationUtil, jm_getWeight_0(BasicItemValidation__uget_itemInterface(this))))))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -149,7 +160,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getEnabled_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -159,7 +170,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -169,7 +180,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getSummary_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -179,7 +190,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getDescription_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXBLOB())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -189,7 +200,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getKeywords_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -199,7 +210,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getCategory_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -209,7 +220,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getType_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -219,7 +230,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jm_getPrice_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jnot(jm_isValid_0(jm_getPrice_0(BasicItemValidation__uget_itemInterface(this))))))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -229,7 +240,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getCustoms_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -239,7 +250,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getDownloads_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -249,7 +260,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getGroups_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -259,7 +270,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getOptions_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -269,7 +280,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getPermissions_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -279,7 +290,7 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getSpecials_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jret_N71212 = Boolean__s_valueOf_1__hZ(0)
+                jret_N71217 = Boolean__s_valueOf_1__hZ(0)
                 if (jexc == 0) {
     jexc = -1
     }
@@ -288,44 +299,45 @@ fn BasicItemValidation__m_isValid_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71212 = Boolean__s_valueOf_1__hZ(1)
+            jret_N71217 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasicItemValidation__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(BasicItemValidation__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71212
+    return jr_fret(jret_N71217)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicItemValidation__m_validationInfo_0(this: int): int {
-        var jret_N74816: int = 0
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+        var jret_N74833: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getId_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Id is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Id is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -333,7 +345,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+            var l_stringValidationUtil: int = jr_lset(2, StringValidationUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -347,7 +359,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Number of items is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Number of items is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -365,7 +377,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Number in baskets is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Number in baskets is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -383,7 +395,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface(this))) > BasicItemValidation__uget_MAXWEIGHT(this))))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Weight value is invalid. Must be < "), jr_strOfLong(BasicItemValidation__uget_MAXWEIGHT(this))), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Weight value is invalid. Must be < "), jr_strOfLong(BasicItemValidation__uget_MAXWEIGHT(this)), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -401,7 +413,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getEnabled_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("For Sale value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("For Sale value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -410,7 +422,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("New Or Used value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("New Or Used value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -419,7 +431,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getSummary_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Summary value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Summary value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -428,7 +440,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getDescription_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXBLOB())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Description value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Description value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXBLOB()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -437,7 +449,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getKeywords_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Keywords value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Keywords value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -446,7 +458,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getCategory_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Category value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Category value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -455,7 +467,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getType_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXSTRING())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Type value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING())), jr_str(" and > 0 characters long.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Type value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING()), 0, 1), jr_str(" and > 0 characters long.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -464,7 +476,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jm_getPrice_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jnot(jm_isValid_0(jm_getPrice_0(BasicItemValidation__uget_itemInterface(this))))))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Price value is invalid. Must be < "), jr_strOfLong(BasicItemValidation__uget_MAXPRICE(this))), jr_str(" and > 0 in length.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Price value is invalid. Must be < "), jr_strOfLong(BasicItemValidation__uget_MAXPRICE(this)), 0, 1), jr_str(" and > 0 in length.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -473,7 +485,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getCustoms_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Custom items value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Custom items value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -482,7 +494,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getDownloads_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Downloadable item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Downloadable item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -491,7 +503,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getGroups_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Group item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Group item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -500,7 +512,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getOptions_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Option item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Option item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -509,7 +521,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getPermissions_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Permission item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Permission item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -518,7 +530,7 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
     break
     }
             if jt(jb(jt(jb(jt(jb(jm_getSpecials_0(BasicItemValidation__uget_itemInterface(this)) == 0)) || jt(jb(jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface(this))) < 1)))) || jt(jb(jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface(this))) > AbSqlData__sget_MAXNUM())))) && jexc == 0 {
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Special item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM())), jr_str(" and > 0 digits.<br />")))
+                jm_append_1__hS(l_stringBuffer, jr_concatF(jr_concatF(jr_str("Special item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM()), 0, 1), jr_str(" and > 0 digits.<br />"), 1, 0))
                 if (jexc != 0) {
     break
     }
@@ -526,34 +538,33 @@ fn BasicItemValidation__m_validationInfo_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N74816 = jm_toString_0(l_stringBuffer)
+            jret_N74833 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasicItemValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error Validating Form")
+            return jr_fret(jr_str("Error Validating Form"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74816
+    return jr_fret(jret_N74833)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicItemValidation__m_toValidationInfoDoc_0(this: int): int {
         return 0

@@ -15,13 +15,22 @@
 
 // jclass TerrainEvent extends AllBinaryEventObject
 // jfield TerrainEvent basicTerrainInfo
+// jfieldref TerrainEvent basicTerrainInfo
 var TerrainEvent__sinit: int = 0
 fn TerrainEvent__clinit(): int {
     if (TerrainEvent__sinit != 0) {
+        if (TerrainEvent__sinit == 2) {
+            return jr_noClassDef(jcid_TerrainEvent)
+        }
         return 0
     }
     TerrainEvent__sinit = 1
+    jx0 := jexc
     AllBinaryEventObject__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TerrainEvent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TerrainEvent__initFields(this: int): int {
@@ -32,20 +41,22 @@ fn TerrainEvent__initFields(this: int): int {
     return 0
 }
 fn TerrainEvent__init_1(this: int, p_basicTerrainInfo: int): int {
-    var l_basicTerrainInfo: int = p_basicTerrainInfo
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_basicTerrainInfo: int = jr_lhold(1, p_basicTerrainInfo)
         AllBinaryEventObject__init_1(this, l_basicTerrainInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         TerrainEvent__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setBasicTerrainInfo_1__hO(this, TerrainEvent__uget_basicTerrainInfo(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TerrainEvent__new_1(p_basicTerrainInfo: int): int {
     TerrainEvent__clinit()
@@ -57,23 +68,25 @@ fn TerrainEvent__new_1(p_basicTerrainInfo: int): int {
     return this
 }
 fn TerrainEvent__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("TerrainEvent: \n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("LayerInterface: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(TerrainEvent__uget_basicTerrainInfo(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn TerrainEvent__m_getBasicTerrainInfo_0(this: int): int {
         return TerrainEvent__uget_basicTerrainInfo(this)

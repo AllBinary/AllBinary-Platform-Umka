@@ -15,6 +15,7 @@
 
 // jclass BasicGeographicMapUtil extends Object
 // jfield BasicGeographicMapUtil logUtil
+// jfieldref BasicGeographicMapUtil logUtil
 var BasicGeographicMapUtil__sinit: int = 0
 var BasicGeographicMapUtil__sv_instance: int = 0
 fn BasicGeographicMapUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicGeographicMapUtil__sget_instance(): int {
 }
 fn BasicGeographicMapUtil__sset_instance(v: int): int {
     BasicGeographicMapUtil__clinit()
-    BasicGeographicMapUtil__sv_instance = v
+    BasicGeographicMapUtil__sv_instance = jr_swap(BasicGeographicMapUtil__sv_instance, v)
     return v
 }
 fn BasicGeographicMapUtil__clinit(): int {
     if (BasicGeographicMapUtil__sinit != 0) {
+        if (BasicGeographicMapUtil__sinit == 2) {
+            return jr_noClassDef(jcid_BasicGeographicMapUtil)
+        }
         return 0
     }
     BasicGeographicMapUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicGeographicMapUtil__sv_instance = BasicGeographicMapUtil__new_0()
+    BasicGeographicMapUtil__sv_instance = jr_swap(BasicGeographicMapUtil__sv_instance, BasicGeographicMapUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicGeographicMapUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicGeographicMapUtil__initFields(this: int): int {
@@ -63,20 +72,22 @@ fn BasicGeographicMapUtil__s_getInstance_0(): int {
         return BasicGeographicMapUtil__sget_instance()
 }
 fn BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition(this: int, p_direction: int, p_oldGeographicMapCellPosition: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_direction: int = p_direction
-    var l_oldGeographicMapCellPosition: int = p_oldGeographicMapCellPosition
+    var l_oldGeographicMapCellPosition: int = jr_lhold(1, p_oldGeographicMapCellPosition)
         var l_LOCATION_CHANGE: int = 1
-        var jcont_N69721: bool = false
+        var jcont_N69725: bool = false
         for true {
-            var jswitch_N69721: int = l_direction
-            if (jswitch_N69721 == 0) {
-                return jm_getRow_0(l_oldGeographicMapCellPosition)
-            } else if (jswitch_N69721 == 1) {
-                return jm_getRow_0(l_oldGeographicMapCellPosition)
-            } else if (jswitch_N69721 == 2) {
-                return ji(jm_getRow_0(l_oldGeographicMapCellPosition) + l_LOCATION_CHANGE)
-            } else if (jswitch_N69721 == 3) {
-                return ji(jm_getRow_0(l_oldGeographicMapCellPosition) - l_LOCATION_CHANGE)
+            var jswitch_N69725: int = l_direction
+            if (jswitch_N69725 == 0) {
+                return jr_fret(jm_getRow_0(l_oldGeographicMapCellPosition))
+            } else if (jswitch_N69725 == 1) {
+                return jr_fret(jm_getRow_0(l_oldGeographicMapCellPosition))
+            } else if (jswitch_N69725 == 2) {
+                return jr_fret(ji(jm_getRow_0(l_oldGeographicMapCellPosition) + l_LOCATION_CHANGE))
+            } else if (jswitch_N69725 == 3) {
+                return jr_fret(ji(jm_getRow_0(l_oldGeographicMapCellPosition) - l_LOCATION_CHANGE))
             } else {
                 jthrow(Exception__new_1(jr_str("Only Four Directions")))
                 if (jexc != 0) {
@@ -86,25 +97,27 @@ fn BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosit
             break
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition(this: int, p_direction: int, p_oldGeographicMapCellPosition: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_direction: int = p_direction
-    var l_oldGeographicMapCellPosition: int = p_oldGeographicMapCellPosition
+    var l_oldGeographicMapCellPosition: int = jr_lhold(1, p_oldGeographicMapCellPosition)
         var l_LOCATION_CHANGE: int = 1
-        var jcont_N70065: bool = false
+        var jcont_N70078: bool = false
         for true {
-            var jswitch_N70065: int = l_direction
-            if (jswitch_N70065 == 0) {
-                return ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - l_LOCATION_CHANGE)
-            } else if (jswitch_N70065 == 1) {
-                return ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + l_LOCATION_CHANGE)
-            } else if (jswitch_N70065 == 2) {
-                return jm_getColumn_0(l_oldGeographicMapCellPosition)
-            } else if (jswitch_N70065 == 3) {
-                return jm_getColumn_0(l_oldGeographicMapCellPosition)
+            var jswitch_N70078: int = l_direction
+            if (jswitch_N70078 == 0) {
+                return jr_fret(ji(jm_getColumn_0(l_oldGeographicMapCellPosition) - l_LOCATION_CHANGE))
+            } else if (jswitch_N70078 == 1) {
+                return jr_fret(ji(jm_getColumn_0(l_oldGeographicMapCellPosition) + l_LOCATION_CHANGE))
+            } else if (jswitch_N70078 == 2) {
+                return jr_fret(jm_getColumn_0(l_oldGeographicMapCellPosition))
+            } else if (jswitch_N70078 == 3) {
+                return jr_fret(jm_getColumn_0(l_oldGeographicMapCellPosition))
             } else {
                 jthrow(Exception__new_1(jr_str("Only Four Directions")))
                 if (jexc != 0) {
@@ -114,63 +127,70 @@ fn BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPo
             break
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition(this: int, p_fromGeographicMapCellPosition: int, p_toGeographicMapCellPosition: int): int {
-    var l_fromGeographicMapCellPosition: int = p_fromGeographicMapCellPosition
-    var l_toGeographicMapCellPosition: int = p_toGeographicMapCellPosition
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_fromGeographicMapCellPosition: int = jr_lhold(1, p_fromGeographicMapCellPosition)
+    var l_toGeographicMapCellPosition: int = jr_lhold(2, p_toGeographicMapCellPosition)
         var l_fromColumn: int = jm_getColumn_0(l_fromGeographicMapCellPosition)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_fromRow: int = jm_getRow_0(l_fromGeographicMapCellPosition)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_goColumn: int = jm_getColumn_0(l_toGeographicMapCellPosition)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_goRow: int = jm_getRow_0(l_toGeographicMapCellPosition)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(l_fromColumn == l_goColumn)) && jt(jb(l_fromRow == l_goRow)))) {
-            return 1
+            return jr_fret(1)
         } else {
-            return 0
+            return jr_fret(0)
         }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA(this: int, p_geographicMapInterfaceArray: int): int {
-    var l_geographicMapInterfaceArray: int = p_geographicMapInterfaceArray
-        var l_tiledLayerArray: int = jr_newArray(jr_alen(l_geographicMapInterfaceArray))
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_geographicMapInterfaceArray: int = jr_lhold(1, p_geographicMapInterfaceArray)
+        var l_tiledLayerArray: int = jr_lset(2, jr_newArrayR(jr_alen(l_geographicMapInterfaceArray)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getAllBinaryTiledLayerArray_3__hAAI(this, l_geographicMapInterfaceArray, l_tiledLayerArray, 0)
+        return jr_fret(jm_getAllBinaryTiledLayerArray_3__hAAI(this, l_geographicMapInterfaceArray, l_tiledLayerArray, 0))
 }
 fn BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int(this: int, p_geographicMapInterfaceArray: int, p_tiledLayerArray: int, p_startIndex: int): int {
-    var l_geographicMapInterfaceArray: int = p_geographicMapInterfaceArray
-    var l_tiledLayerArray: int = p_tiledLayerArray
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_geographicMapInterfaceArray: int = jr_lhold(1, p_geographicMapInterfaceArray)
+    var l_tiledLayerArray: int = jr_lhold(2, p_tiledLayerArray)
     var l_startIndex: int = p_startIndex
-        var l_geographicMapInterface: int = 0
+        var l_geographicMapInterface: int = jr_lset(3, 0)
         var l_size: int = jr_alen(l_geographicMapInterfaceArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_count: int = 0
         {
             var l_index: int = ji(l_size + l_startIndex)
-            var jfirst_N71026: bool = true
+            var jfirst_N71065: bool = true
             for true {
-                jfirst_N71026 = false
+                jfirst_N71065 = false
                 if (!jt(jb(jr_predec(&l_index) >= l_startIndex))) {
                     break
                 }
-            l_geographicMapInterface = jr_aget(l_geographicMapInterfaceArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_geographicMapInterface = jr_lset(3, jr_aget(l_geographicMapInterfaceArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -181,28 +201,31 @@ fn BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeograph
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_tiledLayerArray
+        return jr_fret(l_tiledLayerArray)
 }
 fn BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int(this: int, p_geographicMapInterfaceArray: int, p_dx: int, p_dy: int): int {
-    var l_geographicMapInterfaceArray: int = p_geographicMapInterfaceArray
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_geographicMapInterfaceArray: int = jr_lhold(1, p_geographicMapInterfaceArray)
     var l_dx: int = p_dx
     var l_dy: int = p_dy
-        var l_geographicMapInterface: int = 0
+        var l_geographicMapInterface: int = jr_lset(2, 0)
         var l_size: int = jr_alen(l_geographicMapInterfaceArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = l_size
-            var jfirst_N71409: bool = true
+            var jfirst_N71458: bool = true
             for true {
-                jfirst_N71409 = false
+                jfirst_N71458 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
-            l_geographicMapInterface = jr_aget(l_geographicMapInterfaceArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_geographicMapInterface = jr_lset(2, jr_aget(l_geographicMapInterfaceArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -213,40 +236,43 @@ fn BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int(this: in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int(this: int, p_geographicMapInterfaceArray: int, p_x: int, p_y: int): int {
-    var l_geographicMapInterfaceArray: int = p_geographicMapInterfaceArray
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_geographicMapInterfaceArray: int = jr_lhold(1, p_geographicMapInterfaceArray)
     var l_x: int = p_x
     var l_y: int = p_y
-        var l_geographicMapInterface: int = 0
+        var l_geographicMapInterface: int = jr_lset(2, 0)
         var l_size: int = jr_alen(l_geographicMapInterfaceArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = l_size
-            var jfirst_N71740: bool = true
+            var jfirst_N71798: bool = true
             for true {
-                jfirst_N71740 = false
+                jfirst_N71798 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
-            l_geographicMapInterface = jr_aget(l_geographicMapInterfaceArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_geographicMapInterface = jr_lset(2, jr_aget(l_geographicMapInterfaceArray, l_index))
             if (jexc != 0) {
     break
     }
-            jm_setPosition_3__hIII(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface), l_x, l_y, jm_getZP_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)))
+            jm_setPosition_3__hIII(jr_tmp(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)), l_x, l_y, jm_getZP_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

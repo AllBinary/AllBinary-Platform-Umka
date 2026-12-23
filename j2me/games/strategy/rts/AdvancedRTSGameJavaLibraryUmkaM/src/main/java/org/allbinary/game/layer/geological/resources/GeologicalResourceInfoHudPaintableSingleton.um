@@ -22,16 +22,24 @@ fn GeologicalResourceInfoHudPaintableSingleton__sget_instance(): int {
 }
 fn GeologicalResourceInfoHudPaintableSingleton__sset_instance(v: int): int {
     GeologicalResourceInfoHudPaintableSingleton__clinit()
-    GeologicalResourceInfoHudPaintableSingleton__sv_instance = v
+    GeologicalResourceInfoHudPaintableSingleton__sv_instance = jr_swap(GeologicalResourceInfoHudPaintableSingleton__sv_instance, v)
     return v
 }
 fn GeologicalResourceInfoHudPaintableSingleton__clinit(): int {
     if (GeologicalResourceInfoHudPaintableSingleton__sinit != 0) {
+        if (GeologicalResourceInfoHudPaintableSingleton__sinit == 2) {
+            return jr_noClassDef(jcid_GeologicalResourceInfoHudPaintableSingleton)
+        }
         return 0
     }
     GeologicalResourceInfoHudPaintableSingleton__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GeologicalResourceInfoHudPaintableSingleton__sv_instance = GeologicalResourceInfoHudPaintable__new_0()
+    GeologicalResourceInfoHudPaintableSingleton__sv_instance = jr_swap(GeologicalResourceInfoHudPaintableSingleton__sv_instance, GeologicalResourceInfoHudPaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GeologicalResourceInfoHudPaintableSingleton__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GeologicalResourceInfoHudPaintableSingleton__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass PositionWidget extends BasicHud
 // jfield PositionWidget position positionString
+// jfieldref PositionWidget positionString
 var PositionWidget__sinit: int = 0
 fn PositionWidget__clinit(): int {
     if (PositionWidget__sinit != 0) {
+        if (PositionWidget__sinit == 2) {
+            return jr_noClassDef(jcid_PositionWidget)
+        }
         return 0
     }
     PositionWidget__sinit = 1
+    jx0 := jexc
     BasicHud__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PositionWidget__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PositionWidget__initFields(this: int): int {
@@ -32,21 +41,23 @@ fn PositionWidget__initFields(this: int): int {
     return 0
 }
 fn PositionWidget__init_4(this: int, p_position: int, p_location: int, p_direction: int, p_basicColor: int): int {
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
     var l_position: int = p_position
     var l_location: int = p_location
     var l_direction: int = p_direction
-    var l_basicColor: int = p_basicColor
+    var l_basicColor: int = jr_lhold(1, p_basicColor)
         BasicHud__init_4(this, l_location, l_direction, 2, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PositionWidget__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PositionWidget__uset_updateMaxHeight(this, 10)
         PositionWidget__uset_updateMaxWidth(this, 40)
-    return 0
+    return jr_fret(0)
 }
 fn PositionWidget__new_4(p_position: int, p_location: int, p_direction: int, p_basicColor: int): int {
     PositionWidget__clinit()
@@ -61,54 +72,59 @@ fn PositionWidget__m_get_0(this: int): int {
         return PositionWidget__uget_position(this)
 }
 fn PositionWidget__m_set_1__pI(this: int, p_position: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_position: int = p_position
         PositionWidget__uset_position(this, l_position)
         PositionWidget__uset_positionString(this, PositionWidget__s_toString_1__hI(jm_get_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PositionWidget__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         BasicHud__m_paintString_2__hOS__xGraphics_String(this, l_graphics, PositionWidget__uget_positionString(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PositionWidget__s_toString_1__pI(p_position: int): int {
+    jr_fenter2(1, 1)
     PositionWidget__clinit()
     var l_position: int = p_position
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_strOfLong(l_position))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_position == 1)) {
             jm_append_1__hS(l_stringBuffer, jr_str("st"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(l_position == 2)) {
             jm_append_1__hS(l_stringBuffer, jr_str("nd"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jt(jb(l_position == 3)) {
             jm_append_1__hS(l_stringBuffer, jr_str("rd"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jm_append_1__hS(l_stringBuffer, jr_str("th"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

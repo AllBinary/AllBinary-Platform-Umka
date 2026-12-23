@@ -22,16 +22,24 @@ fn RendererInitializedStupidTimerFactory__sget_instance(): int {
 }
 fn RendererInitializedStupidTimerFactory__sset_instance(v: int): int {
     RendererInitializedStupidTimerFactory__clinit()
-    RendererInitializedStupidTimerFactory__sv_instance = v
+    RendererInitializedStupidTimerFactory__sv_instance = jr_swap(RendererInitializedStupidTimerFactory__sv_instance, v)
     return v
 }
 fn RendererInitializedStupidTimerFactory__clinit(): int {
     if (RendererInitializedStupidTimerFactory__sinit != 0) {
+        if (RendererInitializedStupidTimerFactory__sinit == 2) {
+            return jr_noClassDef(jcid_RendererInitializedStupidTimerFactory)
+        }
         return 0
     }
     RendererInitializedStupidTimerFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RendererInitializedStupidTimerFactory__sv_instance = StupidTimer__new_0()
+    RendererInitializedStupidTimerFactory__sv_instance = jr_swap(RendererInitializedStupidTimerFactory__sv_instance, StupidTimer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RendererInitializedStupidTimerFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RendererInitializedStupidTimerFactory__initFields(this: int): int {

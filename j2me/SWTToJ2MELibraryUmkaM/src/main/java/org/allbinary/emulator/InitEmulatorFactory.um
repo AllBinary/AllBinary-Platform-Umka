@@ -23,16 +23,24 @@ fn InitEmulatorFactory__sget_instance(): int {
 }
 fn InitEmulatorFactory__sset_instance(v: int): int {
     InitEmulatorFactory__clinit()
-    InitEmulatorFactory__sv_instance = v
+    InitEmulatorFactory__sv_instance = jr_swap(InitEmulatorFactory__sv_instance, v)
     return v
 }
 fn InitEmulatorFactory__clinit(): int {
     if (InitEmulatorFactory__sinit != 0) {
+        if (InitEmulatorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_InitEmulatorFactory)
+        }
         return 0
     }
     InitEmulatorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InitEmulatorFactory__sv_instance = InitEmulatorFactory__new_0()
+    InitEmulatorFactory__sv_instance = jr_swap(InitEmulatorFactory__sv_instance, InitEmulatorFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InitEmulatorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitEmulatorFactory__initFields(this: int): int {

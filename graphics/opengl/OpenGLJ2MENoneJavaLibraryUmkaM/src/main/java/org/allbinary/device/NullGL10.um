@@ -22,16 +22,24 @@ fn NullGL10__sget_NULL_GL10(): int {
 }
 fn NullGL10__sset_NULL_GL10(v: int): int {
     NullGL10__clinit()
-    NullGL10__sv_NULL_GL10 = v
+    NullGL10__sv_NULL_GL10 = jr_swap(NullGL10__sv_NULL_GL10, v)
     return v
 }
 fn NullGL10__clinit(): int {
     if (NullGL10__sinit != 0) {
+        if (NullGL10__sinit == 2) {
+            return jr_noClassDef(jcid_NullGL10)
+        }
         return 0
     }
     NullGL10__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullGL10__sv_NULL_GL10 = NullGL10__new_0()
+    NullGL10__sv_NULL_GL10 = jr_swap(NullGL10__sv_NULL_GL10, NullGL10__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullGL10__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullGL10__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass SpriteFactory extends Object implements SpriteFactoryInterface
 // jfield SpriteFactory logUtil
+// jfieldref SpriteFactory logUtil
 var SpriteFactory__sinit: int = 0
 var SpriteFactory__sv_instance: int = 0
 fn SpriteFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SpriteFactory__sget_instance(): int {
 }
 fn SpriteFactory__sset_instance(v: int): int {
     SpriteFactory__clinit()
-    SpriteFactory__sv_instance = v
+    SpriteFactory__sv_instance = jr_swap(SpriteFactory__sv_instance, v)
     return v
 }
 fn SpriteFactory__clinit(): int {
     if (SpriteFactory__sinit != 0) {
+        if (SpriteFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SpriteFactory)
+        }
         return 0
     }
     SpriteFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SpriteFactory__sv_instance = SpriteFactory__new_0()
+    SpriteFactory__sv_instance = jr_swap(SpriteFactory__sv_instance, SpriteFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SpriteFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SpriteFactory__initFields(this: int): int {
@@ -63,9 +72,11 @@ fn SpriteFactory__s_getInstance_0(): int {
         return SpriteFactory__sget_instance()
 }
 fn SpriteFactory__m_createSprite_3__pOII__xImage_int_int(this: int, p_image: int, p_frameWidth: int, p_frameHeight: int): int {
-    var l_image: int = p_image
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
     var l_frameWidth: int = p_frameWidth
     var l_frameHeight: int = p_frameHeight
-        return Sprite__new_5(l_image, l_frameWidth, l_frameHeight, jidiv(jm_getWidth_0(l_image), l_frameWidth), jidiv(jm_getHeight_0(l_image), l_frameHeight))
+        return jr_fret(Sprite__new_5(l_image, l_frameWidth, l_frameHeight, jidiv(jm_getWidth_0(l_image), l_frameWidth), jidiv(jm_getHeight_0(l_image), l_frameHeight)))
 }
 

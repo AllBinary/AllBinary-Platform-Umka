@@ -22,16 +22,24 @@ fn LicenseUtil__sget_instance(): int {
 }
 fn LicenseUtil__sset_instance(v: int): int {
     LicenseUtil__clinit()
-    LicenseUtil__sv_instance = v
+    LicenseUtil__sv_instance = jr_swap(LicenseUtil__sv_instance, v)
     return v
 }
 fn LicenseUtil__clinit(): int {
     if (LicenseUtil__sinit != 0) {
+        if (LicenseUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseUtil)
+        }
         return 0
     }
     LicenseUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LicenseUtil__sv_instance = LicenseUtil__new_0()
+    LicenseUtil__sv_instance = jr_swap(LicenseUtil__sv_instance, LicenseUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LicenseUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseUtil__initFields(this: int): int {
@@ -68,7 +76,9 @@ fn LicenseUtil__m_setRunning_1__pZ(this: int, p_running: int): int {
     return 0
 }
 fn LicenseUtil__m_shouldWait_1__pO__xCommandListener(this: int, p_commandListener: int): int {
-    var l_commandListener: int = p_commandListener
-        return jm_isRunning_0(this)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_commandListener: int = jr_lhold(1, p_commandListener)
+        return jr_fret(jm_isRunning_0(this))
 }
 

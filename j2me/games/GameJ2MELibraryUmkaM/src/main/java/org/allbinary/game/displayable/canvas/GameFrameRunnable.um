@@ -15,13 +15,22 @@
 
 // jclass GameFrameRunnable extends GameRunnable
 // jfield GameFrameRunnable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
+// jfieldref GameFrameRunnable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
 var GameFrameRunnable__sinit: int = 0
 fn GameFrameRunnable__clinit(): int {
     if (GameFrameRunnable__sinit != 0) {
+        if (GameFrameRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_GameFrameRunnable)
+        }
         return 0
     }
     GameFrameRunnable__sinit = 1
+    jx0 := jexc
     GameRunnable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameFrameRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameFrameRunnable__initFields(this: int): int {
@@ -62,9 +71,11 @@ fn GameFrameRunnable__new_1(p_allBinaryGameCanvas: int): int {
     return this
 }
 fn GameFrameRunnable__m_run_0(this: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
         for true {
-            var l_allBinaryGameCanvas: int = GameFrameRunnable__uget_allBinaryGameCanvas(this)
-            jm_setStartTime_1__hL(jm_getLoopTimeHelperP_0(l_allBinaryGameCanvas), jm_setStartTime_0(GameFrameRunnable__uget_gameTickTimeDelayHelper(this)))
+            var l_allBinaryGameCanvas: int = jr_lset(1, GameFrameRunnable__uget_allBinaryGameCanvas(this))
+            jm_setStartTime_1__hL(jr_tmp(jm_getLoopTimeHelperP_0(l_allBinaryGameCanvas)), jm_setStartTime_0(GameFrameRunnable__uget_gameTickTimeDelayHelper(this)))
             if (jexc != 0) {
     break
     }
@@ -88,20 +99,19 @@ fn GameFrameRunnable__m_run_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(2)
+            var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(GameFrameRunnable__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

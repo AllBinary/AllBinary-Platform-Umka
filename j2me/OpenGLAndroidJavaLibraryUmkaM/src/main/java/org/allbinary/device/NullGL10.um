@@ -22,16 +22,24 @@ fn NullGL10__sget_NULL_GL10(): int {
 }
 fn NullGL10__sset_NULL_GL10(v: int): int {
     NullGL10__clinit()
-    NullGL10__sv_NULL_GL10 = v
+    NullGL10__sv_NULL_GL10 = jr_swap(NullGL10__sv_NULL_GL10, v)
     return v
 }
 fn NullGL10__clinit(): int {
     if (NullGL10__sinit != 0) {
+        if (NullGL10__sinit == 2) {
+            return jr_noClassDef(jcid_NullGL10)
+        }
         return 0
     }
     NullGL10__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullGL10__sv_NULL_GL10 = NullGL10__new_0()
+    NullGL10__sv_NULL_GL10 = jr_swap(NullGL10__sv_NULL_GL10, NullGL10__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullGL10__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullGL10__initFields(this: int): int {
@@ -57,7 +65,7 @@ fn NullGL10__m_glActiveTexture_1__pI(this: int, p_texture: int): int {
     var l_texture: int = p_texture
         return 0
 }
-fn NullGL10__m_glAlphaFunc_2__pID(this: int, p_func: int, p_ref: int): int {
+fn NullGL10__m_glAlphaFunc_2__pIF(this: int, p_func: int, p_ref: int): int {
     var l_func: int = p_func
     var l_ref: int = p_ref
         return 0
@@ -81,7 +89,7 @@ fn NullGL10__m_glClear_1__pI(this: int, p_mask: int): int {
     var l_mask: int = p_mask
         return 0
 }
-fn NullGL10__m_glClearColor_4__pDDDD(this: int, p_red: int, p_green: int, p_blue: int, p_alpha: int): int {
+fn NullGL10__m_glClearColor_4__pFFFF(this: int, p_red: int, p_green: int, p_blue: int, p_alpha: int): int {
     var l_red: int = p_red
     var l_green: int = p_green
     var l_blue: int = p_blue
@@ -95,7 +103,7 @@ fn NullGL10__m_glClearColorx_4__pIIII(this: int, p_red: int, p_green: int, p_blu
     var l_alpha: int = p_alpha
     return 0
 }
-fn NullGL10__m_glClearDepthf_1__pD(this: int, p_depth: int): int {
+fn NullGL10__m_glClearDepthf_1__pF(this: int, p_depth: int): int {
     var l_depth: int = p_depth
         return 0
 }
@@ -111,7 +119,7 @@ fn NullGL10__m_glClientActiveTexture_1__pI(this: int, p_texture: int): int {
     var l_texture: int = p_texture
         return 0
 }
-fn NullGL10__m_glColor4f_4__pDDDD(this: int, p_red: int, p_green: int, p_blue: int, p_alpha: int): int {
+fn NullGL10__m_glColor4f_4__pFFFF(this: int, p_red: int, p_green: int, p_blue: int, p_alpha: int): int {
     var l_red: int = p_red
     var l_green: int = p_green
     var l_blue: int = p_blue
@@ -207,7 +215,7 @@ fn NullGL10__m_glDepthMask_1__pZ(this: int, p_flag: int): int {
     var l_flag: int = p_flag
         return 0
 }
-fn NullGL10__m_glDepthRangef_2__pDD(this: int, p_zNear: int, p_zFar: int): int {
+fn NullGL10__m_glDepthRangef_2__pFF(this: int, p_zNear: int, p_zFar: int): int {
     var l_zNear: int = p_zNear
     var l_zFar: int = p_zFar
         return 0
@@ -252,7 +260,7 @@ fn NullGL10__m_glFinish_0(this: int): int {
 fn NullGL10__m_glFlush_0(this: int): int {
         return 0
 }
-fn NullGL10__m_glFogf_2__pID(this: int, p_pname: int, p_param: int): int {
+fn NullGL10__m_glFogf_2__pIF(this: int, p_pname: int, p_param: int): int {
     var l_pname: int = p_pname
     var l_param: int = p_param
         return 0
@@ -288,7 +296,7 @@ fn NullGL10__m_glFrontFace_1__pI(this: int, p_mode: int): int {
     var l_mode: int = p_mode
         return 0
 }
-fn NullGL10__m_glFrustumf_6__pDDDDDD(this: int, p_left: int, p_right: int, p_bottom: int, p_top: int, p_zNear: int, p_zFar: int): int {
+fn NullGL10__m_glFrustumf_6__pFFFFFF(this: int, p_left: int, p_right: int, p_bottom: int, p_top: int, p_zNear: int, p_zFar: int): int {
     var l_left: int = p_left
     var l_right: int = p_right
     var l_bottom: int = p_bottom
@@ -332,15 +340,17 @@ fn NullGL10__m_glGetIntegerv_2__pIO__xint_IntBuffer(this: int, p_pname: int, p_p
         return 0
 }
 fn NullGL10__m_glGetString_1__pI(this: int, p_name: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_name: int = p_name
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn NullGL10__m_glHint_2__pII(this: int, p_target: int, p_mode: int): int {
     var l_target: int = p_target
     var l_mode: int = p_mode
         return 0
 }
-fn NullGL10__m_glLightModelf_2__pID(this: int, p_pname: int, p_param: int): int {
+fn NullGL10__m_glLightModelf_2__pIF(this: int, p_pname: int, p_param: int): int {
     var l_pname: int = p_pname
     var l_param: int = p_param
         return 0
@@ -372,7 +382,7 @@ fn NullGL10__m_glLightModelxv_2__pIO__xint_IntBuffer(this: int, p_pname: int, p_
     var l_params: int = p_params
     return 0
 }
-fn NullGL10__m_glLightf_3__pIID(this: int, p_light: int, p_pname: int, p_param: int): int {
+fn NullGL10__m_glLightf_3__pIIF(this: int, p_light: int, p_pname: int, p_param: int): int {
     var l_light: int = p_light
     var l_pname: int = p_pname
     var l_param: int = p_param
@@ -410,7 +420,7 @@ fn NullGL10__m_glLightxv_3__pIIO__xint_int_IntBuffer(this: int, p_light: int, p_
     var l_params: int = p_params
     return 0
 }
-fn NullGL10__m_glLineWidth_1__pD(this: int, p_width: int): int {
+fn NullGL10__m_glLineWidth_1__pF(this: int, p_width: int): int {
     var l_width: int = p_width
         return 0
 }
@@ -443,7 +453,7 @@ fn NullGL10__m_glLogicOp_1__pI(this: int, p_opcode: int): int {
     var l_opcode: int = p_opcode
         return 0
 }
-fn NullGL10__m_glMaterialf_3__pIID(this: int, p_face: int, p_pname: int, p_param: int): int {
+fn NullGL10__m_glMaterialf_3__pIIF(this: int, p_face: int, p_pname: int, p_param: int): int {
     var l_face: int = p_face
     var l_pname: int = p_pname
     var l_param: int = p_param
@@ -503,7 +513,7 @@ fn NullGL10__m_glMultMatrixx_1__pO__xIntBuffer(this: int, p_m: int): int {
     var l_m: int = p_m
     return 0
 }
-fn NullGL10__m_glMultiTexCoord4f_5__pIDDDD(this: int, p_target: int, p_s: int, p_t: int, p_r: int, p_q: int): int {
+fn NullGL10__m_glMultiTexCoord4f_5__pIFFFF(this: int, p_target: int, p_s: int, p_t: int, p_r: int, p_q: int): int {
     var l_target: int = p_target
     var l_s: int = p_s
     var l_t: int = p_t
@@ -519,7 +529,7 @@ fn NullGL10__m_glMultiTexCoord4x_5__pIIIII(this: int, p_target: int, p_s: int, p
     var l_q: int = p_q
     return 0
 }
-fn NullGL10__m_glNormal3f_3__pDDD(this: int, p_nx: int, p_ny: int, p_nz: int): int {
+fn NullGL10__m_glNormal3f_3__pFFF(this: int, p_nx: int, p_ny: int, p_nz: int): int {
     var l_nx: int = p_nx
     var l_ny: int = p_ny
     var l_nz: int = p_nz
@@ -537,7 +547,7 @@ fn NullGL10__m_glNormalPointer_3__pIIO__xint_int_Buffer(this: int, p_type: int, 
     var l_pointer: int = p_pointer
         return 0
 }
-fn NullGL10__m_glOrthof_6__pDDDDDD(this: int, p_left: int, p_right: int, p_bottom: int, p_top: int, p_zNear: int, p_zFar: int): int {
+fn NullGL10__m_glOrthof_6__pFFFFFF(this: int, p_left: int, p_right: int, p_bottom: int, p_top: int, p_zNear: int, p_zFar: int): int {
     var l_left: int = p_left
     var l_right: int = p_right
     var l_bottom: int = p_bottom
@@ -560,7 +570,7 @@ fn NullGL10__m_glPixelStorei_2__pII(this: int, p_pname: int, p_param: int): int 
     var l_param: int = p_param
         return 0
 }
-fn NullGL10__m_glPointSize_1__pD(this: int, p_size: int): int {
+fn NullGL10__m_glPointSize_1__pF(this: int, p_size: int): int {
     var l_size: int = p_size
         return 0
 }
@@ -568,7 +578,7 @@ fn NullGL10__m_glPointSizex_1__pI(this: int, p_size: int): int {
     var l_size: int = p_size
     return 0
 }
-fn NullGL10__m_glPolygonOffset_2__pDD(this: int, p_factor: int, p_units: int): int {
+fn NullGL10__m_glPolygonOffset_2__pFF(this: int, p_factor: int, p_units: int): int {
     var l_factor: int = p_factor
     var l_units: int = p_units
         return 0
@@ -594,7 +604,7 @@ fn NullGL10__m_glReadPixels_7__pIIIIIIO__xint_int_int_int_int_int_Buffer(this: i
     var l_pixels: int = p_pixels
         return 0
 }
-fn NullGL10__m_glRotatef_4__pDDDD(this: int, p_angle: int, p_x: int, p_y: int, p_z: int): int {
+fn NullGL10__m_glRotatef_4__pFFFF(this: int, p_angle: int, p_x: int, p_y: int, p_z: int): int {
     var l_angle: int = p_angle
     var l_x: int = p_x
     var l_y: int = p_y
@@ -608,7 +618,7 @@ fn NullGL10__m_glRotatex_4__pIIII(this: int, p_angle: int, p_x: int, p_y: int, p
     var l_z: int = p_z
         return 0
 }
-fn NullGL10__m_glSampleCoverage_2__pDZ(this: int, p_value: int, p_invert: int): int {
+fn NullGL10__m_glSampleCoverage_2__pFZ(this: int, p_value: int, p_invert: int): int {
     var l_value: int = p_value
     var l_invert: int = p_invert
         return 0
@@ -618,7 +628,7 @@ fn NullGL10__m_glSampleCoveragex_2__pIZ(this: int, p_value: int, p_invert: int):
     var l_invert: int = p_invert
     return 0
 }
-fn NullGL10__m_glScalef_3__pDDD(this: int, p_x: int, p_y: int, p_z: int): int {
+fn NullGL10__m_glScalef_3__pFFF(this: int, p_x: int, p_y: int, p_z: int): int {
     var l_x: int = p_x
     var l_y: int = p_y
     var l_z: int = p_z
@@ -664,7 +674,7 @@ fn NullGL10__m_glTexCoordPointer_4__pIIIO__xint_int_int_Buffer(this: int, p_size
     var l_pointer: int = p_pointer
         return 0
 }
-fn NullGL10__m_glTexEnvf_3__pIID(this: int, p_target: int, p_pname: int, p_param: int): int {
+fn NullGL10__m_glTexEnvf_3__pIIF(this: int, p_target: int, p_pname: int, p_param: int): int {
     var l_target: int = p_target
     var l_pname: int = p_pname
     var l_param: int = p_param
@@ -714,7 +724,7 @@ fn NullGL10__m_glTexImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buff
     var l_pixels: int = p_pixels
         return 0
 }
-fn NullGL10__m_glTexParameterf_3__pIID(this: int, p_target: int, p_pname: int, p_param: int): int {
+fn NullGL10__m_glTexParameterf_3__pIIF(this: int, p_target: int, p_pname: int, p_param: int): int {
     var l_target: int = p_target
     var l_pname: int = p_pname
     var l_param: int = p_param
@@ -738,7 +748,7 @@ fn NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_B
     var l_pixels: int = p_pixels
         return 0
 }
-fn NullGL10__m_glTranslatef_3__pDDD(this: int, p_x: int, p_y: int, p_z: int): int {
+fn NullGL10__m_glTranslatef_3__pFFF(this: int, p_x: int, p_y: int, p_z: int): int {
     var l_x: int = p_x
     var l_y: int = p_y
     var l_z: int = p_z

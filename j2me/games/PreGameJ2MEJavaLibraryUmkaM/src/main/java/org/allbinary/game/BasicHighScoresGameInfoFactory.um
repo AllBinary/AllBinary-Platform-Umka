@@ -15,6 +15,7 @@
 
 // jclass BasicHighScoresGameInfoFactory extends Object
 // jfield BasicHighScoresGameInfoFactory MULTI_PLAYER_SERVER SINGLE_PLAYER_SERVER
+// jfieldref BasicHighScoresGameInfoFactory MULTI_PLAYER_SERVER SINGLE_PLAYER_SERVER
 var BasicHighScoresGameInfoFactory__sinit: int = 0
 var BasicHighScoresGameInfoFactory__sv_SINGLETON: int = 0
 fn BasicHighScoresGameInfoFactory__sget_SINGLETON(): int {
@@ -23,24 +24,32 @@ fn BasicHighScoresGameInfoFactory__sget_SINGLETON(): int {
 }
 fn BasicHighScoresGameInfoFactory__sset_SINGLETON(v: int): int {
     BasicHighScoresGameInfoFactory__clinit()
-    BasicHighScoresGameInfoFactory__sv_SINGLETON = v
+    BasicHighScoresGameInfoFactory__sv_SINGLETON = jr_swap(BasicHighScoresGameInfoFactory__sv_SINGLETON, v)
     return v
 }
 fn BasicHighScoresGameInfoFactory__clinit(): int {
     if (BasicHighScoresGameInfoFactory__sinit != 0) {
+        if (BasicHighScoresGameInfoFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicHighScoresGameInfoFactory)
+        }
         return 0
     }
     BasicHighScoresGameInfoFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicHighScoresGameInfoFactory__sv_SINGLETON = BasicHighScoresGameInfoFactory__new_0()
+    BasicHighScoresGameInfoFactory__sv_SINGLETON = jr_swap(BasicHighScoresGameInfoFactory__sv_SINGLETON, BasicHighScoresGameInfoFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicHighScoresGameInfoFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicHighScoresGameInfoFactory__initFields(this: int): int {
-    BasicHighScoresGameInfoFactory__uset_MULTI_PLAYER_SERVER(this, GameInfo__new_5(jgetf_MULTI_PLAYER(GameTypeFactory__s_getInstance_0()), GameMode__sget_SERVER(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), 0, 0))
+    BasicHighScoresGameInfoFactory__uset_MULTI_PLAYER_SERVER(this, GameInfo__new_5(jr_tmp(jgetf_MULTI_PLAYER(GameTypeFactory__s_getInstance_0())), jr_tmp(GameMode__sget_SERVER()), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), 0, 0))
     if (jexc != 0) {
         return 0
     }
-    BasicHighScoresGameInfoFactory__uset_SINGLE_PLAYER_SERVER(this, GameInfo__new_5(jgetf_SINGLE_PLAYER(GameTypeFactory__s_getInstance_0()), GameMode__sget_SERVER(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), 0, 0))
+    BasicHighScoresGameInfoFactory__uset_SINGLE_PLAYER_SERVER(this, GameInfo__new_5(jr_tmp(jgetf_SINGLE_PLAYER(GameTypeFactory__s_getInstance_0())), jr_tmp(GameMode__sget_SERVER()), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), 0, 0))
     if (jexc != 0) {
         return 0
     }

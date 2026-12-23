@@ -15,6 +15,7 @@
 
 // jclass PlatformInputMappingFactory extends Object
 // jfield PlatformInputMappingFactory logUtil inputToGameKeyMapping
+// jfieldref PlatformInputMappingFactory logUtil inputToGameKeyMapping
 var PlatformInputMappingFactory__sinit: int = 0
 var PlatformInputMappingFactory__sv_instance: int = 0
 fn PlatformInputMappingFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn PlatformInputMappingFactory__sget_instance(): int {
 }
 fn PlatformInputMappingFactory__sset_instance(v: int): int {
     PlatformInputMappingFactory__clinit()
-    PlatformInputMappingFactory__sv_instance = v
+    PlatformInputMappingFactory__sv_instance = jr_swap(PlatformInputMappingFactory__sv_instance, v)
     return v
 }
 fn PlatformInputMappingFactory__clinit(): int {
     if (PlatformInputMappingFactory__sinit != 0) {
+        if (PlatformInputMappingFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PlatformInputMappingFactory)
+        }
         return 0
     }
     PlatformInputMappingFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PlatformInputMappingFactory__sv_instance = PlatformInputMappingFactory__new_0()
+    PlatformInputMappingFactory__sv_instance = jr_swap(PlatformInputMappingFactory__sv_instance, PlatformInputMappingFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PlatformInputMappingFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PlatformInputMappingFactory__initFields(this: int): int {
@@ -67,8 +76,10 @@ fn PlatformInputMappingFactory__s_getInstance_0(): int {
         return PlatformInputMappingFactory__sget_instance()
 }
 fn PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
-            if jt(jb(PlatformInputMappingFactory__uget_inputToGameKeyMapping(this) == PersistentInputMapping__s_getNullInstance_0())) && jexc == 0 {
+            if jt(jb(jr_tmp(PlatformInputMappingFactory__uget_inputToGameKeyMapping(this)) == PersistentInputMapping__s_getNullInstance_0())) && jexc == 0 {
                 PlatformInputMappingFactory__uset_inputToGameKeyMapping(this, LaptopGameInputMapping__new_0())
                 if (jexc != 0) {
     break
@@ -80,20 +91,19 @@ fn PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0(this: int)
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(PlatformInputMappingFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PlatformInputMappingFactory__uget_inputToGameKeyMapping(this)
+        return jr_fret(PlatformInputMappingFactory__uget_inputToGameKeyMapping(this))
 }
 

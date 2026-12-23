@@ -22,16 +22,24 @@ fn NullWriter__sget_NULL_WRITER(): int {
 }
 fn NullWriter__sset_NULL_WRITER(v: int): int {
     NullWriter__clinit()
-    NullWriter__sv_NULL_WRITER = v
+    NullWriter__sv_NULL_WRITER = jr_swap(NullWriter__sv_NULL_WRITER, v)
     return v
 }
 fn NullWriter__clinit(): int {
     if (NullWriter__sinit != 0) {
+        if (NullWriter__sinit == 2) {
+            return jr_noClassDef(jcid_NullWriter)
+        }
         return 0
     }
     NullWriter__sinit = 1
+    jx0 := jexc
     Writer__clinit()
-    NullWriter__sv_NULL_WRITER = NullWriter__new_0()
+    NullWriter__sv_NULL_WRITER = jr_swap(NullWriter__sv_NULL_WRITER, NullWriter__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullWriter__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullWriter__initFields(this: int): int {

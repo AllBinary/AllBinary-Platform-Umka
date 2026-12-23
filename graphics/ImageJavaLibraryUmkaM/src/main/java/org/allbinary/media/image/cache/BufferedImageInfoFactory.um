@@ -22,16 +22,24 @@ fn BufferedImageInfoFactory__sget_hashMap(): int {
 }
 fn BufferedImageInfoFactory__sset_hashMap(v: int): int {
     BufferedImageInfoFactory__clinit()
-    BufferedImageInfoFactory__sv_hashMap = v
+    BufferedImageInfoFactory__sv_hashMap = jr_swap(BufferedImageInfoFactory__sv_hashMap, v)
     return v
 }
 fn BufferedImageInfoFactory__clinit(): int {
     if (BufferedImageInfoFactory__sinit != 0) {
+        if (BufferedImageInfoFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BufferedImageInfoFactory)
+        }
         return 0
     }
     BufferedImageInfoFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BufferedImageInfoFactory__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    BufferedImageInfoFactory__sv_hashMap = jr_swap(BufferedImageInfoFactory__sv_hashMap, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        BufferedImageInfoFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BufferedImageInfoFactory__initFields(this: int): int {
@@ -58,44 +66,45 @@ fn BufferedImageInfoFactory__new_0(): int {
     return this
 }
 fn BufferedImageInfoFactory__s_getInstance_3__pIII(p_width: int, p_height: int, p_type: int): int {
+    jr_fenter2(1, 3)
     BufferedImageInfoFactory__clinit()
     var l_width: int = p_width
     var l_height: int = p_height
     var l_type: int = p_type
-        var l_stringbuffer: int = StringMaker__new_0()
+        var l_stringbuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringbuffer, l_width)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringbuffer, l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringbuffer, l_type)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_key: int = jm_toString_0(l_stringbuffer)
+        var l_key: int = jr_lset(1, jm_toString_0(l_stringbuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImageInfo: int = jm_get_1__hS(BufferedImageInfoFactory__sget_hashMap(), l_key)
+        var l_bufferedImageInfo: int = jr_lset(2, jm_get_1__hS(BufferedImageInfoFactory__sget_hashMap(), l_key))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_bufferedImageInfo == 0)) {
-            l_bufferedImageInfo = BufferedImageInfo__new_3(l_width, l_height, l_type)
+            l_bufferedImageInfo = jr_lset(2, BufferedImageInfo__new_3(l_width, l_height, l_type))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_2__hSO__xString_BufferedImageInfo(BufferedImageInfoFactory__sget_hashMap(), l_key, l_bufferedImageInfo)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_bufferedImageInfo
+        return jr_fret(l_bufferedImageInfo)
 }
 

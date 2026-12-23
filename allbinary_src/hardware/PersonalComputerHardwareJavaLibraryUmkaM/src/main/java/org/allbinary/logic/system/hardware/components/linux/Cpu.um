@@ -15,13 +15,22 @@
 
 // jclass Cpu extends Object implements CpuInterface HardwareComponentInterface
 // jfield Cpu logUtil commonStrings CPUFILE cpuHashMap
+// jfieldref Cpu logUtil commonStrings CPUFILE cpuHashMap
 var Cpu__sinit: int = 0
 fn Cpu__clinit(): int {
     if (Cpu__sinit != 0) {
+        if (Cpu__sinit == 2) {
+            return jr_noClassDef(jcid_Cpu)
+        }
         return 0
     }
     Cpu__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Cpu__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Cpu__initFields(this: int): int {
@@ -40,20 +49,22 @@ fn Cpu__initFields(this: int): int {
     return 0
 }
 fn Cpu__init_1(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Cpu__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_init_1__hS(this, l_filePath)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Cpu__new_1(p_filePath: int): int {
     Cpu__clinit()
@@ -65,19 +76,21 @@ fn Cpu__new_1(p_filePath: int): int {
     return this
 }
 fn Cpu__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Cpu__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_init_1__hS(this, Cpu__uget_CPUFILE(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Cpu__new_0(): int {
     Cpu__clinit()
@@ -89,8 +102,10 @@ fn Cpu__new_0(): int {
     return this
 }
 fn Cpu__m_init_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
-        var l_lineNumberReader: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
+        var l_lineNumberReader: int = jr_lset(2, 0)
         for true {
             jm_init_2__hOS__xLineNumberReader_String(this, l_lineNumberReader, l_filePath)
             if (jexc != 0) {
@@ -99,32 +114,33 @@ fn Cpu__m_init_1__pS(this: int, p_filePath: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(Cpu__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Cpu Data: ")), jm_toString_0(this))), this, jgetf_CONSTRUCTOR(Cpu__uget_commonStrings(this)), l_e)
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(Cpu__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(StringMaker__new_0(), jr_str("Cpu Data: "))), jm_toString_0(this))), this, jgetf_CONSTRUCTOR(Cpu__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Cpu__m_init_2__pOS__xLineNumberReader_String(this: int, p_lineNumberReader: int, p_filePath: int): int {
-    var l_lineNumberReader: int = p_lineNumberReader
-    var l_filePath: int = p_filePath
+    jr_fenter2(1, 10)
+    jr_lhold(1, this)
+    var l_lineNumberReader: int = jr_lhold(2, p_lineNumberReader)
+    var l_filePath: int = jr_lhold(3, p_filePath)
         for true {
-            var l_fileReader: int = FileReader__new_1(l_filePath)
+            var l_fileReader: int = jr_lset(4, FileReader__new_1(l_filePath))
             if (jexc != 0) {
     break
     }
@@ -137,12 +153,12 @@ fn Cpu__m_init_2__pOS__xLineNumberReader_String(this: int, p_lineNumberReader: i
     break
     }
             if jt(jb(l_lineNumberReader == 0)) {
-                var l_fileVector: int = jm_search_2__hSU(SubDirectory__s_getInstance_0(), l_filePath, AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0())))
+                var l_fileVector: int = jr_lset(5, jm_search_2__hSU(jr_tmp(SubDirectory__s_getInstance_0()), l_filePath, AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0()))))
                 if (jexc != 0) {
     break
     }
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_putF_3__hSOS(Cpu__uget_logUtil(this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Cpu File BasicArrayList Size: ")), jm_size_0(l_fileVector))), this, jgetf_CONSTRUCTOR(Cpu__uget_commonStrings(this)))
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_OS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_putF_3__hSOS(jr_tmp(Cpu__uget_logUtil(this)), jm_toString_0(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Cpu File BasicArrayList Size: "))), jm_size_0(l_fileVector))), this, jgetf_CONSTRUCTOR(Cpu__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
@@ -151,7 +167,7 @@ fn Cpu__m_init_2__pOS__xLineNumberReader_String(this: int, p_lineNumberReader: i
     break
     }
                 if jt(jnot(jm_isEmpty_0(l_fileVector))) && jexc == 0 {
-                    var l_file: int = jm_get_1__hI(l_fileVector, 0)
+                    var l_file: int = jr_lset(6, jm_get_1__hI(l_fileVector, 0))
                     if (jexc != 0) {
     break
     }
@@ -165,22 +181,23 @@ fn Cpu__m_init_2__pOS__xLineNumberReader_String(this: int, p_lineNumberReader: i
     }
             }
             if jt(jb(l_lineNumberReader != 0)) {
-                var l_nextLine: int = jm_readLine_0(l_lineNumberReader)
+                var l_nextLine: int = jr_lset(7, jm_readLine_0(l_lineNumberReader))
                 if (jexc != 0) {
     break
     }
                 for jt(jb(l_nextLine != 0)) {
+                    if jpendN > 0 { jr_safe() }
                     var l_index: int = String__m_indexOfChar_1(l_nextLine, 58)
                     if (jexc != 0) {
     break
     }
                     if jt(jb(l_index >= 0)) {
-                        var l_key: int = jm_substring_2__hII(l_nextLine, 0, l_index)
+                        var l_key: int = jr_lset(8, jm_substring_2__hII(l_nextLine, 0, l_index))
                         if (jexc != 0) {
     break
     }
                         var l_valueIndex: int = ji(l_index + 1)
-                        var l_value: int = jm_substring_2__hII(l_nextLine, l_valueIndex, jm_length_0(l_nextLine))
+                        var l_value: int = jr_lset(9, jm_substring_2__hII(l_nextLine, l_valueIndex, jm_length_0(l_nextLine)))
                         if (jexc != 0) {
     break
     }
@@ -257,7 +274,7 @@ fn Cpu__m_init_2__pOS__xLineNumberReader_String(this: int, p_lineNumberReader: i
     break
     }
                     }
-                    l_nextLine = jr_keep(jm_readLine_0(l_lineNumberReader), l_nextLine)
+                    l_nextLine = jr_lset(7, jr_keep(jm_readLine_0(l_lineNumberReader), l_nextLine))
                     if (jexc != 0) {
     break
     }
@@ -269,46 +286,62 @@ fn Cpu__m_init_2__pOS__xLineNumberReader_String(this: int, p_lineNumberReader: i
             break
         }
         {
-            var jsave_N89452: int = jexc
+            var jsave_N89500: int = jexc
             jexc = 0
             if jt(jb(l_lineNumberReader != 0)) {
                 jm_close_0(l_lineNumberReader)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc == 0) {
-    jexc = jsave_N89452
+    jexc = jsave_N89500
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Cpu__m_getProcessor_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_PROCESSOR())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_PROCESSOR()))
 }
 fn Cpu__m_getVendorId_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_VENDORID())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_VENDORID()))
 }
 fn Cpu__m_getCpuFamily_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_CPUFAMILY())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_CPUFAMILY()))
 }
 fn Cpu__m_getModel_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_MODEL())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_MODEL()))
 }
 fn Cpu__m_getModelName_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_MODELNAME())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_MODELNAME()))
 }
 fn Cpu__m_getStepping_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_STEPPING())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_STEPPING()))
 }
 fn Cpu__m_getCpuSpeed_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_CPUMHZ())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_CPUMHZ()))
 }
 fn Cpu__m_getCacheSize_0(this: int): int {
-        return jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_CACHESIZE())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_get_1__hU(Cpu__uget_cpuHashMap(this), CpuInfo__sget_CACHESIZE()))
 }
 fn Cpu__m_compareTo_1__pO__xCpuInterface(this: int, p_cpuInterface: int): int {
     var l_cpuInterface: int = p_cpuInterface
@@ -319,78 +352,80 @@ fn Cpu__m_compareTo_1__pO__xHardwareComponentInterface(this: int, p_componentInt
         return 1
 }
 fn Cpu__m_toString_0(this: int): int {
-        var l_commonLabels: int = CommonLabels__s_getInstance_0()
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+        var l_commonLabels: int = jr_lset(2, CommonLabels__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(3, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringMaker: int = StringMaker__new_0()
+        var l_stringMaker: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_PROCESSOR())), jgetf_COLON_SEP(l_commonLabels)), jm_getProcessor_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_PROCESSOR())), jgetf_COLON_SEP(l_commonLabels))), jm_getProcessor_0(this))
         if (jexc != 0) {
-    return 0
-    }
-        jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
-        if (jexc != 0) {
-    return 0
-    }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_VENDORID())), jgetf_COLON_SEP(l_commonLabels)), jm_getVendorId_0(this))
-        if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CPUFAMILY())), jgetf_COLON_SEP(l_commonLabels)), jm_getCpuFamily_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_VENDORID())), jgetf_COLON_SEP(l_commonLabels))), jm_getVendorId_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_MODEL())), jgetf_COLON_SEP(l_commonLabels)), jm_getModel_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CPUFAMILY())), jgetf_COLON_SEP(l_commonLabels))), jm_getCpuFamily_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_MODELNAME())), jgetf_COLON_SEP(l_commonLabels)), jm_getModelName_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_MODEL())), jgetf_COLON_SEP(l_commonLabels))), jm_getModel_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_STEPPING())), jgetf_COLON_SEP(l_commonLabels)), jm_getStepping_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_MODELNAME())), jgetf_COLON_SEP(l_commonLabels))), jm_getModelName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CPUMHZ())), jgetf_COLON_SEP(l_commonLabels)), jm_getCpuSpeed_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_STEPPING())), jgetf_COLON_SEP(l_commonLabels))), jm_getStepping_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CACHESIZE())), jgetf_COLON_SEP(l_commonLabels)), jm_getCacheSize_0(this))
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CPUMHZ())), jgetf_COLON_SEP(l_commonLabels))), jm_getCpuSpeed_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringMaker)
+        jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CACHESIZE())), jgetf_COLON_SEP(l_commonLabels))), jm_getCacheSize_0(this))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        return jr_fret(jm_toString_0(l_stringMaker))
 }
 

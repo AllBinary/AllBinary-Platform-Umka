@@ -15,13 +15,22 @@
 
 // jclass LayerManagerEvent extends AllBinaryEventObject
 // jfield LayerManagerEvent layerInterface crud
+// jfieldref LayerManagerEvent layerInterface crud
 var LayerManagerEvent__sinit: int = 0
 fn LayerManagerEvent__clinit(): int {
     if (LayerManagerEvent__sinit != 0) {
+        if (LayerManagerEvent__sinit == 2) {
+            return jr_noClassDef(jcid_LayerManagerEvent)
+        }
         return 0
     }
     LayerManagerEvent__sinit = 1
+    jx0 := jexc
     AllBinaryEventObject__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LayerManagerEvent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LayerManagerEvent__initFields(this: int): int {
@@ -32,18 +41,20 @@ fn LayerManagerEvent__initFields(this: int): int {
     return 0
 }
 fn LayerManagerEvent__init_2(this: int, p_layerManager: int, p_crud: int): int {
-    var l_layerManager: int = p_layerManager
-    var l_crud: int = p_crud
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_layerManager: int = jr_lhold(1, p_layerManager)
+    var l_crud: int = jr_lhold(2, p_crud)
         AllBinaryEventObject__init_1(this, l_layerManager)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LayerManagerEvent__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LayerManagerEvent__uset_crud(this, l_crud)
-    return 0
+    return jr_fret(0)
 }
 fn LayerManagerEvent__new_2(p_layerManager: int, p_crud: int): int {
     LayerManagerEvent__clinit()
@@ -63,30 +74,32 @@ fn LayerManagerEvent__m_setLayerInterface_1__pO__xAllBinaryLayer(this: int, p_la
     return 0
 }
 fn LayerManagerEvent__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("LayerManagerEvent: \n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("LayerInterface: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getLayerInterface_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\nCRUD: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, LayerManagerEvent__uget_crud(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

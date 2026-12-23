@@ -15,6 +15,7 @@
 
 // jclass TouchFeatureFactory extends Object
 // jfield TouchFeatureFactory TOUCH_ENABLED SHOW_SCREEN_BUTTONS AUTO_HIDE_SHOW_SCREEN_BUTTONS HIDE_SCREEN_BUTTONS
+// jfieldref TouchFeatureFactory TOUCH_ENABLED SHOW_SCREEN_BUTTONS AUTO_HIDE_SHOW_SCREEN_BUTTONS HIDE_SCREEN_BUTTONS
 var TouchFeatureFactory__sinit: int = 0
 var TouchFeatureFactory__sv_instance: int = 0
 fn TouchFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TouchFeatureFactory__sget_instance(): int {
 }
 fn TouchFeatureFactory__sset_instance(v: int): int {
     TouchFeatureFactory__clinit()
-    TouchFeatureFactory__sv_instance = v
+    TouchFeatureFactory__sv_instance = jr_swap(TouchFeatureFactory__sv_instance, v)
     return v
 }
 fn TouchFeatureFactory__clinit(): int {
     if (TouchFeatureFactory__sinit != 0) {
+        if (TouchFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TouchFeatureFactory)
+        }
         return 0
     }
     TouchFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TouchFeatureFactory__sv_instance = TouchFeatureFactory__new_0()
+    TouchFeatureFactory__sv_instance = jr_swap(TouchFeatureFactory__sv_instance, TouchFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TouchFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TouchFeatureFactory__initFields(this: int): int {

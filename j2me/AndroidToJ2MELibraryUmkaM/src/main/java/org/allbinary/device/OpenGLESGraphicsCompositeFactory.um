@@ -15,6 +15,7 @@
 
 // jclass OpenGLESGraphicsCompositeFactory extends Object
 // jfield OpenGLESGraphicsCompositeFactory openGLESGraphicsFactory
+// jfieldref OpenGLESGraphicsCompositeFactory openGLESGraphicsFactory
 var OpenGLESGraphicsCompositeFactory__sinit: int = 0
 var OpenGLESGraphicsCompositeFactory__sv_instance: int = 0
 fn OpenGLESGraphicsCompositeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn OpenGLESGraphicsCompositeFactory__sget_instance(): int {
 }
 fn OpenGLESGraphicsCompositeFactory__sset_instance(v: int): int {
     OpenGLESGraphicsCompositeFactory__clinit()
-    OpenGLESGraphicsCompositeFactory__sv_instance = v
+    OpenGLESGraphicsCompositeFactory__sv_instance = jr_swap(OpenGLESGraphicsCompositeFactory__sv_instance, v)
     return v
 }
 fn OpenGLESGraphicsCompositeFactory__clinit(): int {
     if (OpenGLESGraphicsCompositeFactory__sinit != 0) {
+        if (OpenGLESGraphicsCompositeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLESGraphicsCompositeFactory)
+        }
         return 0
     }
     OpenGLESGraphicsCompositeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLESGraphicsCompositeFactory__sv_instance = OpenGLESGraphicsCompositeFactory__new_0()
+    OpenGLESGraphicsCompositeFactory__sv_instance = jr_swap(OpenGLESGraphicsCompositeFactory__sv_instance, OpenGLESGraphicsCompositeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLESGraphicsCompositeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLESGraphicsCompositeFactory__initFields(this: int): int {

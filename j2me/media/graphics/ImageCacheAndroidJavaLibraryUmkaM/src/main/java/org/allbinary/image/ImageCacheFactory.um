@@ -22,16 +22,24 @@ fn ImageCacheFactory__sget_IMAGE_CACHE(): int {
 }
 fn ImageCacheFactory__sset_IMAGE_CACHE(v: int): int {
     ImageCacheFactory__clinit()
-    ImageCacheFactory__sv_IMAGE_CACHE = v
+    ImageCacheFactory__sv_IMAGE_CACHE = jr_swap(ImageCacheFactory__sv_IMAGE_CACHE, v)
     return v
 }
 fn ImageCacheFactory__clinit(): int {
     if (ImageCacheFactory__sinit != 0) {
+        if (ImageCacheFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCacheFactory)
+        }
         return 0
     }
     ImageCacheFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageCacheFactory__sv_IMAGE_CACHE = ImageCache__new_0()
+    ImageCacheFactory__sv_IMAGE_CACHE = jr_swap(ImageCacheFactory__sv_IMAGE_CACHE, ImageCache__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageCacheFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCacheFactory__initFields(this: int): int {

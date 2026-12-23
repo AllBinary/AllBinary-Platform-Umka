@@ -15,6 +15,7 @@
 
 // jclass GameInputStrings extends Object
 // jfield GameInputStrings PROCESS_INPUT KEY_PRESSED KEY_RELEASED KEY_REPEATED ON_PRESS_GAME_KEY ON_DOWN_GAME_KEY ON_UP_GAME_KEY NO_KEY ADD_KEY_EVENT REMOVE_KEY_EVENT STRAFE_LEFT STRAFE_RIGHT PROCESS_MOTION_INPUT UDPATE_CURRENT_TOUCH_INPUT_FACTORY ENABLE_PLAYER_GAME_INPUTS ENABLE_PLAYER_GAME_INPUT
+// jfieldref GameInputStrings PROCESS_INPUT KEY_PRESSED KEY_RELEASED KEY_REPEATED ON_PRESS_GAME_KEY ON_DOWN_GAME_KEY ON_UP_GAME_KEY NO_KEY ADD_KEY_EVENT REMOVE_KEY_EVENT STRAFE_LEFT STRAFE_RIGHT PROCESS_MOTION_INPUT UDPATE_CURRENT_TOUCH_INPUT_FACTORY ENABLE_PLAYER_GAME_INPUTS ENABLE_PLAYER_GAME_INPUT
 var GameInputStrings__sinit: int = 0
 var GameInputStrings__sv_instance: int = 0
 fn GameInputStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameInputStrings__sget_instance(): int {
 }
 fn GameInputStrings__sset_instance(v: int): int {
     GameInputStrings__clinit()
-    GameInputStrings__sv_instance = v
+    GameInputStrings__sv_instance = jr_swap(GameInputStrings__sv_instance, v)
     return v
 }
 fn GameInputStrings__clinit(): int {
     if (GameInputStrings__sinit != 0) {
+        if (GameInputStrings__sinit == 2) {
+            return jr_noClassDef(jcid_GameInputStrings)
+        }
         return 0
     }
     GameInputStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameInputStrings__sv_instance = GameInputStrings__new_0()
+    GameInputStrings__sv_instance = jr_swap(GameInputStrings__sv_instance, GameInputStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameInputStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInputStrings__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass InitInfo2 extends Object
 // jfield InitInfo2 directory
+// jfieldref InitInfo2 directory
 var InitInfo2__sinit: int = 0
 var InitInfo2__sv_instance: int = 0
 fn InitInfo2__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InitInfo2__sget_instance(): int {
 }
 fn InitInfo2__sset_instance(v: int): int {
     InitInfo2__clinit()
-    InitInfo2__sv_instance = v
+    InitInfo2__sv_instance = jr_swap(InitInfo2__sv_instance, v)
     return v
 }
 fn InitInfo2__clinit(): int {
     if (InitInfo2__sinit != 0) {
+        if (InitInfo2__sinit == 2) {
+            return jr_noClassDef(jcid_InitInfo2)
+        }
         return 0
     }
     InitInfo2__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InitInfo2__sv_instance = InitInfo2__new_0()
+    InitInfo2__sv_instance = jr_swap(InitInfo2__sv_instance, InitInfo2__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InitInfo2__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitInfo2__initFields(this: int): int {
@@ -63,11 +72,15 @@ fn InitInfo2__s_getInstance_0(): int {
         return InitInfo2__sget_instance()
 }
 fn InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath(this: int, p_value: int): int {
-    var l_value: int = p_value
-        return jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_value: int = jr_lhold(1, p_value)
+        return jr_fret(jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value))
 }
 fn InitInfo2__m_isMainPathValid_1__pO__xAbPath(this: int, p_value: int): int {
-    var l_value: int = p_value
-        return jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_value: int = jr_lhold(1, p_value)
+        return jr_fret(jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this), l_value))
 }
 

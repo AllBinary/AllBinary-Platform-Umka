@@ -15,13 +15,22 @@
 
 // jclass GameInputProcessorComposite extends PlayerGameInput
 // jfield GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
+// jfieldref GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
 var GameInputProcessorComposite__sinit: int = 0
 fn GameInputProcessorComposite__clinit(): int {
     if (GameInputProcessorComposite__sinit != 0) {
+        if (GameInputProcessorComposite__sinit == 2) {
+            return jr_noClassDef(jcid_GameInputProcessorComposite)
+        }
         return 0
     }
     GameInputProcessorComposite__sinit = 1
+    jx0 := jexc
     PlayerGameInput__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameInputProcessorComposite__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInputProcessorComposite__initFields(this: int): int {
@@ -32,19 +41,21 @@ fn GameInputProcessorComposite__initFields(this: int): int {
     return 0
 }
 fn GameInputProcessorComposite__init_2(this: int, p_name: int, p_gameInputProcessorInterface: int): int {
-    var l_name: int = p_name
-    var l_gameInputProcessorInterface: int = p_gameInputProcessorInterface
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_gameInputProcessorInterface: int = jr_lhold(2, p_gameInputProcessorInterface)
         PlayerGameInput__init_3(this, BasicArrayListD__new_0(), BasicArrayListD__new_0(), (-1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameInputProcessorComposite__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameInputProcessorComposite__uset_name(this, l_name)
         GameInputProcessorComposite__uset_gameInputProcessorInterface(this, l_gameInputProcessorInterface)
-    return 0
+    return jr_fret(0)
 }
 fn GameInputProcessorComposite__new_2(p_name: int, p_gameInputProcessorInterface: int): int {
     GameInputProcessorComposite__clinit()
@@ -56,8 +67,10 @@ fn GameInputProcessorComposite__new_2(p_name: int, p_gameInputProcessorInterface
     return this
 }
 fn GameInputProcessorComposite__m_update_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
-            var l_list: int = jm_getGameKeyEventList_0(this)
+            var l_list: int = jr_lset(1, jm_getGameKeyEventList_0(this))
             if (jexc != 0) {
     break
     }
@@ -68,19 +81,20 @@ fn GameInputProcessorComposite__m_update_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(GameInputProcessorComposite__uget_logUtil(this), jgetf_EXCEPTION(GameInputProcessorComposite__uget_commonStrings(this)), this, jgetf_UPDATE(GameInputProcessorComposite__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInputProcessorComposite__m_toString_0(this: int): int {
-        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), PlayerGameInput__m_toString_0(this)), GameInputProcessorComposite__uget_NAME_LABEL(this)), GameInputProcessorComposite__uget_name(this)))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), PlayerGameInput__m_toString_0(this)), GameInputProcessorComposite__uget_NAME_LABEL(this)), GameInputProcessorComposite__uget_name(this))))
 }
 

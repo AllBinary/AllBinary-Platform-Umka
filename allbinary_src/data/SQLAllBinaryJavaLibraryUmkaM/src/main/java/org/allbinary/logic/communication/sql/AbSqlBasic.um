@@ -15,13 +15,22 @@
 
 // jclass AbSqlBasic extends Object
 // jfield AbSqlBasic logUtil sqlConnectionPool databaseConnectionInfoInterface connectAttemptCounter conn stringUtil commonStrings commonSeps stdUtil sqlTypeStrings sqlStrings INSERT UPDATE FAILED_SQL_STATEMENT SUCCESS_SQL_STATEMENT METHOD_EXECUTED_SQL_STATEMENT METHOD_CREATE DATABASE_CREATED_LABEL DATABASE_CREATION_FAILED_LABEL SQL_CONNECTION_FAILED SQL_CONNECTION_RETRYING SQL_CONNECTION_RETRY METHOD_CREATE_CONNECTION METHOD_INITIALIZE LOAD_JDBC_DRIVER_FAILED_LABEL
+// jfieldref AbSqlBasic logUtil sqlConnectionPool databaseConnectionInfoInterface conn stringUtil commonStrings commonSeps stdUtil sqlTypeStrings sqlStrings INSERT UPDATE FAILED_SQL_STATEMENT SUCCESS_SQL_STATEMENT METHOD_EXECUTED_SQL_STATEMENT METHOD_CREATE DATABASE_CREATED_LABEL DATABASE_CREATION_FAILED_LABEL SQL_CONNECTION_FAILED SQL_CONNECTION_RETRYING SQL_CONNECTION_RETRY METHOD_CREATE_CONNECTION METHOD_INITIALIZE LOAD_JDBC_DRIVER_FAILED_LABEL
 var AbSqlBasic__sinit: int = 0
 fn AbSqlBasic__clinit(): int {
     if (AbSqlBasic__sinit != 0) {
+        if (AbSqlBasic__sinit == 2) {
+            return jr_noClassDef(jcid_AbSqlBasic)
+        }
         return 0
     }
     AbSqlBasic__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbSqlBasic__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbSqlBasic__initFields(this: int): int {
@@ -140,14 +149,16 @@ fn AbSqlBasic__new_1(p_databaseConnectionInfoInterface: int): int {
     return this
 }
 fn AbSqlBasic__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
-    var l_statement: int = p_statement
-        var jret_N76169: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_statement: int = jr_lhold(1, p_statement)
+        var jret_N76196: int = 0
         for true {
             jm_initialize_0(this)
             if (jexc != 0) {
     break
     }
-            var l_stmt: int = jm_createStatement_0(AbSqlBasic__uget_conn(this))
+            var l_stmt: int = jr_lset(2, jm_createStatement_0(AbSqlBasic__uget_conn(this)))
             if (jexc != 0) {
     break
     }
@@ -155,7 +166,7 @@ fn AbSqlBasic__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
             if (jexc != 0) {
     break
     }
-            var l_rset: int = jm_getResultSet_0(l_stmt)
+            var l_rset: int = jr_lset(3, jm_getResultSet_0(l_stmt))
             if (jexc != 0) {
     break
     }
@@ -163,58 +174,59 @@ fn AbSqlBasic__m_executeSQLStatement_1__pS(this: int, p_statement: int): int {
             if (jexc != 0) {
     break
     }
-            var l_tempConnection: int = AbSqlBasic__uget_conn(this)
+            var l_tempConnection: int = jr_lset(4, AbSqlBasic__uget_conn(this))
             AbSqlBasic__uset_conn(this, 0)
-            jm_add_2__hSO__xString_Connection(AbSqlBasic__uget_sqlConnectionPool(this), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this)), l_tempConnection)
+            jm_add_2__hSO__xString_Connection(jr_tmp(AbSqlBasic__uget_sqlConnectionPool(this)), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this)), l_tempConnection)
             if (jexc != 0) {
     break
     }
-            jret_N76169 = l_rset
+            jret_N76196 = l_rset
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_SQLException))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this), jr_concat(AbSqlBasic__uget_FAILED_SQL_STATEMENT(this), l_statement), this, AbSqlBasic__uget_METHOD_EXECUTED_SQL_STATEMENT(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_0(AbSqlBasic__uget_conn(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             AbSqlBasic__uset_conn(this, 0)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76169
+    return jr_fret(jret_N76196)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBasic__m_create_1__pS(this: int, p_databaseName: int): int {
-    var l_databaseName: int = p_databaseName
-        var jret_N76773: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_databaseName: int = jr_lhold(1, p_databaseName)
+        var jret_N76818: int = 0
         for true {
             jm_executeSQLStatement_1__hS(this, jr_concat(jgetf_CREATE_DATABASE(AbSqlBasic__uget_sqlStrings(this)), l_databaseName))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(AbSqlBasic__uget_logUtil(this), jr_concat(AbSqlBasic__uget_DATABASE_CREATED_LABEL(this), l_databaseName), this, AbSqlBasic__uget_METHOD_CREATE(this))
                 if (jexc != 0) {
     break
@@ -223,54 +235,54 @@ fn AbSqlBasic__m_create_1__pS(this: int, p_databaseName: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N76773 = jr_concat(l_databaseName, jgetf_CREATE_RETURN(AbSqlBasic__uget_sqlStrings(this)))
+            jret_N76818 = jr_concat(l_databaseName, jgetf_CREATE_RETURN(AbSqlBasic__uget_sqlStrings(this)))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this), jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL(this), l_databaseName), this, AbSqlBasic__uget_METHOD_CREATE(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL(this), l_databaseName)
+            return jr_fret(jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL(this), l_databaseName))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N76773
+    return jr_fret(jret_N76818)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBasic__m_createConnection_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
-            AbSqlBasic__uset_conn(this, jm_get_1__hS(AbSqlBasic__uget_sqlConnectionPool(this), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this))))
+            AbSqlBasic__uset_conn(this, jm_get_1__hS(jr_tmp(AbSqlBasic__uget_sqlConnectionPool(this)), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this))))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_SQLException))) {
-            var l_se: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_se: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this), AbSqlBasic__uget_SQL_CONNECTION_RETRYING(this), this, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this), l_se)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             for true {
                 jm_sleep_1__hI(Thread__s_currentThread_0(), 2000)
@@ -287,36 +299,37 @@ fn AbSqlBasic__m_createConnection_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                    jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this), jr_concat(AbSqlBasic__uget_SQL_CONNECTION_RETRY(this), jm_getMessage_0(l_se)), this, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this), l_e)
+                var l_e: int = jr_catchTake(2)
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                    jm_put_4__hSOSU(jr_tmp(AbSqlBasic__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlBasic__uget_SQL_CONNECTION_RETRY(this)), jm_getMessage_0(l_se)), this, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this), l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBasic__m_initialize_0(this: int): int {
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
         for true {
             {
                 for true {
-                    var l_loader: int = jm_getContextClassLoader_0(Thread__s_currentThread_0())
+                    var l_loader: int = jr_lset(1, jm_getContextClassLoader_0(Thread__s_currentThread_0()))
                     if (jexc != 0) {
     break
     }
-                    var l_jdbcDriverClass: int = jm_loadClass_1__hS(l_loader, jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this)))
+                    var l_jdbcDriverClass: int = jr_lset(2, jm_loadClass_1__hS(l_loader, jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this))))
                     if (jexc != 0) {
     break
     }
@@ -327,10 +340,9 @@ fn AbSqlBasic__m_initialize_0(this: int): int {
                     break
                 }
                 if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                    var l_e: int = jexc
-                    jexc = 0
-                    if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                        jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this), jr_concat(AbSqlBasic__uget_LOAD_JDBC_DRIVER_FAILED_LABEL(this), jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this))), this, AbSqlBasic__uget_METHOD_INITIALIZE(this), l_e)
+                    var l_e: int = jr_catchTake(3)
+                    if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                        jm_put_4__hSOSU(jr_tmp(AbSqlBasic__uget_logUtil(this)), jr_concat(jr_tmp(AbSqlBasic__uget_LOAD_JDBC_DRIVER_FAILED_LABEL(this)), jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this))), this, AbSqlBasic__uget_METHOD_INITIALIZE(this), l_e)
                         if (jexc != 0) {
     break
     }
@@ -350,22 +362,21 @@ fn AbSqlBasic__m_initialize_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_se: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_se: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this), AbSqlBasic__uget_SQL_CONNECTION_FAILED(this), this, AbSqlBasic__uget_METHOD_INITIALIZE(this), l_se)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbSqlBasic__m_getDatabaseConnectionInfoInterface_0(this: int): int {
         return AbSqlBasic__uget_databaseConnectionInfoInterface(this)

@@ -15,6 +15,7 @@
 
 // jclass GameFeatureFactory extends Object
 // jfield GameFeatureFactory SOUND MUSIC SCREEN_SHAKE POST_IMAGE_LOADING_MODIFICATION HEALTH_BARS DAMAGE_FLOATERS GAME_INPUT_LAYER_PROCESSOR ARTIFICIAL_INTELLEGENCE_PROCESSOR COLLIDABLE_INTERFACE_LAYER_PROCESSOR TICKABLE_LAYER_PROCESSOR CHEATING DROPPED_ITEMS DROPPED_ITEMS_FROM_DEATH TEST_DESTROYED_LAYER_PROCESSOR COLLISIONS_WITH_SOURCE COLLISIONS_FORCED_TWO_DIMENSIONAL
+// jfieldref GameFeatureFactory SOUND MUSIC SCREEN_SHAKE POST_IMAGE_LOADING_MODIFICATION HEALTH_BARS DAMAGE_FLOATERS GAME_INPUT_LAYER_PROCESSOR ARTIFICIAL_INTELLEGENCE_PROCESSOR COLLIDABLE_INTERFACE_LAYER_PROCESSOR TICKABLE_LAYER_PROCESSOR CHEATING DROPPED_ITEMS DROPPED_ITEMS_FROM_DEATH TEST_DESTROYED_LAYER_PROCESSOR COLLISIONS_WITH_SOURCE COLLISIONS_FORCED_TWO_DIMENSIONAL
 var GameFeatureFactory__sinit: int = 0
 var GameFeatureFactory__sv_instance: int = 0
 fn GameFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameFeatureFactory__sget_instance(): int {
 }
 fn GameFeatureFactory__sset_instance(v: int): int {
     GameFeatureFactory__clinit()
-    GameFeatureFactory__sv_instance = v
+    GameFeatureFactory__sv_instance = jr_swap(GameFeatureFactory__sv_instance, v)
     return v
 }
 fn GameFeatureFactory__clinit(): int {
     if (GameFeatureFactory__sinit != 0) {
+        if (GameFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameFeatureFactory)
+        }
         return 0
     }
     GameFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameFeatureFactory__sv_instance = GameFeatureFactory__new_0()
+    GameFeatureFactory__sv_instance = jr_swap(GameFeatureFactory__sv_instance, GameFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameFeatureFactory__initFields(this: int): int {

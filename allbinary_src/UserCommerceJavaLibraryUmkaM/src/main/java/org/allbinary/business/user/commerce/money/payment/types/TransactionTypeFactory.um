@@ -15,6 +15,7 @@
 
 // jclass TransactionTypeFactory extends Object
 // jfield TransactionTypeFactory SALE CREDIT AUTHORIZATION DELAYEDCAPTURE VOID INQUIRY
+// jfieldref TransactionTypeFactory SALE CREDIT AUTHORIZATION DELAYEDCAPTURE VOID INQUIRY
 var TransactionTypeFactory__sinit: int = 0
 var TransactionTypeFactory__sv_instance: int = 0
 fn TransactionTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TransactionTypeFactory__sget_instance(): int {
 }
 fn TransactionTypeFactory__sset_instance(v: int): int {
     TransactionTypeFactory__clinit()
-    TransactionTypeFactory__sv_instance = v
+    TransactionTypeFactory__sv_instance = jr_swap(TransactionTypeFactory__sv_instance, v)
     return v
 }
 fn TransactionTypeFactory__clinit(): int {
     if (TransactionTypeFactory__sinit != 0) {
+        if (TransactionTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TransactionTypeFactory)
+        }
         return 0
     }
     TransactionTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransactionTypeFactory__sv_instance = TransactionTypeFactory__new_0()
+    TransactionTypeFactory__sv_instance = jr_swap(TransactionTypeFactory__sv_instance, TransactionTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TransactionTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransactionTypeFactory__initFields(this: int): int {

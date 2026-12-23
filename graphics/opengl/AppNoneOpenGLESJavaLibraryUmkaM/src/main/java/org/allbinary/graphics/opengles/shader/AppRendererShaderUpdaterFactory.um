@@ -15,6 +15,7 @@
 
 // jclass AppRendererShaderUpdaterFactory extends ShaderUpdater
 // jfield AppRendererShaderUpdaterFactory NULL_SHADER_COMPOSITE_ARRAY shaderCompositeArray shaderOpenGLProcessorArray
+// jfieldref AppRendererShaderUpdaterFactory NULL_SHADER_COMPOSITE_ARRAY shaderCompositeArray shaderOpenGLProcessorArray
 var AppRendererShaderUpdaterFactory__sinit: int = 0
 var AppRendererShaderUpdaterFactory__sv_instanceC: int = 0
 fn AppRendererShaderUpdaterFactory__sget_instanceC(): int {
@@ -23,20 +24,28 @@ fn AppRendererShaderUpdaterFactory__sget_instanceC(): int {
 }
 fn AppRendererShaderUpdaterFactory__sset_instanceC(v: int): int {
     AppRendererShaderUpdaterFactory__clinit()
-    AppRendererShaderUpdaterFactory__sv_instanceC = v
+    AppRendererShaderUpdaterFactory__sv_instanceC = jr_swap(AppRendererShaderUpdaterFactory__sv_instanceC, v)
     return v
 }
 fn AppRendererShaderUpdaterFactory__clinit(): int {
     if (AppRendererShaderUpdaterFactory__sinit != 0) {
+        if (AppRendererShaderUpdaterFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AppRendererShaderUpdaterFactory)
+        }
         return 0
     }
     AppRendererShaderUpdaterFactory__sinit = 1
+    jx0 := jexc
     ShaderUpdater__clinit()
-    AppRendererShaderUpdaterFactory__sv_instanceC = AppRendererShaderUpdaterFactory__new_0()
+    AppRendererShaderUpdaterFactory__sv_instanceC = jr_swap(AppRendererShaderUpdaterFactory__sv_instanceC, AppRendererShaderUpdaterFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AppRendererShaderUpdaterFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AppRendererShaderUpdaterFactory__initFields(this: int): int {
-    AppRendererShaderUpdaterFactory__uset_NULL_SHADER_COMPOSITE_ARRAY(this, jr_newArray(0))
+    AppRendererShaderUpdaterFactory__uset_NULL_SHADER_COMPOSITE_ARRAY(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }
@@ -44,7 +53,7 @@ fn AppRendererShaderUpdaterFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    AppRendererShaderUpdaterFactory__uset_shaderOpenGLProcessorArray(this, jr_newArray(0))
+    AppRendererShaderUpdaterFactory__uset_shaderOpenGLProcessorArray(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }

@@ -22,16 +22,24 @@ fn PostLoadPlatformImage__sget_instance(): int {
 }
 fn PostLoadPlatformImage__sset_instance(v: int): int {
     PostLoadPlatformImage__clinit()
-    PostLoadPlatformImage__sv_instance = v
+    PostLoadPlatformImage__sv_instance = jr_swap(PostLoadPlatformImage__sv_instance, v)
     return v
 }
 fn PostLoadPlatformImage__clinit(): int {
     if (PostLoadPlatformImage__sinit != 0) {
+        if (PostLoadPlatformImage__sinit == 2) {
+            return jr_noClassDef(jcid_PostLoadPlatformImage)
+        }
         return 0
     }
     PostLoadPlatformImage__sinit = 1
+    jx0 := jexc
     PlatformImage__clinit()
-    PostLoadPlatformImage__sv_instance = PostLoadPlatformImage__new_0()
+    PostLoadPlatformImage__sv_instance = jr_swap(PostLoadPlatformImage__sv_instance, PostLoadPlatformImage__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PostLoadPlatformImage__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PostLoadPlatformImage__initFields(this: int): int {

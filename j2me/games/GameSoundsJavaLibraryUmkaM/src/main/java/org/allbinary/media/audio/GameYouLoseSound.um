@@ -22,31 +22,41 @@ fn GameYouLoseSound__sget_soundInterface(): int {
 }
 fn GameYouLoseSound__sset_soundInterface(v: int): int {
     GameYouLoseSound__clinit()
-    GameYouLoseSound__sv_soundInterface = v
+    GameYouLoseSound__sv_soundInterface = jr_swap(GameYouLoseSound__sv_soundInterface, v)
     return v
 }
 fn GameYouLoseSound__clinit(): int {
     if (GameYouLoseSound__sinit != 0) {
+        if (GameYouLoseSound__sinit == 2) {
+            return jr_noClassDef(jcid_GameYouLoseSound)
+        }
         return 0
     }
     GameYouLoseSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    GameYouLoseSound__sv_soundInterface = GameYouLoseSound__new_0()
+    GameYouLoseSound__sv_soundInterface = jr_swap(GameYouLoseSound__sv_soundInterface, GameYouLoseSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameYouLoseSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameYouLoseSound__initFields(this: int): int {
     return 0
 }
 fn GameYouLoseSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/youlose.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameYouLoseSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameYouLoseSound__new_0(): int {
     GameYouLoseSound__clinit()

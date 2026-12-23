@@ -15,6 +15,7 @@
 
 // jclass MouseStrings extends Object
 // jfield MouseStrings MOUSE_PRESSED MOUSE_RELEASED MOUSE_CLICKED MOUSE_DRAGGED MOUSE_MOVED MOUSE_PRESSED_LABEL MOUSE_RELEASED_LABEL MOUSE_CLICKED_LABEL MOUSE_DRAGGED_LABEL MOUSE_MOVED_LABEL
+// jfieldref MouseStrings MOUSE_PRESSED MOUSE_RELEASED MOUSE_CLICKED MOUSE_DRAGGED MOUSE_MOVED MOUSE_PRESSED_LABEL MOUSE_RELEASED_LABEL MOUSE_CLICKED_LABEL MOUSE_DRAGGED_LABEL MOUSE_MOVED_LABEL
 var MouseStrings__sinit: int = 0
 var MouseStrings__sv_instance: int = 0
 fn MouseStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MouseStrings__sget_instance(): int {
 }
 fn MouseStrings__sset_instance(v: int): int {
     MouseStrings__clinit()
-    MouseStrings__sv_instance = v
+    MouseStrings__sv_instance = jr_swap(MouseStrings__sv_instance, v)
     return v
 }
 fn MouseStrings__clinit(): int {
     if (MouseStrings__sinit != 0) {
+        if (MouseStrings__sinit == 2) {
+            return jr_noClassDef(jcid_MouseStrings)
+        }
         return 0
     }
     MouseStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MouseStrings__sv_instance = MouseStrings__new_0()
+    MouseStrings__sv_instance = jr_swap(MouseStrings__sv_instance, MouseStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MouseStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MouseStrings__initFields(this: int): int {

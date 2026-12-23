@@ -15,13 +15,22 @@
 
 // jclass PCI extends Object implements HardwareComponentInterface VideoInterface
 // jfield PCI data
+// jfieldref PCI data
 var PCI__sinit: int = 0
 fn PCI__clinit(): int {
     if (PCI__sinit != 0) {
+        if (PCI__sinit == 2) {
+            return jr_noClassDef(jcid_PCI)
+        }
         return 0
     }
     PCI__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PCI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PCI__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass SpecialItemsEntityFactory extends Object
 // jfield SpecialItemsEntityFactory logUtil
+// jfieldref SpecialItemsEntityFactory logUtil
 var SpecialItemsEntityFactory__sinit: int = 0
 var SpecialItemsEntityFactory__sv_instance: int = 0
 fn SpecialItemsEntityFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SpecialItemsEntityFactory__sget_instance(): int {
 }
 fn SpecialItemsEntityFactory__sset_instance(v: int): int {
     SpecialItemsEntityFactory__clinit()
-    SpecialItemsEntityFactory__sv_instance = v
+    SpecialItemsEntityFactory__sv_instance = jr_swap(SpecialItemsEntityFactory__sv_instance, v)
     return v
 }
 fn SpecialItemsEntityFactory__clinit(): int {
     if (SpecialItemsEntityFactory__sinit != 0) {
+        if (SpecialItemsEntityFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SpecialItemsEntityFactory)
+        }
         return 0
     }
     SpecialItemsEntityFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SpecialItemsEntityFactory__sv_instance = SpecialItemsEntityFactory__new_0()
+    SpecialItemsEntityFactory__sv_instance = jr_swap(SpecialItemsEntityFactory__sv_instance, SpecialItemsEntityFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SpecialItemsEntityFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SpecialItemsEntityFactory__initFields(this: int): int {
@@ -67,39 +76,40 @@ fn SpecialItemsEntityFactory__new_0(): int {
     return this
 }
 fn SpecialItemsEntityFactory__m_getSpecialItemsEntityInstance_0(this: int): int {
-        var jret_N71302: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71306: int = 0
         for true {
-            jret_N71302 = SpecialItemsEntity__new_0()
+            jret_N71306 = SpecialItemsEntity__new_0()
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(1)
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(SpecialItemsEntityFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71302
+    return jr_fret(jret_N71306)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

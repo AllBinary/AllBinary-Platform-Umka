@@ -23,34 +23,44 @@ fn SequenceAI__sget_SEQUENCE_AI(): int {
 }
 fn SequenceAI__sset_SEQUENCE_AI(v: int): int {
     SequenceAI__clinit()
-    SequenceAI__sv_SEQUENCE_AI = v
+    SequenceAI__sv_SEQUENCE_AI = jr_swap(SequenceAI__sv_SEQUENCE_AI, v)
     return v
 }
 fn SequenceAI__clinit(): int {
     if (SequenceAI__sinit != 0) {
+        if (SequenceAI__sinit == 2) {
+            return jr_noClassDef(jcid_SequenceAI)
+        }
         return 0
     }
     SequenceAI__sinit = 1
+    jx0 := jexc
     ArrayAI__clinit()
-    SequenceAI__sv_SEQUENCE_AI = jr_str("Sequence AI")
+    SequenceAI__sv_SEQUENCE_AI = jr_swap(SequenceAI__sv_SEQUENCE_AI, jr_str("Sequence AI"))
+    if (jexc != 0 && jx0 == 0) {
+        SequenceAI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SequenceAI__initFields(this: int): int {
     return 0
 }
 fn SequenceAI__init_3(this: int, p_artificialIntelligenceInterfaceArray: int, p_ownerLayerInterface: int, p_gameInput: int): int {
-    var l_artificialIntelligenceInterfaceArray: int = p_artificialIntelligenceInterfaceArray
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_artificialIntelligenceInterfaceArray: int = jr_lhold(1, p_artificialIntelligenceInterfaceArray)
+    var l_ownerLayerInterface: int = jr_lhold(2, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(3, p_gameInput)
         ArrayAI__init_3(this, l_artificialIntelligenceInterfaceArray, l_ownerLayerInterface, l_gameInput)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SequenceAI__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SequenceAI__new_3(p_artificialIntelligenceInterfaceArray: int, p_ownerLayerInterface: int, p_gameInput: int): int {
     SequenceAI__clinit()
@@ -62,30 +72,34 @@ fn SequenceAI__new_3(p_artificialIntelligenceInterfaceArray: int, p_ownerLayerIn
     return this
 }
 fn SequenceAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
-    var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_allBinaryLayerManager: int = jr_lhold(1, p_allBinaryLayerManager)
         jm_processAI_1__hO__xAllBinaryLayerManager(jr_aget(jm_getArtificialIntelligenceInterface_0(this), SequenceAI__uget_index(this)), l_allBinaryLayerManager)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SequenceAI__m_next_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         SequenceAI__uset_index(this, ji(SequenceAI__uget_index(this) + 1))
-        var l_artificialIntelligenceInterface: int = jm_getSelectedArtificialIntelligenceInterface_0(this)
+        var l_artificialIntelligenceInterface: int = jr_lset(1, jm_getSelectedArtificialIntelligenceInterface_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getId_0(l_artificialIntelligenceInterface) == ArtificialIntelligence__sget_AI_ID())) && jexc == 0 {
-            var l_artificialIntelligenceTransitionInterface: int = l_artificialIntelligenceInterface
+            var l_artificialIntelligenceTransitionInterface: int = jr_lset(2, l_artificialIntelligenceInterface)
             jm_transition_0(l_artificialIntelligenceTransitionInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SequenceAI__m_getIndex_0(this: int): int {
         return SequenceAI__uget_index(this)
@@ -96,28 +110,32 @@ fn SequenceAI__m_setIndex_1__pI(this: int, p_index: int): int {
     return 0
 }
 fn SequenceAI__m_getSelectedArtificialIntelligenceInterface_0(this: int): int {
-        return jr_aget(jm_getArtificialIntelligenceInterface_0(this), SequenceAI__uget_index(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_aget(jm_getArtificialIntelligenceInterface_0(this), SequenceAI__uget_index(this)))
 }
 fn SequenceAI__m_getName_0(this: int): int {
         return SequenceAI__sget_SEQUENCE_AI()
 }
 fn SequenceAI__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ArrayAI__m_toString_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Selected AI: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getSelectedArtificialIntelligenceInterface_0(this)))
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(jr_tmp(StringUtil__s_getInstance_0()), jm_getSelectedArtificialIntelligenceInterface_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

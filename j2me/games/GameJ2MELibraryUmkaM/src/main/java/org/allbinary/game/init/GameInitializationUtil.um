@@ -15,6 +15,7 @@
 
 // jclass GameInitializationUtil extends Object
 // jfield GameInitializationUtil EVENT
+// jfieldref GameInitializationUtil EVENT
 var GameInitializationUtil__sinit: int = 0
 var GameInitializationUtil__sv_instance: int = 0
 fn GameInitializationUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameInitializationUtil__sget_instance(): int {
 }
 fn GameInitializationUtil__sset_instance(v: int): int {
     GameInitializationUtil__clinit()
-    GameInitializationUtil__sv_instance = v
+    GameInitializationUtil__sv_instance = jr_swap(GameInitializationUtil__sv_instance, v)
     return v
 }
 fn GameInitializationUtil__clinit(): int {
     if (GameInitializationUtil__sinit != 0) {
+        if (GameInitializationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameInitializationUtil)
+        }
         return 0
     }
     GameInitializationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameInitializationUtil__sv_instance = GameInitializationUtil__new_0()
+    GameInitializationUtil__sv_instance = jr_swap(GameInitializationUtil__sv_instance, GameInitializationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameInitializationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInitializationUtil__initFields(this: int): int {
@@ -59,93 +68,97 @@ fn GameInitializationUtil__new_0(): int {
     return this
 }
 fn GameInitializationUtil__m_initDemo_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this: int, p_abeClientInformation: int, p_canvas: int, p_gameInitializationInterfaceFactoryInterface: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_canvas: int = p_canvas
-    var l_gameInitializationInterfaceFactoryInterface: int = p_gameInitializationInterfaceFactoryInterface
-        var l_mainFeatureFactory: int = MainFeatureFactory__s_getInstance_0()
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_canvas: int = jr_lhold(2, p_canvas)
+    var l_gameInitializationInterfaceFactoryInterface: int = jr_lhold(3, p_gameInitializationInterfaceFactoryInterface)
+        var l_mainFeatureFactory: int = jr_lset(4, MainFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory))) && jexc == 0 {
-            var l_gameInitializationInterface: int = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
+            var l_gameInitializationInterface: int = jr_lset(5, jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_features: int = Features__s_getInstance_0()
+            var l_features: int = jr_lset(6, Features__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory))) && jexc == 0 {
                 jm_initGame_3__hOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory))) && jexc == 0 {
-                var l_resourceLoadingLevelFactory: int = ResourceLoadingLevelFactory__s_getInstance_0()
+                var l_resourceLoadingLevelFactory: int = jr_lset(7, ResourceLoadingLevelFactory__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)))
+                jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jr_tmp(jm_getCustomCommandListener_0(l_canvas)), jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(this), jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("No Loading Feature Available")))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInitializationUtil__m_initGame_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this: int, p_abeClientInformation: int, p_canvas: int, p_gameInitializationInterfaceFactoryInterface: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_canvas: int = p_canvas
-    var l_gameInitializationInterfaceFactoryInterface: int = p_gameInitializationInterfaceFactoryInterface
-        if jt(jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))) && jexc == 0 {
-            var l_gameInitializationInterface: int = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_canvas: int = jr_lhold(2, p_canvas)
+    var l_gameInitializationInterfaceFactoryInterface: int = jr_lhold(3, p_gameInitializationInterfaceFactoryInterface)
+        if jt(jm_isChangedFeature_1__hU(jr_tmp(ChangedGameFeatureListener__s_getInstance_0()), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_gameInitializationInterface: int = jr_lset(4, jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_resourceLoadingLevelFactory: int = ResourceLoadingLevelFactory__s_getInstance_0()
+            var l_resourceLoadingLevelFactory: int = jr_lset(5, ResourceLoadingLevelFactory__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))
+            jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jr_tmp(jm_getCustomCommandListener_0(l_canvas)), jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(this), jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_remove_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))
+            jm_remove_1__hU(jr_tmp(ChangedGameFeatureListener__s_getInstance_0()), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameInitializationUtil__s_getInstance_0(): int {
     GameInitializationUtil__clinit()

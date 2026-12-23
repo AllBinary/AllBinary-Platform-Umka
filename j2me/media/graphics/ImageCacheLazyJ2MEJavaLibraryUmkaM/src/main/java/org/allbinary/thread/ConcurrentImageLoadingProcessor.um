@@ -15,13 +15,22 @@
 
 // jclass ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor
 // jfield ConcurrentImageLoadingProcessor logUtil runnable
+// jfieldref ConcurrentImageLoadingProcessor logUtil runnable
 var ConcurrentImageLoadingProcessor__sinit: int = 0
 fn ConcurrentImageLoadingProcessor__clinit(): int {
     if (ConcurrentImageLoadingProcessor__sinit != 0) {
+        if (ConcurrentImageLoadingProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_ConcurrentImageLoadingProcessor)
+        }
         return 0
     }
     ConcurrentImageLoadingProcessor__sinit = 1
+    jx0 := jexc
     BaseImageLoadingProcessor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ConcurrentImageLoadingProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ConcurrentImageLoadingProcessor__initFields(this: int): int {
@@ -32,20 +41,22 @@ fn ConcurrentImageLoadingProcessor__initFields(this: int): int {
     return 0
 }
 fn ConcurrentImageLoadingProcessor__init_1(this: int, p_imageCache: int): int {
-    var l_imageCache: int = p_imageCache
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_imageCache: int = jr_lhold(1, p_imageCache)
     BaseImageLoadingProcessor__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ConcurrentImageLoadingProcessor__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         ConcurrentImageLoadingProcessor__uset_runnable(this, ImageCacheRunnable__new_2(this, l_imageCache))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ConcurrentImageLoadingProcessor__new_1(p_imageCache: int): int {
     ConcurrentImageLoadingProcessor__clinit()
@@ -57,28 +68,39 @@ fn ConcurrentImageLoadingProcessor__new_1(p_imageCache: int): int {
     return this
 }
 fn ConcurrentImageLoadingProcessor__m_runTask_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this)))) && jexc == 0 {
             jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 
 // jclass ImageCacheRunnable extends ABRunnable
 // jfield ImageCacheRunnable jouter imageCache
+// jfieldref ImageCacheRunnable jouter imageCache
 // jouter ImageCacheRunnable ConcurrentImageLoadingProcessor
 var ImageCacheRunnable__sinit: int = 0
 fn ImageCacheRunnable__clinit(): int {
     if (ImageCacheRunnable__sinit != 0) {
+        if (ImageCacheRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCacheRunnable)
+        }
         return 0
     }
     ImageCacheRunnable__sinit = 1
+    jx0 := jexc
     ABRunnable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageCacheRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCacheRunnable__initFields(this: int): int {
@@ -108,9 +130,11 @@ fn ImageCacheRunnable__new_2(p_jouter: int, p_imageCache: int): int {
     return this
 }
 fn ImageCacheRunnable__m_run_0(this: int): int {
-            var l_logUtil: int = LogUtil__s_getInstance_0()
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+            var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             for true {
                 jm_setRunning_1__hZ(this, 1)
@@ -133,7 +157,7 @@ fn ImageCacheRunnable__m_run_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                var l_progressCanvas: int = ProgressCanvasFactory__s_getInstance_0()
+                var l_progressCanvas: int = jr_lset(2, ProgressCanvasFactory__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
@@ -149,24 +173,23 @@ fn ImageCacheRunnable__m_run_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
+                var l_e: int = jr_catchTake(3)
                 jm_setRunning_1__hZ(this, 0)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+                var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

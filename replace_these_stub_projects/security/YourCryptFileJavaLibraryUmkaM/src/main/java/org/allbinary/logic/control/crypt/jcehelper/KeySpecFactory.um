@@ -22,7 +22,7 @@ fn KeySpecFactory__sget_DES(): int {
 }
 fn KeySpecFactory__sset_DES(v: int): int {
     KeySpecFactory__clinit()
-    KeySpecFactory__sv_DES = v
+    KeySpecFactory__sv_DES = jr_swap(KeySpecFactory__sv_DES, v)
     return v
 }
 var KeySpecFactory__sv_DESEDE: int = 0
@@ -32,17 +32,25 @@ fn KeySpecFactory__sget_DESEDE(): int {
 }
 fn KeySpecFactory__sset_DESEDE(v: int): int {
     KeySpecFactory__clinit()
-    KeySpecFactory__sv_DESEDE = v
+    KeySpecFactory__sv_DESEDE = jr_swap(KeySpecFactory__sv_DESEDE, v)
     return v
 }
 fn KeySpecFactory__clinit(): int {
     if (KeySpecFactory__sinit != 0) {
+        if (KeySpecFactory__sinit == 2) {
+            return jr_noClassDef(jcid_KeySpecFactory)
+        }
         return 0
     }
     KeySpecFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    KeySpecFactory__sv_DES = jr_str("DES")
-    KeySpecFactory__sv_DESEDE = jr_str("DESede")
+    KeySpecFactory__sv_DES = jr_swap(KeySpecFactory__sv_DES, jr_str("DES"))
+    KeySpecFactory__sv_DESEDE = jr_swap(KeySpecFactory__sv_DESEDE, jr_str("DESede"))
+    if (jexc != 0 && jx0 == 0) {
+        KeySpecFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn KeySpecFactory__initFields(this: int): int {

@@ -15,6 +15,7 @@
 
 // jclass AbPathData extends Object
 // jfield AbPathData EXTENSION_SEP SEPARATORCHAR SEPARATOR
+// jfieldref AbPathData EXTENSION_SEP SEPARATOR
 var AbPathData__sinit: int = 0
 var AbPathData__sv_instance: int = 0
 fn AbPathData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbPathData__sget_instance(): int {
 }
 fn AbPathData__sset_instance(v: int): int {
     AbPathData__clinit()
-    AbPathData__sv_instance = v
+    AbPathData__sv_instance = jr_swap(AbPathData__sv_instance, v)
     return v
 }
 fn AbPathData__clinit(): int {
     if (AbPathData__sinit != 0) {
+        if (AbPathData__sinit == 2) {
+            return jr_noClassDef(jcid_AbPathData)
+        }
         return 0
     }
     AbPathData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbPathData__sv_instance = AbPathData__new_0()
+    AbPathData__sv_instance = jr_swap(AbPathData__sv_instance, AbPathData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbPathData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbPathData__initFields(this: int): int {

@@ -11,16 +11,24 @@ fn MathUtil__sget_instance(): int {
 }
 fn MathUtil__sset_instance(v: int): int {
     MathUtil__clinit()
-    MathUtil__sv_instance = v
+    MathUtil__sv_instance = jr_swap(MathUtil__sv_instance, v)
     return v
 }
 fn MathUtil__clinit(): int {
     if (MathUtil__sinit != 0) {
+        if (MathUtil__sinit == 2) {
+            return jr_noClassDef(jcid_MathUtil)
+        }
         return 0
     }
     MathUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MathUtil__sv_instance = MathUtil__new_0()
+    MathUtil__sv_instance = jr_swap(MathUtil__sv_instance, MathUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MathUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MathUtil__initFields(this: int): int {
@@ -92,7 +100,7 @@ fn MathUtil__m_sqrtd_1__pI(this: int, p_x: int): int {
             return jd(0.0)
         }
         if jt(jb(l_x < 0)) {
-            return jd(0.0 - jf(jd(1.0)))
+            return jd(-jf(jd(1.0)))
         }
         var l_result: int = jl2d(l_x)
         {

@@ -15,6 +15,7 @@
 
 // jclass GameKeyEventFactory extends Object
 // jfield GameKeyEventFactory logUtil TOUCH_BUTTON_SOURCE_ID MOTION_GESTURE_SOURCE_ID MAX_SOURCES ARRAY
+// jfieldref GameKeyEventFactory logUtil ARRAY
 var GameKeyEventFactory__sinit: int = 0
 var GameKeyEventFactory__sv_instance: int = 0
 fn GameKeyEventFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GameKeyEventFactory__sget_instance(): int {
 }
 fn GameKeyEventFactory__sset_instance(v: int): int {
     GameKeyEventFactory__clinit()
-    GameKeyEventFactory__sv_instance = v
+    GameKeyEventFactory__sv_instance = jr_swap(GameKeyEventFactory__sv_instance, v)
     return v
 }
 fn GameKeyEventFactory__clinit(): int {
     if (GameKeyEventFactory__sinit != 0) {
+        if (GameKeyEventFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameKeyEventFactory)
+        }
         return 0
     }
     GameKeyEventFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameKeyEventFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GameKeyEventFactory__sv_instance = jr_swap(GameKeyEventFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GameKeyEventFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameKeyEventFactory__initFields(this: int): int {
@@ -52,7 +61,7 @@ fn GameKeyEventFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    GameKeyEventFactory__uset_ARRAY(this, jr_newArray2(GameKeyEventFactory__uget_MAX_SOURCES(this), jgetf_MAX(InputFactory__s_getInstance_0())))
+    GameKeyEventFactory__uset_ARRAY(this, jr_newArray2R(GameKeyEventFactory__uget_MAX_SOURCES(this), jgetf_MAX(InputFactory__s_getInstance_0())))
     if (jexc != 0) {
         return 0
     }
@@ -60,7 +69,7 @@ fn GameKeyEventFactory__initFields(this: int): int {
 }
 fn GameKeyEventFactory__s_getInstance_0(): int {
     GameKeyEventFactory__clinit()
-        if jt(jb(GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GameKeyEventFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0())
             if (jexc != 0) {
     return 0
@@ -92,31 +101,35 @@ fn GameKeyEventFactory__new_0(): int {
     return this
 }
 fn GameKeyEventFactory__m_init_0(this: int): int {
-        var l_nullUtil: int = NullUtil__s_getInstance_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_nullUtil: int = jr_lset(1, NullUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jgetf_MAX(InputFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = GameKeyEventFactory__uget_MAX_SOURCES(this)
-            var jfirst_N68439: bool = true
+            var jfirst_N68446: bool = true
             for true {
-                jfirst_N68439 = false
+                jfirst_N68446 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             {
                 var l_index2: int = l_size
-                var jfirst_N68447: bool = true
+                var jfirst_N68454: bool = true
                 for true {
-                    jfirst_N68447 = false
+                    jfirst_N68454 = false
                     if (!jt(jb(jr_predec(&l_index2) >= 0))) {
                         break
                     }
-                jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY(this), l_index), l_index2, GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT(l_nullUtil), l_index, l_index2))
+                if jpendN > 0 { jr_safe() }
+                jr_aset(jr_tmp(jr_aget(GameKeyEventFactory__uget_ARRAY(this), l_index)), l_index2, GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT(l_nullUtil), l_index, l_index2))
                 if (jexc != 0) {
     break
     }
@@ -128,26 +141,30 @@ fn GameKeyEventFactory__m_init_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int(this: int, p_anyType: int, p_key: int): int {
-    var l_anyType: int = p_anyType
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
     var l_key: int = p_key
-        var l_gameKeyEvent: int = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(this), jm_getSourceId_0(l_anyType)), l_key)
+        var l_gameKeyEvent: int = jr_lset(2, jr_aget(jr_aget(jr_tmp(GameKeyEventFactory__uget_ARRAY(this)), jm_getSourceId_0(l_anyType)), l_key))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_gameKeyEvent
+        return jr_fret(l_gameKeyEvent)
 }
 fn GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input(this: int, p_anyType: int, p_input: int): int {
-    var l_anyType: int = p_anyType
-    var l_input: int = p_input
-        var l_gameKeyEvent: int = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(this), jm_getSourceId_0(l_anyType)), jm_getId_0(l_input))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+    var l_input: int = jr_lhold(2, p_input)
+        var l_gameKeyEvent: int = jr_lset(3, jr_aget(jr_tmp(jr_aget(jr_tmp(GameKeyEventFactory__uget_ARRAY(this)), jm_getSourceId_0(l_anyType))), jm_getId_0(l_input)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_gameKeyEvent
+        return jr_fret(l_gameKeyEvent)
 }
 

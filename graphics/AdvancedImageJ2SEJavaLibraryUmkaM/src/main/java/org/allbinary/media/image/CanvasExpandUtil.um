@@ -15,6 +15,7 @@
 
 // jclass CanvasExpandUtil extends Object
 // jfield CanvasExpandUtil logUtil stringUtil
+// jfieldref CanvasExpandUtil logUtil stringUtil
 var CanvasExpandUtil__sinit: int = 0
 var CanvasExpandUtil__sv_instance: int = 0
 fn CanvasExpandUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CanvasExpandUtil__sget_instance(): int {
 }
 fn CanvasExpandUtil__sset_instance(v: int): int {
     CanvasExpandUtil__clinit()
-    CanvasExpandUtil__sv_instance = v
+    CanvasExpandUtil__sv_instance = jr_swap(CanvasExpandUtil__sv_instance, v)
     return v
 }
 fn CanvasExpandUtil__clinit(): int {
     if (CanvasExpandUtil__sinit != 0) {
+        if (CanvasExpandUtil__sinit == 2) {
+            return jr_noClassDef(jcid_CanvasExpandUtil)
+        }
         return 0
     }
     CanvasExpandUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CanvasExpandUtil__sv_instance = CanvasExpandUtil__new_0()
+    CanvasExpandUtil__sv_instance = jr_swap(CanvasExpandUtil__sv_instance, CanvasExpandUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CanvasExpandUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CanvasExpandUtil__initFields(this: int): int {
@@ -67,39 +76,42 @@ fn CanvasExpandUtil__s_getInstance_0(): int {
         return CanvasExpandUtil__sget_instance()
 }
 fn CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor(this: int, p_imageProcessorInput: int, p_increaseX: int, p_increaseY: int, p_visitor: int): int {
-    var l_imageProcessorInput: int = p_imageProcessorInput
+    jr_fenter2(1, 7)
+    jr_lhold(1, this)
+    var l_imageProcessorInput: int = jr_lhold(2, p_imageProcessorInput)
     var l_increaseX: int = p_increaseX
     var l_increaseY: int = p_increaseY
-    var l_visitor: int = p_visitor
-        var l_imageUtil: int = ImageUtil__s_getInstance_0()
+    var l_visitor: int = jr_lhold(3, p_visitor)
+        var l_imageUtil: int = jr_lset(4, ImageUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImageArray: int = jm_getBufferedImageArray_0(l_imageProcessorInput)
+        var l_bufferedImageArray: int = jr_lset(5, jm_getBufferedImageArray_0(l_imageProcessorInput))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_subBufferedImageArray: int = jr_newArray(jr_alen(l_bufferedImageArray))
+        var l_subBufferedImageArray: int = jr_hold(0, jr_newArrayR(jr_alen(l_bufferedImageArray)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_bufferedImageArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImage: int = 0
+        var l_bufferedImage: int = jr_lset(6, 0)
         {
             var l_index: int = 0
-            var jfirst_N69670: bool = true
+            var jfirst_N69679: bool = true
             for true {
-                if (!jfirst_N69670) {
+                if (!jfirst_N69679) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69670 = false
+                jfirst_N69679 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_bufferedImage = jr_lset(6, jr_aget(l_bufferedImageArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -114,8 +126,8 @@ fn CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProce
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

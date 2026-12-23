@@ -15,6 +15,7 @@
 
 // jclass ThirdPartyMessageFactory extends Object
 // jfield ThirdPartyMessageFactory AUTHORIZED NOT_AUTHORIZED LINKAGE_ERROR
+// jfieldref ThirdPartyMessageFactory AUTHORIZED NOT_AUTHORIZED LINKAGE_ERROR
 var ThirdPartyMessageFactory__sinit: int = 0
 var ThirdPartyMessageFactory__sv_instance: int = 0
 fn ThirdPartyMessageFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ThirdPartyMessageFactory__sget_instance(): int {
 }
 fn ThirdPartyMessageFactory__sset_instance(v: int): int {
     ThirdPartyMessageFactory__clinit()
-    ThirdPartyMessageFactory__sv_instance = v
+    ThirdPartyMessageFactory__sv_instance = jr_swap(ThirdPartyMessageFactory__sv_instance, v)
     return v
 }
 fn ThirdPartyMessageFactory__clinit(): int {
     if (ThirdPartyMessageFactory__sinit != 0) {
+        if (ThirdPartyMessageFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ThirdPartyMessageFactory)
+        }
         return 0
     }
     ThirdPartyMessageFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThirdPartyMessageFactory__sv_instance = ThirdPartyMessageFactory__new_0()
+    ThirdPartyMessageFactory__sv_instance = jr_swap(ThirdPartyMessageFactory__sv_instance, ThirdPartyMessageFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThirdPartyMessageFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThirdPartyMessageFactory__initFields(this: int): int {

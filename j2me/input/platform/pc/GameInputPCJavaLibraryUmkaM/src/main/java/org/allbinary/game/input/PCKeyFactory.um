@@ -15,6 +15,7 @@
 
 // jclass PCKeyFactory extends Object
 // jfield PCKeyFactory keyEventWrapper UNKNOWN ENTER _A _B _C _D _E _F _G _H _I _J _K _L _M _N _O _P _Q _R _S _T _U _V _W _X _Y _Z a b c d e f g h i j k l m n o p q r s t u v w x y z ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE DPAD_UP DPAD_DOWN DPAD_LEFT DPAD_RIGHT DPAD_UP2 DPAD_DOWN2 DPAD_LEFT2 DPAD_RIGHT2 COMMA SPACE DEL STAR QUESTION PERIOD ESCAPE BACK_SPACE
+// jfieldref PCKeyFactory keyEventWrapper UNKNOWN ENTER _A _B _C _D _E _F _G _H _I _J _K _L _M _N _O _P _Q _R _S _T _U _V _W _X _Y _Z a b c d e f g h i j k l m n o p q r s t u v w x y z ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE DPAD_UP DPAD_DOWN DPAD_LEFT DPAD_RIGHT DPAD_UP2 DPAD_DOWN2 DPAD_LEFT2 DPAD_RIGHT2 COMMA SPACE DEL STAR QUESTION PERIOD ESCAPE BACK_SPACE
 var PCKeyFactory__sinit: int = 0
 var PCKeyFactory__sv_SINGLETON: int = 0
 fn PCKeyFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn PCKeyFactory__sget_SINGLETON(): int {
 }
 fn PCKeyFactory__sset_SINGLETON(v: int): int {
     PCKeyFactory__clinit()
-    PCKeyFactory__sv_SINGLETON = v
+    PCKeyFactory__sv_SINGLETON = jr_swap(PCKeyFactory__sv_SINGLETON, v)
     return v
 }
 fn PCKeyFactory__clinit(): int {
     if (PCKeyFactory__sinit != 0) {
+        if (PCKeyFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PCKeyFactory)
+        }
         return 0
     }
     PCKeyFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PCKeyFactory__sv_SINGLETON = PCKeyFactory__new_0()
+    PCKeyFactory__sv_SINGLETON = jr_swap(PCKeyFactory__sv_SINGLETON, PCKeyFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PCKeyFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PCKeyFactory__initFields(this: int): int {

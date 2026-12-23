@@ -22,16 +22,24 @@ fn PrimaryPlayerQueueFactory__sget_SINGLETON(): int {
 }
 fn PrimaryPlayerQueueFactory__sset_SINGLETON(v: int): int {
     PrimaryPlayerQueueFactory__clinit()
-    PrimaryPlayerQueueFactory__sv_SINGLETON = v
+    PrimaryPlayerQueueFactory__sv_SINGLETON = jr_swap(PrimaryPlayerQueueFactory__sv_SINGLETON, v)
     return v
 }
 fn PrimaryPlayerQueueFactory__clinit(): int {
     if (PrimaryPlayerQueueFactory__sinit != 0) {
+        if (PrimaryPlayerQueueFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PrimaryPlayerQueueFactory)
+        }
         return 0
     }
     PrimaryPlayerQueueFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PrimaryPlayerQueueFactory__sv_SINGLETON = PlayerQueue__new_1(4)
+    PrimaryPlayerQueueFactory__sv_SINGLETON = jr_swap(PrimaryPlayerQueueFactory__sv_SINGLETON, PlayerQueue__new_1(4))
+    if (jexc != 0 && jx0 == 0) {
+        PrimaryPlayerQueueFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PrimaryPlayerQueueFactory__initFields(this: int): int {

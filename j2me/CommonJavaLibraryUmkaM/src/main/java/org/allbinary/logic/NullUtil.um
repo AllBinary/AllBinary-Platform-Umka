@@ -15,6 +15,7 @@
 
 // jclass NullUtil extends Object
 // jfield NullUtil NULL_OBJECT NULL_CLASS NULL_OBJECT_ARRAY NULL_CHAR_ARRAY NULL_BYTE_ARRAY NULL_SHORT_ARRAY_ARRAY NULL_INT_ARRAY NULL_INT_ARRAY_ARRAY NULL_INT_ARRAY_ARRAY_ARRAY NULL_FLOAT_ARRAY
+// jfieldref NullUtil NULL_OBJECT NULL_CLASS NULL_OBJECT_ARRAY NULL_CHAR_ARRAY NULL_BYTE_ARRAY NULL_SHORT_ARRAY_ARRAY NULL_INT_ARRAY NULL_INT_ARRAY_ARRAY NULL_INT_ARRAY_ARRAY_ARRAY NULL_FLOAT_ARRAY
 var NullUtil__sinit: int = 0
 var NullUtil__sv_instance: int = 0
 fn NullUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn NullUtil__sget_instance(): int {
 }
 fn NullUtil__sset_instance(v: int): int {
     NullUtil__clinit()
-    NullUtil__sv_instance = v
+    NullUtil__sv_instance = jr_swap(NullUtil__sv_instance, v)
     return v
 }
 fn NullUtil__clinit(): int {
     if (NullUtil__sinit != 0) {
+        if (NullUtil__sinit == 2) {
+            return jr_noClassDef(jcid_NullUtil)
+        }
         return 0
     }
     NullUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullUtil__sv_instance = NullUtil__new_0()
+    NullUtil__sv_instance = jr_swap(NullUtil__sv_instance, NullUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullUtil__initFields(this: int): int {
@@ -44,7 +53,7 @@ fn NullUtil__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    NullUtil__uset_NULL_OBJECT_ARRAY(this, jr_newArray(0))
+    NullUtil__uset_NULL_OBJECT_ARRAY(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }

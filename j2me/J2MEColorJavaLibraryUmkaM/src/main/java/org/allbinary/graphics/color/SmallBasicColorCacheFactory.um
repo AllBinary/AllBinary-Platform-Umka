@@ -15,6 +15,7 @@
 
 // jclass SmallBasicColorCacheFactory extends Object
 // jfield SmallBasicColorCacheFactory SIZE INDEX_TO_COLOR BASIC_COLOR_ARRAY colorIndex
+// jfieldref SmallBasicColorCacheFactory INDEX_TO_COLOR BASIC_COLOR_ARRAY
 var SmallBasicColorCacheFactory__sinit: int = 0
 var SmallBasicColorCacheFactory__sv_instance: int = 0
 fn SmallBasicColorCacheFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn SmallBasicColorCacheFactory__sget_instance(): int {
 }
 fn SmallBasicColorCacheFactory__sset_instance(v: int): int {
     SmallBasicColorCacheFactory__clinit()
-    SmallBasicColorCacheFactory__sv_instance = v
+    SmallBasicColorCacheFactory__sv_instance = jr_swap(SmallBasicColorCacheFactory__sv_instance, v)
     return v
 }
 fn SmallBasicColorCacheFactory__clinit(): int {
     if (SmallBasicColorCacheFactory__sinit != 0) {
+        if (SmallBasicColorCacheFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SmallBasicColorCacheFactory)
+        }
         return 0
     }
     SmallBasicColorCacheFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SmallBasicColorCacheFactory__sv_instance = SmallBasicColorCacheFactory__new_0()
+    SmallBasicColorCacheFactory__sv_instance = jr_swap(SmallBasicColorCacheFactory__sv_instance, SmallBasicColorCacheFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SmallBasicColorCacheFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SmallBasicColorCacheFactory__initFields(this: int): int {
@@ -44,7 +53,7 @@ fn SmallBasicColorCacheFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    SmallBasicColorCacheFactory__uset_BASIC_COLOR_ARRAY(this, jr_newArray(SmallBasicColorCacheFactory__uget_SIZE(this)))
+    SmallBasicColorCacheFactory__uset_BASIC_COLOR_ARRAY(this, jr_newArrayR(SmallBasicColorCacheFactory__uget_SIZE(this)))
     if (jexc != 0) {
         return 0
     }
@@ -79,34 +88,39 @@ fn SmallBasicColorCacheFactory__new_0(): int {
     return this
 }
 fn SmallBasicColorCacheFactory__m_add_1__pO__xBasicColor(this: int, p_basicDefaultColor: int): int {
-    var l_basicDefaultColor: int = p_basicDefaultColor
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_basicDefaultColor: int = jr_lhold(1, p_basicDefaultColor)
         jr_aset(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this), SmallBasicColorCacheFactory__uget_colorIndex(this), l_basicDefaultColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jr_aset(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this), SmallBasicColorCacheFactory__uget_colorIndex(this), jm_intValue_0(l_basicDefaultColor))
+        jr_aset(jr_tmp(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this)), SmallBasicColorCacheFactory__uget_colorIndex(this), jm_intValue_0(l_basicDefaultColor))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SmallBasicColorCacheFactory__uset_colorIndex(this, ji(SmallBasicColorCacheFactory__uget_colorIndex(this) + 1))
-    return 0
+    return jr_fret(0)
 }
 fn SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(this: int, p_colorAsInt: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_colorAsInt: int = p_colorAsInt
-        var l_basicColor: int = 0
+        var l_basicColor: int = jr_lset(1, 0)
         {
             var l_index: int = 0
-            var jfirst_N66875: bool = true
+            var jfirst_N66888: bool = true
             for true {
-                if (!jfirst_N66875) {
+                if (!jfirst_N66888) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66875 = false
+                jfirst_N66888 = false
                 if (!jt(jb(l_index < SmallBasicColorCacheFactory__uget_SIZE(this)))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             if jt(jb(jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this), l_index) == l_colorAsInt)) && jexc == 0 {
-                return jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this), l_index)
+                return jr_fret(jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this), l_index))
             }
             if (jexc != 0) {
     break
@@ -114,17 +128,17 @@ fn SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(this: int, p_colorAsInt: 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_ALPHA_MASK: int = ji(0xFF000000)
-        l_basicColor = jm_createInstanceAN_3__hIIS(BasicColorFactory__s_getInstance_0(), (l_colorAsInt & l_ALPHA_MASK), (l_colorAsInt & 0x00FFFFFF), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        l_basicColor = jr_lset(1, jm_createInstanceAN_3__hIIS(jr_tmp(BasicColorFactory__s_getInstance_0()), (l_colorAsInt & l_ALPHA_MASK), (l_colorAsInt & 0x00FFFFFF), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO__xBasicColor(this, l_basicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_basicColor
+        return jr_fret(l_basicColor)
 }
 

@@ -23,16 +23,24 @@ fn ABKeyEventWrapper__sget_instance(): int {
 }
 fn ABKeyEventWrapper__sset_instance(v: int): int {
     ABKeyEventWrapper__clinit()
-    ABKeyEventWrapper__sv_instance = v
+    ABKeyEventWrapper__sv_instance = jr_swap(ABKeyEventWrapper__sv_instance, v)
     return v
 }
 fn ABKeyEventWrapper__clinit(): int {
     if (ABKeyEventWrapper__sinit != 0) {
+        if (ABKeyEventWrapper__sinit == 2) {
+            return jr_noClassDef(jcid_ABKeyEventWrapper)
+        }
         return 0
     }
     ABKeyEventWrapper__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ABKeyEventWrapper__sv_instance = ABKeyEventWrapper__new_0()
+    ABKeyEventWrapper__sv_instance = jr_swap(ABKeyEventWrapper__sv_instance, ABKeyEventWrapper__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ABKeyEventWrapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABKeyEventWrapper__initFields(this: int): int {

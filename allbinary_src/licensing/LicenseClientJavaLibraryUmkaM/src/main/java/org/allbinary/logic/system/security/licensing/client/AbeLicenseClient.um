@@ -15,13 +15,22 @@
 
 // jclass AbeLicenseClient extends Object
 // jfield AbeLicenseClient logUtil commonStrings MINSERVERS
+// jfieldref AbeLicenseClient logUtil commonStrings
 var AbeLicenseClient__sinit: int = 0
 fn AbeLicenseClient__clinit(): int {
     if (AbeLicenseClient__sinit != 0) {
+        if (AbeLicenseClient__sinit == 2) {
+            return jr_noClassDef(jcid_AbeLicenseClient)
+        }
         return 0
     }
     AbeLicenseClient__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbeLicenseClient__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeLicenseClient__initFields(this: int): int {
@@ -60,32 +69,34 @@ fn AbeLicenseClient__new_0(): int {
     return this
 }
 fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-        var jret_N69351: int = 0
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+        var jret_N69355: int = 0
         for true {
             jm_putF_3__hSOS(AbeLicenseClient__uget_logUtil(this), jgetf_START(AbeLicenseClient__uget_commonStrings(this)), this, jgetf_GET(AbeLicenseClient__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
-            var l_xmlRpcAbeLicenseClient: int = XmlRpcAbeLicenseRetrievalClient__new_1(l_abeClientInformation)
+            var l_xmlRpcAbeLicenseClient: int = jr_lset(2, XmlRpcAbeLicenseRetrievalClient__new_1(l_abeClientInformation))
             if (jexc != 0) {
     break
     }
-            var l_abeLicenseInterface: int = jm_get_1__hN(l_xmlRpcAbeLicenseClient, 0)
+            var l_abeLicenseInterface: int = jr_lset(3, jr_cast(jm_get_1__hN(l_xmlRpcAbeLicenseClient, 0), jccid_AbeLicenseInterface))
             if (jexc != 0) {
     break
     }
-            var l_licenseId: int = jm_getLicenseId_0(l_abeLicenseInterface)
+            var l_licenseId: int = jr_lset(4, jm_getLicenseId_0(l_abeLicenseInterface))
             if (jexc != 0) {
     break
     }
-            var l_servers: int = jm_getServers_0(l_abeLicenseInterface)
+            var l_servers: int = jr_lset(5, jm_getServers_0(l_abeLicenseInterface))
             if (jexc != 0) {
     break
     }
             var l_isNewLicenseId: int = 0
             var l_isBetterServerList: int = 0
-            var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+            var l_stringValidationUtil: int = jr_lset(6, StringValidationUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -102,7 +113,7 @@ fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_ab
     break
     }
             if jt(jb(jt(l_isBetterServerList) || jt(l_isNewLicenseId))) {
-                var l_initInfo: int = jm_read_0(LicenseInitInfoUtil__s_getInstance_0())
+                var l_initInfo: int = jr_lset(7, jm_read_0(LicenseInitInfoUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
@@ -127,27 +138,26 @@ fn AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface(this: int, p_ab
             if (jexc != 0) {
     break
     }
-            jret_N69351 = l_abeLicenseInterface
+            jret_N69355 = l_abeLicenseInterface
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69351
+    return jr_fret(jret_N69355)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

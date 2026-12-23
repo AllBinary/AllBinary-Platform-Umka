@@ -17,10 +17,18 @@
 var GameEventHandlerUtil__sinit: int = 0
 fn GameEventHandlerUtil__clinit(): int {
     if (GameEventHandlerUtil__sinit != 0) {
+        if (GameEventHandlerUtil__sinit == 2) {
+            return jr_noClassDef(jcid_GameEventHandlerUtil)
+        }
         return 0
     }
     GameEventHandlerUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameEventHandlerUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameEventHandlerUtil__initFields(this: int): int {

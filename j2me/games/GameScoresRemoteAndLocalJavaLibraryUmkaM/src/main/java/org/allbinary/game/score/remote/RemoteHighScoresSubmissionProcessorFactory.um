@@ -22,16 +22,24 @@ fn RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON(): int {
 }
 fn RemoteHighScoresSubmissionProcessorFactory__sset_SINGLETON(v: int): int {
     RemoteHighScoresSubmissionProcessorFactory__clinit()
-    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = v
+    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = jr_swap(RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON, v)
     return v
 }
 fn RemoteHighScoresSubmissionProcessorFactory__clinit(): int {
     if (RemoteHighScoresSubmissionProcessorFactory__sinit != 0) {
+        if (RemoteHighScoresSubmissionProcessorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_RemoteHighScoresSubmissionProcessorFactory)
+        }
         return 0
     }
     RemoteHighScoresSubmissionProcessorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = RemoteHighScoresSubmissionProcessor__new_0()
+    RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = jr_swap(RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON, RemoteHighScoresSubmissionProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RemoteHighScoresSubmissionProcessorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RemoteHighScoresSubmissionProcessorFactory__initFields(this: int): int {

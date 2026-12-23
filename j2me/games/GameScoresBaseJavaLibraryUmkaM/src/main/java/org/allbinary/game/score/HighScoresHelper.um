@@ -15,13 +15,22 @@
 
 // jclass HighScoresHelper extends HighScoresHelperBase
 // jfield HighScoresHelper circularIndexUtil lastIndex
+// jfieldref HighScoresHelper circularIndexUtil
 var HighScoresHelper__sinit: int = 0
 fn HighScoresHelper__clinit(): int {
     if (HighScoresHelper__sinit != 0) {
+        if (HighScoresHelper__sinit == 2) {
+            return jr_noClassDef(jcid_HighScoresHelper)
+        }
         return 0
     }
     HighScoresHelper__sinit = 1
+    jx0 := jexc
     HighScoresHelperBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HighScoresHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HighScoresHelper__initFields(this: int): int {
@@ -52,64 +61,72 @@ fn HighScoresHelper__new_0(): int {
     return this
 }
 fn HighScoresHelper__m_setHighScoresArray_1__pA__xHighScoresA(this: int, p_highScoresArrayP: int): int {
-    var l_highScoresArrayP: int = p_highScoresArrayP
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_highScoresArrayP: int = jr_lhold(1, p_highScoresArrayP)
         HighScoresHelperBase__m_setHighScoresArray_1__hA(this, l_highScoresArrayP)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setSize_1__hI(HighScoresHelper__uget_circularIndexUtil(this), jr_alen(HighScoresHelper__uget_highScoresArrayP(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HighScoresHelper__m_getNextHighScores_0(this: int): int {
-        var l_highScores: int = jr_aget(HighScoresHelper__uget_highScoresArrayP(this), jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_highScores: int = jr_lset(1, jr_aget(jr_tmp(HighScoresHelper__uget_highScoresArrayP(this)), jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = 0
         for jt(jb(jt((jb(jt(jb(jm_getTotal_0(l_highScores) < 1)) || jt(jb(HighScoresHelper__uget_lastIndex(this) == jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this))))))) && jt(jb(l_index < jr_alen(HighScoresHelper__uget_highScoresArrayP(this)))))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             jm_next_0(HighScoresHelper__uget_circularIndexUtil(this))
             if (jexc != 0) {
     break
     }
-            l_highScores = jr_aget(HighScoresHelper__uget_highScoresArrayP(this), jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this)))
+            l_highScores = jr_lset(1, jr_aget(jr_tmp(HighScoresHelper__uget_highScoresArrayP(this)), jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this))))
             if (jexc != 0) {
     break
     }
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HighScoresHelper__uset_lastIndex(this, jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_highScores
+        return jr_fret(l_highScores)
 }
 fn HighScoresHelper__m_isAnyHighScores_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         if jt(jb(jr_alen(HighScoresHelper__uget_highScoresArrayP(this)) < 1)) && jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_anyScores: int = 0
-        var l_highScores: int = 0
+        var l_highScores: int = jr_lset(1, 0)
         {
             var l_index: int = ji(jr_alen(HighScoresHelper__uget_highScoresArrayP(this)) - 1)
-            var jfirst_N67295: bool = true
+            var jfirst_N67316: bool = true
             for jexc == 0 {
-                if (!jfirst_N67295) {
+                if (!jfirst_N67316) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N67295 = false
+                jfirst_N67316 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            l_highScores = jr_aget(HighScoresHelper__uget_highScoresArrayP(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_highScores = jr_lset(1, jr_aget(HighScoresHelper__uget_highScoresArrayP(this), l_index))
             if (jexc != 0) {
     break
     }
@@ -122,8 +139,8 @@ fn HighScoresHelper__m_isAnyHighScores_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_anyScores
+        return jr_fret(l_anyScores)
 }
 

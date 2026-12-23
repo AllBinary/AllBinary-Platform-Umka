@@ -17,10 +17,18 @@
 var FilePathUtil__sinit: int = 0
 fn FilePathUtil__clinit(): int {
     if (FilePathUtil__sinit != 0) {
+        if (FilePathUtil__sinit == 2) {
+            return jr_noClassDef(jcid_FilePathUtil)
+        }
         return 0
     }
     FilePathUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        FilePathUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FilePathUtil__initFields(this: int): int {
@@ -47,30 +55,31 @@ fn FilePathUtil__new_0(): int {
     return this
 }
 fn FilePathUtil__s_adjust_1__pS(p_path: int): int {
+    jr_fenter2(0, 4)
     FilePathUtil__clinit()
-    var l_path: int = p_path
-        var l_abPathData: int = AbPathData__s_getInstance_0()
+    var l_path: int = jr_lhold(0, p_path)
+        var l_abPathData: int = jr_lset(1, AbPathData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+        var l_stringValidationUtil: int = jr_lset(2, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_filePathData: int = FilePathData__s_getInstance_0()
+        var l_filePathData: int = jr_lset(3, FilePathData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_path)) && jexc == 0 {
-            return jgetf_PATH_START(l_filePathData)
+            return jr_fret(jgetf_PATH_START(l_filePathData))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         l_path = String__m_replaceChar_2(l_path, jgetf_SEPARATORCHAR(l_abPathData), jgetf_SEPARATORCHAR(l_filePathData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_path
+        return jr_fret(l_path)
 }
 

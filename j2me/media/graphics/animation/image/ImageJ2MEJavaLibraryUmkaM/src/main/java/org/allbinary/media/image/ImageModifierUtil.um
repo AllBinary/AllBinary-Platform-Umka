@@ -22,16 +22,24 @@ fn ImageModifierUtil__sget_instance(): int {
 }
 fn ImageModifierUtil__sset_instance(v: int): int {
     ImageModifierUtil__clinit()
-    ImageModifierUtil__sv_instance = v
+    ImageModifierUtil__sv_instance = jr_swap(ImageModifierUtil__sv_instance, v)
     return v
 }
 fn ImageModifierUtil__clinit(): int {
     if (ImageModifierUtil__sinit != 0) {
+        if (ImageModifierUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageModifierUtil)
+        }
         return 0
     }
     ImageModifierUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageModifierUtil__sv_instance = ImageModifierUtil__new_0()
+    ImageModifierUtil__sv_instance = jr_swap(ImageModifierUtil__sv_instance, ImageModifierUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageModifierUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageModifierUtil__initFields(this: int): int {

@@ -18,31 +18,41 @@
 var ImageIconUnique__sinit: int = 0
 fn ImageIconUnique__clinit(): int {
     if (ImageIconUnique__sinit != 0) {
+        if (ImageIconUnique__sinit == 2) {
+            return jr_noClassDef(jcid_ImageIconUnique)
+        }
         return 0
     }
     ImageIconUnique__sinit = 1
+    jx0 := jexc
     ImageIcon__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageIconUnique__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageIconUnique__initFields(this: int): int {
     return 0
 }
 fn ImageIconUnique__init_2(this: int, p_bufferedImage: int, p_index: int): int {
-    var l_bufferedImage: int = p_bufferedImage
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_bufferedImage: int = jr_lhold(1, p_bufferedImage)
     var l_index: int = p_index
         ImageIcon__init_1(this, l_bufferedImage)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ImageIconUnique__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setId_1__hI(this, l_index)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageIconUnique__new_2(p_bufferedImage: int, p_index: int): int {
     ImageIconUnique__clinit()

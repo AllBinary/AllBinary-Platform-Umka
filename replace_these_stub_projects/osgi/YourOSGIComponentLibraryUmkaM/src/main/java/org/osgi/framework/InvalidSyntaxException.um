@@ -5,10 +5,18 @@
 var InvalidSyntaxException__sinit: int = 0
 fn InvalidSyntaxException__clinit(): int {
     if (InvalidSyntaxException__sinit != 0) {
+        if (InvalidSyntaxException__sinit == 2) {
+            return jr_noClassDef(jcid_InvalidSyntaxException)
+        }
         return 0
     }
     InvalidSyntaxException__sinit = 1
+    jx0 := jexc
     Exception__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        InvalidSyntaxException__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InvalidSyntaxException__initFields(this: int): int {

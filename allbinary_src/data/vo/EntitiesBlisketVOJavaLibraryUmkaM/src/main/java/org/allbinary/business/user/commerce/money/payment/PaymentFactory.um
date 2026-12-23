@@ -17,10 +17,18 @@
 var PaymentFactory__sinit: int = 0
 fn PaymentFactory__clinit(): int {
     if (PaymentFactory__sinit != 0) {
+        if (PaymentFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentFactory)
+        }
         return 0
     }
     PaymentFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PaymentFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentFactory__initFields(this: int): int {
@@ -47,45 +55,45 @@ fn PaymentFactory__new_0(): int {
     return this
 }
 fn PaymentFactory__s_getInstance_1__pO(p_request: int): int {
+    jr_fenter2(0, 4)
     PaymentFactory__clinit()
-    var l_request: int = p_request
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_request: int = jr_lhold(0, p_request)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N68978: int = 0
+        var jret_N68982: int = 0
         for true {
-            jret_N68978 = Payment__new_1(l_request)
+            jret_N68982 = jr_cast(Payment__new_b_1(l_request), jccid_PaymentInterface)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(2)
+            var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("PaymentFactory"), jgetf_GET_INSTANCE(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68978
+    return jr_fret(jret_N68982)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

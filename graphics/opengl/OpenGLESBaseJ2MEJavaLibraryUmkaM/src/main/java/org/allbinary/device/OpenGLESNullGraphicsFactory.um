@@ -10,16 +10,24 @@ fn OpenGLESNullGraphicsFactory__sget_instance(): int {
 }
 fn OpenGLESNullGraphicsFactory__sset_instance(v: int): int {
     OpenGLESNullGraphicsFactory__clinit()
-    OpenGLESNullGraphicsFactory__sv_instance = v
+    OpenGLESNullGraphicsFactory__sv_instance = jr_swap(OpenGLESNullGraphicsFactory__sv_instance, v)
     return v
 }
 fn OpenGLESNullGraphicsFactory__clinit(): int {
     if (OpenGLESNullGraphicsFactory__sinit != 0) {
+        if (OpenGLESNullGraphicsFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLESNullGraphicsFactory)
+        }
         return 0
     }
     OpenGLESNullGraphicsFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLESNullGraphicsFactory__sv_instance = OpenGLESGraphics__new_0()
+    OpenGLESNullGraphicsFactory__sv_instance = jr_swap(OpenGLESNullGraphicsFactory__sv_instance, OpenGLESGraphics__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLESNullGraphicsFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLESNullGraphicsFactory__initFields(this: int): int {

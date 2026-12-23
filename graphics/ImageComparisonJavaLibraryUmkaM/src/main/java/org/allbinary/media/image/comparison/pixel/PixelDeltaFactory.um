@@ -15,6 +15,7 @@
 
 // jclass PixelDeltaFactory extends Object
 // jfield PixelDeltaFactory logUtil
+// jfieldref PixelDeltaFactory logUtil
 var PixelDeltaFactory__sinit: int = 0
 var PixelDeltaFactory__sv_cacheInterface: int = 0
 fn PixelDeltaFactory__sget_cacheInterface(): int {
@@ -23,16 +24,28 @@ fn PixelDeltaFactory__sget_cacheInterface(): int {
 }
 fn PixelDeltaFactory__sset_cacheInterface(v: int): int {
     PixelDeltaFactory__clinit()
-    PixelDeltaFactory__sv_cacheInterface = v
+    PixelDeltaFactory__sv_cacheInterface = jr_swap(PixelDeltaFactory__sv_cacheInterface, v)
     return v
 }
 fn PixelDeltaFactory__clinit(): int {
     if (PixelDeltaFactory__sinit != 0) {
+        if (PixelDeltaFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PixelDeltaFactory)
+        }
         return 0
     }
     PixelDeltaFactory__sinit = 1
+    jx0 := jexc
+    PixelDeltaFactory__clinitb()
+    if (jexc != 0 && jx0 == 0) {
+        PixelDeltaFactory__sinit = 2
+        return jr_clinitFail()
+    }
+    return 0
+}
+fn PixelDeltaFactory__clinitb(): int {
     Object__clinit()
-    PixelDeltaFactory__sv_cacheInterface = 0
+    PixelDeltaFactory__sv_cacheInterface = jr_swap(PixelDeltaFactory__sv_cacheInterface, 0)
         var l_logUtil: int = LogUtil__s_getInstance_0()
         if (jexc != 0) {
     return 0
@@ -48,7 +61,7 @@ fn PixelDeltaFactory__clinit(): int {
             if (jexc != 0) {
     break
     }
-            PixelDeltaFactory__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0()), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
+            PixelDeltaFactory__sset_cacheInterface(jr_cast(CacheInterfaceFactory__s_getInstance_2__hUU(jr_tmp(jgetf_CACHE(CacheTypeFactory__s_getInstance_0())), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())), jccid_AutomaticCacheInterface))
             if (jexc != 0) {
     break
     }
@@ -60,7 +73,7 @@ fn PixelDeltaFactory__clinit(): int {
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
             var l_e: int = jexc
-            jexc = 0
+            jr_exc0()
             jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e)
             if (jexc != 0) {
     return 0
@@ -99,29 +112,30 @@ fn PixelDeltaFactory__new_0(): int {
     return this
 }
 fn PixelDeltaFactory__s_getInstance_4__pIIII(p_x: int, p_y: int, p_rgb1: int, p_rgb2: int): int {
+    jr_fenter2(0, 3)
     PixelDeltaFactory__clinit()
     var l_x: int = p_x
     var l_y: int = p_y
     var l_rgb1: int = p_rgb1
     var l_rgb2: int = p_rgb2
-        var l_point: int = jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_x, l_y)
+        var l_point: int = jr_lset(0, jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_x, l_y))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_colorDelta: int = ColorDeltaFactory__s_getInstance_2__hII(l_rgb1, l_rgb2)
+        var l_colorDelta: int = jr_lset(1, ColorDeltaFactory__s_getInstance_2__hII(l_rgb1, l_rgb2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pixelDelta: int = jm_get_1__hU(PixelDeltaFactory__sget_cacheInterface(), PixelDelta__s_getKey_2__hOO__xGPoint_ColorDelta(l_point, l_colorDelta))
+        var l_pixelDelta: int = jr_lset(2, jm_get_1__hU(jr_tmp(PixelDeltaFactory__sget_cacheInterface()), PixelDelta__s_getKey_2__hOO__xGPoint_ColorDelta(l_point, l_colorDelta)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_pixelDelta == 0)) {
-            l_pixelDelta = PixelDelta__new_2(l_point, l_colorDelta)
+            l_pixelDelta = jr_lset(2, PixelDelta__new_2(l_point, l_colorDelta))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_pixelDelta
+        return jr_fret(l_pixelDelta)
 }
 

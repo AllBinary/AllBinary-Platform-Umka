@@ -3,6 +3,7 @@
 
 // jclass FontDebugBase extends Object
 // jfield FontDebugBase SET_FONT
+// jfieldref FontDebugBase SET_FONT
 var FontDebugBase__sinit: int = 0
 var FontDebugBase__sv_instanceBase: int = 0
 fn FontDebugBase__sget_instanceBase(): int {
@@ -11,16 +12,24 @@ fn FontDebugBase__sget_instanceBase(): int {
 }
 fn FontDebugBase__sset_instanceBase(v: int): int {
     FontDebugBase__clinit()
-    FontDebugBase__sv_instanceBase = v
+    FontDebugBase__sv_instanceBase = jr_swap(FontDebugBase__sv_instanceBase, v)
     return v
 }
 fn FontDebugBase__clinit(): int {
     if (FontDebugBase__sinit != 0) {
+        if (FontDebugBase__sinit == 2) {
+            return jr_noClassDef(jcid_FontDebugBase)
+        }
         return 0
     }
     FontDebugBase__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FontDebugBase__sv_instanceBase = FontDebugBase__new_0()
+    FontDebugBase__sv_instanceBase = jr_swap(FontDebugBase__sv_instanceBase, FontDebugBase__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FontDebugBase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FontDebugBase__initFields(this: int): int {
@@ -50,7 +59,7 @@ fn FontDebugBase__s_getInstance_0(): int {
     FontDebugBase__clinit()
         return FontDebugBase__sget_instanceBase()
 }
-fn FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker(this: int, p_currentFont: int, p_convertedTextSize: int, p_displayMetrics: int, p_stringBuffer: int): int {
+fn FontDebugBase__m_debugMetrics_4__pOFOO__xFont_float_Any_StringMaker(this: int, p_currentFont: int, p_convertedTextSize: int, p_displayMetrics: int, p_stringBuffer: int): int {
     var l_currentFont: int = p_currentFont
     var l_convertedTextSize: int = p_convertedTextSize
     var l_displayMetrics: int = p_displayMetrics
@@ -62,7 +71,7 @@ fn FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker(this: int, p_densityDpi: i
     var l_stringBuffer: int = p_stringBuffer
     return 0
 }
-fn FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker(this: int, p_currentFont: int, p_convertedTextSize: int, p_longestDimensionTotalPixels: int, p_stringBuffer: int): int {
+fn FontDebugBase__m_debugDimension_4__pOFIO__xFont_float_int_StringMaker(this: int, p_currentFont: int, p_convertedTextSize: int, p_longestDimensionTotalPixels: int, p_stringBuffer: int): int {
     var l_currentFont: int = p_currentFont
     var l_convertedTextSize: int = p_convertedTextSize
     var l_longestDimensionTotalPixels: int = p_longestDimensionTotalPixels

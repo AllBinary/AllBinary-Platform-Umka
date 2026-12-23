@@ -5,10 +5,18 @@
 var ShaderOpenGLProcessor__sinit: int = 0
 fn ShaderOpenGLProcessor__clinit(): int {
     if (ShaderOpenGLProcessor__sinit != 0) {
+        if (ShaderOpenGLProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_ShaderOpenGLProcessor)
+        }
         return 0
     }
     ShaderOpenGLProcessor__sinit = 1
+    jx0 := jexc
     OpenGLProcessor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ShaderOpenGLProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShaderOpenGLProcessor__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass HtmlSelect extends HtmlTag
 // jfield HtmlSelect END STARTSELECT ENDSELECT SIZE NAME STARTOPTION SELETED ENDOPTION before name after size selected options multiple isMultipleSelect
+// jfieldref HtmlSelect END STARTSELECT ENDSELECT SIZE NAME STARTOPTION SELETED ENDOPTION before name after size selected options multiple
 var HtmlSelect__sinit: int = 0
 fn HtmlSelect__clinit(): int {
     if (HtmlSelect__sinit != 0) {
+        if (HtmlSelect__sinit == 2) {
+            return jr_noClassDef(jcid_HtmlSelect)
+        }
         return 0
     }
     HtmlSelect__sinit = 1
+    jx0 := jexc
     HtmlTag__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HtmlSelect__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HtmlSelect__initFields(this: int): int {
@@ -68,17 +77,19 @@ fn HtmlSelect__initFields(this: int): int {
     return 0
 }
 fn HtmlSelect__init_4(this: int, p_before: int, p_size: int, p_name: int, p_after: int): int {
-    var l_before: int = p_before
-    var l_size: int = p_size
-    var l_name: int = p_name
-    var l_after: int = p_after
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_before: int = jr_lhold(1, p_before)
+    var l_size: int = jr_lhold(2, p_size)
+    var l_name: int = jr_lhold(3, p_name)
+    var l_after: int = jr_lhold(4, p_after)
     HtmlTag__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     HtmlSelect__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         HtmlSelect__uset_before(this, l_before)
         HtmlSelect__uset_size(this, l_size)
@@ -86,9 +97,9 @@ fn HtmlSelect__init_4(this: int, p_before: int, p_size: int, p_name: int, p_afte
         HtmlSelect__uset_after(this, l_after)
         HtmlSelect__uset_options(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HtmlSelect__new_4(p_before: int, p_size: int, p_name: int, p_after: int): int {
     HtmlSelect__clinit()
@@ -100,22 +111,27 @@ fn HtmlSelect__new_4(p_before: int, p_size: int, p_name: int, p_after: int): int
     return this
 }
 fn HtmlSelect__m_addOption_1__pS(this: int, p_key: int): int {
-    var l_key: int = p_key
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
         jm_add_1__hS(HtmlSelect__uget_options(this), l_key)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HtmlSelect__m_addOptions_1__pS(this: int, p_fileName: int): int {
-    var l_fileName: int = p_fileName
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_fileName: int = jr_lhold(1, p_fileName)
         for true {
-            var l_lineReader: int = LineReader__new_1(l_fileName)
+            var l_lineReader: int = jr_lset(2, LineReader__new_1(l_fileName))
             if (jexc != 0) {
     break
     }
             for jt(jm_hasNext_0(l_lineReader)) && jexc == 0 {
-                var l_option: int = jm_next_0(l_lineReader)
+                if jpendN > 0 { jr_safe() }
+                var l_option: int = jr_lset(3, jm_next_0(l_lineReader))
                 if (jexc != 0) {
     break
     }
@@ -130,17 +146,16 @@ fn HtmlSelect__m_addOptions_1__pS(this: int, p_fileName: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_addOption_1__hS(this, jr_str("Error"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HtmlSelect__m_setSelected_1__pS(this: int, p_selected: int): int {
     var l_selected: int = p_selected
@@ -156,42 +171,45 @@ fn HtmlSelect__m_setMultiple_1__pZ(this: int, p_value: int): int {
     return 0
 }
 fn HtmlSelect__m_getOptions_0(this: int): int {
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var l_stringUtil: int = jr_lset(1, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_result: int = jgetf_EMPTY_STRING(l_stringUtil)
+        var l_result: int = jr_lset(2, jgetf_EMPTY_STRING(l_stringUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_optionsArray: int = jm_toArray_0(HtmlSelect__uget_options(this))
+        var l_optionsArray: int = jr_lset(3, jm_toArray_0(HtmlSelect__uget_options(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_optionsSize: int = jr_alen(l_optionsArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N70379: bool = true
+            var jfirst_N70432: bool = true
             for true {
-                if (!jfirst_N70379) {
+                if (!jfirst_N70432) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N70379 = false
+                jfirst_N70432 = false
                 if (!jt(jb(l_i < l_optionsSize))) {
                     break
                 }
-            var l_value: int = jr_aget(l_optionsArray, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_value: int = jr_lset(4, jr_aget(l_optionsArray, l_i))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) && jexc == 0 {
-                l_result = jr_concat(l_result, HtmlSelect__uget_STARTOPTION(this))
-                l_result = jr_concat(l_result, HtmlSelect__uget_END(this))
-                l_result = jr_concat(l_result, l_value)
-                l_result = jr_concat(l_result, HtmlSelect__uget_ENDOPTION(this))
+                l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_STARTOPTION(this)))
+                l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_END(this)))
+                l_result = jr_lset(2, jr_concat(l_result, l_value))
+                l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_ENDOPTION(this)))
             }
             if (jexc != 0) {
     break
@@ -199,59 +217,62 @@ fn HtmlSelect__m_getOptions_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_result
+        return jr_fret(l_result)
 }
 fn HtmlSelect__m_toString_0(this: int): int {
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var l_stringUtil: int = jr_lset(1, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_result: int = jgetf_EMPTY_STRING(l_stringUtil)
+        var l_result: int = jr_lset(2, jgetf_EMPTY_STRING(l_stringUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_attributeKeys: int = jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes(this)))
+        var l_attributeKeys: int = jr_lset(3, jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_attributeSize: int = jr_alen(l_attributeKeys)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = HtmlSelect__uget_before(this)
-        l_result = jr_concat(l_result, HtmlSelect__uget_STARTSELECT(this))
-        l_result = jr_concat(l_result, HtmlSelect__uget_NAME(this))
-        l_result = jr_concat(l_result, HtmlSelect__uget_name(this))
-        l_result = jr_concat(l_result, jr_str("\" "))
-        l_result = jr_concat(l_result, HtmlSelect__uget_SIZE(this))
-        l_result = jr_concat(l_result, HtmlSelect__uget_size(this))
-        l_result = jr_concat(l_result, jr_str("\" "))
+        l_result = jr_lset(2, HtmlSelect__uget_before(this))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_STARTSELECT(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_NAME(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_name(this)))
+        l_result = jr_lset(2, jr_concat(l_result, jr_str("\" ")))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_SIZE(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_size(this)))
+        l_result = jr_lset(2, jr_concat(l_result, jr_str("\" ")))
         {
             var l_i: int = 0
-            var jfirst_N71194: bool = true
+            var jfirst_N71269: bool = true
             for true {
-                if (!jfirst_N71194) {
+                if (!jfirst_N71269) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N71194 = false
+                jfirst_N71269 = false
                 if (!jt(jb(l_i < l_attributeSize))) {
                     break
                 }
-            var l_key: int = jr_aget(l_attributeKeys, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_key: int = jr_lset(4, jr_aget(l_attributeKeys, l_i))
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_get_1__hS(HtmlSelect__uget_otherAttributes(this), l_key)
+            var l_value: int = jr_lset(5, jm_get_1__hS(HtmlSelect__uget_otherAttributes(this), l_key))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) && jexc == 0 {
-                l_result = jr_concat(l_result, l_key)
-                l_result = jr_concat(l_result, jr_str("=\""))
-                l_result = jr_concat(l_result, l_value)
-                l_result = jr_concat(l_result, jr_str("\" "))
+                l_result = jr_lset(2, jr_concat(l_result, l_key))
+                l_result = jr_lset(2, jr_concat(l_result, jr_str("=\"")))
+                l_result = jr_lset(2, jr_concat(l_result, l_value))
+                l_result = jr_lset(2, jr_concat(l_result, jr_str("\" ")))
             }
             if (jexc != 0) {
     break
@@ -259,21 +280,21 @@ fn HtmlSelect__m_toString_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isMultiple_0(this)) && jexc == 0 {
-            l_result = jr_concat(l_result, jr_concat(jr_concat(jr_str(" "), HtmlSelect__uget_multiple(this)), jr_str(" ")))
+            l_result = jr_lset(2, jr_concat(l_result, jr_concatF(jr_concat(jr_str(" "), HtmlSelect__uget_multiple(this)), jr_str(" "), 1, 0)))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = jr_concat(l_result, HtmlSelect__uget_END(this))
-        l_result = jr_concat(l_result, jm_getOptions_0(this))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_END(this)))
+        l_result = jr_lset(2, jr_concat(l_result, jm_getOptions_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = jr_concat(l_result, HtmlSelect__uget_ENDSELECT(this))
-        l_result = jr_concat(l_result, HtmlSelect__uget_after(this))
-        return l_result
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_ENDSELECT(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlSelect__uget_after(this)))
+        return jr_fret(l_result)
 }
 

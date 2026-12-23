@@ -22,16 +22,24 @@ fn BaseMenuBehavior__sget_instance(): int {
 }
 fn BaseMenuBehavior__sset_instance(v: int): int {
     BaseMenuBehavior__clinit()
-    BaseMenuBehavior__sv_instance = v
+    BaseMenuBehavior__sv_instance = jr_swap(BaseMenuBehavior__sv_instance, v)
     return v
 }
 fn BaseMenuBehavior__clinit(): int {
     if (BaseMenuBehavior__sinit != 0) {
+        if (BaseMenuBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_BaseMenuBehavior)
+        }
         return 0
     }
     BaseMenuBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BaseMenuBehavior__sv_instance = BaseMenuBehavior__new_0()
+    BaseMenuBehavior__sv_instance = jr_swap(BaseMenuBehavior__sv_instance, BaseMenuBehavior__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BaseMenuBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseMenuBehavior__initFields(this: int): int {
@@ -63,12 +71,14 @@ fn BaseMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_Display
     return 0
 }
 fn BaseMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas(this: int, p_allBinaryGameCanvas: int): int {
-    var l_allBinaryGameCanvas: int = p_allBinaryGameCanvas
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_allBinaryGameCanvas: int = jr_lhold(1, p_allBinaryGameCanvas)
         jm_setNonBotPaintableP_1__hU(l_allBinaryGameCanvas, NullPaintable__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas(this: int, p_allBinaryGameCanvas: int): int {
     var l_allBinaryGameCanvas: int = p_allBinaryGameCanvas

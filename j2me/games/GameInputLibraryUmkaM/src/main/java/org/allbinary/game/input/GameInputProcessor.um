@@ -22,16 +22,24 @@ fn GameInputProcessor__sget_instance(): int {
 }
 fn GameInputProcessor__sset_instance(v: int): int {
     GameInputProcessor__clinit()
-    GameInputProcessor__sv_instance = v
+    GameInputProcessor__sv_instance = jr_swap(GameInputProcessor__sv_instance, v)
     return v
 }
 fn GameInputProcessor__clinit(): int {
     if (GameInputProcessor__sinit != 0) {
+        if (GameInputProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_GameInputProcessor)
+        }
         return 0
     }
     GameInputProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameInputProcessor__sv_instance = GameInputProcessor__new_0()
+    GameInputProcessor__sv_instance = jr_swap(GameInputProcessor__sv_instance, GameInputProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameInputProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInputProcessor__initFields(this: int): int {

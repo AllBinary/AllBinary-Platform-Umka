@@ -15,6 +15,7 @@
 
 // jclass OpenGLESImage extends Image implements OpenGLSurfaceChangedInterface
 // jfield OpenGLESImage logUtil commonStrings textureFactory openGLBitmap imageProcessor openGLESImageTranslate openGLESImageProperties
+// jfieldref OpenGLESImage logUtil commonStrings textureFactory openGLBitmap imageProcessor openGLESImageTranslate openGLESImageProperties
 var OpenGLESImage__sinit: int = 0
 var OpenGLESImage__sv_NULL_OPENGL_IMAGE: int = 0
 fn OpenGLESImage__sget_NULL_OPENGL_IMAGE(): int {
@@ -23,7 +24,7 @@ fn OpenGLESImage__sget_NULL_OPENGL_IMAGE(): int {
 }
 fn OpenGLESImage__sset_NULL_OPENGL_IMAGE(v: int): int {
     OpenGLESImage__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE = v
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = jr_swap(OpenGLESImage__sv_NULL_OPENGL_IMAGE, v)
     return v
 }
 var OpenGLESImage__sv_texture2dList: int = 0
@@ -33,12 +34,11 @@ fn OpenGLESImage__sget_texture2dList(): int {
 }
 fn OpenGLESImage__sset_texture2dList(v: int): int {
     OpenGLESImage__clinit()
-    OpenGLESImage__sv_texture2dList = v
+    OpenGLESImage__sv_texture2dList = jr_swap(OpenGLESImage__sv_texture2dList, v)
     return v
 }
-var OpenGLESImage__sv_TYPE: int = 0
+var OpenGLESImage__sv_TYPE: int = 4
 fn OpenGLESImage__sget_TYPE(): int {
-    OpenGLESImage__clinit()
     return OpenGLESImage__sv_TYPE
 }
 fn OpenGLESImage__sset_TYPE(v: int): int {
@@ -48,13 +48,21 @@ fn OpenGLESImage__sset_TYPE(v: int): int {
 }
 fn OpenGLESImage__clinit(): int {
     if (OpenGLESImage__sinit != 0) {
+        if (OpenGLESImage__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLESImage)
+        }
         return 0
     }
     OpenGLESImage__sinit = 1
+    jx0 := jexc
     Image__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE = OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY())
-    OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0()
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = jr_swap(OpenGLESImage__sv_NULL_OPENGL_IMAGE, OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY()))
+    OpenGLESImage__sv_texture2dList = jr_swap(OpenGLESImage__sv_texture2dList, BasicArrayListD__new_0())
     OpenGLESImage__sv_TYPE = 4
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLESImage__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLESImage__initFields(this: int): int {
@@ -81,31 +89,33 @@ fn OpenGLESImage__initFields(this: int): int {
     return 0
 }
 fn OpenGLESImage__init_3(this: int, p_image: int, p_bitmapFactory: int, p_textureFactory: int): int {
-    var l_image: int = p_image
-    var l_bitmapFactory: int = p_bitmapFactory
-    var l_textureFactory: int = p_textureFactory
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_bitmapFactory: int = jr_lhold(2, p_bitmapFactory)
+    var l_textureFactory: int = jr_lhold(3, p_textureFactory)
         Image__init_2(this, jm_getName_0(l_image), PostLoadImageProcessor__sget_NULL_POST_LOAD_IMAGE_PROCESSOR())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OpenGLESImage__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OpenGLESImage__uset_openGLBitmap(this, jm_createBitmap_1__hO__xImage(l_bitmapFactory, l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OpenGLESImage__uset_textureFactory(this, l_textureFactory)
         jm_init_1__hO(OpenGLImageCacheFactory__s_getInstance_0(), this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OpenGLESImage__uset_platformImage(this, OpenGLESPostLoadPlatformImage__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLESImage__new_3(p_image: int, p_bitmapFactory: int, p_textureFactory: int): int {
     OpenGLESImage__clinit()
@@ -117,79 +127,87 @@ fn OpenGLESImage__new_3(p_image: int, p_bitmapFactory: int, p_textureFactory: in
     return this
 }
 fn OpenGLESImage__m_getHeight_0(this: int): int {
-        return jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this))))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this)))))))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this))))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this))))))))
 }
 fn OpenGLESImage__m_getWidth_0(this: int): int {
-        return jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this))))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this)))))))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_d2i((jd2f(jd(jf(jd2f(jl2d(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this))))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this))))))))
 }
 fn OpenGLESImage__m_set_1__pO__xGL(this: int, p_gl: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLESImage__m_initTexture_1__pO__xGL10(this: int, p_gl: int): int {
-    var l_gl: int = p_gl
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
         if jt(jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this))) && jexc == 0 {
             jm_add_1__hO(OpenGLESImage__sget_texture2dList(), this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_textures: int = jr_newArray(1)
+            var l_textures: int = jr_lset(2, jr_newArray(1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)) != (-1))) && jexc == 0 {
                 jr_aset(l_textures, 0, jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_glDeleteTextures_3__hIAI(l_gl, 1, l_textures, 0)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_glGenTextures_3__hIAI(l_gl, 1, l_textures, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jsetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this), jr_aget(l_textures, 0))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_glBindTexture_2__hII(l_gl, GL10__sget_GL_TEXTURE_2D(), jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_glTexParameterf_3__hIID(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_MIN_FILTER(), jd2f(jl2d(GL10__sget_GL_NEAREST())))
+            jm_glTexParameterf_3__hIIF(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_MIN_FILTER(), jd2f(jl2d(GL10__sget_GL_NEAREST())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_glTexParameterf_3__hIID(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_S(), jd2f(jl2d(GL10__sget_GL_CLAMP_TO_EDGE())))
+            jm_glTexParameterf_3__hIIF(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_S(), jd2f(jl2d(GL10__sget_GL_CLAMP_TO_EDGE())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_glTexParameterf_3__hIID(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_T(), jd2f(jl2d(GL10__sget_GL_CLAMP_TO_EDGE())))
+            jm_glTexParameterf_3__hIIF(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_T(), jd2f(jl2d(GL10__sget_GL_CLAMP_TO_EDGE())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
-fn OpenGLESImage__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int(this: int, p_gl: int, p_viewHeight: int, p_x_src: int, p_y_src: int, p_width: int, p_height: int, p_x: int, p_y: int, p_z: int): int {
+fn OpenGLESImage__m_drawRegion_9__pOIFFFFIII__xGL10_int_float_float_float_float_int_int_int(this: int, p_gl: int, p_viewHeight: int, p_x_src: int, p_y_src: int, p_width: int, p_height: int, p_x: int, p_y: int, p_z: int): int {
     var l_gl: int = p_gl
     var l_viewHeight: int = p_viewHeight
     var l_x_src: int = p_x_src
@@ -212,10 +230,12 @@ fn OpenGLESImage__m_getType_0(this: int): int {
         return OpenGLESImage__sget_TYPE()
 }
 fn OpenGLESImage__m_toString_0(this: int): int {
-        var l_graphicsStrings: int = GraphicsStrings__s_getInstance_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_graphicsStrings: int = jr_lset(2, GraphicsStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(this)), Image__m_toString_0(this)), jgetf_OPACITY(l_graphicsStrings)), jgetf_alphaf(OpenGLESImage__uget_openGLESImageProperties(this))))
+        return jr_fret(jm_toString_0(jm_appendfloat_1__hF(jm_append_1__hS(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jm_getName_0(this))), Image__m_toString_0(this)), jgetf_OPACITY(l_graphicsStrings)), jgetf_alphaf(OpenGLESImage__uget_openGLESImageProperties(this)))))
 }
 

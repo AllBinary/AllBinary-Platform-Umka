@@ -15,6 +15,7 @@
 
 // jclass TableDataFactory extends Object
 // jfield TableDataFactory INTEGER_MAX_VALUE_STRING ZERO_STRING
+// jfieldref TableDataFactory INTEGER_MAX_VALUE_STRING ZERO_STRING
 var TableDataFactory__sinit: int = 0
 var TableDataFactory__sv_instance: int = 0
 fn TableDataFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TableDataFactory__sget_instance(): int {
 }
 fn TableDataFactory__sset_instance(v: int): int {
     TableDataFactory__clinit()
-    TableDataFactory__sv_instance = v
+    TableDataFactory__sv_instance = jr_swap(TableDataFactory__sv_instance, v)
     return v
 }
 fn TableDataFactory__clinit(): int {
     if (TableDataFactory__sinit != 0) {
+        if (TableDataFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TableDataFactory)
+        }
         return 0
     }
     TableDataFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TableDataFactory__sv_instance = TableDataFactory__new_0()
+    TableDataFactory__sv_instance = jr_swap(TableDataFactory__sv_instance, TableDataFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TableDataFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TableDataFactory__initFields(this: int): int {

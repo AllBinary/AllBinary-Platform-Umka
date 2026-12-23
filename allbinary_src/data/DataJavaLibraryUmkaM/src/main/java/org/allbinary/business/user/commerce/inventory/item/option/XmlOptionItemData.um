@@ -22,7 +22,7 @@ fn XmlOptionItemData__sget_XML_FILE_STATUS(): int {
 }
 fn XmlOptionItemData__sset_XML_FILE_STATUS(v: int): int {
     XmlOptionItemData__clinit()
-    XmlOptionItemData__sv_XML_FILE_STATUS = v
+    XmlOptionItemData__sv_XML_FILE_STATUS = jr_swap(XmlOptionItemData__sv_XML_FILE_STATUS, v)
     return v
 }
 var XmlOptionItemData__sv_OPTION_XML_FILE: int = 0
@@ -32,17 +32,25 @@ fn XmlOptionItemData__sget_OPTION_XML_FILE(): int {
 }
 fn XmlOptionItemData__sset_OPTION_XML_FILE(v: int): int {
     XmlOptionItemData__clinit()
-    XmlOptionItemData__sv_OPTION_XML_FILE = v
+    XmlOptionItemData__sv_OPTION_XML_FILE = jr_swap(XmlOptionItemData__sv_OPTION_XML_FILE, v)
     return v
 }
 fn XmlOptionItemData__clinit(): int {
     if (XmlOptionItemData__sinit != 0) {
+        if (XmlOptionItemData__sinit == 2) {
+            return jr_noClassDef(jcid_XmlOptionItemData)
+        }
         return 0
     }
     XmlOptionItemData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    XmlOptionItemData__sv_XML_FILE_STATUS = jr_str("XMLOPTIONITEM_XML_FILE_STATUS")
-    XmlOptionItemData__sv_OPTION_XML_FILE = jr_str("XMLOPTIONITEM_OPTION_XML_FILE")
+    XmlOptionItemData__sv_XML_FILE_STATUS = jr_swap(XmlOptionItemData__sv_XML_FILE_STATUS, jr_str("XMLOPTIONITEM_XML_FILE_STATUS"))
+    XmlOptionItemData__sv_OPTION_XML_FILE = jr_swap(XmlOptionItemData__sv_OPTION_XML_FILE, jr_str("XMLOPTIONITEM_OPTION_XML_FILE"))
+    if (jexc != 0 && jx0 == 0) {
+        XmlOptionItemData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn XmlOptionItemData__initFields(this: int): int {

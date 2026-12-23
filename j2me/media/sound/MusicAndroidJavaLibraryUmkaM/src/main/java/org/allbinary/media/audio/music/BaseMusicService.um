@@ -3,13 +3,22 @@
 
 // jclass BaseMusicService extends Service
 // jfield BaseMusicService logUtil commonStrings commonStateStrings ALREADY_PLAYING WAITING_FOR_MUSIC_TO_END player songId leftVolume rightVolume
+// jfieldref BaseMusicService logUtil commonStrings commonStateStrings ALREADY_PLAYING WAITING_FOR_MUSIC_TO_END player
 var BaseMusicService__sinit: int = 0
 fn BaseMusicService__clinit(): int {
     if (BaseMusicService__sinit != 0) {
+        if (BaseMusicService__sinit == 2) {
+            return jr_noClassDef(jcid_BaseMusicService)
+        }
         return 0
     }
     BaseMusicService__sinit = 1
+    jx0 := jexc
     Service__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BaseMusicService__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseMusicService__initFields(this: int): int {
@@ -68,213 +77,240 @@ fn BaseMusicService__new_0(): int {
     return this
 }
 fn BaseMusicService__m_onBind_1__pO__xIntent(this: int, p_intent: int): int {
-    var l_intent: int = p_intent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_intent: int = jr_lhold(1, p_intent)
         jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_BIND(BaseMusicService__uget_commonStateStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn BaseMusicService__m_onCreate_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_CREATE(BaseMusicService__uget_commonStateStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMusicService__m_onDestroy_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_DESTROY(BaseMusicService__uget_commonStateStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(BaseMusicService__uget_player(this) != NullAndroidCanvas__sget_NULL_MEDIA_PLAYER())) {
             jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_PAUSE(BaseMusicService__uget_commonStateStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_stop_0(BaseMusicService__uget_player(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_reset_0(BaseMusicService__uget_player(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_release_0(BaseMusicService__uget_player(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMusicService__m_pause_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(BaseMusicService__uget_player(this) != NullAndroidCanvas__sget_NULL_MEDIA_PLAYER())) {
             jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_PAUSE(BaseMusicService__uget_commonStateStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_pause_0(BaseMusicService__uget_player(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMusicService__m_resume_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jb(jt(jb(BaseMusicService__uget_player(this) != NullAndroidCanvas__sget_NULL_MEDIA_PLAYER())) && jt(jnot(jm_isPlaying_0(BaseMusicService__uget_player(this)))))) && jexc == 0 {
             jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_RESUME(BaseMusicService__uget_commonStateStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_start_0(BaseMusicService__uget_player(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMusicService__m_start_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         BaseMusicService__uset_player(this, MediaPlayer__s_create_2__hOI(this, BaseMusicService__uget_songId(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_setVolume_2__hDD(BaseMusicService__uget_player(this), jd2f(jd(jr_ddiv(jf((jd2f(jl2d(BaseMusicService__uget_leftVolume(this))))), jf(jd(100.0))))), jd2f(jd(jr_ddiv(jf((jd2f(jl2d(BaseMusicService__uget_rightVolume(this))))), jf(jd(100.0))))))
+        jm_setVolume_2__hFF(BaseMusicService__uget_player(this), jd2f(jd(jr_ddiv(jf((jd2f(jl2d(BaseMusicService__uget_leftVolume(this))))), jf(jd(100.0))))), jd2f(jd(jr_ddiv(jf((jd2f(jl2d(BaseMusicService__uget_rightVolume(this))))), jf(jd(100.0))))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setLooping_1__hZ(BaseMusicService__uget_player(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_start_0(BaseMusicService__uget_player(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMusicService__m_onStart_2__pOI__xIntent_int(this: int, p_intent: int, p_startid: int): int {
-    var l_intent: int = p_intent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_intent: int = jr_lhold(1, p_intent)
     var l_startid: int = p_startid
         jm_onStartCommandIntent_1__hO__xIntent(this, l_intent)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_START(BaseMusicService__uget_commonStateStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int(this: int, p_intent: int, p_flags: int, p_startId: int): int {
-    var l_intent: int = p_intent
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_intent: int = jr_lhold(1, p_intent)
     var l_flags: int = p_flags
     var l_startId: int = p_startId
         jm_onStartCommandIntent_1__hO__xIntent(this, l_intent)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Service__sget_START_STICKY()
+        return jr_fret(Service__sget_START_STICKY())
 }
 fn BaseMusicService__m_onStartCommandIntent_1__pO__xIntent(this: int, p_intent: int): int {
-    var l_intent: int = p_intent
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_intent: int = jr_lhold(1, p_intent)
         jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jgetf_START(BaseMusicService__uget_commonStrings(this)), this, jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_musicStrings: int = MusicStrings__s_getInstance_0()
+        var l_musicStrings: int = jr_lset(2, MusicStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_intent != 0)) {
             var l_command: int = jm_getIntExtra_2__hSI(l_intent, jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)), (-1))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), jr_concat(jgetf_COMMAND_LABEL(CommonLabels__s_getInstance_0()), jr_strOfLong(l_command)), this, jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(BaseMusicService__uget_logUtil(this)), jr_concatF(jgetf_COMMAND_LABEL(CommonLabels__s_getInstance_0()), jr_strOfLong(l_command), 0, 1), this, jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_command == 1)) {
                 jm_pause_0(this)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return 0
+                return jr_fret(0)
             } else if jt(jb(l_command == 2)) {
                 jm_resume_0(this)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return 0
+                return jr_fret(0)
             } else {
                 BaseMusicService__uset_songId(this, jm_getIntExtra_2__hSI(l_intent, jgetf_SONG_EXTRA(l_musicStrings), (-1)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 BaseMusicService__uset_leftVolume(this, jm_getIntExtra_2__hSI(l_intent, jgetf_LEFT_VOLUME(l_musicStrings), (-1)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 BaseMusicService__uset_rightVolume(this, jm_getIntExtra_2__hSI(l_intent, jgetf_RIGHT_VOLUME(l_musicStrings), (-1)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else {
             jthrow(RuntimeException__new_1(jr_str("Started service without intent")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if jt(jb(BaseMusicService__uget_songId(this) != (-1))) {
             System__s_gc_0()
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jt(jb(BaseMusicService__uget_player(this) != NullAndroidCanvas__sget_NULL_MEDIA_PLAYER())) && jt(jm_isPlaying_0(BaseMusicService__uget_player(this))))) && jexc == 0 {
-                var l_player: int = BaseMusicService__uget_player(this)
+                var l_player: int = jr_lset(3, BaseMusicService__uget_player(this))
                 jm_putF_3__hSOS(BaseMusicService__uget_logUtil(this), BaseMusicService__uget_ALREADY_PLAYING(this), this, jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_runnable: int = MusicRunnable__new_3(this, l_player, l_intent)
+                var l_runnable: int = jr_lset(4, MusicRunnable__new_3(this, l_player, l_intent))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_thread: int = Thread__new_1(l_runnable)
+                var l_thread: int = jr_lset(5, Thread__new_1(l_runnable))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_start_0(l_thread)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return 0
+                return jr_fret(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_start_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 
 // jclass MusicRunnable extends ARunnable
 // jfield MusicRunnable baseMusicService player intent
+// jfieldref MusicRunnable baseMusicService player intent
 // jouter MusicRunnable BaseMusicService
 var MusicRunnable__sinit: int = 0
 fn MusicRunnable__clinit(): int {
     if (MusicRunnable__sinit != 0) {
+        if (MusicRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_MusicRunnable)
+        }
         return 0
     }
     MusicRunnable__sinit = 1
+    jx0 := jexc
     ARunnable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MusicRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MusicRunnable__initFields(this: int): int {
@@ -307,20 +343,23 @@ fn MusicRunnable__new_3(p_baseMusicService: int, p_player: int, p_intent: int): 
     return this
 }
 fn MusicRunnable__m_run_0(this: int): int {
-            var l_logUtil: int = LogUtil__s_getInstance_0()
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+            var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_commonStateStrings: int = CommonStateStrings__s_getInstance_0()
+            var l_commonStateStrings: int = jr_lset(3, CommonStateStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             for true {
                 for jt(jm_isPlaying_0(MusicRunnable__uget_player(this))) && jexc == 0 {
+                    if jpendN > 0 { jr_safe() }
                     jm_putF_3__hSOS(l_logUtil, jgetf_WAITING_FOR_MUSIC_TO_END(MusicRunnable__uget_baseMusicService(this)), this, jgetf_ON_START_COMMAND(l_commonStateStrings))
                     if (jexc != 0) {
     break
@@ -340,16 +379,15 @@ fn MusicRunnable__m_run_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
+                var l_e: int = jr_catchTake(4)
                 jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this, jgetf_ON_START_COMMAND(l_commonStateStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

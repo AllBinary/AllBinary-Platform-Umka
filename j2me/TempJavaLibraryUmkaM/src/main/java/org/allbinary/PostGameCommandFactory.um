@@ -22,16 +22,24 @@ fn PostGameCommandFactory__sget_instance(): int {
 }
 fn PostGameCommandFactory__sset_instance(v: int): int {
     PostGameCommandFactory__clinit()
-    PostGameCommandFactory__sv_instance = v
+    PostGameCommandFactory__sv_instance = jr_swap(PostGameCommandFactory__sv_instance, v)
     return v
 }
 fn PostGameCommandFactory__clinit(): int {
     if (PostGameCommandFactory__sinit != 0) {
+        if (PostGameCommandFactory__sinit == 2) {
+            return jr_noClassDef(jcid_PostGameCommandFactory)
+        }
         return 0
     }
     PostGameCommandFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PostGameCommandFactory__sv_instance = PostGameCommandFactory__new_0()
+    PostGameCommandFactory__sv_instance = jr_swap(PostGameCommandFactory__sv_instance, PostGameCommandFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PostGameCommandFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PostGameCommandFactory__initFields(this: int): int {

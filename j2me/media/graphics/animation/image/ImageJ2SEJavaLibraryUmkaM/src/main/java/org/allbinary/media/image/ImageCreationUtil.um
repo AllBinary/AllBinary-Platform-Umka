@@ -22,16 +22,24 @@ fn ImageCreationUtil__sget_instance(): int {
 }
 fn ImageCreationUtil__sset_instance(v: int): int {
     ImageCreationUtil__clinit()
-    ImageCreationUtil__sv_instance = v
+    ImageCreationUtil__sv_instance = jr_swap(ImageCreationUtil__sv_instance, v)
     return v
 }
 fn ImageCreationUtil__clinit(): int {
     if (ImageCreationUtil__sinit != 0) {
+        if (ImageCreationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCreationUtil)
+        }
         return 0
     }
     ImageCreationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageCreationUtil__sv_instance = ImageCreationUtil__new_0()
+    ImageCreationUtil__sv_instance = jr_swap(ImageCreationUtil__sv_instance, ImageCreationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageCreationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCreationUtil__initFields(this: int): int {
@@ -62,23 +70,27 @@ fn ImageCreationUtil__new_0(): int {
     return this
 }
 fn ImageCreationUtil__m_createImageWH_2__pII(this: int, p_width: int, p_height: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_image: int = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(this), l_width, l_height)
+        var l_image: int = jr_lset(1, jm_get_3__hSII(jr_tmp(GameFeatureImageCacheFactory__s_getInstance_0()), jr_classNameOf(this), l_width, l_height))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_image
+        return jr_fret(l_image)
 }
-fn ImageCreationUtil__m_createImage_4__pIIDD(this: int, p_width: int, p_height: int, p_maxScaleX: int, p_maxScaleY: int): int {
+fn ImageCreationUtil__m_createImage_4__pIIFF(this: int, p_width: int, p_height: int, p_maxScaleX: int, p_maxScaleY: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_width: int = p_width
     var l_height: int = p_height
     var l_maxScaleX: int = p_maxScaleX
     var l_maxScaleY: int = p_maxScaleY
-        var l_image: int = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(this), ji(jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_width))) * jf(l_maxScaleX))))) + 1), ji(jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_height))) * jf(l_maxScaleY))))) + 1))
+        var l_image: int = jr_lset(1, jm_get_3__hSII(jr_tmp(GameFeatureImageCacheFactory__s_getInstance_0()), jr_classNameOf(this), ji(jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_width))) * jf(l_maxScaleX))))) + 1), ji(jr_d2i((jd2f(jd(jf(jd2f(jl2d(l_height))) * jf(l_maxScaleY))))) + 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_image
+        return jr_fret(l_image)
 }
 

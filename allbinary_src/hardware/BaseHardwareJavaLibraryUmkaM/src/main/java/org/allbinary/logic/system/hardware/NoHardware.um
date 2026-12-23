@@ -22,16 +22,24 @@ fn NoHardware__sget_instance(): int {
 }
 fn NoHardware__sset_instance(v: int): int {
     NoHardware__clinit()
-    NoHardware__sv_instance = v
+    NoHardware__sv_instance = jr_swap(NoHardware__sv_instance, v)
     return v
 }
 fn NoHardware__clinit(): int {
     if (NoHardware__sinit != 0) {
+        if (NoHardware__sinit == 2) {
+            return jr_noClassDef(jcid_NoHardware)
+        }
         return 0
     }
     NoHardware__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NoHardware__sv_instance = NoHardware__new_0()
+    NoHardware__sv_instance = jr_swap(NoHardware__sv_instance, NoHardware__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoHardware__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoHardware__initFields(this: int): int {
@@ -58,8 +66,10 @@ fn NoHardware__s_getInstance_0(): int {
         return NoHardware__sget_instance()
 }
 fn NoHardware__m_getComponent_1__pI(this: int, p_index: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_index: int = p_index
-        return NoHardwareComponent__s_getInstance_0()
+        return jr_fret(NoHardwareComponent__s_getInstance_0())
 }
 fn NoHardware__m_toString_0(this: int): int {
         return jr_str("No Hardware")
@@ -69,7 +79,9 @@ fn NoHardware__m_compareTo_1__pO__xHardwareInterface(this: int, p_hardwareInterf
         return 1
 }
 fn NoHardware__m_difference_1__pO__xHardwareInterface(this: int, p_hardwareInterface: int): int {
-    var l_hardwareInterface: int = p_hardwareInterface
-        return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_hardwareInterface: int = jr_lhold(1, p_hardwareInterface)
+        return jr_fret(jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
 }
 

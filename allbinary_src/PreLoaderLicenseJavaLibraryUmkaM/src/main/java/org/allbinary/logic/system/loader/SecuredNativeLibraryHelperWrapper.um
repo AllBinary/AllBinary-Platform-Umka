@@ -15,30 +15,41 @@
 
 // jclass SecuredNativeLibraryHelperWrapper extends NativeLibraryHelperWrapper
 // jfield SecuredNativeLibraryHelperWrapper securedNativeLibraryInterface
+// jfieldref SecuredNativeLibraryHelperWrapper securedNativeLibraryInterface
 var SecuredNativeLibraryHelperWrapper__sinit: int = 0
 fn SecuredNativeLibraryHelperWrapper__clinit(): int {
     if (SecuredNativeLibraryHelperWrapper__sinit != 0) {
+        if (SecuredNativeLibraryHelperWrapper__sinit == 2) {
+            return jr_noClassDef(jcid_SecuredNativeLibraryHelperWrapper)
+        }
         return 0
     }
     SecuredNativeLibraryHelperWrapper__sinit = 1
+    jx0 := jexc
     NativeLibraryHelperWrapper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SecuredNativeLibraryHelperWrapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SecuredNativeLibraryHelperWrapper__initFields(this: int): int {
     return 0
 }
 fn SecuredNativeLibraryHelperWrapper__init_1(this: int, p_securedNativeLibraryInterface: int): int {
-    var l_securedNativeLibraryInterface: int = p_securedNativeLibraryInterface
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_securedNativeLibraryInterface: int = jr_lhold(1, p_securedNativeLibraryInterface)
         NativeLibraryHelperWrapper__init_1(this, jm_getLibraryName_0(l_securedNativeLibraryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SecuredNativeLibraryHelperWrapper__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SecuredNativeLibraryHelperWrapper__uset_securedNativeLibraryInterface(this, l_securedNativeLibraryInterface)
-    return 0
+    return jr_fret(0)
 }
 fn SecuredNativeLibraryHelperWrapper__new_1(p_securedNativeLibraryInterface: int): int {
     SecuredNativeLibraryHelperWrapper__clinit()
@@ -50,7 +61,9 @@ fn SecuredNativeLibraryHelperWrapper__new_1(p_securedNativeLibraryInterface: int
     return this
 }
 fn SecuredNativeLibraryHelperWrapper__m_unlock_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-        return jm_unlock_1__hS(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this), jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this))))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+        return jr_fret(jm_unlock_1__hS(jr_tmp(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this)), jm_getKey_2__hOS__xAbeClientInformationInterface_String(jr_tmp(AbKeys__s_getInstance_0()), l_abeClientInformation, jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this)))))
 }
 

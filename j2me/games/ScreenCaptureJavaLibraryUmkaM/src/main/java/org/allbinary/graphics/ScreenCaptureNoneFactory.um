@@ -22,16 +22,24 @@ fn ScreenCaptureNoneFactory__sget_instance(): int {
 }
 fn ScreenCaptureNoneFactory__sset_instance(v: int): int {
     ScreenCaptureNoneFactory__clinit()
-    ScreenCaptureNoneFactory__sv_instance = v
+    ScreenCaptureNoneFactory__sv_instance = jr_swap(ScreenCaptureNoneFactory__sv_instance, v)
     return v
 }
 fn ScreenCaptureNoneFactory__clinit(): int {
     if (ScreenCaptureNoneFactory__sinit != 0) {
+        if (ScreenCaptureNoneFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenCaptureNoneFactory)
+        }
         return 0
     }
     ScreenCaptureNoneFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ScreenCaptureNoneFactory__sv_instance = ScreenCapture__new_0()
+    ScreenCaptureNoneFactory__sv_instance = jr_swap(ScreenCaptureNoneFactory__sv_instance, ScreenCapture__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ScreenCaptureNoneFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenCaptureNoneFactory__initFields(this: int): int {

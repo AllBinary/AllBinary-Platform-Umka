@@ -22,16 +22,24 @@ fn MotionGestureConfigurationFactory__sget_config(): int {
 }
 fn MotionGestureConfigurationFactory__sset_config(v: int): int {
     MotionGestureConfigurationFactory__clinit()
-    MotionGestureConfigurationFactory__sv_config = v
+    MotionGestureConfigurationFactory__sv_config = jr_swap(MotionGestureConfigurationFactory__sv_config, v)
     return v
 }
 fn MotionGestureConfigurationFactory__clinit(): int {
     if (MotionGestureConfigurationFactory__sinit != 0) {
+        if (MotionGestureConfigurationFactory__sinit == 2) {
+            return jr_noClassDef(jcid_MotionGestureConfigurationFactory)
+        }
         return 0
     }
     MotionGestureConfigurationFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MotionGestureConfigurationFactory__sv_config = MotionGestureConfiguration__new_0()
+    MotionGestureConfigurationFactory__sv_config = jr_swap(MotionGestureConfigurationFactory__sv_config, MotionGestureConfiguration__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MotionGestureConfigurationFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MotionGestureConfigurationFactory__initFields(this: int): int {

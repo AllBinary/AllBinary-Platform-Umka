@@ -15,6 +15,7 @@
 
 // jclass CompositeShaderUpdater extends ShaderUpdater
 // jfield CompositeShaderUpdater commonSeps shaderStrings uniformBlockHandleArray uniformBlockArray uniformHandleArray uniformArray attributeHandleArray attributeArray
+// jfieldref CompositeShaderUpdater commonSeps shaderStrings uniformBlockHandleArray uniformBlockArray uniformHandleArray uniformArray attributeHandleArray attributeArray
 var CompositeShaderUpdater__sinit: int = 0
 var CompositeShaderUpdater__sv_instanceC: int = 0
 fn CompositeShaderUpdater__sget_instanceC(): int {
@@ -23,16 +24,24 @@ fn CompositeShaderUpdater__sget_instanceC(): int {
 }
 fn CompositeShaderUpdater__sset_instanceC(v: int): int {
     CompositeShaderUpdater__clinit()
-    CompositeShaderUpdater__sv_instanceC = v
+    CompositeShaderUpdater__sv_instanceC = jr_swap(CompositeShaderUpdater__sv_instanceC, v)
     return v
 }
 fn CompositeShaderUpdater__clinit(): int {
     if (CompositeShaderUpdater__sinit != 0) {
+        if (CompositeShaderUpdater__sinit == 2) {
+            return jr_noClassDef(jcid_CompositeShaderUpdater)
+        }
         return 0
     }
     CompositeShaderUpdater__sinit = 1
+    jx0 := jexc
     ShaderUpdater__clinit()
-    CompositeShaderUpdater__sv_instanceC = CompositeShaderUpdater__new_4(jm_getArrayInstance_0(StringUtil__s_getInstance_0()), jm_getArrayInstance_0(StringUtil__s_getInstance_0()), jm_getArrayInstance_0(StringUtil__s_getInstance_0()), jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()))
+    CompositeShaderUpdater__sv_instanceC = jr_swap(CompositeShaderUpdater__sv_instanceC, CompositeShaderUpdater__new_4(jr_tmp(jm_getArrayInstance_0(StringUtil__s_getInstance_0())), jr_tmp(jm_getArrayInstance_0(StringUtil__s_getInstance_0())), jr_tmp(jm_getArrayInstance_0(StringUtil__s_getInstance_0())), jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        CompositeShaderUpdater__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CompositeShaderUpdater__initFields(this: int): int {

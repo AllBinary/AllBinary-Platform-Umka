@@ -22,7 +22,7 @@ fn MyCanvasEventService__sget_listenerList(): int {
 }
 fn MyCanvasEventService__sset_listenerList(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_listenerList = v
+    MyCanvasEventService__sv_listenerList = jr_swap(MyCanvasEventService__sv_listenerList, v)
     return v
 }
 var MyCanvasEventService__sv_DELETE: int = 0
@@ -32,7 +32,7 @@ fn MyCanvasEventService__sget_DELETE(): int {
 }
 fn MyCanvasEventService__sset_DELETE(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_DELETE = v
+    MyCanvasEventService__sv_DELETE = jr_swap(MyCanvasEventService__sv_DELETE, v)
     return v
 }
 var MyCanvasEventService__sv_DUPLICATE: int = 0
@@ -42,7 +42,7 @@ fn MyCanvasEventService__sget_DUPLICATE(): int {
 }
 fn MyCanvasEventService__sset_DUPLICATE(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_DUPLICATE = v
+    MyCanvasEventService__sv_DUPLICATE = jr_swap(MyCanvasEventService__sv_DUPLICATE, v)
     return v
 }
 var MyCanvasEventService__sv_SELECT: int = 0
@@ -52,7 +52,7 @@ fn MyCanvasEventService__sget_SELECT(): int {
 }
 fn MyCanvasEventService__sset_SELECT(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_SELECT = v
+    MyCanvasEventService__sv_SELECT = jr_swap(MyCanvasEventService__sv_SELECT, v)
     return v
 }
 var MyCanvasEventService__sv_ROTATE: int = 0
@@ -62,7 +62,7 @@ fn MyCanvasEventService__sget_ROTATE(): int {
 }
 fn MyCanvasEventService__sset_ROTATE(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_ROTATE = v
+    MyCanvasEventService__sv_ROTATE = jr_swap(MyCanvasEventService__sv_ROTATE, v)
     return v
 }
 var MyCanvasEventService__sv_EXPLODE: int = 0
@@ -72,7 +72,7 @@ fn MyCanvasEventService__sget_EXPLODE(): int {
 }
 fn MyCanvasEventService__sset_EXPLODE(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_EXPLODE = v
+    MyCanvasEventService__sv_EXPLODE = jr_swap(MyCanvasEventService__sv_EXPLODE, v)
     return v
 }
 var MyCanvasEventService__sv_AUTOEXPLODE: int = 0
@@ -82,7 +82,7 @@ fn MyCanvasEventService__sget_AUTOEXPLODE(): int {
 }
 fn MyCanvasEventService__sset_AUTOEXPLODE(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_AUTOEXPLODE = v
+    MyCanvasEventService__sv_AUTOEXPLODE = jr_swap(MyCanvasEventService__sv_AUTOEXPLODE, v)
     return v
 }
 var MyCanvasEventService__sv_CENTER: int = 0
@@ -92,23 +92,31 @@ fn MyCanvasEventService__sget_CENTER(): int {
 }
 fn MyCanvasEventService__sset_CENTER(v: int): int {
     MyCanvasEventService__clinit()
-    MyCanvasEventService__sv_CENTER = v
+    MyCanvasEventService__sv_CENTER = jr_swap(MyCanvasEventService__sv_CENTER, v)
     return v
 }
 fn MyCanvasEventService__clinit(): int {
     if (MyCanvasEventService__sinit != 0) {
+        if (MyCanvasEventService__sinit == 2) {
+            return jr_noClassDef(jcid_MyCanvasEventService)
+        }
         return 0
     }
     MyCanvasEventService__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MyCanvasEventService__sv_listenerList = EventListenerList__new_0()
-    MyCanvasEventService__sv_DELETE = jr_str("delete")
-    MyCanvasEventService__sv_DUPLICATE = jr_str("duplicate")
-    MyCanvasEventService__sv_SELECT = jr_str("select")
-    MyCanvasEventService__sv_ROTATE = jr_str("rotate")
-    MyCanvasEventService__sv_EXPLODE = jr_str("explode")
-    MyCanvasEventService__sv_AUTOEXPLODE = jr_str("autoExplode")
-    MyCanvasEventService__sv_CENTER = jr_str("center")
+    MyCanvasEventService__sv_listenerList = jr_swap(MyCanvasEventService__sv_listenerList, EventListenerList__new_0())
+    MyCanvasEventService__sv_DELETE = jr_swap(MyCanvasEventService__sv_DELETE, jr_str("delete"))
+    MyCanvasEventService__sv_DUPLICATE = jr_swap(MyCanvasEventService__sv_DUPLICATE, jr_str("duplicate"))
+    MyCanvasEventService__sv_SELECT = jr_swap(MyCanvasEventService__sv_SELECT, jr_str("select"))
+    MyCanvasEventService__sv_ROTATE = jr_swap(MyCanvasEventService__sv_ROTATE, jr_str("rotate"))
+    MyCanvasEventService__sv_EXPLODE = jr_swap(MyCanvasEventService__sv_EXPLODE, jr_str("explode"))
+    MyCanvasEventService__sv_AUTOEXPLODE = jr_swap(MyCanvasEventService__sv_AUTOEXPLODE, jr_str("autoExplode"))
+    MyCanvasEventService__sv_CENTER = jr_swap(MyCanvasEventService__sv_CENTER, jr_str("center"))
+    if (jexc != 0 && jx0 == 0) {
+        MyCanvasEventService__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MyCanvasEventService__initFields(this: int): int {
@@ -135,42 +143,46 @@ fn MyCanvasEventService__new_0(): int {
     return this
 }
 fn MyCanvasEventService__s_addListener_1__pO(p_listener: int): int {
+    jr_fenter2(0, 1)
     MyCanvasEventService__clinit()
-    var l_listener: int = p_listener
-        jm_add_2__hOO__xClass_EventListener(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
+    var l_listener: int = jr_lhold(0, p_listener)
+        jm_add_2__hOO__xClass_EventListener(jr_tmp(MyCanvasEventService__sget_listenerList()), jr_classNameOf(l_listener), l_listener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MyCanvasEventService__s_removeListener_1__pO(p_listener: int): int {
+    jr_fenter2(0, 1)
     MyCanvasEventService__clinit()
-    var l_listener: int = p_listener
-        jm_remove_2__hOO__xClass_EventListener(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
+    var l_listener: int = jr_lhold(0, p_listener)
+        jm_remove_2__hOO__xClass_EventListener(jr_tmp(MyCanvasEventService__sget_listenerList()), jr_classNameOf(l_listener), l_listener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MyCanvasEventService__s_fire_1__pO(p_evt: int): int {
+    jr_fenter2(0, 2)
     MyCanvasEventService__clinit()
-    var l_evt: int = p_evt
-        var l_listeners: int = jm_getListenerList_0(MyCanvasEventService__uget_listenerList(0))
+    var l_evt: int = jr_lhold(0, p_evt)
+        var l_listeners: int = jr_lset(1, jm_getListenerList_0(MyCanvasEventService__uget_listenerList(0)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N67263: bool = true
+            var jfirst_N67282: bool = true
             for true {
-                if (!jfirst_N67263) {
+                if (!jfirst_N67282) {
                     l_i = ji(l_i + 2)
                 }
-                jfirst_N67263 = false
+                jfirst_N67282 = false
                 if (!jt(jb(l_i < jr_alen(l_listeners))) || jexc != 0) {
                     break
                 }
-            if jt(jb(jr_aget(l_listeners, l_i) == jr_classNameOf(jr_aget(l_listeners, ji(l_i + 1))))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
+            if jt(jb(jr_tmp(jr_aget(l_listeners, l_i)) == jr_classNameOf(jr_aget(l_listeners, ji(l_i + 1))))) && jexc == 0 {
                 if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_DELETE()) == 0)) && jexc == 0 {
                     jm_delete_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji(l_i + 1))), l_evt)
                     if (jexc != 0) {
@@ -217,8 +229,8 @@ fn MyCanvasEventService__s_fire_1__pO(p_evt: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

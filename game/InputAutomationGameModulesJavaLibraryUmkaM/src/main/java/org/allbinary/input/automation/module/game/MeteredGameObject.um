@@ -15,13 +15,22 @@
 
 // jclass MeteredGameObject extends Object implements MeteredGameObjectInterface
 // jfield MeteredGameObject ratios good dropping minX maxX y size RATIOS_LABEL IS_GOOD_LABEL IS_DROPPPING_LABEL
+// jfieldref MeteredGameObject ratios minX maxX y size RATIOS_LABEL IS_GOOD_LABEL IS_DROPPPING_LABEL
 var MeteredGameObject__sinit: int = 0
 fn MeteredGameObject__clinit(): int {
     if (MeteredGameObject__sinit != 0) {
+        if (MeteredGameObject__sinit == 2) {
+            return jr_noClassDef(jcid_MeteredGameObject)
+        }
         return 0
     }
     MeteredGameObject__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MeteredGameObject__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MeteredGameObject__initFields(this: int): int {
@@ -48,91 +57,94 @@ fn MeteredGameObject__initFields(this: int): int {
     return 0
 }
 fn MeteredGameObject__init_4(this: int, p_bufferedImage: int, p_minX: int, p_maxX: int, p_y: int): int {
-    var l_bufferedImage: int = p_bufferedImage
-    var l_minX: int = p_minX
-    var l_maxX: int = p_maxX
-    var l_y: int = p_y
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_bufferedImage: int = jr_lhold(1, p_bufferedImage)
+    var l_minX: int = jr_lhold(2, p_minX)
+    var l_maxX: int = jr_lhold(3, p_maxX)
+    var l_y: int = jr_lhold(4, p_y)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     MeteredGameObject__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        jm_setRatios_1__hA__xDoubleA(this, jr_newArray(jr_alen(l_bufferedImage)))
+        jm_setRatios_1__hA__xDoubleA(this, jr_newArrayR(jr_alen(l_bufferedImage)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setMinX_1__hO__xInteger(this, l_minX)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setMaxX_1__hO__xInteger(this, l_maxX)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setY_1__hO__xInteger(this, l_y)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setSize_1__hO(this, Integer__s_valueOf_1__hI(ji(jm_intValue_0(l_maxX) - jm_intValue_0(l_minX))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67279: bool = true
+            var jfirst_N67289: bool = true
             for true {
-                if (!jfirst_N67279) {
+                if (!jfirst_N67289) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67279 = false
+                jfirst_N67289 = false
                 if (!jt(jb(l_index < jr_alen(l_bufferedImage))) || jexc != 0) {
                     break
                 }
-            var l_nominator: int = GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jr_aget(l_bufferedImage, l_index), jm_getMinX_0(this), jm_getMaxX_0(this), jm_getY_0(this))
+            if jpendN > 0 { jr_safe() }
+            var l_nominator: int = GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jr_tmp(jr_aget(l_bufferedImage, l_index)), jr_tmp(jm_getMinX_0(this)), jr_tmp(jm_getMaxX_0(this)), jm_getY_0(this))
             if (jexc != 0) {
     break
     }
-            jr_aset(jm_getRatios_0(this), l_index, Double__new_1(jd(jr_ddiv(jf(l_nominator), jf(jl2d(jm_intValue_0(jm_getSize_0(this))))))))
+            jr_aset(jr_tmp(jm_getRatios_0(this)), l_index, Double__new_1(jd(jr_ddiv(jf(l_nominator), jf(jl2d(jm_intValue_0(jm_getSize_0(this))))))))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(std::atof("0.93"))))) && jexc == 0 {
+        if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) > jf(jd(std::atof("0.9300000071525574"))))) && jexc == 0 {
             jm_setGood_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_setGood_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), ji(jr_alen(l_bufferedImage) - 1)))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), 0))))) && jexc == 0 {
             jm_setDropping_1__hZ(this, 1)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_setDropping_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MeteredGameObject__new_4(p_bufferedImage: int, p_minX: int, p_maxX: int, p_y: int): int {
     MeteredGameObject__clinit()
@@ -163,33 +175,36 @@ fn MeteredGameObject__m_getRatios_0(this: int): int {
         return MeteredGameObject__uget_ratios(this)
 }
 fn MeteredGameObject__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonSeps: int = CommonSeps__s_getInstance_0()
+        var l_commonSeps: int = jr_lset(2, CommonSeps__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_RATIOS_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68380: bool = true
+            var jfirst_N68409: bool = true
             for true {
-                if (!jfirst_N68380) {
+                if (!jfirst_N68409) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68380 = false
+                jfirst_N68409 = false
                 if (!jt(jb(l_index < jr_alen(jm_getRatios_0(this)))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(jm_getRatios_0(this), l_index)))
             if (jexc != 0) {
     break
@@ -206,33 +221,33 @@ fn MeteredGameObject__m_toString_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_IS_GOOD_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isGood_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_IS_DROPPPING_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isDropping_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn MeteredGameObject__m_setRatios_1__pA__xDoubleA(this: int, p_ratios: int): int {
     var l_ratios: int = p_ratios

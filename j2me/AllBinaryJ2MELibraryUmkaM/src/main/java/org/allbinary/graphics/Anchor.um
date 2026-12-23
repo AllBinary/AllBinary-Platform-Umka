@@ -27,11 +27,19 @@ fn Anchor__sset_TOP_LEFT(v: int): int {
 }
 fn Anchor__clinit(): int {
     if (Anchor__sinit != 0) {
+        if (Anchor__sinit == 2) {
+            return jr_noClassDef(jcid_Anchor)
+        }
         return 0
     }
     Anchor__sinit = 1
+    jx0 := jexc
     Object__clinit()
     Anchor__sv_TOP_LEFT = (Graphics__sget_TOP() & Graphics__sget_LEFT())
+    if (jexc != 0 && jx0 == 0) {
+        Anchor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Anchor__initFields(this: int): int {

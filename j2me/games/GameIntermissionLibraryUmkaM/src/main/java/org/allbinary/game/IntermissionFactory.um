@@ -15,6 +15,7 @@
 
 // jclass IntermissionFactory extends Object
 // jfield IntermissionFactory START_LEVEL_INTERMISSION_GAME_STATE WAIT_LEVEL_INTERMISSION_GAME_STATE SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE
+// jfieldref IntermissionFactory START_LEVEL_INTERMISSION_GAME_STATE WAIT_LEVEL_INTERMISSION_GAME_STATE SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE
 var IntermissionFactory__sinit: int = 0
 var IntermissionFactory__sv_instance: int = 0
 fn IntermissionFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn IntermissionFactory__sget_instance(): int {
 }
 fn IntermissionFactory__sset_instance(v: int): int {
     IntermissionFactory__clinit()
-    IntermissionFactory__sv_instance = v
+    IntermissionFactory__sv_instance = jr_swap(IntermissionFactory__sv_instance, v)
     return v
 }
 fn IntermissionFactory__clinit(): int {
     if (IntermissionFactory__sinit != 0) {
+        if (IntermissionFactory__sinit == 2) {
+            return jr_noClassDef(jcid_IntermissionFactory)
+        }
         return 0
     }
     IntermissionFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    IntermissionFactory__sv_instance = IntermissionFactory__new_0()
+    IntermissionFactory__sv_instance = jr_swap(IntermissionFactory__sv_instance, IntermissionFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        IntermissionFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn IntermissionFactory__initFields(this: int): int {

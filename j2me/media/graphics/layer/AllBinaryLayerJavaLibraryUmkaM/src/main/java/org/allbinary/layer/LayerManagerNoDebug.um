@@ -22,16 +22,24 @@ fn LayerManagerNoDebug__sget_instance(): int {
 }
 fn LayerManagerNoDebug__sset_instance(v: int): int {
     LayerManagerNoDebug__clinit()
-    LayerManagerNoDebug__sv_instance = v
+    LayerManagerNoDebug__sv_instance = jr_swap(LayerManagerNoDebug__sv_instance, v)
     return v
 }
 fn LayerManagerNoDebug__clinit(): int {
     if (LayerManagerNoDebug__sinit != 0) {
+        if (LayerManagerNoDebug__sinit == 2) {
+            return jr_noClassDef(jcid_LayerManagerNoDebug)
+        }
         return 0
     }
     LayerManagerNoDebug__sinit = 1
+    jx0 := jexc
     LayerManagerLoggingBase__clinit()
-    LayerManagerNoDebug__sv_instance = LayerManagerNoDebug__new_0()
+    LayerManagerNoDebug__sv_instance = jr_swap(LayerManagerNoDebug__sv_instance, LayerManagerNoDebug__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LayerManagerNoDebug__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LayerManagerNoDebug__initFields(this: int): int {

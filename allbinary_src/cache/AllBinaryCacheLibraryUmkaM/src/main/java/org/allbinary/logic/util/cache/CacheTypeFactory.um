@@ -3,6 +3,7 @@
 
 // jclass CacheTypeFactory extends Object
 // jfield CacheTypeFactory NO_CACHE CACHE SET CACHE_VECTOR
+// jfieldref CacheTypeFactory NO_CACHE CACHE SET CACHE_VECTOR
 var CacheTypeFactory__sinit: int = 0
 var CacheTypeFactory__sv_instance: int = 0
 fn CacheTypeFactory__sget_instance(): int {
@@ -11,24 +12,32 @@ fn CacheTypeFactory__sget_instance(): int {
 }
 fn CacheTypeFactory__sset_instance(v: int): int {
     CacheTypeFactory__clinit()
-    CacheTypeFactory__sv_instance = v
+    CacheTypeFactory__sv_instance = jr_swap(CacheTypeFactory__sv_instance, v)
     return v
 }
 fn CacheTypeFactory__clinit(): int {
     if (CacheTypeFactory__sinit != 0) {
+        if (CacheTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CacheTypeFactory)
+        }
         return 0
     }
     CacheTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CacheTypeFactory__sv_instance = CacheTypeFactory__new_0()
+    CacheTypeFactory__sv_instance = jr_swap(CacheTypeFactory__sv_instance, CacheTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CacheTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CacheTypeFactory__initFields(this: int): int {
-    CacheTypeFactory__uset_NO_CACHE(this, CacheType__new_2(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+    CacheTypeFactory__uset_NO_CACHE(this, CacheType__new_2(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
     if (jexc != 0) {
         return 0
     }
-    CacheTypeFactory__uset_CACHE(this, CacheType__new_2(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+    CacheTypeFactory__uset_CACHE(this, CacheType__new_2(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
     if (jexc != 0) {
         return 0
     }
@@ -36,7 +45,7 @@ fn CacheTypeFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    CacheTypeFactory__uset_CACHE_VECTOR(this, CacheType__new_2(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+    CacheTypeFactory__uset_CACHE_VECTOR(this, CacheType__new_2(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
     if (jexc != 0) {
         return 0
     }

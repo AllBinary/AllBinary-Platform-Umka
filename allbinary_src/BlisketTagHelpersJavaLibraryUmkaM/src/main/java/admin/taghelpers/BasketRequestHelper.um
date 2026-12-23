@@ -15,13 +15,22 @@
 
 // jclass BasketRequestHelper extends TagHelper
 // jfield BasketRequestHelper logUtil basicItemData weblisketSession storeFrontInterface propertiesHashMap pageContext request id num MAX
+// jfieldref BasketRequestHelper logUtil basicItemData weblisketSession storeFrontInterface propertiesHashMap pageContext request id num
 var BasketRequestHelper__sinit: int = 0
 fn BasketRequestHelper__clinit(): int {
     if (BasketRequestHelper__sinit != 0) {
+        if (BasketRequestHelper__sinit == 2) {
+            return jr_noClassDef(jcid_BasketRequestHelper)
+        }
         return 0
     }
     BasketRequestHelper__sinit = 1
+    jx0 := jexc
     TagHelper__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasketRequestHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasketRequestHelper__initFields(this: int): int {
@@ -40,46 +49,48 @@ fn BasketRequestHelper__initFields(this: int): int {
     return 0
 }
 fn BasketRequestHelper__init_2(this: int, p_propertiesHashMap: int, p_pageContext: int): int {
-    var l_propertiesHashMap: int = p_propertiesHashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_propertiesHashMap: int = jr_lhold(1, p_propertiesHashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     TagHelper__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     BasketRequestHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         BasketRequestHelper__uset_propertiesHashMap(this, l_propertiesHashMap)
         BasketRequestHelper__uset_pageContext(this, l_pageContext)
         BasketRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeName: int = jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
+        var l_storeName: int = jr_lset(3, jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_storeName != 0)) {
             BasketRequestHelper__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             BasketRequestHelper__uset_storeFrontInterface(this, StoreFront__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         BasketRequestHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_propertiesHashMap, l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getFormData_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketRequestHelper__new_2(p_propertiesHashMap: int, p_pageContext: int): int {
     BasketRequestHelper__clinit()
@@ -91,26 +102,30 @@ fn BasketRequestHelper__new_2(p_propertiesHashMap: int, p_pageContext: int): int
     return this
 }
 fn BasketRequestHelper__m_getFormData_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         BasketRequestHelper__uset_id(this, jm_getParameter_1__hS(BasketRequestHelper__uget_request(this), jgetf_ID(BasketRequestHelper__uget_basicItemData(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasketRequestHelper__uset_num(this, jm_getParameter_1__hS(BasketRequestHelper__uget_request(this), BasketData__sget_ITEMTOTALINBASKET()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketRequestHelper__m_addItemToBasket_0(this: int): int {
-        var jret_N73019: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N73042: int = 0
         for true {
             if jt(jb(jt(jb(BasketRequestHelper__uget_id(this) != 0)) && jt(jb(BasketRequestHelper__uget_num(this) != 0)))) {
-                var l_basket: int = jm_getBasket_0(jm_getOrder_0(BasketRequestHelper__uget_weblisketSession(this)))
+                var l_basket: int = jr_lset(1, jm_getBasket_0(jm_getOrder_0(BasketRequestHelper__uget_weblisketSession(this))))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), BasketRequestHelper__uget_id(this)) == 0)) && jexc == 0 {
-                    jret_N73019 = Boolean__s_valueOf_1__hZ(0)
+                    jret_N73042 = Boolean__s_valueOf_1__hZ(0)
                     if (jexc == 0) {
     jexc = -1
     }
@@ -124,7 +139,7 @@ fn BasketRequestHelper__m_addItemToBasket_0(this: int): int {
     break
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(BasketRequestHelper__uget_logUtil(this), jr_str("Successfully added item to Basket"), this, jr_str("addItemToBasket()"))
                 if (jexc != 0) {
     break
@@ -133,40 +148,41 @@ fn BasketRequestHelper__m_addItemToBasket_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73019 = Boolean__s_valueOf_1__hZ(1)
+            jret_N73042 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasketRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(BasketRequestHelper__uget_commonStrings(this)), this, jr_str("addItemToBasket()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73019
+    return jr_fret(jret_N73042)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketRequestHelper__m_removeItemFromBasket_0(this: int): int {
-        var jret_N73599: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N73632: int = 0
         for true {
             if jt(jb(BasketRequestHelper__uget_id(this) != 0)) {
-                var l_basket: int = jm_getBasket_0(jm_getOrder_0(BasketRequestHelper__uget_weblisketSession(this)))
+                var l_basket: int = jr_lset(1, jm_getBasket_0(jm_getOrder_0(BasketRequestHelper__uget_weblisketSession(this))))
                 if (jexc != 0) {
     break
     }
@@ -175,7 +191,7 @@ fn BasketRequestHelper__m_removeItemFromBasket_0(this: int): int {
     break
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(BasketRequestHelper__uget_logUtil(this), jr_str("Successfully removed item from Basket"), this, jr_str("removeItemFromBasket()"))
                 if (jexc != 0) {
     break
@@ -184,39 +200,40 @@ fn BasketRequestHelper__m_removeItemFromBasket_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73599 = Boolean__s_valueOf_1__hZ(1)
+            jret_N73632 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasketRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(BasketRequestHelper__uget_commonStrings(this)), this, jr_str("removeItemFromBasket()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73599
+    return jr_fret(jret_N73632)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasketRequestHelper__m_adjustBasket_0(this: int): int {
-        var jret_N74056: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N74099: int = 0
         for true {
-            var l_basket: int = jm_getBasket_0(jm_getOrder_0(BasketRequestHelper__uget_weblisketSession(this)))
+            var l_basket: int = jr_lset(1, jm_getBasket_0(jm_getOrder_0(BasketRequestHelper__uget_weblisketSession(this))))
             if (jexc != 0) {
     break
     }
@@ -226,7 +243,7 @@ fn BasketRequestHelper__m_adjustBasket_0(this: int): int {
     break
     }
             }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(BasketRequestHelper__uget_logUtil(this), jr_str("Successfull Adjusted Basket"), this, jr_str("adjustBasket()"))
                 if (jexc != 0) {
     break
@@ -235,33 +252,32 @@ fn BasketRequestHelper__m_adjustBasket_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N74056 = Boolean__s_valueOf_1__hZ(1)
+            jret_N74099 = Boolean__s_valueOf_1__hZ(1)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(BasketRequestHelper__uget_logUtil(this), jgetf_EXCEPTION(BasketRequestHelper__uget_commonStrings(this)), this, jr_str("adjustBasket()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N74056
+    return jr_fret(jret_N74099)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

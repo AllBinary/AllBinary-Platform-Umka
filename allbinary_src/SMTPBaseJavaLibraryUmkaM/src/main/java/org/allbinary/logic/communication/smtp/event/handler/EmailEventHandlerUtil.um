@@ -15,6 +15,7 @@
 
 // jclass EmailEventHandlerUtil extends Object
 // jfield EmailEventHandlerUtil logUtil
+// jfieldref EmailEventHandlerUtil logUtil
 var EmailEventHandlerUtil__sinit: int = 0
 var EmailEventHandlerUtil__sv_instance: int = 0
 fn EmailEventHandlerUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn EmailEventHandlerUtil__sget_instance(): int {
 }
 fn EmailEventHandlerUtil__sset_instance(v: int): int {
     EmailEventHandlerUtil__clinit()
-    EmailEventHandlerUtil__sv_instance = v
+    EmailEventHandlerUtil__sv_instance = jr_swap(EmailEventHandlerUtil__sv_instance, v)
     return v
 }
 fn EmailEventHandlerUtil__clinit(): int {
     if (EmailEventHandlerUtil__sinit != 0) {
+        if (EmailEventHandlerUtil__sinit == 2) {
+            return jr_noClassDef(jcid_EmailEventHandlerUtil)
+        }
         return 0
     }
     EmailEventHandlerUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EmailEventHandlerUtil__sv_instance = EmailEventHandlerUtil__new_0()
+    EmailEventHandlerUtil__sv_instance = jr_swap(EmailEventHandlerUtil__sv_instance, EmailEventHandlerUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        EmailEventHandlerUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EmailEventHandlerUtil__initFields(this: int): int {
@@ -67,62 +76,65 @@ fn EmailEventHandlerUtil__new_0(): int {
     return this
 }
 fn EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList(this: int, p_abeClientInformation: int, p_userEmailEventNameData: int, p_userVector: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_userEmailEventNameData: int = p_userEmailEventNameData
-    var l_userVector: int = p_userVector
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_userEmailEventNameData: int = jr_lhold(3, p_userEmailEventNameData)
+    var l_userVector: int = jr_lhold(4, p_userVector)
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str("Returning UserEmailEventHandler for "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_userVector))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hS(l_stringBuffer, jr_str(" users."))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(EmailEventHandlerUtil__uget_logUtil(this), jm_toString_0(l_stringBuffer), this, jr_str("getEventHandler"))
+            jm_putF_3__hSOS(jr_tmp(EmailEventHandlerUtil__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, jr_str("getEventHandler"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_userEmailEventHandler: int = UserEmailEventHandler__new_0()
+        var l_userEmailEventHandler: int = jr_lset(5, UserEmailEventHandler__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addListener_1__hO__xLogUserEmailEventListenerModule(l_userEmailEventHandler, LogUserEmailEventListenerModule__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_userVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71350: bool = true
+            var jfirst_N71388: bool = true
             for true {
-                if (!jfirst_N71350) {
+                if (!jfirst_N71388) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71350 = false
+                jfirst_N71388 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_userInterface: int = jm_get_1__hI(l_userVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_userInterface: int = jr_lset(6, jm_get_1__hI(l_userVector, l_index))
             if (jexc != 0) {
     break
     }
-            var l_vector: int = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(l_abeClientInformation, l_userEmailEventNameData, l_userInterface)
+            var l_vector: int = jr_lset(7, EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(l_abeClientInformation, l_userEmailEventNameData, l_userInterface))
             if (jexc != 0) {
     break
     }
@@ -133,39 +145,40 @@ fn EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterf
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_userEmailEventHandler
+        return jr_fret(l_userEmailEventHandler)
 }
 fn EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO(p_abeClientInformation: int, p_userEmailEventNameData: int, p_userInterface: int): int {
+    jr_fenter2(0, 8)
     EmailEventHandlerUtil__clinit()
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_userEmailEventNameData: int = p_userEmailEventNameData
-    var l_userInterface: int = p_userInterface
-        var l_userConfigurationInterface: int = jm_getUserConfigurationInterface_0(l_userInterface)
+    var l_abeClientInformation: int = jr_lhold(0, p_abeClientInformation)
+    var l_userEmailEventNameData: int = jr_lhold(1, p_userEmailEventNameData)
+    var l_userInterface: int = jr_lhold(2, p_userInterface)
+        var l_userConfigurationInterface: int = jr_lset(3, jm_getUserConfigurationInterface_0(l_userInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_userEmailConfigurationInterface: int = jm_getUserEmailConfigurationInterface_0(l_userConfigurationInterface)
+        var l_userEmailConfigurationInterface: int = jr_lset(4, jm_getUserEmailConfigurationInterface_0(l_userConfigurationInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_userEmailEventsConfigurationInterface: int = jm_getUserEmailEventsConfigurationInterface_0(l_userEmailConfigurationInterface)
+        var l_userEmailEventsConfigurationInterface: int = jr_lset(5, jm_getUserEmailEventsConfigurationInterface_0(l_userEmailConfigurationInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_userEmailEventListenerInterface: int = jm_getEventListener_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(l_userEmailEventsConfigurationInterface, l_abeClientInformation, l_userEmailEventNameData, l_userInterface)
+        var l_userEmailEventListenerInterface: int = jr_lset(6, jm_getEventListener_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(l_userEmailEventsConfigurationInterface, l_abeClientInformation, l_userEmailEventNameData, l_userInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = BasicArrayListD__new_0()
+        var l_vector: int = jr_lset(7, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_1__hO__xUserEmailEventListenerInterface(l_vector, l_userEmailEventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_vector
+        return jr_fret(l_vector)
 }
 

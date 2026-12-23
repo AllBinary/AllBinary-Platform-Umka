@@ -17,10 +17,18 @@
 var SingleSensorGameUpdateProcessor__sinit: int = 0
 fn SingleSensorGameUpdateProcessor__clinit(): int {
     if (SingleSensorGameUpdateProcessor__sinit != 0) {
+        if (SingleSensorGameUpdateProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_SingleSensorGameUpdateProcessor)
+        }
         return 0
     }
     SingleSensorGameUpdateProcessor__sinit = 1
+    jx0 := jexc
     SensorGameUpdateProcessor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SingleSensorGameUpdateProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SingleSensorGameUpdateProcessor__initFields(this: int): int {

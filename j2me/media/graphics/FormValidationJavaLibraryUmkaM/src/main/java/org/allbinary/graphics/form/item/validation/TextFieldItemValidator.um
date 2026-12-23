@@ -15,13 +15,22 @@
 
 // jclass TextFieldItemValidator extends ValidatorBase
 // jfield TextFieldItemValidator textFieldItem min max allowOnEmpty
+// jfieldref TextFieldItemValidator textFieldItem
 var TextFieldItemValidator__sinit: int = 0
 fn TextFieldItemValidator__clinit(): int {
     if (TextFieldItemValidator__sinit != 0) {
+        if (TextFieldItemValidator__sinit == 2) {
+            return jr_noClassDef(jcid_TextFieldItemValidator)
+        }
         return 0
     }
     TextFieldItemValidator__sinit = 1
+    jx0 := jexc
     ValidatorBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TextFieldItemValidator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TextFieldItemValidator__initFields(this: int): int {
@@ -56,73 +65,77 @@ fn TextFieldItemValidator__new_4(p_textFieldItem: int, p_min: int, p_max: int, p
     return this
 }
 fn TextFieldItemValidator__m_isValid_0(this: int): int {
-        var l_booleanFactory: int = BooleanFactory__s_getInstance_0()
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_booleanFactory: int = jr_lset(1, BooleanFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_result: int = jgetf_TRUE(l_booleanFactory)
+        var l_result: int = jr_lset(2, jgetf_TRUE(l_booleanFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_string: int = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this))
+        var l_string: int = jr_lset(3, jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_textLength: int = jm_length_0(l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt((jb(jt(jb(l_textLength == 0)) && jt(TextFieldItemValidator__uget_allowOnEmpty(this))))) || jt(jb(jt(jb(l_textLength > TextFieldItemValidator__uget_min(this))) && jt(jb(l_textLength < TextFieldItemValidator__uget_max(this))))))) {
         } else {
             if jt(jb(l_textLength < TextFieldItemValidator__uget_min(this))) {
-                l_result = jgetf_FALSE(l_booleanFactory)
+                l_result = jr_lset(2, jgetf_FALSE(l_booleanFactory))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jt(jb(l_textLength > TextFieldItemValidator__uget_max(this))) {
-                l_result = jgetf_FALSE(l_booleanFactory)
+                l_result = jr_lset(2, jgetf_FALSE(l_booleanFactory))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return l_result
+        return jr_fret(l_result)
 }
 fn TextFieldItemValidator__m_toList_0(this: int): int {
-        var l_list: int = BasicArrayListD__new_0()
+    jr_fenter2(2, 7)
+    jr_lhold(2, this)
+        var l_list: int = jr_lset(3, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_string: int = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this))
+        var l_string: int = jr_lset(4, jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_textLength: int = jm_length_0(l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(l_textLength > TextFieldItemValidator__uget_min(this))) && jt(jb(l_textLength < TextFieldItemValidator__uget_max(this))))) {
         } else {
-            var l_label: int = jm_getLabel_0(TextFieldItemValidator__uget_textFieldItem(this))
+            var l_label: int = jr_lset(5, jm_getLabel_0(TextFieldItemValidator__uget_textFieldItem(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_name: int = jm_substring_2__hII(l_label, 0, ji(jm_length_0(l_label) - 2))
+            var l_name: int = jr_lset(6, jm_substring_2__hII(l_label, 0, ji(jm_length_0(l_label) - 2)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(l_textLength < TextFieldItemValidator__uget_min(this))) {
-                jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(" is to short"))))
+                jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(1, StringMaker__new_0()), l_name), jr_str(" is to short"))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else if jt(jb(l_textLength > TextFieldItemValidator__uget_max(this))) {
-                jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(" is to long"))))
+                jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), l_name), jr_str(" is to long"))))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-        return l_list
+        return jr_fret(l_list)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass MidletStrings extends Object
 // jfield MidletStrings COMMAND_ACTION
+// jfieldref MidletStrings COMMAND_ACTION
 var MidletStrings__sinit: int = 0
 var MidletStrings__sv_instance: int = 0
 fn MidletStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn MidletStrings__sget_instance(): int {
 }
 fn MidletStrings__sset_instance(v: int): int {
     MidletStrings__clinit()
-    MidletStrings__sv_instance = v
+    MidletStrings__sv_instance = jr_swap(MidletStrings__sv_instance, v)
     return v
 }
 fn MidletStrings__clinit(): int {
     if (MidletStrings__sinit != 0) {
+        if (MidletStrings__sinit == 2) {
+            return jr_noClassDef(jcid_MidletStrings)
+        }
         return 0
     }
     MidletStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MidletStrings__sv_instance = MidletStrings__new_0()
+    MidletStrings__sv_instance = jr_swap(MidletStrings__sv_instance, MidletStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        MidletStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MidletStrings__initFields(this: int): int {

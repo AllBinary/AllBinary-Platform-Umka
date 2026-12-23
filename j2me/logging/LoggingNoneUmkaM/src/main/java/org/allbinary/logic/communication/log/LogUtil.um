@@ -22,16 +22,24 @@ fn LogUtil__sget_instance(): int {
 }
 fn LogUtil__sset_instance(v: int): int {
     LogUtil__clinit()
-    LogUtil__sv_instance = v
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, v)
     return v
 }
 fn LogUtil__clinit(): int {
     if (LogUtil__sinit != 0) {
+        if (LogUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LogUtil)
+        }
         return 0
     }
     LogUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogUtil__sv_instance = LogUtil__new_0()
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, LogUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogUtil__initFields(this: int): int {

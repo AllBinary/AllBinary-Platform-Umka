@@ -15,13 +15,22 @@
 
 // jclass UserHelper extends Table
 // jfield UserHelper logUtil hashMap pageContext request path portion
+// jfieldref UserHelper logUtil hashMap pageContext request path portion
 var UserHelper__sinit: int = 0
 fn UserHelper__clinit(): int {
     if (UserHelper__sinit != 0) {
+        if (UserHelper__sinit == 2) {
+            return jr_noClassDef(jcid_UserHelper)
+        }
         return 0
     }
     UserHelper__sinit = 1
+    jx0 := jexc
     Table__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        UserHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserHelper__initFields(this: int): int {
@@ -32,31 +41,33 @@ fn UserHelper__initFields(this: int): int {
     return 0
 }
 fn UserHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     Table__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     UserHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         UserHelper__uset_hashMap(this, l_hashMap)
         UserHelper__uset_pageContext(this, l_pageContext)
         UserHelper__uset_request(this, jm_getRequest_0(l_pageContext))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        UserHelper__uset_path(this, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())))
+        UserHelper__uset_path(this, jr_concat(jr_tmp(URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UserHelper__uset_portion(this, Portion__new_1(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     UserHelper__clinit()
@@ -68,21 +79,23 @@ fn UserHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn UserHelper__m_delete_0(this: int): int {
-        var jret_N90376: int = 0
+    jr_fenter2(2, 7)
+    jr_lhold(2, this)
+        var jret_N90391: int = 0
         for true {
-            var l_requestHashMap: int = jm_toHashMap_0(RequestParams__new_1(UserHelper__uget_request(this)))
+            var l_requestHashMap: int = jr_lset(3, jm_toHashMap_0(RequestParams__new_1(UserHelper__uget_request(this))))
             if (jexc != 0) {
     break
     }
-            var l_userName: int = UserName__new_1(l_requestHashMap)
+            var l_userName: int = jr_hold(1, UserName__new_1(l_requestHashMap))
             if (jexc != 0) {
     break
     }
-            jm_deleteWhere_2__hSS(UserEntityFactory__s_getInstance_0(), UserData__sget_USERNAME(), jm_get_0(l_userName))
+            jm_deleteWhere_2__hSS(jr_tmp(UserEntityFactory__s_getInstance_0()), jr_tmp(UserData__sget_USERNAME()), jm_get_0(l_userName))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -106,11 +119,11 @@ fn UserHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jm_toString_0(l_stringBuffer)
+            var l_success: int = jr_lset(4, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
                 if (jexc != 0) {
     break
@@ -119,44 +132,45 @@ fn UserHelper__m_delete_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N90376 = l_success
+            jret_N90391 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_concat(jr_concat(jr_str("Failed to remove user with "), UserData__sget_USERNAME()), jr_str(" from User table"))
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            var l_error: int = jr_lset(6, jr_concatF(jr_concat(jr_str("Failed to remove user with "), UserData__sget_USERNAME()), jr_str(" from User table"), 1, 0))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jr_str("delete()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N90376
+    return jr_fret(jret_N90391)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__m_insert_0(this: int): int {
-        var jret_N91187: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var jret_N91229: int = 0
         for true {
-            var l_userInterface: int = NewUserFactory__s_getInstance_2__hOO(UserHelper__uget_request(this), UserHelper__uget_hashMap(this))
+            var l_userInterface: int = jr_lset(1, NewUserFactory__s_getInstance_2__hOO(UserHelper__uget_request(this), UserHelper__uget_hashMap(this)))
             if (jexc != 0) {
     break
     }
-            var l_enable: int = jm_get_1__hS(UserHelper__uget_hashMap(this), jgetf_ENABLE(EntryData__s_getInstance_0()))
+            var l_enable: int = jr_lset(2, jr_cast(jm_get_1__hS(jr_tmp(UserHelper__uget_hashMap(this)), jgetf_ENABLE(EntryData__s_getInstance_0())), jccid_String))
             if (jexc != 0) {
     break
     }
@@ -169,7 +183,7 @@ fn UserHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_values: int = jm_toVector_0(l_userInterface)
+            var l_values: int = jr_lset(3, jm_toVector_0(l_userInterface))
             if (jexc != 0) {
     break
     }
@@ -177,8 +191,8 @@ fn UserHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_str("New User Successfully added to the Users Table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(4, jr_str("New User Successfully added to the Users Table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("add()"))
                 if (jexc != 0) {
     break
@@ -187,53 +201,54 @@ fn UserHelper__m_insert_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N91187 = l_success
+            jret_N91229 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to add User")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            var l_error: int = jr_lset(6, jr_str("Failed to add User"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jr_str("add()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N91187
+    return jr_fret(jret_N91229)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__m_update_0(this: int): int {
-        var jret_N91911: int = 0
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var jret_N91971: int = 0
         for true {
-            var l_user: int = NewUserFactory__s_getInstance_2__hOO(UserHelper__uget_request(this), UserHelper__uget_hashMap(this))
+            var l_user: int = jr_lset(1, NewUserFactory__s_getInstance_2__hOO(UserHelper__uget_request(this), UserHelper__uget_hashMap(this)))
             if (jexc != 0) {
     break
     }
-            var l_values: int = jm_toHashMap_0(l_user)
+            var l_values: int = jr_lset(2, jm_toHashMap_0(l_user))
             if (jexc != 0) {
     break
     }
-            jm_update_2__hSO__xString_HashMap(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(l_user), l_values)
+            jm_update_2__hSO__xString_HashMap(jr_tmp(UserEntityFactory__s_getInstance_0()), jm_getUserName_0(l_user), l_values)
             if (jexc != 0) {
     break
     }
-            var l_success: int = jr_str("New User Successfully added to the Users Table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_success: int = jr_lset(3, jr_str("New User Successfully added to the Users Table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
                 if (jexc != 0) {
     break
@@ -242,44 +257,45 @@ fn UserHelper__m_update_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N91911 = l_success
+            jret_N91971 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to add User")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            var l_error: int = jr_lset(5, jr_str("Failed to add User"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jr_str("update()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N91911
+    return jr_fret(jret_N91971)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__m_drop_0(this: int): int {
-        var jret_N92464: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N92541: int = 0
         for true {
-            var l_success: int = jm_dropTable_0(UserEntityFactory__s_getInstance_0())
+            var l_success: int = jr_lset(1, jm_dropTable_0(UserEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jgetf_DROP(UserHelper__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -288,44 +304,45 @@ fn UserHelper__m_drop_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N92464 = l_success
+            jret_N92541 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to drop user table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to drop user table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jgetf_DROP(UserHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N92464
+    return jr_fret(jret_N92541)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__m_create_0(this: int): int {
-        var jret_N92906: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N92993: int = 0
         for true {
-            var l_success: int = jm_createTable_0(UserEntityFactory__s_getInstance_0())
+            var l_success: int = jr_lset(1, jm_createTable_0(UserEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
                 if (jexc != 0) {
     break
@@ -334,45 +351,46 @@ fn UserHelper__m_create_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N92906 = l_success
+            jret_N92993 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to create user table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to create user table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jr_str("create()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N92906
+    return jr_fret(jret_N92993)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__m_restore_0(this: int): int {
-        var jret_N93316: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N93413: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0(), UserEntityFactory__s_getInstance_0(), UserHelper__uget_portion(this))
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_restoreTable_2__hUO(jr_tmp(AbSqlTableUtil__s_getInstance_0()), UserEntityFactory__s_getInstance_0(), UserHelper__uget_portion(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
                 if (jexc != 0) {
     break
@@ -381,45 +399,46 @@ fn UserHelper__m_restore_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N93316 = l_result
+            jret_N93413 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to restore backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to restore backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jr_str("restore()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N93316
+    return jr_fret(jret_N93413)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserHelper__m_backup_0(this: int): int {
-        var jret_N93801: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N93910: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0(), UserEntityFactory__s_getInstance_0())
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_backupTable_1__hU(jr_tmp(AbSqlTableUtil__s_getInstance_0()), UserEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
                 if (jexc != 0) {
     break
@@ -428,34 +447,33 @@ fn UserHelper__m_backup_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N93801 = l_result
+            jret_N93910 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to make backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to make backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserHelper__uget_logUtil(this), jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N93801
+    return jr_fret(jret_N93910)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

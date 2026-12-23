@@ -15,6 +15,7 @@
 
 // jclass VectorRotationGenerator extends Object
 // jfield VectorRotationGenerator logUtil vectorAnimationUtil angleFactory
+// jfieldref VectorRotationGenerator logUtil vectorAnimationUtil angleFactory
 var VectorRotationGenerator__sinit: int = 0
 var VectorRotationGenerator__sv_instance: int = 0
 fn VectorRotationGenerator__sget_instance(): int {
@@ -23,16 +24,24 @@ fn VectorRotationGenerator__sget_instance(): int {
 }
 fn VectorRotationGenerator__sset_instance(v: int): int {
     VectorRotationGenerator__clinit()
-    VectorRotationGenerator__sv_instance = v
+    VectorRotationGenerator__sv_instance = jr_swap(VectorRotationGenerator__sv_instance, v)
     return v
 }
 fn VectorRotationGenerator__clinit(): int {
     if (VectorRotationGenerator__sinit != 0) {
+        if (VectorRotationGenerator__sinit == 2) {
+            return jr_noClassDef(jcid_VectorRotationGenerator)
+        }
         return 0
     }
     VectorRotationGenerator__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    VectorRotationGenerator__sv_instance = VectorRotationGenerator__new_0()
+    VectorRotationGenerator__sv_instance = jr_swap(VectorRotationGenerator__sv_instance, VectorRotationGenerator__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        VectorRotationGenerator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn VectorRotationGenerator__initFields(this: int): int {
@@ -75,15 +84,19 @@ fn VectorRotationGenerator__new_0(): int {
     return this
 }
 fn VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo(this: int, p_vectorRotationInfo: int): int {
-    var l_vectorRotationInfo: int = p_vectorRotationInfo
-        return jm_getInstanceFrames_4__hIIUI(this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jm_getPoints_0(l_vectorRotationInfo), jm_getTotalFrames_0(l_vectorRotationInfo))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_vectorRotationInfo: int = jr_lhold(1, p_vectorRotationInfo)
+        return jr_fret(jm_getInstanceFrames_4__hIIUI(this, jm_getWidth_0(l_vectorRotationInfo), jm_getHeight_0(l_vectorRotationInfo), jr_tmp(jm_getPoints_0(l_vectorRotationInfo)), jm_getTotalFrames_0(l_vectorRotationInfo)))
 }
 fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(this: int, p_width: int, p_height: int, p_points: int, p_frames: int): int {
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
     var l_width: int = p_width
     var l_height: int = p_height
-    var l_points: int = p_points
+    var l_points: int = jr_lhold(1, p_points)
     var l_frames: int = p_frames
-        var jret_N69019: int = 0
+        var jret_N69033: int = 0
         for true {
             var l_totalAngle: int = jgetf_TOTAL_ANGLE(VectorRotationGenerator__uget_angleFactory(this))
             if (jexc != 0) {
@@ -93,15 +106,15 @@ fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(thi
             if (jexc != 0) {
     break
     }
-            var l_pointsBasicArrayList: int = BasicArrayListS__new_1(jidiv(l_totalAngle, l_angleIncrement))
+            var l_pointsBasicArrayList: int = jr_lset(2, BasicArrayListS__new_1(jidiv(l_totalAngle, l_angleIncrement)))
             if (jexc != 0) {
     break
     }
-            var l_pointBasicArrayList: int = BasicArrayListS__new_1(jr_alen(l_points))
+            var l_pointBasicArrayList: int = jr_lset(3, BasicArrayListS__new_1(jr_alen(l_points)))
             if (jexc != 0) {
     break
     }
-            var l_pointFactory: int = PointFactory__s_getInstance_0()
+            var l_pointFactory: int = jr_lset(4, PointFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -111,15 +124,16 @@ fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(thi
     }
             {
                 var l_index: int = 0
-                var jfirst_N69327: bool = true
+                var jfirst_N69344: bool = true
                 for true {
-                    if (!jfirst_N69327) {
+                    if (!jfirst_N69344) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N69327 = false
+                    jfirst_N69344 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
+                if jpendN > 0 { jr_safe() }
                 jm_add_1__hU(l_pointBasicArrayList, jm_createXY_2__hII(l_pointFactory, jr_aget(jr_aget(l_points, l_index), 0), jr_aget(jr_aget(l_points, l_index), 1)))
                 if (jexc != 0) {
     break
@@ -131,6 +145,7 @@ fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(thi
     }
             var l_index: int = 0
             for jt(jb(l_index < l_totalAngle)) {
+                if jpendN > 0 { jr_safe() }
                 jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU(this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(this), l_index)))
                 if (jexc != 0) {
     break
@@ -140,63 +155,64 @@ fn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int(thi
             if (jexc != 0) {
     break
     }
-            var l_newPoints: int = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(VectorRotationGenerator__uget_vectorAnimationUtil(this), l_pointsBasicArrayList, jm_size_0(l_pointBasicArrayList))
+            var l_newPoints: int = jr_lset(5, jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(jr_tmp(VectorRotationGenerator__uget_vectorAnimationUtil(this)), l_pointsBasicArrayList, jm_size_0(l_pointBasicArrayList)))
             if (jexc != 0) {
     break
     }
-            jret_N69019 = l_newPoints
+            jret_N69033 = l_newPoints
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(6)
+            var l_commonStrings: int = jr_lset(7, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(VectorRotationGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+            return jr_fret(jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69019
+    return jr_fret(jret_N69033)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle(this: int, p_width: int, p_height: int, p_pointBasicArrayList: int, p_angle: int): int {
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
     var l_width: int = p_width
     var l_height: int = p_height
-    var l_pointBasicArrayList: int = p_pointBasicArrayList
-    var l_angle: int = p_angle
-        var l_graphicsPipe: int = BasicGraphicsPipeline__new_1(l_pointBasicArrayList)
+    var l_pointBasicArrayList: int = jr_lhold(2, p_pointBasicArrayList)
+    var l_angle: int = jr_lhold(3, p_angle)
+        var l_graphicsPipe: int = jr_hold(0, BasicGraphicsPipeline__new_1(l_pointBasicArrayList))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createMatrix_0(l_graphicsPipe)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_graphicsPipe, ji(0 - (jishr(l_width, 1))), ji(0 - (jishr(l_height, 1))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_rotateToAngle_1__hO__xAngle(l_graphicsPipe, l_angle)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_translate_2__hII(l_graphicsPipe, (jishr(l_width, 1)), (jishr(l_height, 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_getMatrix_0(l_graphicsPipe)
+        return jr_fret(jm_getMatrix_0(l_graphicsPipe))
 }
 

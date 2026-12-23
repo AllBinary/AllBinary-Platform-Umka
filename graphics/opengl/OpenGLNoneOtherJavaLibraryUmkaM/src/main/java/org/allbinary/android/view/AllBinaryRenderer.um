@@ -22,16 +22,24 @@ fn AllBinaryRenderer__sget_instance(): int {
 }
 fn AllBinaryRenderer__sset_instance(v: int): int {
     AllBinaryRenderer__clinit()
-    AllBinaryRenderer__sv_instance = v
+    AllBinaryRenderer__sv_instance = jr_swap(AllBinaryRenderer__sv_instance, v)
     return v
 }
 fn AllBinaryRenderer__clinit(): int {
     if (AllBinaryRenderer__sinit != 0) {
+        if (AllBinaryRenderer__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinaryRenderer)
+        }
         return 0
     }
     AllBinaryRenderer__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AllBinaryRenderer__sv_instance = AllBinaryRenderer__new_0()
+    AllBinaryRenderer__sv_instance = jr_swap(AllBinaryRenderer__sv_instance, AllBinaryRenderer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AllBinaryRenderer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinaryRenderer__initFields(this: int): int {

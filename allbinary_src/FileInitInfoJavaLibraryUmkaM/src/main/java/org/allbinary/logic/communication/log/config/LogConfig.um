@@ -15,13 +15,22 @@
 
 // jclass LogConfig extends Object
 // jfield LogConfig isEnabled name description path fileName
+// jfieldref LogConfig name description path fileName
 var LogConfig__sinit: int = 0
 fn LogConfig__clinit(): int {
     if (LogConfig__sinit != 0) {
+        if (LogConfig__sinit == 2) {
+            return jr_noClassDef(jcid_LogConfig)
+        }
         return 0
     }
     LogConfig__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LogConfig__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogConfig__initFields(this: int): int {
@@ -57,56 +66,58 @@ fn LogConfig__new_4(p_aName: int, p_aDescription: int, p_aPath: int, p_aFileName
     return this
 }
 fn LogConfig__init_1(this: int, p_node: int): int {
-    var l_node: int = p_node
+    jr_fenter3(0, 8, 0)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LogConfig__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_enabledValueNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_ENABLE(EntryData__s_getInstance_0()), jm_getChildNodes_0(l_node))
+        var l_enabledValueNode: int = jr_lset(2, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_ENABLE(EntryData__s_getInstance_0())), jm_getChildNodes_0(l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_isEnabledString: int = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_enabledValueNode)
+        var l_isEnabledString: int = jr_lset(3, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_enabledValueNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LogConfig__uset_isEnabled(this, jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), l_isEnabledString))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_logConfigData: int = LogConfigData__s_getInstance_0()
+        var l_logConfigData: int = jr_lset(4, LogConfigData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nameValueNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(l_logConfigData), jm_getChildNodes_0(l_node))
+        var l_nameValueNode: int = jr_lset(5, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_NAME(l_logConfigData)), jm_getChildNodes_0(l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LogConfig__uset_name(this, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_nameValueNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_descriptionValueNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_DESCRIPTION(l_logConfigData), jm_getChildNodes_0(l_node))
+        var l_descriptionValueNode: int = jr_lset(6, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_DESCRIPTION(l_logConfigData)), jm_getChildNodes_0(l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LogConfig__uset_description(this, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_descriptionValueNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_fileValueNode: int = DomSearchHelper__s_getNode_2__hSU(jgetf_FILE(l_logConfigData), jm_getChildNodes_0(l_node))
+        var l_fileValueNode: int = jr_lset(7, DomSearchHelper__s_getNode_2__hSU(jr_tmp(jgetf_FILE(l_logConfigData)), jm_getChildNodes_0(l_node)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         LogConfig__uset_fileName(this, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_fileValueNode))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogConfig__new_1(p_node: int): int {
     LogConfig__clinit()
@@ -158,73 +169,78 @@ fn LogConfig__m_setFileName_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn LogConfig__m_getDoc_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getFileName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_file: int = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer))
+        var l_file: int = jr_lset(2, AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_document: int = DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1(l_file))
+        var l_document: int = jr_lset(3, DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1(l_file)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_document
+        return jr_fret(l_document)
 }
 fn LogConfig__m_getTypeVector_0(this: int): int {
-        var l_logKeyVector: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+        var l_logKeyVector: int = jr_lset(1, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_document: int = jm_getDoc_0(this)
+        var l_document: int = jr_lset(2, jm_getDoc_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_logConfigTypesNodeList: int = jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(LogConfigTypesData__s_getInstance_0()))
+        var l_logConfigTypesNodeList: int = jr_lset(3, jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(LogConfigTypesData__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_logConfigTypesNode: int = jm_item_1__hI(l_logConfigTypesNodeList, 0)
+        var l_logConfigTypesNode: int = jr_lset(4, jm_item_1__hI(l_logConfigTypesNodeList, 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_logConfigTypeNodeVector: int = DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(LogConfigTypeData__s_getInstance_0()), jm_getChildNodes_0(l_logConfigTypesNode))
+        var l_logConfigTypeNodeVector: int = jr_lset(5, DomSearchHelper__s_getAllNodes_2__hSU(jr_tmp(jgetf_NAME(LogConfigTypeData__s_getInstance_0())), jm_getChildNodes_0(l_logConfigTypesNode)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_logConfigTypeNodeVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N74440: bool = true
+            var jfirst_N74501: bool = true
             for true {
-                if (!jfirst_N74440) {
+                if (!jfirst_N74501) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N74440 = false
+                jfirst_N74501 = false
                 if (!jt(jb(l_i < l_size))) {
                     break
                 }
-            var l_node: int = jm_get_1__hI(l_logConfigTypeNodeVector, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_node: int = jr_lset(6, jm_get_1__hI(l_logConfigTypeNodeVector, l_i))
             if (jexc != 0) {
     break
     }
-            var l_logType: int = LogConfigTypes__s_getInstance_1__hO__xNode(l_node)
+            var l_logType: int = jr_lset(7, LogConfigTypes__s_getInstance_1__hO__xNode(l_node))
             if (jexc != 0) {
     break
     }
@@ -235,8 +251,8 @@ fn LogConfig__m_getTypeVector_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_logKeyVector
+        return jr_fret(l_logKeyVector)
 }
 

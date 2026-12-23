@@ -22,7 +22,7 @@ fn InputAutomationModuleData__sget_NAME(): int {
 }
 fn InputAutomationModuleData__sset_NAME(v: int): int {
     InputAutomationModuleData__clinit()
-    InputAutomationModuleData__sv_NAME = v
+    InputAutomationModuleData__sv_NAME = jr_swap(InputAutomationModuleData__sv_NAME, v)
     return v
 }
 var InputAutomationModuleData__sv_MODULE_NAME_END: int = 0
@@ -32,17 +32,25 @@ fn InputAutomationModuleData__sget_MODULE_NAME_END(): int {
 }
 fn InputAutomationModuleData__sset_MODULE_NAME_END(v: int): int {
     InputAutomationModuleData__clinit()
-    InputAutomationModuleData__sv_MODULE_NAME_END = v
+    InputAutomationModuleData__sv_MODULE_NAME_END = jr_swap(InputAutomationModuleData__sv_MODULE_NAME_END, v)
     return v
 }
 fn InputAutomationModuleData__clinit(): int {
     if (InputAutomationModuleData__sinit != 0) {
+        if (InputAutomationModuleData__sinit == 2) {
+            return jr_noClassDef(jcid_InputAutomationModuleData)
+        }
         return 0
     }
     InputAutomationModuleData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InputAutomationModuleData__sv_NAME = jr_str("INPUT_AUTOMATION_MODULE")
-    InputAutomationModuleData__sv_MODULE_NAME_END = jr_str(" Module")
+    InputAutomationModuleData__sv_NAME = jr_swap(InputAutomationModuleData__sv_NAME, jr_str("INPUT_AUTOMATION_MODULE"))
+    InputAutomationModuleData__sv_MODULE_NAME_END = jr_swap(InputAutomationModuleData__sv_MODULE_NAME_END, jr_str(" Module"))
+    if (jexc != 0 && jx0 == 0) {
+        InputAutomationModuleData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputAutomationModuleData__initFields(this: int): int {

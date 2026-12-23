@@ -22,7 +22,7 @@ fn AllBinaryMediaManager__sget_THIS(): int {
 }
 fn AllBinaryMediaManager__sset_THIS(v: int): int {
     AllBinaryMediaManager__clinit()
-    AllBinaryMediaManager__sv_THIS = v
+    AllBinaryMediaManager__sv_THIS = jr_swap(AllBinaryMediaManager__sv_THIS, v)
     return v
 }
 var AllBinaryMediaManager__sv_CREATE_PLAYER: int = 0
@@ -32,17 +32,25 @@ fn AllBinaryMediaManager__sget_CREATE_PLAYER(): int {
 }
 fn AllBinaryMediaManager__sset_CREATE_PLAYER(v: int): int {
     AllBinaryMediaManager__clinit()
-    AllBinaryMediaManager__sv_CREATE_PLAYER = v
+    AllBinaryMediaManager__sv_CREATE_PLAYER = jr_swap(AllBinaryMediaManager__sv_CREATE_PLAYER, v)
     return v
 }
 fn AllBinaryMediaManager__clinit(): int {
     if (AllBinaryMediaManager__sinit != 0) {
+        if (AllBinaryMediaManager__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinaryMediaManager)
+        }
         return 0
     }
     AllBinaryMediaManager__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AllBinaryMediaManager__sv_THIS = jr_str("AllBinaryMediaManagerPC")
-    AllBinaryMediaManager__sv_CREATE_PLAYER = jr_str("createPlayer")
+    AllBinaryMediaManager__sv_THIS = jr_swap(AllBinaryMediaManager__sv_THIS, jr_str("AllBinaryMediaManagerPC"))
+    AllBinaryMediaManager__sv_CREATE_PLAYER = jr_swap(AllBinaryMediaManager__sv_CREATE_PLAYER, jr_str("createPlayer"))
+    if (jexc != 0 && jx0 == 0) {
+        AllBinaryMediaManager__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinaryMediaManager__initFields(this: int): int {
@@ -82,110 +90,113 @@ fn AllBinaryMediaManager__s_update_0(): int {
         return 1
 }
 fn AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface: int): int {
+    jr_fenter2(0, 3)
     AllBinaryMediaManager__clinit()
-    var l_soundsFactoryInterface: int = p_soundsFactoryInterface
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_soundsFactoryInterface: int = jr_lhold(0, p_soundsFactoryInterface)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonString: int = CommonStrings__s_getInstance_0()
+        var l_commonString: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str("Media Manager"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_0(Sounds__new_1(l_soundsFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface: int): int {
+    jr_fenter2(0, 1)
     AllBinaryMediaManager__clinit()
-    var l_soundsFactoryInterface: int = p_soundsFactoryInterface
+    var l_soundsFactoryInterface: int = jr_lhold(0, p_soundsFactoryInterface)
         jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_gc_0(TsUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: int): int {
+    jr_fenter2(0, 6)
     AllBinaryMediaManager__clinit()
-    var l_resource: int = p_resource
+    var l_resource: int = jr_lhold(0, p_resource)
         if jt(jb(jt(jb(jt(jb(l_resource != 0)) && jt(jb(Manager__sget_TONE_DEVICE_LOCATOR() != 0)))) && jt(jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR())))) && jexc == 0 {
-            return AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())))
-        } else if jexc == 0 && jt(jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) && jexc == 0 {
-            var jret_N77086: int = 0
+            return jr_fret(AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0()))))
+        } else if jexc == 0 && jt(jm_isFeature_1__hU(jr_tmp(Features__s_getInstance_0()), jgetf_SOUND(GameFeatureFactory__s_getInstance_0()))) && jexc == 0 {
+            var jret_N77106: int = 0
             for true {
-                var l_inputStream: int = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource)
+                var l_inputStream: int = jr_lset(1, jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource))
                 if (jexc != 0) {
     break
     }
-                var l_bufferedInputStream: int = BufferedInputStream__new_1(l_inputStream)
+                var l_bufferedInputStream: int = jr_lset(2, BufferedInputStream__new_1(l_inputStream))
                 if (jexc != 0) {
     break
     }
-                jret_N77086 = PCClipWavPlayer__new_1(l_bufferedInputStream)
+                jret_N77106 = PCClipWavPlayer__new_1(l_bufferedInputStream)
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                var l_logUtil: int = LogUtil__s_getInstance_0()
+                var l_e: int = jr_catchTake(3)
+                var l_logUtil: int = jr_lset(4, LogUtil__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_commonString: int = CommonStrings__s_getInstance_0()
+                var l_commonString: int = jr_lset(5, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonString), AllBinaryMediaManager__sget_THIS(), AllBinaryMediaManager__uget_CREATE_PLAYER(0), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return NoPlayer__sget_NO_PLAYER()
+                return jr_fret(NoPlayer__sget_NO_PLAYER())
             }
             if (jexc == -1) {
     jexc = 0
-    return jret_N77086
+    return jr_fret(jret_N77106)
     }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            return NoPlayer__sget_NO_PLAYER()
+            return jr_fret(NoPlayer__sget_NO_PLAYER())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream: int, p_type: int): int {
+    jr_fenter2(0, 2)
     AllBinaryMediaManager__clinit()
-    var l_stream: int = p_stream
-    var l_type: int = p_type
+    var l_stream: int = jr_lhold(0, p_stream)
+    var l_type: int = jr_lhold(1, p_type)
         jthrow(MediaException__new_1(jr_str("No Impl")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: int, p_time: int, p_volume: int): int {
     AllBinaryMediaManager__clinit()

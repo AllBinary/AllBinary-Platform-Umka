@@ -22,7 +22,7 @@ fn NullImage__sget_NULL_IMAGE_ARRAY(): int {
 }
 fn NullImage__sset_NULL_IMAGE_ARRAY(v: int): int {
     NullImage__clinit()
-    NullImage__sv_NULL_IMAGE_ARRAY = v
+    NullImage__sv_NULL_IMAGE_ARRAY = jr_swap(NullImage__sv_NULL_IMAGE_ARRAY, v)
     return v
 }
 var NullImage__sv_NULL_IMAGE: int = 0
@@ -32,17 +32,25 @@ fn NullImage__sget_NULL_IMAGE(): int {
 }
 fn NullImage__sset_NULL_IMAGE(v: int): int {
     NullImage__clinit()
-    NullImage__sv_NULL_IMAGE = v
+    NullImage__sv_NULL_IMAGE = jr_swap(NullImage__sv_NULL_IMAGE, v)
     return v
 }
 fn NullImage__clinit(): int {
     if (NullImage__sinit != 0) {
+        if (NullImage__sinit == 2) {
+            return jr_noClassDef(jcid_NullImage)
+        }
         return 0
     }
     NullImage__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullImage__sv_NULL_IMAGE_ARRAY = jr_newArray(0)
-    NullImage__sv_NULL_IMAGE = Image__new_0()
+    NullImage__sv_NULL_IMAGE_ARRAY = jr_swap(NullImage__sv_NULL_IMAGE_ARRAY, jr_newArrayR(0))
+    NullImage__sv_NULL_IMAGE = jr_swap(NullImage__sv_NULL_IMAGE, Image__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullImage__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullImage__initFields(this: int): int {

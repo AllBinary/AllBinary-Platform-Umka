@@ -22,16 +22,24 @@ fn TextChangeListener__sget_instance(): int {
 }
 fn TextChangeListener__sset_instance(v: int): int {
     TextChangeListener__clinit()
-    TextChangeListener__sv_instance = v
+    TextChangeListener__sv_instance = jr_swap(TextChangeListener__sv_instance, v)
     return v
 }
 fn TextChangeListener__clinit(): int {
     if (TextChangeListener__sinit != 0) {
+        if (TextChangeListener__sinit == 2) {
+            return jr_noClassDef(jcid_TextChangeListener)
+        }
         return 0
     }
     TextChangeListener__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TextChangeListener__sv_instance = TextChangeListener__new_0()
+    TextChangeListener__sv_instance = jr_swap(TextChangeListener__sv_instance, TextChangeListener__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TextChangeListener__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TextChangeListener__initFields(this: int): int {

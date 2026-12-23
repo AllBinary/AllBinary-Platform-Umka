@@ -15,6 +15,7 @@
 
 // jclass LicenseInitInfoUtil extends Object
 // jfield LicenseInitInfoUtil INITFILENAME ABOUT PRIVACY_POLICY OFFICIAL_ALLBINARY_SERVICES_SERVER
+// jfieldref LicenseInitInfoUtil INITFILENAME ABOUT PRIVACY_POLICY OFFICIAL_ALLBINARY_SERVICES_SERVER
 var LicenseInitInfoUtil__sinit: int = 0
 var LicenseInitInfoUtil__sv_instance: int = 0
 fn LicenseInitInfoUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LicenseInitInfoUtil__sget_instance(): int {
 }
 fn LicenseInitInfoUtil__sset_instance(v: int): int {
     LicenseInitInfoUtil__clinit()
-    LicenseInitInfoUtil__sv_instance = v
+    LicenseInitInfoUtil__sv_instance = jr_swap(LicenseInitInfoUtil__sv_instance, v)
     return v
 }
 fn LicenseInitInfoUtil__clinit(): int {
     if (LicenseInitInfoUtil__sinit != 0) {
+        if (LicenseInitInfoUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseInitInfoUtil)
+        }
         return 0
     }
     LicenseInitInfoUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LicenseInitInfoUtil__sv_instance = LicenseInitInfoUtil__new_0()
+    LicenseInitInfoUtil__sv_instance = jr_swap(LicenseInitInfoUtil__sv_instance, LicenseInitInfoUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LicenseInitInfoUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseInitInfoUtil__initFields(this: int): int {
@@ -87,22 +96,26 @@ fn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo(this: int, p_initData: i
     return 0
 }
 fn LicenseInitInfoUtil__m_read_0(this: int): int {
-        return jm_readAgain_1__hI(this, 0)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_readAgain_1__hI(this, 0))
 }
 fn LicenseInitInfoUtil__m_readAgain_1__pI(this: int, p_initializeCounter: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_initializeCounter: int = p_initializeCounter
-        var l_licenseInitInfo: int = LicenseInitInfo__new_0()
+        var l_licenseInitInfo: int = jr_lset(1, LicenseInitInfo__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clearServers_0(l_licenseInitInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_addServer_1__hS(l_licenseInitInfo, LicenseInitInfoUtil__uget_OFFICIAL_ALLBINARY_SERVICES_SERVER(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_licenseInitInfo
+        return jr_fret(l_licenseInitInfo)
 }
 

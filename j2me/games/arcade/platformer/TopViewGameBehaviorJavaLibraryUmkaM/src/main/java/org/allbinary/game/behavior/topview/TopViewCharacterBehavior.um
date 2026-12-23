@@ -17,10 +17,18 @@
 var TopViewCharacterBehavior__sinit: int = 0
 fn TopViewCharacterBehavior__clinit(): int {
     if (TopViewCharacterBehavior__sinit != 0) {
+        if (TopViewCharacterBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_TopViewCharacterBehavior)
+        }
         return 0
     }
     TopViewCharacterBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TopViewCharacterBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TopViewCharacterBehavior__initFields(this: int): int {
@@ -59,30 +67,33 @@ fn TopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_BasicGeogra
     return 0
 }
 fn TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA(this: int, p_geographicMapInterfaceArray: int, p_geographicMapCellTypeArray: int): int {
-    var l_geographicMapInterfaceArray: int = p_geographicMapInterfaceArray
-    var l_geographicMapCellTypeArray: int = p_geographicMapCellTypeArray
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_geographicMapInterfaceArray: int = jr_lhold(1, p_geographicMapInterfaceArray)
+    var l_geographicMapCellTypeArray: int = jr_lhold(2, p_geographicMapCellTypeArray)
         var l_size: int = jr_alen(l_geographicMapInterfaceArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_basicTopViewGeographicMapCellTypeFactory: int = 0
+        var l_basicTopViewGeographicMapCellTypeFactory: int = jr_lset(3, 0)
         {
             var l_index: int = 0
-            var jfirst_N70398: bool = true
+            var jfirst_N70403: bool = true
             for true {
-                if (!jfirst_N70398) {
+                if (!jfirst_N70403) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70398 = false
+                jfirst_N70403 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_basicTopViewGeographicMapCellTypeFactory = jm_getGeographicMapCellTypeFactory_0(jr_aget(l_geographicMapInterfaceArray, l_index))
+            if jpendN > 0 { jr_safe() }
+            l_basicTopViewGeographicMapCellTypeFactory = jr_lset(3, jm_getGeographicMapCellTypeFactory_0(jr_aget(l_geographicMapInterfaceArray, l_index)))
             if (jexc != 0) {
     break
     }
             if jt(jm_isType_1__hO(jgetf_BLOCK_CELL_TYPE(l_basicTopViewGeographicMapCellTypeFactory), jr_aget(l_geographicMapCellTypeArray, l_index))) && jexc == 0 {
-                return 1
+                return jr_fret(1)
             }
             if (jexc != 0) {
     break
@@ -90,8 +101,8 @@ fn TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_Geogra
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass ContextConfigurationData extends Object
 // jfield ContextConfigurationData NAME UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+// jfieldref ContextConfigurationData NAME UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
 var ContextConfigurationData__sinit: int = 0
 var ContextConfigurationData__sv_instance: int = 0
 fn ContextConfigurationData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ContextConfigurationData__sget_instance(): int {
 }
 fn ContextConfigurationData__sset_instance(v: int): int {
     ContextConfigurationData__clinit()
-    ContextConfigurationData__sv_instance = v
+    ContextConfigurationData__sv_instance = jr_swap(ContextConfigurationData__sv_instance, v)
     return v
 }
 fn ContextConfigurationData__clinit(): int {
     if (ContextConfigurationData__sinit != 0) {
+        if (ContextConfigurationData__sinit == 2) {
+            return jr_noClassDef(jcid_ContextConfigurationData)
+        }
         return 0
     }
     ContextConfigurationData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ContextConfigurationData__sv_instance = ContextConfigurationData__new_0()
+    ContextConfigurationData__sv_instance = jr_swap(ContextConfigurationData__sv_instance, ContextConfigurationData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ContextConfigurationData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ContextConfigurationData__initFields(this: int): int {

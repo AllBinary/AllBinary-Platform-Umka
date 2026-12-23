@@ -15,6 +15,7 @@
 
 // jclass BasicColorUtil extends Object
 // jfield BasicColorUtil ZERO_ARRAY ALPHA isAlpha ffOpaque
+// jfieldref BasicColorUtil ZERO_ARRAY
 var BasicColorUtil__sinit: int = 0
 var BasicColorUtil__sv_instance: int = 0
 fn BasicColorUtil__sget_instance(): int {
@@ -23,20 +24,28 @@ fn BasicColorUtil__sget_instance(): int {
 }
 fn BasicColorUtil__sset_instance(v: int): int {
     BasicColorUtil__clinit()
-    BasicColorUtil__sv_instance = v
+    BasicColorUtil__sv_instance = jr_swap(BasicColorUtil__sv_instance, v)
     return v
 }
 fn BasicColorUtil__clinit(): int {
     if (BasicColorUtil__sinit != 0) {
+        if (BasicColorUtil__sinit == 2) {
+            return jr_noClassDef(jcid_BasicColorUtil)
+        }
         return 0
     }
     BasicColorUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicColorUtil__sv_instance = BasicColorUtil__new_0()
+    BasicColorUtil__sv_instance = jr_swap(BasicColorUtil__sv_instance, BasicColorUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicColorUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicColorUtil__initFields(this: int): int {
-    BasicColorUtil__uset_ZERO_ARRAY(this, jr_newArray(0))
+    BasicColorUtil__uset_ZERO_ARRAY(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }

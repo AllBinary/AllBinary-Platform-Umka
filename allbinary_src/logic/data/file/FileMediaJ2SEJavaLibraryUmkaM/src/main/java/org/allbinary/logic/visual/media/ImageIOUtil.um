@@ -5,10 +5,18 @@
 var ImageIOUtil__sinit: int = 0
 fn ImageIOUtil__clinit(): int {
     if (ImageIOUtil__sinit != 0) {
+        if (ImageIOUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageIOUtil)
+        }
         return 0
     }
     ImageIOUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageIOUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageIOUtil__initFields(this: int): int {
@@ -31,15 +39,17 @@ fn ImageIOUtil__new_0(): int {
     return this
 }
 fn ImageIOUtil__s_read_1__pO(p_file: int): int {
+    jr_fenter2(0, 1)
     ImageIOUtil__clinit()
-    var l_file: int = p_file
-        return ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))
+    var l_file: int = jr_lhold(0, p_file)
+        return jr_fret(ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
 }
 fn ImageIOUtil__s_write_3__pOSO(p_renderedImage: int, p_name: int, p_file: int): int {
+    jr_fenter2(0, 3)
     ImageIOUtil__clinit()
-    var l_renderedImage: int = p_renderedImage
-    var l_name: int = p_name
-    var l_file: int = p_file
-        return ImageIO__s_write_3__hOSU(l_renderedImage, l_name, AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))
+    var l_renderedImage: int = jr_lhold(0, p_renderedImage)
+    var l_name: int = jr_lhold(1, p_name)
+    var l_file: int = jr_lhold(2, p_file)
+        return jr_fret(ImageIO__s_write_3__hOSU(l_renderedImage, l_name, AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
 }
 

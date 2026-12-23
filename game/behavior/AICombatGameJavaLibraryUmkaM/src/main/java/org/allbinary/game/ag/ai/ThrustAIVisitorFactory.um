@@ -22,16 +22,24 @@ fn ThrustAIVisitorFactory__sget_instance(): int {
 }
 fn ThrustAIVisitorFactory__sset_instance(v: int): int {
     ThrustAIVisitorFactory__clinit()
-    ThrustAIVisitorFactory__sv_instance = v
+    ThrustAIVisitorFactory__sv_instance = jr_swap(ThrustAIVisitorFactory__sv_instance, v)
     return v
 }
 fn ThrustAIVisitorFactory__clinit(): int {
     if (ThrustAIVisitorFactory__sinit != 0) {
+        if (ThrustAIVisitorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ThrustAIVisitorFactory)
+        }
         return 0
     }
     ThrustAIVisitorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThrustAIVisitorFactory__sv_instance = ThrustAIVisitor__new_0()
+    ThrustAIVisitorFactory__sv_instance = jr_swap(ThrustAIVisitorFactory__sv_instance, ThrustAIVisitor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThrustAIVisitorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThrustAIVisitorFactory__initFields(this: int): int {

@@ -10,36 +10,46 @@ fn ABCustomGaugeItem__sget_NULL_GAUGE_ITEM(): int {
 }
 fn ABCustomGaugeItem__sset_NULL_GAUGE_ITEM(v: int): int {
     ABCustomGaugeItem__clinit()
-    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = v
+    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = jr_swap(ABCustomGaugeItem__sv_NULL_GAUGE_ITEM, v)
     return v
 }
 fn ABCustomGaugeItem__clinit(): int {
     if (ABCustomGaugeItem__sinit != 0) {
+        if (ABCustomGaugeItem__sinit == 2) {
+            return jr_noClassDef(jcid_ABCustomGaugeItem)
+        }
         return 0
     }
     ABCustomGaugeItem__sinit = 1
+    jx0 := jexc
     ABCustomItem__clinit()
-    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 1, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM = jr_swap(ABCustomGaugeItem__sv_NULL_GAUGE_ITEM, ABCustomGaugeItem__new_5(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), 1, 0, jr_tmp(jgetf_BLACK(BasicColorFactory__s_getInstance_0())), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        ABCustomGaugeItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABCustomGaugeItem__initFields(this: int): int {
     return 0
 }
 fn ABCustomGaugeItem__init_5(this: int, p_label: int, p_maxValue: int, p_initialValue: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
-    var l_label: int = p_label
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_label: int = jr_lhold(1, p_label)
     var l_maxValue: int = p_maxValue
     var l_initialValue: int = p_initialValue
-    var l_backgroundBasicColor: int = p_backgroundBasicColor
-    var l_foregroundBasicColor: int = p_foregroundBasicColor
+    var l_backgroundBasicColor: int = jr_lhold(2, p_backgroundBasicColor)
+    var l_foregroundBasicColor: int = jr_lhold(3, p_foregroundBasicColor)
         ABCustomItem__init_3(this, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ABCustomGaugeItem__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ABCustomGaugeItem__new_5(p_label: int, p_maxValue: int, p_initialValue: int, p_backgroundBasicColor: int, p_foregroundBasicColor: int): int {
     ABCustomGaugeItem__clinit()

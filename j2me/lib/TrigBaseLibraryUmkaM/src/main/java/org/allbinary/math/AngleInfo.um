@@ -15,6 +15,7 @@
 
 // jclass AngleInfo extends Object
 // jfield AngleInfo angleIncrementInfo angle frameUtil
+// jfieldref AngleInfo angleIncrementInfo frameUtil
 var AngleInfo__sinit: int = 0
 var AngleInfo__sv_ANGLE: int = 0
 fn AngleInfo__sget_ANGLE(): int {
@@ -23,16 +24,24 @@ fn AngleInfo__sget_ANGLE(): int {
 }
 fn AngleInfo__sset_ANGLE(v: int): int {
     AngleInfo__clinit()
-    AngleInfo__sv_ANGLE = v
+    AngleInfo__sv_ANGLE = jr_swap(AngleInfo__sv_ANGLE, v)
     return v
 }
 fn AngleInfo__clinit(): int {
     if (AngleInfo__sinit != 0) {
+        if (AngleInfo__sinit == 2) {
+            return jr_noClassDef(jcid_AngleInfo)
+        }
         return 0
     }
     AngleInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AngleInfo__sv_ANGLE = jr_str("Angle: ")
+    AngleInfo__sv_ANGLE = jr_swap(AngleInfo__sv_ANGLE, jr_str("Angle: "))
+    if (jexc != 0 && jx0 == 0) {
+        AngleInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AngleInfo__initFields(this: int): int {
@@ -74,16 +83,18 @@ fn AngleInfo__new_1(p_angleIncrementInfo: int): int {
     return this
 }
 fn AngleInfo__m_adjustAngle_1__pI(this: int, p_frame: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_frame: int = p_frame
         var l_newAngle: int = ji(ji(jm_getAngleIncrement_0(AngleInfo__uget_angleIncrementInfo(this)) * l_frame) - 90)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setAngle_1__hI(this, jr_i16(jm_adjustAngleToFrameAngle_1__hI(AngleInfo__uget_frameUtil(this), l_newAngle)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AngleInfo__m_getAngle_0(this: int): int {
         return AngleInfo__uget_angle(this)
@@ -97,26 +108,28 @@ fn AngleInfo__m_getAngleIncrementInfo_0(this: int): int {
         return AngleInfo__uget_angleIncrementInfo(this)
 }
 fn AngleInfo__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AngleInfo__sget_ANGLE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendshort_1__hI(l_stringBuffer, AngleInfo__uget_angle(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getAngleIncrementInfo_0(this)))
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(jr_tmp(StringUtil__s_getInstance_0()), jm_getAngleIncrementInfo_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -22,16 +22,24 @@ fn TrackingEventHandler__sget_instance(): int {
 }
 fn TrackingEventHandler__sset_instance(v: int): int {
     TrackingEventHandler__clinit()
-    TrackingEventHandler__sv_instance = v
+    TrackingEventHandler__sv_instance = jr_swap(TrackingEventHandler__sv_instance, v)
     return v
 }
 fn TrackingEventHandler__clinit(): int {
     if (TrackingEventHandler__sinit != 0) {
+        if (TrackingEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_TrackingEventHandler)
+        }
         return 0
     }
     TrackingEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    TrackingEventHandler__sv_instance = TrackingEventHandler__new_0()
+    TrackingEventHandler__sv_instance = jr_swap(TrackingEventHandler__sv_instance, TrackingEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TrackingEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TrackingEventHandler__initFields(this: int): int {
@@ -62,13 +70,15 @@ fn TrackingEventHandler__new_0(): int {
     return this
 }
 fn TrackingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_trackingEventListenerInterface: int = l_eventListenerInterface
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_trackingEventListenerInterface: int = jr_lset(3, l_eventListenerInterface)
         jm_onMovement_1__hO__xTrackingEvent(l_trackingEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -22,16 +22,24 @@ fn NullAudioFormat__sget_NULL_AUDIO_FORMAT(): int {
 }
 fn NullAudioFormat__sset_NULL_AUDIO_FORMAT(v: int): int {
     NullAudioFormat__clinit()
-    NullAudioFormat__sv_NULL_AUDIO_FORMAT = v
+    NullAudioFormat__sv_NULL_AUDIO_FORMAT = jr_swap(NullAudioFormat__sv_NULL_AUDIO_FORMAT, v)
     return v
 }
 fn NullAudioFormat__clinit(): int {
     if (NullAudioFormat__sinit != 0) {
+        if (NullAudioFormat__sinit == 2) {
+            return jr_noClassDef(jcid_NullAudioFormat)
+        }
         return 0
     }
     NullAudioFormat__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullAudioFormat__sv_NULL_AUDIO_FORMAT = AudioFormat__new_7(jgetf_PCM_UNSIGNED(AudioFormat__sget_Encoding()), jd(0.0), 0, 0, 0, jd(0.0), 0)
+    NullAudioFormat__sv_NULL_AUDIO_FORMAT = jr_swap(NullAudioFormat__sv_NULL_AUDIO_FORMAT, AudioFormat__new_7(jgetf_PCM_UNSIGNED(AudioFormat__sget_Encoding()), jd(0.0), 0, 0, 0, jd(0.0), 0))
+    if (jexc != 0 && jx0 == 0) {
+        NullAudioFormat__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullAudioFormat__initFields(this: int): int {

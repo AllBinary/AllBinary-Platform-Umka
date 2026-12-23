@@ -15,13 +15,22 @@
 
 // jclass HtmlRow extends HtmlTag
 // jfield HtmlRow END START ENDTAG numberOfColumns before after htmlCellsVector
+// jfieldref HtmlRow END START ENDTAG before after htmlCellsVector
 var HtmlRow__sinit: int = 0
 fn HtmlRow__clinit(): int {
     if (HtmlRow__sinit != 0) {
+        if (HtmlRow__sinit == 2) {
+            return jr_noClassDef(jcid_HtmlRow)
+        }
         return 0
     }
     HtmlRow__sinit = 1
+    jx0 := jexc
     HtmlTag__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        HtmlRow__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HtmlRow__initFields(this: int): int {
@@ -44,29 +53,31 @@ fn HtmlRow__initFields(this: int): int {
     return 0
 }
 fn HtmlRow__init_2(this: int, p_before: int, p_after: int): int {
-    var l_before: int = p_before
-    var l_after: int = p_after
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_before: int = jr_lhold(1, p_before)
+    var l_after: int = jr_lhold(2, p_after)
     HtmlTag__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     HtmlRow__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         HtmlRow__uset_before(this, jr_newString1(l_before))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlRow__uset_after(this, jr_newString1(l_after))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlRow__uset_htmlCellsVector(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HtmlRow__new_2(p_before: int, p_after: int): int {
     HtmlRow__clinit()
@@ -78,65 +89,70 @@ fn HtmlRow__new_2(p_before: int, p_after: int): int {
     return this
 }
 fn HtmlRow__m_addCell_1__pO__xHtmlCell(this: int, p_htmlCell: int): int {
-    var l_htmlCell: int = p_htmlCell
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_htmlCell: int = jr_lhold(1, p_htmlCell)
         jm_add_1__hO__xHtmlCell(HtmlRow__uget_htmlCellsVector(this), l_htmlCell)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         HtmlRow__uset_numberOfColumns(this, ji(HtmlRow__uget_numberOfColumns(this) + 1))
-    return 0
+    return jr_fret(0)
 }
 fn HtmlRow__m_getNumberOfColumns_0(this: int): int {
         return HtmlRow__uget_numberOfColumns(this)
 }
 fn HtmlRow__m_toString_0(this: int): int {
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+        var l_stringUtil: int = jr_lset(1, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_result: int = jgetf_EMPTY_STRING(l_stringUtil)
+        var l_result: int = jr_lset(2, jgetf_EMPTY_STRING(l_stringUtil))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_attributeKeys: int = jm_toArray_0(jm_keySet_0(HtmlRow__uget_otherAttributes(this)))
+        var l_attributeKeys: int = jr_lset(3, jm_toArray_0(jm_keySet_0(HtmlRow__uget_otherAttributes(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_attributeSize: int = jr_alen(l_attributeKeys)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_cellSize: int = jm_size_0(HtmlRow__uget_htmlCellsVector(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = HtmlRow__uget_before(this)
-        l_result = jr_concat(l_result, HtmlRow__uget_START(this))
-        l_result = jr_concat(l_result, jr_str(" "))
+        l_result = jr_lset(2, HtmlRow__uget_before(this))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlRow__uget_START(this)))
+        l_result = jr_lset(2, jr_concat(l_result, jr_str(" ")))
         {
             var l_i: int = 0
-            var jfirst_N68526: bool = true
+            var jfirst_N68571: bool = true
             for true {
-                if (!jfirst_N68526) {
+                if (!jfirst_N68571) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N68526 = false
+                jfirst_N68571 = false
                 if (!jt(jb(l_i < l_attributeSize))) {
                     break
                 }
-            var l_key: int = jr_aget(l_attributeKeys, l_i)
+            if jpendN > 0 { jr_safe() }
+            var l_key: int = jr_lset(4, jr_aget(l_attributeKeys, l_i))
             if (jexc != 0) {
     break
     }
-            var l_value: int = jm_get_1__hS(HtmlRow__uget_otherAttributes(this), l_key)
+            var l_value: int = jr_lset(5, jm_get_1__hS(HtmlRow__uget_otherAttributes(this), l_key))
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_value != 0)) && jt(jb(jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0)))) && jexc == 0 {
-                l_result = jr_concat(l_result, l_key)
-                l_result = jr_concat(l_result, jr_str("=\""))
-                l_result = jr_concat(l_result, l_value)
-                l_result = jr_concat(l_result, jr_str("\" "))
+                l_result = jr_lset(2, jr_concat(l_result, l_key))
+                l_result = jr_lset(2, jr_concat(l_result, jr_str("=\"")))
+                l_result = jr_lset(2, jr_concat(l_result, l_value))
+                l_result = jr_lset(2, jr_concat(l_result, jr_str("\" ")))
             }
             if (jexc != 0) {
     break
@@ -144,32 +160,33 @@ fn HtmlRow__m_toString_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = jr_concat(l_result, HtmlRow__uget_END(this))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlRow__uget_END(this)))
         {
             var l_i: int = 0
-            var jfirst_N68951: bool = true
+            var jfirst_N69005: bool = true
             for true {
-                if (!jfirst_N68951) {
+                if (!jfirst_N69005) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N68951 = false
+                jfirst_N69005 = false
                 if (!jt(jb(l_i < l_cellSize))) {
                     break
                 }
-            l_result = jr_concat(l_result, jm_toString_0(jm_get_1__hI(HtmlRow__uget_htmlCellsVector(this), l_i)))
+            if jpendN > 0 { jr_safe() }
+            l_result = jr_lset(2, jr_concat(l_result, jm_toString_0(jm_get_1__hI(HtmlRow__uget_htmlCellsVector(this), l_i))))
             if (jexc != 0) {
     break
     }
-            l_result = jr_concat(l_result, jr_str(" "))
+            l_result = jr_lset(2, jr_concat(l_result, jr_str(" ")))
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_result = jr_concat(l_result, HtmlRow__uget_ENDTAG(this))
-        l_result = jr_concat(l_result, HtmlRow__uget_after(this))
-        return l_result
+        l_result = jr_lset(2, jr_concat(l_result, HtmlRow__uget_ENDTAG(this)))
+        l_result = jr_lset(2, jr_concat(l_result, HtmlRow__uget_after(this)))
+        return jr_fret(l_result)
 }
 

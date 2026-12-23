@@ -22,16 +22,24 @@ fn CaptionResources__sget_RESOURCE(): int {
 }
 fn CaptionResources__sset_RESOURCE(v: int): int {
     CaptionResources__clinit()
-    CaptionResources__sv_RESOURCE = v
+    CaptionResources__sv_RESOURCE = jr_swap(CaptionResources__sv_RESOURCE, v)
     return v
 }
 fn CaptionResources__clinit(): int {
     if (CaptionResources__sinit != 0) {
+        if (CaptionResources__sinit == 2) {
+            return jr_noClassDef(jcid_CaptionResources)
+        }
         return 0
     }
     CaptionResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CaptionResources__sv_RESOURCE = jr_str("/character_message_bubbled_box.png")
+    CaptionResources__sv_RESOURCE = jr_swap(CaptionResources__sv_RESOURCE, jr_str("/character_message_bubbled_box.png"))
+    if (jexc != 0 && jx0 == 0) {
+        CaptionResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CaptionResources__initFields(this: int): int {

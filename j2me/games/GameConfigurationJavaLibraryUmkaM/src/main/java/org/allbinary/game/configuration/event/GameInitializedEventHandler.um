@@ -22,16 +22,24 @@ fn GameInitializedEventHandler__sget_gameKeyEventHandler(): int {
 }
 fn GameInitializedEventHandler__sset_gameKeyEventHandler(v: int): int {
     GameInitializedEventHandler__clinit()
-    GameInitializedEventHandler__sv_gameKeyEventHandler = v
+    GameInitializedEventHandler__sv_gameKeyEventHandler = jr_swap(GameInitializedEventHandler__sv_gameKeyEventHandler, v)
     return v
 }
 fn GameInitializedEventHandler__clinit(): int {
     if (GameInitializedEventHandler__sinit != 0) {
+        if (GameInitializedEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_GameInitializedEventHandler)
+        }
         return 0
     }
     GameInitializedEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    GameInitializedEventHandler__sv_gameKeyEventHandler = GameInitializedEventHandler__new_0()
+    GameInitializedEventHandler__sv_gameKeyEventHandler = jr_swap(GameInitializedEventHandler__sv_gameKeyEventHandler, GameInitializedEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameInitializedEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInitializedEventHandler__initFields(this: int): int {
@@ -62,13 +70,15 @@ fn GameInitializedEventHandler__s_getInstance_0(): int {
         return GameInitializedEventHandler__sget_gameKeyEventHandler()
 }
 fn GameInitializedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_gameInitializedListenerInterface: int = (l_eventListenerInterface)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_gameInitializedListenerInterface: int = jr_lset(3, (l_eventListenerInterface))
         jm_onGameInitialized_1__hO__xGameInitializedEvent(l_gameInitializedListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

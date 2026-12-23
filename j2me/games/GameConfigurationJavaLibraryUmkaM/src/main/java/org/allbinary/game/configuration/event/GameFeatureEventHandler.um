@@ -22,16 +22,24 @@ fn GameFeatureEventHandler__sget_gameKeyEventHandler(): int {
 }
 fn GameFeatureEventHandler__sset_gameKeyEventHandler(v: int): int {
     GameFeatureEventHandler__clinit()
-    GameFeatureEventHandler__sv_gameKeyEventHandler = v
+    GameFeatureEventHandler__sv_gameKeyEventHandler = jr_swap(GameFeatureEventHandler__sv_gameKeyEventHandler, v)
     return v
 }
 fn GameFeatureEventHandler__clinit(): int {
     if (GameFeatureEventHandler__sinit != 0) {
+        if (GameFeatureEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_GameFeatureEventHandler)
+        }
         return 0
     }
     GameFeatureEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    GameFeatureEventHandler__sv_gameKeyEventHandler = GameFeatureEventHandler__new_0()
+    GameFeatureEventHandler__sv_gameKeyEventHandler = jr_swap(GameFeatureEventHandler__sv_gameKeyEventHandler, GameFeatureEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameFeatureEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameFeatureEventHandler__initFields(this: int): int {
@@ -62,13 +70,15 @@ fn GameFeatureEventHandler__s_getInstance_0(): int {
         return GameFeatureEventHandler__sget_gameKeyEventHandler()
 }
 fn GameFeatureEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_gameFeatureListenerInterface: int = (l_eventListenerInterface)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_gameFeatureListenerInterface: int = jr_lset(3, (l_eventListenerInterface))
         jm_onGameFeatureChange_1__hO__xGameFeatureEvent(l_gameFeatureListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

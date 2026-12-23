@@ -22,16 +22,24 @@ fn NullCloseable__sget_NULL_CLOSEABLE(): int {
 }
 fn NullCloseable__sset_NULL_CLOSEABLE(v: int): int {
     NullCloseable__clinit()
-    NullCloseable__sv_NULL_CLOSEABLE = v
+    NullCloseable__sv_NULL_CLOSEABLE = jr_swap(NullCloseable__sv_NULL_CLOSEABLE, v)
     return v
 }
 fn NullCloseable__clinit(): int {
     if (NullCloseable__sinit != 0) {
+        if (NullCloseable__sinit == 2) {
+            return jr_noClassDef(jcid_NullCloseable)
+        }
         return 0
     }
     NullCloseable__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NullCloseable__sv_NULL_CLOSEABLE = NullCloseable__new_0()
+    NullCloseable__sv_NULL_CLOSEABLE = jr_swap(NullCloseable__sv_NULL_CLOSEABLE, NullCloseable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullCloseable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullCloseable__initFields(this: int): int {

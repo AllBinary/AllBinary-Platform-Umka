@@ -10,16 +10,24 @@ fn EnableFacesShaderOpenGLProcessor__sget_instance(): int {
 }
 fn EnableFacesShaderOpenGLProcessor__sset_instance(v: int): int {
     EnableFacesShaderOpenGLProcessor__clinit()
-    EnableFacesShaderOpenGLProcessor__sv_instance = v
+    EnableFacesShaderOpenGLProcessor__sv_instance = jr_swap(EnableFacesShaderOpenGLProcessor__sv_instance, v)
     return v
 }
 fn EnableFacesShaderOpenGLProcessor__clinit(): int {
     if (EnableFacesShaderOpenGLProcessor__sinit != 0) {
+        if (EnableFacesShaderOpenGLProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_EnableFacesShaderOpenGLProcessor)
+        }
         return 0
     }
     EnableFacesShaderOpenGLProcessor__sinit = 1
+    jx0 := jexc
     ObjectThreedOpenGLProcessor__clinit()
-    EnableFacesShaderOpenGLProcessor__sv_instance = EnableFacesShaderOpenGLProcessor__new_0()
+    EnableFacesShaderOpenGLProcessor__sv_instance = jr_swap(EnableFacesShaderOpenGLProcessor__sv_instance, EnableFacesShaderOpenGLProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        EnableFacesShaderOpenGLProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EnableFacesShaderOpenGLProcessor__initFields(this: int): int {

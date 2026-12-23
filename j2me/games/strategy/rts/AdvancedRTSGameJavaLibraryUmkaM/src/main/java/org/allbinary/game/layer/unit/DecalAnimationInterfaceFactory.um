@@ -22,16 +22,24 @@ fn DecalAnimationInterfaceFactory__sget_instance(): int {
 }
 fn DecalAnimationInterfaceFactory__sset_instance(v: int): int {
     DecalAnimationInterfaceFactory__clinit()
-    DecalAnimationInterfaceFactory__sv_instance = v
+    DecalAnimationInterfaceFactory__sv_instance = jr_swap(DecalAnimationInterfaceFactory__sv_instance, v)
     return v
 }
 fn DecalAnimationInterfaceFactory__clinit(): int {
     if (DecalAnimationInterfaceFactory__sinit != 0) {
+        if (DecalAnimationInterfaceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_DecalAnimationInterfaceFactory)
+        }
         return 0
     }
     DecalAnimationInterfaceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DecalAnimationInterfaceFactory__sv_instance = DecalAnimationInterfaceFactory__new_0()
+    DecalAnimationInterfaceFactory__sv_instance = jr_swap(DecalAnimationInterfaceFactory__sv_instance, DecalAnimationInterfaceFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DecalAnimationInterfaceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DecalAnimationInterfaceFactory__initFields(this: int): int {
@@ -58,23 +66,25 @@ fn DecalAnimationInterfaceFactory__s_getInstance_0(): int {
         return DecalAnimationInterfaceFactory__sget_instance()
 }
 fn DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor(this: int, p_basicGameResources: int, p_basicColor: int): int {
-    var l_basicGameResources: int = p_basicGameResources
-    var l_basicColor: int = p_basicColor
-        var l_animationInterfaceFactoryInterface: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_basicGameResources: int = jr_lhold(1, p_basicGameResources)
+    var l_basicColor: int = jr_lhold(2, p_basicColor)
+        var l_animationInterfaceFactoryInterface: int = jr_lset(3, 0)
         if jt(jb(l_basicColor == jgetf_RED(BasicColorFactory__s_getInstance_0()))) && jexc == 0 {
-            l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(l_basicGameResources))
+            l_animationInterfaceFactoryInterface = jr_lset(3, jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(l_basicGameResources)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0()
+            l_animationInterfaceFactoryInterface = jr_lset(3, NullRotationAnimationFactory__s_getFactoryInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_animationInterfaceFactoryInterface
+        return jr_fret(l_animationInterfaceFactoryInterface)
 }
 

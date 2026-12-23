@@ -15,13 +15,22 @@
 
 // jclass EmulatorCustomRenderer extends Object
 // jfield EmulatorCustomRenderer logUtil commonStrings renderStrings
+// jfieldref EmulatorCustomRenderer logUtil commonStrings renderStrings
 var EmulatorCustomRenderer__sinit: int = 0
 fn EmulatorCustomRenderer__clinit(): int {
     if (EmulatorCustomRenderer__sinit != 0) {
+        if (EmulatorCustomRenderer__sinit == 2) {
+            return jr_noClassDef(jcid_EmulatorCustomRenderer)
+        }
         return 0
     }
     EmulatorCustomRenderer__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        EmulatorCustomRenderer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EmulatorCustomRenderer__initFields(this: int): int {
@@ -56,20 +65,23 @@ fn EmulatorCustomRenderer__new_0(): int {
     return this
 }
 fn EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig(this: int, p_gl: int, p_eglConfig: int): int {
-    var l_gl: int = p_gl
-    var l_eglConfig: int = p_eglConfig
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_gl: int = jr_lhold(1, p_gl)
+    var l_eglConfig: int = jr_lhold(2, p_eglConfig)
         jm_putF_3__hSOS(EmulatorCustomRenderer__uget_logUtil(this), jgetf_START(EmulatorCustomRenderer__uget_commonStrings(this)), this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_initEmulatorFactory: int = InitEmulatorFactory__s_getInstance_0()
+        var l_initEmulatorFactory: int = jr_lset(3, InitEmulatorFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) && jexc == 0 {
             for true {
-                var l_WAIT_FOR_EMULATOR: int = jr_str("Waiting on Emulator Initialization")
+                var l_WAIT_FOR_EMULATOR: int = jr_lset(4, jr_str("Waiting on Emulator Initialization"))
                 for jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) && jexc == 0 {
+                    if jpendN > 0 { jr_safe() }
                     PreLogUtil__s_put_3__hSOS(l_WAIT_FOR_EMULATOR, this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)))
                     if (jexc != 0) {
     break
@@ -85,20 +97,19 @@ fn EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig(this: int,
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
+                var l_e: int = jr_catchTake(5)
                 jm_put_4__hSOSU(EmulatorCustomRenderer__uget_logUtil(this), jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings(this)), this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

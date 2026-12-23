@@ -27,11 +27,19 @@ fn AppletUtil__sset_applet(v: int): int {
 }
 fn AppletUtil__clinit(): int {
     if (AppletUtil__sinit != 0) {
+        if (AppletUtil__sinit == 2) {
+            return jr_noClassDef(jcid_AppletUtil)
+        }
         return 0
     }
     AppletUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
     AppletUtil__sv_applet = 0
+    if (jexc != 0 && jx0 == 0) {
+        AppletUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AppletUtil__initFields(this: int): int {

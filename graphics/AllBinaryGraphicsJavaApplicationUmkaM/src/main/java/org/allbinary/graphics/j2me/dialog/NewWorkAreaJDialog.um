@@ -15,30 +15,41 @@
 
 // jclass NewWorkAreaJDialog extends JDialog
 // jfield NewWorkAreaJDialog parent dimension xSizeJTextField ySizeJTextField nameJTextField
+// jfieldref NewWorkAreaJDialog parent dimension xSizeJTextField ySizeJTextField nameJTextField
 var NewWorkAreaJDialog__sinit: int = 0
 fn NewWorkAreaJDialog__clinit(): int {
     if (NewWorkAreaJDialog__sinit != 0) {
+        if (NewWorkAreaJDialog__sinit == 2) {
+            return jr_noClassDef(jcid_NewWorkAreaJDialog)
+        }
         return 0
     }
     NewWorkAreaJDialog__sinit = 1
+    jx0 := jexc
     JDialog__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NewWorkAreaJDialog__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NewWorkAreaJDialog__initFields(this: int): int {
     return 0
 }
 fn NewWorkAreaJDialog__init_4(this: int, p_parent: int, p_modal: int, p_dimension: int, p_newName: int): int {
-    var l_parent: int = p_parent
+    jr_fenter3(0, 6, 0)
+    jr_lhold(0, this)
+    var l_parent: int = jr_lhold(1, p_parent)
     var l_modal: int = p_modal
-    var l_dimension: int = p_dimension
-    var l_newName: int = p_newName
+    var l_dimension: int = jr_lhold(2, p_dimension)
+    var l_newName: int = jr_lhold(3, p_newName)
         JDialog__init_2(this, l_parent, l_modal)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NewWorkAreaJDialog__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
             jm_initComponents_0(this)
@@ -59,7 +70,7 @@ fn NewWorkAreaJDialog__init_4(this: int, p_parent: int, p_modal: int, p_dimensio
     break
     }
             NewWorkAreaJDialog__uset_dimension(this, l_dimension)
-            var l_submitButton: int = JButton__new_1(jr_str("Ok"))
+            var l_submitButton: int = jr_lset(4, JButton__new_1(jr_str("Ok")))
             if (jexc != 0) {
     break
     }
@@ -71,19 +82,19 @@ fn NewWorkAreaJDialog__init_4(this: int, p_parent: int, p_modal: int, p_dimensio
             if (jexc != 0) {
     break
     }
-            jm_setLayout_1__hO__xGridLayout(jm_getContentPane_0(this), GridLayout__new_2(5, 2))
+            jm_setLayout_1__hO__xGridLayout(jr_tmp(jm_getContentPane_0(this)), GridLayout__new_2(5, 2))
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xJLabel(jm_getContentPane_0(this), JLabel__new_1(jr_str("Please enter")))
+            jm_add_1__hO__xJLabel(jr_tmp(jm_getContentPane_0(this)), JLabel__new_1(jr_str("Please enter")))
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xJLabel(jm_getContentPane_0(this), JLabel__new_1(jr_str(" the size.")))
+            jm_add_1__hO__xJLabel(jr_tmp(jm_getContentPane_0(this)), JLabel__new_1(jr_str(" the size.")))
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xJLabel(jm_getContentPane_0(this), JLabel__new_1(jr_str("Name:")))
+            jm_add_1__hO__xJLabel(jr_tmp(jm_getContentPane_0(this)), JLabel__new_1(jr_str("Name:")))
             if (jexc != 0) {
     break
     }
@@ -91,7 +102,7 @@ fn NewWorkAreaJDialog__init_4(this: int, p_parent: int, p_modal: int, p_dimensio
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xJLabel(jm_getContentPane_0(this), JLabel__new_1(jr_str("X: ")))
+            jm_add_1__hO__xJLabel(jr_tmp(jm_getContentPane_0(this)), JLabel__new_1(jr_str("X: ")))
             if (jexc != 0) {
     break
     }
@@ -99,7 +110,7 @@ fn NewWorkAreaJDialog__init_4(this: int, p_parent: int, p_modal: int, p_dimensio
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xJLabel(jm_getContentPane_0(this), JLabel__new_1(jr_str("Y: ")))
+            jm_add_1__hO__xJLabel(jr_tmp(jm_getContentPane_0(this)), JLabel__new_1(jr_str("Y: ")))
             if (jexc != 0) {
     break
     }
@@ -118,17 +129,16 @@ fn NewWorkAreaJDialog__init_4(this: int, p_parent: int, p_modal: int, p_dimensio
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewWorkAreaJDialog__new_4(p_parent: int, p_modal: int, p_dimension: int, p_newName: int): int {
     NewWorkAreaJDialog__clinit()
@@ -140,26 +150,28 @@ fn NewWorkAreaJDialog__new_4(p_parent: int, p_modal: int, p_dimension: int, p_ne
     return this
 }
 fn NewWorkAreaJDialog__m_disposeNewDialog_0(this: int): int {
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
         for true {
-            var l_canvasWidth: int = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_xSizeJTextField(this)))
+            var l_canvasWidth: int = jr_lset(1, Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_xSizeJTextField(this))))
             if (jexc != 0) {
     break
     }
-            var l_canvasHeight: int = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_ySizeJTextField(this)))
+            var l_canvasHeight: int = jr_lset(2, Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_ySizeJTextField(this))))
             if (jexc != 0) {
     break
     }
-            var l_newName: int = jm_getText_0(NewWorkAreaJDialog__uget_nameJTextField(this))
+            var l_newName: int = jr_lset(3, jm_getText_0(NewWorkAreaJDialog__uget_nameJTextField(this)))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_newName == 0)) {
-                jthrow(GraphicsException__new_3(jr_str("No Name"), this, jr_str("disposeNewDialog")))
+                jthrow(GraphicsException__new_b_3(jr_str("No Name"), this, jr_str("disposeNewDialog")))
             if (jexc != 0) {
     break
     }
             }
-            var l_workAreaJPanel: int = WorkAreaJPanel__new_4(l_newName, NewWorkAreaJDialog__uget_dimension(this), jm_intValue_0(l_canvasWidth), jm_intValue_0(l_canvasHeight))
+            var l_workAreaJPanel: int = jr_lset(4, WorkAreaJPanel__new_4(l_newName, jr_tmp(NewWorkAreaJDialog__uget_dimension(this)), jm_intValue_0(l_canvasWidth), jm_intValue_0(l_canvasHeight)))
             if (jexc != 0) {
     break
     }
@@ -167,7 +179,7 @@ fn NewWorkAreaJDialog__m_disposeNewDialog_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jm_add_1__hO__xWorkAreaJPanelInterface(NewWorkAreaJDialog__uget_parent(this), l_workAreaJPanel)
+            jm_add_1__hO__xWorkAreaJPanelInterface(NewWorkAreaJDialog__uget_parent(this), jr_cast(l_workAreaJPanel, jccid_WorkAreaJPanelInterface))
             if (jexc != 0) {
     break
     }
@@ -178,44 +190,48 @@ fn NewWorkAreaJDialog__m_disposeNewDialog_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(5)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewWorkAreaJDialog__m_initComponents_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         NewWorkAreaJDialog__u_addWindowListener_1__hO__xWindowAdapter(this, NewWorkAreaJDialog_2__new_1(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NewWorkAreaJDialog__u_pack_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewWorkAreaJDialog__m_closeDialog_1__pO__xAwtWindowEvent(this: int, p_evt: int): int {
-    var l_evt: int = p_evt
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_evt: int = jr_lhold(1, p_evt)
         NewWorkAreaJDialog__u_setVisible_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NewWorkAreaJDialog__u_dispose_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NewWorkAreaJDialog__s_main_1__pA(p_args: int): int {
+    jr_fenter2(0, 2)
     NewWorkAreaJDialog__clinit()
-    var l_args: int = p_args
+    var l_args: int = jr_lhold(0, p_args)
         for true {
             jm_show_0(NewWorkAreaJDialog__new_4(MyFrame__new_0(), 1, Dimension__new_2(100, 100), jr_str("testing")))
             if (jexc != 0) {
@@ -224,17 +240,17 @@ fn NewWorkAreaJDialog__s_main_1__pA(p_args: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 
 // jclass NewWorkAreaJDialog_1 extends ActionListener
 // jfield NewWorkAreaJDialog_1 jouter
+// jfieldref NewWorkAreaJDialog_1 jouter
 // jouter NewWorkAreaJDialog_1 NewWorkAreaJDialog
 fn NewWorkAreaJDialog_1__clinit(): int {
     return 0
@@ -256,7 +272,9 @@ fn NewWorkAreaJDialog_1__new_1(p_jouter: int): int {
     return this
 }
 fn NewWorkAreaJDialog_1__m_actionPerformed_1__pO__xActionEvent(this: int, p_evt: int): int {
-    var l_evt: int = p_evt
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_evt: int = jr_lhold(1, p_evt)
                     for true {
                         NewWorkAreaJDialog_1__u_disposeNewDialog_0(this)
                         if (jexc != 0) {
@@ -265,17 +283,17 @@ fn NewWorkAreaJDialog_1__m_actionPerformed_1__pO__xActionEvent(this: int, p_evt:
                         break
                     }
                     if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                        var l_e: int = jexc
-                        jexc = 0
+                        var l_e: int = jr_catchTake(2)
                     }
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 
 // jclass NewWorkAreaJDialog_2 extends WindowAdapter
 // jfield NewWorkAreaJDialog_2 jouter
+// jfieldref NewWorkAreaJDialog_2 jouter
 // jouter NewWorkAreaJDialog_2 NewWorkAreaJDialog
 fn NewWorkAreaJDialog_2__clinit(): int {
     return 0
@@ -297,11 +315,13 @@ fn NewWorkAreaJDialog_2__new_1(p_jouter: int): int {
     return this
 }
 fn NewWorkAreaJDialog_2__m_windowClosing_1__pO__xAwtWindowEvent(this: int, p_evt: int): int {
-    var l_evt: int = p_evt
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_evt: int = jr_lhold(1, p_evt)
                 NewWorkAreaJDialog_2__u_closeDialog_1__hU__xActionEvent(this, l_evt)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

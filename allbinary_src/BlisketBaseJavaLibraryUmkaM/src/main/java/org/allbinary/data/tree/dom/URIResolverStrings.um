@@ -15,6 +15,7 @@
 
 // jclass URIResolverStrings extends Object
 // jfield URIResolverStrings IMPORT_URL ATTEMPT BASE NEW_PATH NOTE URL_GLOBAL REQUIRED_EXTENSION RESOLVE
+// jfieldref URIResolverStrings IMPORT_URL ATTEMPT BASE NEW_PATH NOTE URL_GLOBAL REQUIRED_EXTENSION RESOLVE
 var URIResolverStrings__sinit: int = 0
 var URIResolverStrings__sv_instance: int = 0
 fn URIResolverStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn URIResolverStrings__sget_instance(): int {
 }
 fn URIResolverStrings__sset_instance(v: int): int {
     URIResolverStrings__clinit()
-    URIResolverStrings__sv_instance = v
+    URIResolverStrings__sv_instance = jr_swap(URIResolverStrings__sv_instance, v)
     return v
 }
 fn URIResolverStrings__clinit(): int {
     if (URIResolverStrings__sinit != 0) {
+        if (URIResolverStrings__sinit == 2) {
+            return jr_noClassDef(jcid_URIResolverStrings)
+        }
         return 0
     }
     URIResolverStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    URIResolverStrings__sv_instance = URIResolverStrings__new_0()
+    URIResolverStrings__sv_instance = jr_swap(URIResolverStrings__sv_instance, URIResolverStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        URIResolverStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn URIResolverStrings__initFields(this: int): int {

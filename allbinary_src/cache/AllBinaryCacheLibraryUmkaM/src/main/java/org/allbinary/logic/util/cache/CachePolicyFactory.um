@@ -15,6 +15,7 @@
 
 // jclass CachePolicyFactory extends Object
 // jfield CachePolicyFactory NAME MAX_TIME_THOUSAND_MAX THIRTY_MINUTES_TEN_THOUSAND_MAX THIRTY_MINUTES_FIFTY_THOUSAND_MAX ONE_MINUTE_FIVE_MAX ONE_MINUTE_TEN_MAX ONE_MINUTE_ONE_HUNDRED_MAX
+// jfieldref CachePolicyFactory NAME MAX_TIME_THOUSAND_MAX THIRTY_MINUTES_TEN_THOUSAND_MAX THIRTY_MINUTES_FIFTY_THOUSAND_MAX ONE_MINUTE_FIVE_MAX ONE_MINUTE_TEN_MAX ONE_MINUTE_ONE_HUNDRED_MAX
 var CachePolicyFactory__sinit: int = 0
 var CachePolicyFactory__sv_instance: int = 0
 fn CachePolicyFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CachePolicyFactory__sget_instance(): int {
 }
 fn CachePolicyFactory__sset_instance(v: int): int {
     CachePolicyFactory__clinit()
-    CachePolicyFactory__sv_instance = v
+    CachePolicyFactory__sv_instance = jr_swap(CachePolicyFactory__sv_instance, v)
     return v
 }
 fn CachePolicyFactory__clinit(): int {
     if (CachePolicyFactory__sinit != 0) {
+        if (CachePolicyFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CachePolicyFactory)
+        }
         return 0
     }
     CachePolicyFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CachePolicyFactory__sv_instance = CachePolicyFactory__new_0()
+    CachePolicyFactory__sv_instance = jr_swap(CachePolicyFactory__sv_instance, CachePolicyFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CachePolicyFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CachePolicyFactory__initFields(this: int): int {

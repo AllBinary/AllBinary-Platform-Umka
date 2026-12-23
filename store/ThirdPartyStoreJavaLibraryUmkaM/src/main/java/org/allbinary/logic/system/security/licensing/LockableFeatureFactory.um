@@ -15,6 +15,7 @@
 
 // jclass LockableFeatureFactory extends Object
 // jfield LockableFeatureFactory list
+// jfieldref LockableFeatureFactory list
 var LockableFeatureFactory__sinit: int = 0
 var LockableFeatureFactory__sv_instance: int = 0
 fn LockableFeatureFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LockableFeatureFactory__sget_instance(): int {
 }
 fn LockableFeatureFactory__sset_instance(v: int): int {
     LockableFeatureFactory__clinit()
-    LockableFeatureFactory__sv_instance = v
+    LockableFeatureFactory__sv_instance = jr_swap(LockableFeatureFactory__sv_instance, v)
     return v
 }
 fn LockableFeatureFactory__clinit(): int {
     if (LockableFeatureFactory__sinit != 0) {
+        if (LockableFeatureFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LockableFeatureFactory)
+        }
         return 0
     }
     LockableFeatureFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LockableFeatureFactory__sv_instance = LockableFeatureFactory__new_0()
+    LockableFeatureFactory__sv_instance = jr_swap(LockableFeatureFactory__sv_instance, LockableFeatureFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LockableFeatureFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LockableFeatureFactory__initFields(this: int): int {

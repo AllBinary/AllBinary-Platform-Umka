@@ -22,16 +22,24 @@ fn DisplaysUtil__sget_instance(): int {
 }
 fn DisplaysUtil__sset_instance(v: int): int {
     DisplaysUtil__clinit()
-    DisplaysUtil__sv_instance = v
+    DisplaysUtil__sv_instance = jr_swap(DisplaysUtil__sv_instance, v)
     return v
 }
 fn DisplaysUtil__clinit(): int {
     if (DisplaysUtil__sinit != 0) {
+        if (DisplaysUtil__sinit == 2) {
+            return jr_noClassDef(jcid_DisplaysUtil)
+        }
         return 0
     }
     DisplaysUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DisplaysUtil__sv_instance = DisplaysUtil__new_0()
+    DisplaysUtil__sv_instance = jr_swap(DisplaysUtil__sv_instance, DisplaysUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DisplaysUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DisplaysUtil__initFields(this: int): int {
@@ -58,52 +66,57 @@ fn DisplaysUtil__s_getInstance_0(): int {
         return DisplaysUtil__sget_instance()
 }
 fn DisplaysUtil__m_getPrimaryScreenSize_0(this: int): int {
-        var l_dimension: int = jm_getScreenSize_0(Toolkit__s_getDefaultToolkit_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_dimension: int = jr_lset(1, jm_getScreenSize_0(Toolkit__s_getDefaultToolkit_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jgetf_width(l_dimension), jgetf_height(l_dimension))
+        return jr_fret(Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jgetf_width(l_dimension), jgetf_height(l_dimension)))
 }
 fn DisplaysUtil__m_getScreenSizesAsRectangleArray_0(this: int): int {
-        var l_graphicsEnvironment: int = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0()
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var l_graphicsEnvironment: int = jr_lset(1, GraphicsEnvironment__s_getLocalGraphicsEnvironment_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphicsDeviceArray: int = jm_getScreenDevices_0(l_graphicsEnvironment)
+        var l_graphicsDeviceArray: int = jr_lset(2, jm_getScreenDevices_0(l_graphicsEnvironment))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_graphicsDevice: int = 0
-        var l_displayMode: int = 0
-        var l_rectangle: int = 0
+        var l_graphicsDevice: int = jr_lset(3, 0)
+        var l_displayMode: int = jr_lset(4, 0)
+        var l_rectangle: int = jr_lset(5, 0)
         var l_size: int = jr_alen(l_graphicsDeviceArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_rectangleArray: int = jr_newArray(l_size)
+        var l_rectangleArray: int = jr_lset(6, jr_newArrayR(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N67135: bool = true
+            var jfirst_N67153: bool = true
             for true {
-                if (!jfirst_N67135) {
+                if (!jfirst_N67153) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67135 = false
+                jfirst_N67153 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_graphicsDevice = jr_aget(l_graphicsDeviceArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_graphicsDevice = jr_lset(3, jr_aget(l_graphicsDeviceArray, l_index))
             if (jexc != 0) {
     break
     }
-            l_displayMode = jm_getDisplayMode_0(l_graphicsDevice)
+            l_displayMode = jr_lset(4, jm_getDisplayMode_0(l_graphicsDevice))
             if (jexc != 0) {
     break
     }
-            l_rectangle = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jm_getWidth_0(l_displayMode), jm_getHeight_0(l_displayMode))
+            l_rectangle = jr_lset(5, Rectangle__new_3(jr_tmp(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0())), jm_getWidth_0(l_displayMode), jm_getHeight_0(l_displayMode)))
             if (jexc != 0) {
     break
     }
@@ -114,8 +127,8 @@ fn DisplaysUtil__m_getScreenSizesAsRectangleArray_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_rectangleArray
+        return jr_fret(l_rectangleArray)
 }
 

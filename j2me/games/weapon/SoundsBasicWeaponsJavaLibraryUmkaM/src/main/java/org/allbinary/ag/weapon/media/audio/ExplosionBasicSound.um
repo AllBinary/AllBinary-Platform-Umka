@@ -22,31 +22,41 @@ fn ExplosionBasicSound__sget_soundInterface(): int {
 }
 fn ExplosionBasicSound__sset_soundInterface(v: int): int {
     ExplosionBasicSound__clinit()
-    ExplosionBasicSound__sv_soundInterface = v
+    ExplosionBasicSound__sv_soundInterface = jr_swap(ExplosionBasicSound__sv_soundInterface, v)
     return v
 }
 fn ExplosionBasicSound__clinit(): int {
     if (ExplosionBasicSound__sinit != 0) {
+        if (ExplosionBasicSound__sinit == 2) {
+            return jr_noClassDef(jcid_ExplosionBasicSound)
+        }
         return 0
     }
     ExplosionBasicSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    ExplosionBasicSound__sv_soundInterface = ExplosionBasicSound__new_0()
+    ExplosionBasicSound__sv_soundInterface = jr_swap(ExplosionBasicSound__sv_soundInterface, ExplosionBasicSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ExplosionBasicSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ExplosionBasicSound__initFields(this: int): int {
     return 0
 }
 fn ExplosionBasicSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/explosion.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ExplosionBasicSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ExplosionBasicSound__new_0(): int {
     ExplosionBasicSound__clinit()

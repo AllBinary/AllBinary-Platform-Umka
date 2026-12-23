@@ -15,6 +15,7 @@
 
 // jclass GameTypeFactory extends Object
 // jfield GameTypeFactory NULL_GAME_TYPE_ARRAY NONE SINGLE_PLAYER MULTI_PLAYER BOT
+// jfieldref GameTypeFactory NULL_GAME_TYPE_ARRAY NONE SINGLE_PLAYER MULTI_PLAYER BOT
 var GameTypeFactory__sinit: int = 0
 var GameTypeFactory__sv_instance: int = 0
 fn GameTypeFactory__sget_instance(): int {
@@ -23,20 +24,28 @@ fn GameTypeFactory__sget_instance(): int {
 }
 fn GameTypeFactory__sset_instance(v: int): int {
     GameTypeFactory__clinit()
-    GameTypeFactory__sv_instance = v
+    GameTypeFactory__sv_instance = jr_swap(GameTypeFactory__sv_instance, v)
     return v
 }
 fn GameTypeFactory__clinit(): int {
     if (GameTypeFactory__sinit != 0) {
+        if (GameTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameTypeFactory)
+        }
         return 0
     }
     GameTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameTypeFactory__sv_instance = GameTypeFactory__new_0()
+    GameTypeFactory__sv_instance = jr_swap(GameTypeFactory__sv_instance, GameTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameTypeFactory__initFields(this: int): int {
-    GameTypeFactory__uset_NULL_GAME_TYPE_ARRAY(this, jr_newArray(0))
+    GameTypeFactory__uset_NULL_GAME_TYPE_ARRAY(this, jr_newArrayR(0))
     if (jexc != 0) {
         return 0
     }

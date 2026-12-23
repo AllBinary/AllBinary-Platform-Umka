@@ -15,6 +15,7 @@
 
 // jclass CssElementData extends Object
 // jfield CssElementData NAME
+// jfieldref CssElementData NAME
 var CssElementData__sinit: int = 0
 var CssElementData__sv_instance: int = 0
 fn CssElementData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CssElementData__sget_instance(): int {
 }
 fn CssElementData__sset_instance(v: int): int {
     CssElementData__clinit()
-    CssElementData__sv_instance = v
+    CssElementData__sv_instance = jr_swap(CssElementData__sv_instance, v)
     return v
 }
 fn CssElementData__clinit(): int {
     if (CssElementData__sinit != 0) {
+        if (CssElementData__sinit == 2) {
+            return jr_noClassDef(jcid_CssElementData)
+        }
         return 0
     }
     CssElementData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CssElementData__sv_instance = CssElementData__new_0()
+    CssElementData__sv_instance = jr_swap(CssElementData__sv_instance, CssElementData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CssElementData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CssElementData__initFields(this: int): int {

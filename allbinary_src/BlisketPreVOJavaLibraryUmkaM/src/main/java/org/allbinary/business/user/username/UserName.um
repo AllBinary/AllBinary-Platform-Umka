@@ -15,6 +15,7 @@
 
 // jclass UserName extends Object
 // jfield UserName logUtil userName
+// jfieldref UserName logUtil userName
 var UserName__sinit: int = 0
 var UserName__sv_instance: int = 0
 fn UserName__sget_instance(): int {
@@ -23,16 +24,24 @@ fn UserName__sget_instance(): int {
 }
 fn UserName__sset_instance(v: int): int {
     UserName__clinit()
-    UserName__sv_instance = v
+    UserName__sv_instance = jr_swap(UserName__sv_instance, v)
     return v
 }
 fn UserName__clinit(): int {
     if (UserName__sinit != 0) {
+        if (UserName__sinit == 2) {
+            return jr_noClassDef(jcid_UserName)
+        }
         return 0
     }
     UserName__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UserName__sv_instance = UserName__new_0()
+    UserName__sv_instance = jr_swap(UserName__sv_instance, UserName__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        UserName__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UserName__initFields(this: int): int {
@@ -67,20 +76,22 @@ fn UserName__new_0(): int {
     return this
 }
 fn UserName__init_1(this: int, p_hashMap: int): int {
-    var l_hashMap: int = p_hashMap
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     UserName__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         UserName__uset_userName(this, jm_get_1__hS(l_hashMap, UserData__sget_USERNAME()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserName__new_1(p_hashMap: int): int {
     UserName__clinit()
@@ -92,57 +103,60 @@ fn UserName__new_1(p_hashMap: int): int {
     return this
 }
 fn UserName__m_isValid_0(this: int): int {
-        var jret_N69092: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N69102: int = 0
         for true {
-            jret_N69092 = jm_isValid_1__hS(this, UserName__uget_userName(this))
+            jret_N69102 = jm_isValid_1__hS(this, UserName__uget_userName(this))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserName__uget_logUtil(this), jr_str("Failed to validate form"), this, jr_str("isUserNameValid()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69092
+    return jr_fret(jret_N69102)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserName__m_get_0(this: int): int {
         return UserName__uget_userName(this)
 }
 fn UserName__m_isValid_1__pS(this: int, p_aUserName: int): int {
-    var l_aUserName: int = p_aUserName
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_aUserName: int = jr_lhold(1, p_aUserName)
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var jret_N69422: int = 0
+        var jret_N69440: int = 0
         for true {
-            var l_booleanFactory: int = BooleanFactory__s_getInstance_0()
+            var l_booleanFactory: int = jr_lset(3, BooleanFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_valid: int = jgetf_TRUE(l_booleanFactory)
+            var l_valid: int = jr_lset(4, jgetf_TRUE(l_booleanFactory))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(UserName__uget_logUtil(this), jr_concat(jr_str("UserName: "), l_aUserName), this, jgetf_IS_VALID(l_commonStrings))
                 if (jexc != 0) {
     break
@@ -152,7 +166,7 @@ fn UserName__m_isValid_1__pS(this: int, p_aUserName: int): int {
     break
     }
             if jt(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_aUserName, 5, UserData__sget_MAXLEN()))) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     jm_putF_3__hSOS(UserName__uget_logUtil(this), jr_str("UserName is invalid"), this, jgetf_IS_VALID(l_commonStrings))
                     if (jexc != 0) {
     break
@@ -161,7 +175,7 @@ fn UserName__m_isValid_1__pS(this: int, p_aUserName: int): int {
                 if (jexc != 0) {
     break
     }
-                l_valid = jr_keep(jgetf_FALSE(l_booleanFactory), l_valid)
+                l_valid = jr_lset(4, jr_keep(jgetf_FALSE(l_booleanFactory), l_valid))
                 if (jexc != 0) {
     break
     }
@@ -169,44 +183,44 @@ fn UserName__m_isValid_1__pS(this: int, p_aUserName: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N69422 = l_valid
+            jret_N69440 = l_valid
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(UserName__uget_logUtil(this), jr_str("Failed to validate form"), this, jgetf_IS_VALID(l_commonStrings), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return Boolean__s_valueOf_1__hZ(0)
+            return jr_fret(Boolean__s_valueOf_1__hZ(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69422
+    return jr_fret(jret_N69440)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UserName__s_getValidationInfo_1__pS(p_aUserName: int): int {
+    jr_fenter2(0, 1)
     UserName__clinit()
-    var l_aUserName: int = p_aUserName
+    var l_aUserName: int = jr_lhold(0, p_aUserName)
         if jt(jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_aUserName, 5, UserData__sget_MAXLEN()))) && jexc == 0 {
-            return jr_str("Please enter a User Name with more than 5 characters.<br/>")
+            return jr_fret(jr_str("Please enter a User Name with more than 5 characters.<br/>"))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 

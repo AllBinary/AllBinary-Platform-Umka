@@ -15,6 +15,7 @@
 
 // jclass BasicTerrainInfo extends Object
 // jfield BasicTerrainInfo angle
+// jfieldref BasicTerrainInfo angle
 var BasicTerrainInfo__sinit: int = 0
 var BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO: int = 0
 fn BasicTerrainInfo__sget_NULL_BASIC_TERRAIN_INFO(): int {
@@ -23,16 +24,24 @@ fn BasicTerrainInfo__sget_NULL_BASIC_TERRAIN_INFO(): int {
 }
 fn BasicTerrainInfo__sset_NULL_BASIC_TERRAIN_INFO(v: int): int {
     BasicTerrainInfo__clinit()
-    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = v
+    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = jr_swap(BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO, v)
     return v
 }
 fn BasicTerrainInfo__clinit(): int {
     if (BasicTerrainInfo__sinit != 0) {
+        if (BasicTerrainInfo__sinit == 2) {
+            return jr_noClassDef(jcid_BasicTerrainInfo)
+        }
         return 0
     }
     BasicTerrainInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0()))
+    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = jr_swap(BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO, BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        BasicTerrainInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicTerrainInfo__initFields(this: int): int {

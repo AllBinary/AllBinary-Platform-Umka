@@ -17,10 +17,18 @@
 var LicenseLoadingType__sinit: int = 0
 fn LicenseLoadingType__clinit(): int {
     if (LicenseLoadingType__sinit != 0) {
+        if (LicenseLoadingType__sinit == 2) {
+            return jr_noClassDef(jcid_LicenseLoadingType)
+        }
         return 0
     }
     LicenseLoadingType__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LicenseLoadingType__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LicenseLoadingType__initFields(this: int): int {

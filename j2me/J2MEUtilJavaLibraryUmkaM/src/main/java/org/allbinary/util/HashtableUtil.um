@@ -15,6 +15,7 @@
 
 // jclass HashtableUtil extends Object
 // jfield HashtableUtil enumerationUtil
+// jfieldref HashtableUtil enumerationUtil
 var HashtableUtil__sinit: int = 0
 var HashtableUtil__sv_instance: int = 0
 fn HashtableUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HashtableUtil__sget_instance(): int {
 }
 fn HashtableUtil__sset_instance(v: int): int {
     HashtableUtil__clinit()
-    HashtableUtil__sv_instance = v
+    HashtableUtil__sv_instance = jr_swap(HashtableUtil__sv_instance, v)
     return v
 }
 fn HashtableUtil__clinit(): int {
     if (HashtableUtil__sinit != 0) {
+        if (HashtableUtil__sinit == 2) {
+            return jr_noClassDef(jcid_HashtableUtil)
+        }
         return 0
     }
     HashtableUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HashtableUtil__sv_instance = HashtableUtil__new_0()
+    HashtableUtil__sv_instance = jr_swap(HashtableUtil__sv_instance, HashtableUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HashtableUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HashtableUtil__initFields(this: int): int {
@@ -63,20 +72,23 @@ fn HashtableUtil__s_getInstance_0(): int {
         return HashtableUtil__sget_instance()
 }
 fn HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable(this: int, p_fromHashtable: int, p_hashtable: int): int {
-    var l_fromHashtable: int = p_fromHashtable
-    var l_hashtable: int = p_hashtable
-        var l_enumeration: int = jm_keys_0(l_fromHashtable)
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_fromHashtable: int = jr_lhold(1, p_fromHashtable)
+    var l_hashtable: int = jr_lhold(2, p_hashtable)
+        var l_enumeration: int = jr_lset(3, jm_keys_0(l_fromHashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyCanBeNull: int = 0
-        var l_valueCanBeNull: int = 0
+        var l_keyCanBeNull: int = jr_lset(4, 0)
+        var l_valueCanBeNull: int = jr_lset(5, 0)
         for jt(jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
-            l_keyCanBeNull = jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration)
+            if jpendN > 0 { jr_safe() }
+            l_keyCanBeNull = jr_lset(4, jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration))
             if (jexc != 0) {
     break
     }
-            l_valueCanBeNull = jm_get_1__hO__xAny(l_hashtable, l_keyCanBeNull)
+            l_valueCanBeNull = jr_lset(5, jm_get_1__hO__xAny(l_hashtable, l_keyCanBeNull))
             if (jexc != 0) {
     break
     }
@@ -89,51 +101,57 @@ fn HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable(this: int, p_fromHas
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable(this: int, p_hashtable: int): int {
-    var l_hashtable: int = p_hashtable
-        var l_objectArray: int = jr_newArray(jm_size_0(l_hashtable))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+        var l_objectArray: int = jr_lset(2, jr_newArrayR(jm_size_0(l_hashtable)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_index: int = 0
-        var l_enumeration: int = jm_keys_0(l_hashtable)
+        var l_enumeration: int = jr_lset(3, jm_keys_0(l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jt(jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_objectArray, jr_postinc(&l_index), jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration))
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_objectArray
+        return jr_fret(l_objectArray)
 }
 fn HashtableUtil__m_getKeysAsList_1__pO__xABHashtable(this: int, p_hashtable: int): int {
-    var l_hashtable: int = p_hashtable
-        var l_list: int = BasicArrayListS__new_1(jm_size_0(l_hashtable))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+        var l_list: int = jr_lset(2, BasicArrayListS__new_1(jm_size_0(l_hashtable)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_enumeration: int = jm_keys_0(l_hashtable)
+        var l_enumeration: int = jr_lset(3, jm_keys_0(l_hashtable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jt(jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration)) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             jm_add_1__hU(l_list, jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil(this), l_enumeration))
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_list
+        return jr_fret(l_list)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass GenericOperatingSystem extends Object implements OperatingSystemInterface
 // jfield GenericOperatingSystem osName osArch osVersion characterSet scalable
+// jfieldref GenericOperatingSystem osName osArch osVersion characterSet
 var GenericOperatingSystem__sinit: int = 0
 fn GenericOperatingSystem__clinit(): int {
     if (GenericOperatingSystem__sinit != 0) {
+        if (GenericOperatingSystem__sinit == 2) {
+            return jr_noClassDef(jcid_GenericOperatingSystem)
+        }
         return 0
     }
     GenericOperatingSystem__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GenericOperatingSystem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GenericOperatingSystem__initFields(this: int): int {
@@ -36,60 +45,62 @@ fn GenericOperatingSystem__initFields(this: int): int {
     return 0
 }
 fn GenericOperatingSystem__init_0(this: int): int {
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GenericOperatingSystem__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_systemProperties: int = SystemProperties__s_getInstance_0()
+        var l_systemProperties: int = jr_lset(1, SystemProperties__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+        var l_stringValidationUtil: int = jr_lset(2, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_EMPTY_STRING: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        var l_EMPTY_STRING: int = jr_lset(3, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getName_0(l_systemProperties))) && jexc == 0 {
             GenericOperatingSystem__uset_osName(this, l_EMPTY_STRING)
         } else if jexc == 0 {
             GenericOperatingSystem__uset_osName(this, jm_getName_0(l_systemProperties))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getArch_0(l_systemProperties))) && jexc == 0 {
             GenericOperatingSystem__uset_osArch(this, l_EMPTY_STRING)
         } else if jexc == 0 {
             GenericOperatingSystem__uset_osArch(this, jm_getArch_0(l_systemProperties))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getVersion_0(l_systemProperties))) && jexc == 0 {
             GenericOperatingSystem__uset_osVersion(this, l_EMPTY_STRING)
         } else if jexc == 0 {
             GenericOperatingSystem__uset_osVersion(this, jm_getVersion_0(l_systemProperties))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GenericOperatingSystem__new_0(): int {
     GenericOperatingSystem__clinit()
@@ -128,50 +139,52 @@ fn GenericOperatingSystem__m_isAutoHide_0(this: int): int {
         return 0
 }
 fn GenericOperatingSystem__m_toString_0(this: int): int {
-        var l_NEW_LINE: int = jgetf_NEW_LINE(CommonSeps__s_getInstance_0())
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_NEW_LINE: int = jr_lset(2, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_osBuffer: int = StringMaker__new_0()
+        var l_osBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jr_str("Operating System Info: \n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_getName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_getArch_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, jm_getVersion_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_append_1__hS(l_osBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getCharacterSet_0(this)))
+        jm_append_1__hS(l_osBuffer, jm_toString_1__hO(jr_tmp(StringUtil__s_getInstance_0()), jm_getCharacterSet_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_osBuffer, l_NEW_LINE)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_osBuffer)
+        return jr_fret(jm_toString_0(l_osBuffer))
 }
 

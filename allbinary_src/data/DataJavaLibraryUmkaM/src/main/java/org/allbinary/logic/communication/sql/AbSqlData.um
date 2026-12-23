@@ -22,7 +22,7 @@ fn AbSqlData__sget_ANYSINGLECHARACTERMATCH(): int {
 }
 fn AbSqlData__sset_ANYSINGLECHARACTERMATCH(v: int): int {
     AbSqlData__clinit()
-    AbSqlData__sv_ANYSINGLECHARACTERMATCH = v
+    AbSqlData__sv_ANYSINGLECHARACTERMATCH = jr_swap(AbSqlData__sv_ANYSINGLECHARACTERMATCH, v)
     return v
 }
 var AbSqlData__sv_ANYMULTICHARACTERMATCH: int = 0
@@ -32,12 +32,11 @@ fn AbSqlData__sget_ANYMULTICHARACTERMATCH(): int {
 }
 fn AbSqlData__sset_ANYMULTICHARACTERMATCH(v: int): int {
     AbSqlData__clinit()
-    AbSqlData__sv_ANYMULTICHARACTERMATCH = v
+    AbSqlData__sv_ANYMULTICHARACTERMATCH = jr_swap(AbSqlData__sv_ANYMULTICHARACTERMATCH, v)
     return v
 }
-var AbSqlData__sv_MAXNUM: int = 0
+var AbSqlData__sv_MAXNUM: int = 19
 fn AbSqlData__sget_MAXNUM(): int {
-    AbSqlData__clinit()
     return AbSqlData__sv_MAXNUM
 }
 fn AbSqlData__sset_MAXNUM(v: int): int {
@@ -45,9 +44,8 @@ fn AbSqlData__sset_MAXNUM(v: int): int {
     AbSqlData__sv_MAXNUM = v
     return v
 }
-var AbSqlData__sv_MINSTRING: int = 0
+var AbSqlData__sv_MINSTRING: int = 1
 fn AbSqlData__sget_MINSTRING(): int {
-    AbSqlData__clinit()
     return AbSqlData__sv_MINSTRING
 }
 fn AbSqlData__sset_MINSTRING(v: int): int {
@@ -55,9 +53,8 @@ fn AbSqlData__sset_MINSTRING(v: int): int {
     AbSqlData__sv_MINSTRING = v
     return v
 }
-var AbSqlData__sv_MAXSTRING: int = 0
+var AbSqlData__sv_MAXSTRING: int = 255
 fn AbSqlData__sget_MAXSTRING(): int {
-    AbSqlData__clinit()
     return AbSqlData__sv_MAXSTRING
 }
 fn AbSqlData__sset_MAXSTRING(v: int): int {
@@ -65,9 +62,8 @@ fn AbSqlData__sset_MAXSTRING(v: int): int {
     AbSqlData__sv_MAXSTRING = v
     return v
 }
-var AbSqlData__sv_MAXBLOB: int = 0
+var AbSqlData__sv_MAXBLOB: int = 32000
 fn AbSqlData__sget_MAXBLOB(): int {
-    AbSqlData__clinit()
     return AbSqlData__sv_MAXBLOB
 }
 fn AbSqlData__sset_MAXBLOB(v: int): int {
@@ -77,16 +73,24 @@ fn AbSqlData__sset_MAXBLOB(v: int): int {
 }
 fn AbSqlData__clinit(): int {
     if (AbSqlData__sinit != 0) {
+        if (AbSqlData__sinit == 2) {
+            return jr_noClassDef(jcid_AbSqlData)
+        }
         return 0
     }
     AbSqlData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbSqlData__sv_ANYSINGLECHARACTERMATCH = jr_str("_")
-    AbSqlData__sv_ANYMULTICHARACTERMATCH = jr_str("%")
+    AbSqlData__sv_ANYSINGLECHARACTERMATCH = jr_swap(AbSqlData__sv_ANYSINGLECHARACTERMATCH, jr_str("_"))
+    AbSqlData__sv_ANYMULTICHARACTERMATCH = jr_swap(AbSqlData__sv_ANYMULTICHARACTERMATCH, jr_str("%"))
     AbSqlData__sv_MAXNUM = 19
     AbSqlData__sv_MINSTRING = 1
     AbSqlData__sv_MAXSTRING = 255
     AbSqlData__sv_MAXBLOB = 32000
+    if (jexc != 0 && jx0 == 0) {
+        AbSqlData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbSqlData__initFields(this: int): int {

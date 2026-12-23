@@ -15,6 +15,7 @@
 
 // jclass CollisionTypeFactory extends Object
 // jfield CollisionTypeFactory NONE DAMAGE PICKUP COLLISION
+// jfieldref CollisionTypeFactory NONE DAMAGE PICKUP COLLISION
 var CollisionTypeFactory__sinit: int = 0
 var CollisionTypeFactory__sv_SINGLETON: int = 0
 fn CollisionTypeFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn CollisionTypeFactory__sget_SINGLETON(): int {
 }
 fn CollisionTypeFactory__sset_SINGLETON(v: int): int {
     CollisionTypeFactory__clinit()
-    CollisionTypeFactory__sv_SINGLETON = v
+    CollisionTypeFactory__sv_SINGLETON = jr_swap(CollisionTypeFactory__sv_SINGLETON, v)
     return v
 }
 fn CollisionTypeFactory__clinit(): int {
     if (CollisionTypeFactory__sinit != 0) {
+        if (CollisionTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CollisionTypeFactory)
+        }
         return 0
     }
     CollisionTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CollisionTypeFactory__sv_SINGLETON = CollisionTypeFactory__new_0()
+    CollisionTypeFactory__sv_SINGLETON = jr_swap(CollisionTypeFactory__sv_SINGLETON, CollisionTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CollisionTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CollisionTypeFactory__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn ProgressEndListener__sget_instance(): int {
 }
 fn ProgressEndListener__sset_instance(v: int): int {
     ProgressEndListener__clinit()
-    ProgressEndListener__sv_instance = v
+    ProgressEndListener__sv_instance = jr_swap(ProgressEndListener__sv_instance, v)
     return v
 }
 fn ProgressEndListener__clinit(): int {
     if (ProgressEndListener__sinit != 0) {
+        if (ProgressEndListener__sinit == 2) {
+            return jr_noClassDef(jcid_ProgressEndListener)
+        }
         return 0
     }
     ProgressEndListener__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ProgressEndListener__sv_instance = ProgressEndListener__new_0()
+    ProgressEndListener__sv_instance = jr_swap(ProgressEndListener__sv_instance, ProgressEndListener__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ProgressEndListener__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProgressEndListener__initFields(this: int): int {

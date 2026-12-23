@@ -15,6 +15,7 @@
 
 // jclass HtmlMetaData extends Object
 // jfield HtmlMetaData NAME LABEL VALUE
+// jfieldref HtmlMetaData NAME LABEL VALUE
 var HtmlMetaData__sinit: int = 0
 var HtmlMetaData__sv_instance: int = 0
 fn HtmlMetaData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HtmlMetaData__sget_instance(): int {
 }
 fn HtmlMetaData__sset_instance(v: int): int {
     HtmlMetaData__clinit()
-    HtmlMetaData__sv_instance = v
+    HtmlMetaData__sv_instance = jr_swap(HtmlMetaData__sv_instance, v)
     return v
 }
 fn HtmlMetaData__clinit(): int {
     if (HtmlMetaData__sinit != 0) {
+        if (HtmlMetaData__sinit == 2) {
+            return jr_noClassDef(jcid_HtmlMetaData)
+        }
         return 0
     }
     HtmlMetaData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HtmlMetaData__sv_instance = HtmlMetaData__new_0()
+    HtmlMetaData__sv_instance = jr_swap(HtmlMetaData__sv_instance, HtmlMetaData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HtmlMetaData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HtmlMetaData__initFields(this: int): int {

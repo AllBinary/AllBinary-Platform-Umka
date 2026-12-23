@@ -15,34 +15,45 @@
 
 // jclass EmailEvent extends EventObject
 // jfield EmailEvent emailInfo userEmailEventNameData attempts
+// jfieldref EmailEvent emailInfo userEmailEventNameData
 var EmailEvent__sinit: int = 0
 fn EmailEvent__clinit(): int {
     if (EmailEvent__sinit != 0) {
+        if (EmailEvent__sinit == 2) {
+            return jr_noClassDef(jcid_EmailEvent)
+        }
         return 0
     }
     EmailEvent__sinit = 1
+    jx0 := jexc
     EventObject__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        EmailEvent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EmailEvent__initFields(this: int): int {
     return 0
 }
 fn EmailEvent__init_4(this: int, p_emailEventHandler: int, p_userEmailEventNameData: int, p_emailInfo: int, p_attempts: int): int {
-    var l_emailEventHandler: int = p_emailEventHandler
-    var l_userEmailEventNameData: int = p_userEmailEventNameData
-    var l_emailInfo: int = p_emailInfo
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_emailEventHandler: int = jr_lhold(1, p_emailEventHandler)
+    var l_userEmailEventNameData: int = jr_lhold(2, p_userEmailEventNameData)
+    var l_emailInfo: int = jr_lhold(3, p_emailInfo)
     var l_attempts: int = p_attempts
         EventObject__init_1(this, l_emailEventHandler)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         EmailEvent__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         EmailEvent__uset_userEmailEventNameData(this, l_userEmailEventNameData)
         EmailEvent__uset_emailInfo(this, l_emailInfo)
-    return 0
+    return jr_fret(0)
 }
 fn EmailEvent__new_4(p_emailEventHandler: int, p_userEmailEventNameData: int, p_emailInfo: int, p_attempts: int): int {
     EmailEvent__clinit()
@@ -65,34 +76,36 @@ fn EmailEvent__m_setAttempts_1__pI(this: int, p_attempts: int): int {
     return 0
 }
 fn EmailEvent__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("EmailEvent Log: \n"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Event Name: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(EmailEvent__uget_userEmailEventNameData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getEmailInfo_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("\nNumber of Attempts: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_getAttempts_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

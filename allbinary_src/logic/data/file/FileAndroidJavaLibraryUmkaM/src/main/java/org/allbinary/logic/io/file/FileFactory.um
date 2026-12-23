@@ -15,6 +15,7 @@
 
 // jclass FileFactory extends Object
 // jfield FileFactory context
+// jfieldref FileFactory context
 var FileFactory__sinit: int = 0
 var FileFactory__sv_SINGLETON: int = 0
 fn FileFactory__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn FileFactory__sget_SINGLETON(): int {
 }
 fn FileFactory__sset_SINGLETON(v: int): int {
     FileFactory__clinit()
-    FileFactory__sv_SINGLETON = v
+    FileFactory__sv_SINGLETON = jr_swap(FileFactory__sv_SINGLETON, v)
     return v
 }
 fn FileFactory__clinit(): int {
     if (FileFactory__sinit != 0) {
+        if (FileFactory__sinit == 2) {
+            return jr_noClassDef(jcid_FileFactory)
+        }
         return 0
     }
     FileFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FileFactory__sv_SINGLETON = FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    FileFactory__sv_SINGLETON = jr_swap(FileFactory__sv_SINGLETON, FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        FileFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileFactory__initFields(this: int): int {
@@ -65,43 +74,48 @@ fn FileFactory__s_getInstance_0(): int {
         return FileFactory__sget_SINGLETON()
 }
 fn FileFactory__m_isFile_1__pS(this: int, p_path: int): int {
-    var l_path: int = p_path
-        var jret_N69541: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_path: int = jr_lhold(1, p_path)
+        var jret_N69546: int = 0
         for true {
             jm_openFileInput_1__hS(FileFactory__uget_context(this), l_path)
             if (jexc != 0) {
     break
     }
-            jret_N69541 = 1
+            jret_N69546 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_FileNotFoundException))) {
-            var l_e: int = jexc
-            jexc = 0
-            return 0
+            var l_e: int = jr_catchTake(2)
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69541
+    return jr_fret(jret_N69546)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileFactory__m_getContext_0(this: int): int {
         return FileFactory__uget_context(this)
 }
 fn FileFactory__m_getFile_1__pS(this: int, p_filePath: int): int {
-    var l_filePath: int = p_filePath
-        return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_filePath: int = jr_lhold(1, p_filePath)
+        return jr_fret(AbFile__s_createAbFileFromRawPath_1__hS(l_filePath))
 }
 fn FileFactory__m_getInstance_2__pOS__xAbFile_String(this: int, p_file: int, p_childFilePath: int): int {
-    var l_file: int = p_file
-    var l_childFilePath: int = p_childFilePath
-        return AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+    var l_childFilePath: int = jr_lhold(2, p_childFilePath)
+        return jr_fret(AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath))
 }
 

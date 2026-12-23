@@ -22,16 +22,24 @@ fn NullRecordStore__sget_NULL_RECORD_STORE(): int {
 }
 fn NullRecordStore__sset_NULL_RECORD_STORE(v: int): int {
     NullRecordStore__clinit()
-    NullRecordStore__sv_NULL_RECORD_STORE = v
+    NullRecordStore__sv_NULL_RECORD_STORE = jr_swap(NullRecordStore__sv_NULL_RECORD_STORE, v)
     return v
 }
 fn NullRecordStore__clinit(): int {
     if (NullRecordStore__sinit != 0) {
+        if (NullRecordStore__sinit == 2) {
+            return jr_noClassDef(jcid_NullRecordStore)
+        }
         return 0
     }
     NullRecordStore__sinit = 1
+    jx0 := jexc
     RecordStore__clinit()
-    NullRecordStore__sv_NULL_RECORD_STORE = NullRecordStore__new_0()
+    NullRecordStore__sv_NULL_RECORD_STORE = jr_swap(NullRecordStore__sv_NULL_RECORD_STORE, NullRecordStore__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullRecordStore__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullRecordStore__initFields(this: int): int {

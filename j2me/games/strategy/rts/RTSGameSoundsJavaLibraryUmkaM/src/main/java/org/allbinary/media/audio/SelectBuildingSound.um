@@ -21,31 +21,41 @@ fn SelectBuildingSound__sget_soundInterface(): int {
 }
 fn SelectBuildingSound__sset_soundInterface(v: int): int {
     SelectBuildingSound__clinit()
-    SelectBuildingSound__sv_soundInterface = v
+    SelectBuildingSound__sv_soundInterface = jr_swap(SelectBuildingSound__sv_soundInterface, v)
     return v
 }
 fn SelectBuildingSound__clinit(): int {
     if (SelectBuildingSound__sinit != 0) {
+        if (SelectBuildingSound__sinit == 2) {
+            return jr_noClassDef(jcid_SelectBuildingSound)
+        }
         return 0
     }
     SelectBuildingSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    SelectBuildingSound__sv_soundInterface = SelectBuildingSound__new_0()
+    SelectBuildingSound__sv_soundInterface = jr_swap(SelectBuildingSound__sv_soundInterface, SelectBuildingSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SelectBuildingSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SelectBuildingSound__initFields(this: int): int {
     return 0
 }
 fn SelectBuildingSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/select_building.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         SelectBuildingSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SelectBuildingSound__new_0(): int {
     SelectBuildingSound__clinit()

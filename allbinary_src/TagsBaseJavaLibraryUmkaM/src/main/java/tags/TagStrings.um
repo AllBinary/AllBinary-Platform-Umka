@@ -15,6 +15,7 @@
 
 // jclass TagStrings extends Object
 // jfield TagStrings DO_START_TAG
+// jfieldref TagStrings DO_START_TAG
 var TagStrings__sinit: int = 0
 var TagStrings__sv_instance: int = 0
 fn TagStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TagStrings__sget_instance(): int {
 }
 fn TagStrings__sset_instance(v: int): int {
     TagStrings__clinit()
-    TagStrings__sv_instance = v
+    TagStrings__sv_instance = jr_swap(TagStrings__sv_instance, v)
     return v
 }
 fn TagStrings__clinit(): int {
     if (TagStrings__sinit != 0) {
+        if (TagStrings__sinit == 2) {
+            return jr_noClassDef(jcid_TagStrings)
+        }
         return 0
     }
     TagStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TagStrings__sv_instance = TagStrings__new_0()
+    TagStrings__sv_instance = jr_swap(TagStrings__sv_instance, TagStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TagStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TagStrings__initFields(this: int): int {

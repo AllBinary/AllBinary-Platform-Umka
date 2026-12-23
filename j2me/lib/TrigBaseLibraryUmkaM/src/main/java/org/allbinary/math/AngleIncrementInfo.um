@@ -15,6 +15,7 @@
 
 // jclass AngleIncrementInfo extends Object
 // jfield AngleIncrementInfo angleIncrement DOWN_FRAME UP_FRAME LEFT_FRAME RIGHT_FRAME frameUtil
+// jfieldref AngleIncrementInfo DOWN_FRAME UP_FRAME LEFT_FRAME RIGHT_FRAME frameUtil
 var AngleIncrementInfo__sinit: int = 0
 var AngleIncrementInfo__sv_INCREMENT: int = 0
 fn AngleIncrementInfo__sget_INCREMENT(): int {
@@ -23,16 +24,24 @@ fn AngleIncrementInfo__sget_INCREMENT(): int {
 }
 fn AngleIncrementInfo__sset_INCREMENT(v: int): int {
     AngleIncrementInfo__clinit()
-    AngleIncrementInfo__sv_INCREMENT = v
+    AngleIncrementInfo__sv_INCREMENT = jr_swap(AngleIncrementInfo__sv_INCREMENT, v)
     return v
 }
 fn AngleIncrementInfo__clinit(): int {
     if (AngleIncrementInfo__sinit != 0) {
+        if (AngleIncrementInfo__sinit == 2) {
+            return jr_noClassDef(jcid_AngleIncrementInfo)
+        }
         return 0
     }
     AngleIncrementInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AngleIncrementInfo__sv_INCREMENT = jr_str("Inc: ")
+    AngleIncrementInfo__sv_INCREMENT = jr_swap(AngleIncrementInfo__sv_INCREMENT, jr_str("Inc: "))
+    if (jexc != 0 && jx0 == 0) {
+        AngleIncrementInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AngleIncrementInfo__initFields(this: int): int {
@@ -43,41 +52,43 @@ fn AngleIncrementInfo__initFields(this: int): int {
     return 0
 }
 fn AngleIncrementInfo__init_1(this: int, p_angleIncrement: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     var l_angleIncrement: int = p_angleIncrement
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     AngleIncrementInfo__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         AngleIncrementInfo__uset_angleIncrement(this, l_angleIncrement)
-        var l_angleFactory: int = AngleFactory__s_getInstance_0()
+        var l_angleFactory: int = jr_lset(1, AngleFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_smallIntegerSingletonFactory: int = SmallIntegerSingletonFactory__s_getInstance_0()
+        var l_smallIntegerSingletonFactory: int = jr_lset(2, SmallIntegerSingletonFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AngleIncrementInfo__uset_DOWN_FRAME(this, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jidiv(jm_getValue_0(jgetf_DOWN(l_angleFactory)), AngleIncrementInfo__uget_angleIncrement(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AngleIncrementInfo__uset_UP_FRAME(this, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getValue_0(jgetf_UP(l_angleFactory))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AngleIncrementInfo__uset_LEFT_FRAME(this, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jidiv(jm_getValue_0(jgetf_LEFT(l_angleFactory)), AngleIncrementInfo__uget_angleIncrement(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AngleIncrementInfo__uset_RIGHT_FRAME(this, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jidiv(jm_getValue_0(jgetf_RIGHT(l_angleFactory)), AngleIncrementInfo__uget_angleIncrement(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AngleIncrementInfo__new_1(p_angleIncrement: int): int {
     AngleIncrementInfo__clinit()
@@ -89,45 +100,51 @@ fn AngleIncrementInfo__new_1(p_angleIncrement: int): int {
     return this
 }
 fn AngleIncrementInfo__m_getFrameAngle_1__pI(this: int, p_frame: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_frame: int = p_frame
-        return jm_getFrameAngle_2__hII(AngleIncrementInfo__uget_frameUtil(this), l_frame, AngleIncrementInfo__uget_angleIncrement(this))
+        return jr_fret(jm_getFrameAngle_2__hII(AngleIncrementInfo__uget_frameUtil(this), l_frame, AngleIncrementInfo__uget_angleIncrement(this)))
 }
 fn AngleIncrementInfo__m_getAngleIncrement_0(this: int): int {
         return AngleIncrementInfo__uget_angleIncrement(this)
 }
 fn AngleIncrementInfo__m_toString_0(this: int): int {
-        return jm_toString_0(jm_appendshort_1__hI(jm_append_1__hS(StringMaker__new_0(), AngleIncrementInfo__sget_INCREMENT()), AngleIncrementInfo__uget_angleIncrement(this)))
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        return jr_fret(jm_toString_0(jm_appendshort_1__hI(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), AngleIncrementInfo__sget_INCREMENT()), AngleIncrementInfo__uget_angleIncrement(this))))
 }
 fn AngleIncrementInfo__m_getClosestGeneralDirection_1__pI(this: int, p_angle: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_angle: int = p_angle
-        var l_closestDirection: int = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 360)
+        var l_closestDirection: int = jr_lset(1, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 360))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ji(jm_intValue_0(AngleIncrementInfo__uget_UP_FRAME(this)) - l_angle) < ji(jm_intValue_0(l_closestDirection) - l_angle))) && jexc == 0 {
-            l_closestDirection = AngleIncrementInfo__uget_UP_FRAME(this)
+            l_closestDirection = jr_lset(1, AngleIncrementInfo__uget_UP_FRAME(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ji(jm_intValue_0(AngleIncrementInfo__uget_DOWN_FRAME(this)) - l_angle) < ji(jm_intValue_0(l_closestDirection) - l_angle))) && jexc == 0 {
-            l_closestDirection = AngleIncrementInfo__uget_DOWN_FRAME(this)
+            l_closestDirection = jr_lset(1, AngleIncrementInfo__uget_DOWN_FRAME(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ji(jm_intValue_0(AngleIncrementInfo__uget_LEFT_FRAME(this)) - l_angle) < ji(jm_intValue_0(l_closestDirection) - l_angle))) && jexc == 0 {
-            l_closestDirection = AngleIncrementInfo__uget_LEFT_FRAME(this)
+            l_closestDirection = jr_lset(1, AngleIncrementInfo__uget_LEFT_FRAME(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(ji(jm_intValue_0(AngleIncrementInfo__uget_RIGHT_FRAME(this)) - l_angle) < ji(jm_intValue_0(l_closestDirection) - l_angle))) && jexc == 0 {
-            l_closestDirection = AngleIncrementInfo__uget_RIGHT_FRAME(this)
+            l_closestDirection = jr_lset(1, AngleIncrementInfo__uget_RIGHT_FRAME(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_intValue_0(l_closestDirection)
+        return jr_fret(jm_intValue_0(l_closestDirection))
 }
 

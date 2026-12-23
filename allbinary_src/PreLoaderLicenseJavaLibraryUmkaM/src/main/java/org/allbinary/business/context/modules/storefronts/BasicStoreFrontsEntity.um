@@ -15,13 +15,22 @@
 
 // jclass BasicStoreFrontsEntity extends InitSql
 // jfield BasicStoreFrontsEntity logUtil tableName
+// jfieldref BasicStoreFrontsEntity logUtil tableName
 var BasicStoreFrontsEntity__sinit: int = 0
 fn BasicStoreFrontsEntity__clinit(): int {
     if (BasicStoreFrontsEntity__sinit != 0) {
+        if (BasicStoreFrontsEntity__sinit == 2) {
+            return jr_noClassDef(jcid_BasicStoreFrontsEntity)
+        }
         return 0
     }
     BasicStoreFrontsEntity__sinit = 1
+    jx0 := jexc
     InitSql__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicStoreFrontsEntity__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicStoreFrontsEntity__initFields(this: int): int {
@@ -36,19 +45,21 @@ fn BasicStoreFrontsEntity__initFields(this: int): int {
     return 0
 }
 fn BasicStoreFrontsEntity__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         InitSql__init_1(this, UserDbInitInfo__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicStoreFrontsEntity__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTable_1__hS(this, BasicStoreFrontsEntity__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicStoreFrontsEntity__new_0(): int {
     BasicStoreFrontsEntity__clinit()
@@ -60,34 +71,36 @@ fn BasicStoreFrontsEntity__new_0(): int {
     return this
 }
 fn BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
-        var l_keysAndValues: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
+        var l_keysAndValues: int = jr_lset(2, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSS(l_keysAndValues, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_storeHashMap: int = InitSql__m_getRow_1__hO__xHashMap(this, l_keysAndValues)
+        var l_storeHashMap: int = jr_lset(3, InitSql__m_getRow_1__hO__xHashMap(this, l_keysAndValues))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_storeHashMap == 0)) {
             jthrow(Exception__new_1(jr_concat(jr_str("No Such Store: "), l_name)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil(this), jr_concat(jr_str("StoreFront: "), jm_toString_0(l_storeHashMap)), this, jr_str("getStore()"))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(jr_tmp(BasicStoreFrontsEntity__uget_logUtil(this)), jr_concat(jr_str("StoreFront: "), jm_toString_0(l_storeHashMap)), this, jr_str("getStore()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return BasicStoreFront__new_1(l_storeHashMap)
+        return jr_fret(BasicStoreFront__new_1(l_storeHashMap))
 }
 

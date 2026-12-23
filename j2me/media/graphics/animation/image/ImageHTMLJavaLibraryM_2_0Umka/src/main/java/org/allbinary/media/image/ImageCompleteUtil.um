@@ -15,6 +15,7 @@
 
 // jclass ImageCompleteUtil extends Object
 // jfield ImageCompleteUtil ISREADY COMPLETE
+// jfieldref ImageCompleteUtil ISREADY COMPLETE
 var ImageCompleteUtil__sinit: int = 0
 var ImageCompleteUtil__sv_instance: int = 0
 fn ImageCompleteUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImageCompleteUtil__sget_instance(): int {
 }
 fn ImageCompleteUtil__sset_instance(v: int): int {
     ImageCompleteUtil__clinit()
-    ImageCompleteUtil__sv_instance = v
+    ImageCompleteUtil__sv_instance = jr_swap(ImageCompleteUtil__sv_instance, v)
     return v
 }
 fn ImageCompleteUtil__clinit(): int {
     if (ImageCompleteUtil__sinit != 0) {
+        if (ImageCompleteUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCompleteUtil)
+        }
         return 0
     }
     ImageCompleteUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0()
+    ImageCompleteUtil__sv_instance = jr_swap(ImageCompleteUtil__sv_instance, ImageCompleteUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageCompleteUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCompleteUtil__initFields(this: int): int {
@@ -72,51 +81,53 @@ fn ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String(this: int, p_image: i
     return 0
 }
 fn ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper(this: int, p_image: int, p_name: int, p_timeDelayHelper: int): int {
-    var l_image: int = p_image
-    var l_name: int = p_name
-    var l_timeDelayHelper: int = p_timeDelayHelper
-        var l_playnImage: int = l_image
-        var l_playnCoreImage: int = jm_getImage_0(l_playnImage)
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+    var l_name: int = jr_lhold(2, p_name)
+    var l_timeDelayHelper: int = jr_lhold(3, p_timeDelayHelper)
+        var l_playnImage: int = jr_lset(4, l_image)
+        var l_playnCoreImage: int = jr_lset(5, jm_getImage_0(l_playnImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jb(jt(jnot(jm_isReady_0(l_playnCoreImage))) || jt(jb(jladd(jm_width_0(l_playnCoreImage), jm_height_0(l_playnCoreImage)) <= 0)))) && jexc == 0 {
+        if jt(jb(jt(jnot(jm_isReady_0(l_playnCoreImage))) || jt(jb(jladd(jr_tmp(jm_width_0(l_playnCoreImage)), jm_height_0(l_playnCoreImage)) <= 0)))) && jexc == 0 {
             jm_handleTimeout_1__hS(this, l_name)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isReady_0(l_image))) && jexc == 0 {
             jm_init_1__hU(l_image, jm_getImage_0(l_image))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(jm_isReady_0(l_image))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Waiting for Not Ready Image: "), jm_getName_0(l_image)), this, ImageCompleteUtil__uget_ISREADY(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(6, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        PreLogUtil__s_put_3__hSOS(jr_concat(ImageCompleteUtil__uget_COMPLETE(this), jm_getName_0(l_image)), this, jgetf_SUCCESS(l_commonStrings))
+        PreLogUtil__s_put_3__hSOS(jr_concat(jr_tmp(ImageCompleteUtil__uget_COMPLETE(this)), jm_getName_0(l_image)), this, jgetf_SUCCESS(l_commonStrings))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 1
+        return jr_fret(1)
 }
 fn ImageCompleteUtil__m_handleTimeout_1__pS(this: int, p_name: int): int {
     var l_name: int = p_name

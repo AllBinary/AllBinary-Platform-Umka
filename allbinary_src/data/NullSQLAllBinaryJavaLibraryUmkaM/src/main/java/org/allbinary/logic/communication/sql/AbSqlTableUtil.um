@@ -15,6 +15,7 @@
 
 // jclass AbSqlTableUtil extends Object
 // jfield AbSqlTableUtil TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
+// jfieldref AbSqlTableUtil TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
 var AbSqlTableUtil__sinit: int = 0
 var AbSqlTableUtil__sv_instance: int = 0
 fn AbSqlTableUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AbSqlTableUtil__sget_instance(): int {
 }
 fn AbSqlTableUtil__sset_instance(v: int): int {
     AbSqlTableUtil__clinit()
-    AbSqlTableUtil__sv_instance = v
+    AbSqlTableUtil__sv_instance = jr_swap(AbSqlTableUtil__sv_instance, v)
     return v
 }
 fn AbSqlTableUtil__clinit(): int {
     if (AbSqlTableUtil__sinit != 0) {
+        if (AbSqlTableUtil__sinit == 2) {
+            return jr_noClassDef(jcid_AbSqlTableUtil)
+        }
         return 0
     }
     AbSqlTableUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbSqlTableUtil__sv_instance = AbSqlTableUtil__new_0()
+    AbSqlTableUtil__sv_instance = jr_swap(AbSqlTableUtil__sv_instance, AbSqlTableUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AbSqlTableUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbSqlTableUtil__initFields(this: int): int {
@@ -79,36 +88,40 @@ fn AbSqlTableUtil__s_getInstance_0(): int {
         return AbSqlTableUtil__sget_instance()
 }
 fn AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable(this: int, p_abSqlTable: int): int {
-    var l_abSqlTable: int = p_abSqlTable
-        var l_tableName: int = jm_getTableName_0(l_abSqlTable)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_abSqlTable: int = jr_lhold(1, p_abSqlTable)
+        var l_tableName: int = jr_lset(2, jm_getTableName_0(l_abSqlTable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL(this), l_tableName), jr_str(" Backup Failed"))
+        return jr_fret(jr_concatF(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL(this), l_tableName), jr_str(" Backup Failed"), 1, 0))
 }
 fn AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion(this: int, p_abSqlTable: int, p_portion: int): int {
-    var l_abSqlTable: int = p_abSqlTable
-    var l_portion: int = p_portion
-        var l_tableName: int = jm_getTableName_0(l_abSqlTable)
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_abSqlTable: int = jr_lhold(2, p_abSqlTable)
+    var l_portion: int = jr_lhold(3, p_portion)
+        var l_tableName: int = jr_lset(4, jm_getTableName_0(l_abSqlTable))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_TABLE_LABEL(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_tableName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" Restoration Failed"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

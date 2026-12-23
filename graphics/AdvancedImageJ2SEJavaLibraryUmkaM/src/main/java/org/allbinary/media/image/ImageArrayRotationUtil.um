@@ -15,6 +15,7 @@
 
 // jclass ImageArrayRotationUtil extends Object
 // jfield ImageArrayRotationUtil logUtil commonStrings TOTAL_ANGLE
+// jfieldref ImageArrayRotationUtil logUtil commonStrings TOTAL_ANGLE
 var ImageArrayRotationUtil__sinit: int = 0
 var ImageArrayRotationUtil__sv_instance: int = 0
 fn ImageArrayRotationUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImageArrayRotationUtil__sget_instance(): int {
 }
 fn ImageArrayRotationUtil__sset_instance(v: int): int {
     ImageArrayRotationUtil__clinit()
-    ImageArrayRotationUtil__sv_instance = v
+    ImageArrayRotationUtil__sv_instance = jr_swap(ImageArrayRotationUtil__sv_instance, v)
     return v
 }
 fn ImageArrayRotationUtil__clinit(): int {
     if (ImageArrayRotationUtil__sinit != 0) {
+        if (ImageArrayRotationUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageArrayRotationUtil)
+        }
         return 0
     }
     ImageArrayRotationUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageArrayRotationUtil__sv_instance = ImageArrayRotationUtil__new_0()
+    ImageArrayRotationUtil__sv_instance = jr_swap(ImageArrayRotationUtil__sv_instance, ImageArrayRotationUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageArrayRotationUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageArrayRotationUtil__initFields(this: int): int {
@@ -71,50 +80,53 @@ fn ImageArrayRotationUtil__s_getInstance_0(): int {
         return ImageArrayRotationUtil__sget_instance()
 }
 fn ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor(this: int, p_imageProcessorInput: int, p_input: int, p_visitor: int): int {
-    var l_imageProcessorInput: int = p_imageProcessorInput
-    var l_input: int = p_input
-    var l_visitor: int = p_visitor
-        var l_totalAngle: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_imageProcessorInput: int = jr_lhold(1, p_imageProcessorInput)
+    var l_input: int = jr_lhold(2, p_input)
+    var l_visitor: int = jr_lhold(3, p_visitor)
+        var l_totalAngle: int = jr_lset(4, 0)
         if jt(jb(l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this)))) && jexc == 0 {
-            l_totalAngle = Integer__s_valueOf_1__hI((-90))
+            l_totalAngle = jr_lset(4, Integer__s_valueOf_1__hI((-90)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jb(l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this)))) && jexc == 0 {
-            l_totalAngle = Integer__s_valueOf_1__hI(90)
+            l_totalAngle = jr_lset(4, Integer__s_valueOf_1__hI(90))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            l_totalAngle = Integer__s_valueOfString_1(l_input)
+            l_totalAngle = jr_lset(4, Integer__s_valueOfString_1(l_input))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_generatedBufferedImage: int = 0
-        var l_bufferedImageArray: int = jm_getBufferedImageArray_0(l_imageProcessorInput)
+        var l_generatedBufferedImage: int = jr_lset(5, 0)
+        var l_bufferedImageArray: int = jr_lset(6, jm_getBufferedImageArray_0(l_imageProcessorInput))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68485: bool = true
+            var jfirst_N68499: bool = true
             for true {
-                if (!jfirst_N68485) {
+                if (!jfirst_N68499) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68485 = false
+                jfirst_N68499 = false
                 if (!jt(jb(l_index < jr_alen(l_bufferedImageArray))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil(this), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE(this), jr_strOf(l_totalAngle)), this, jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
-            l_generatedBufferedImage = jm_getRotatedImage_2__hOI(ImageJ2SERotationUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_intValue_0(l_totalAngle))
+            l_generatedBufferedImage = jr_lset(5, jm_getRotatedImage_2__hOI(jr_tmp(ImageJ2SERotationUtil__s_getInstance_0()), jr_tmp(jr_aget(l_bufferedImageArray, l_index)), jm_intValue_0(l_totalAngle)))
             if (jexc != 0) {
     break
     }
@@ -125,8 +137,8 @@ fn ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageP
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

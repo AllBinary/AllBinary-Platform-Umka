@@ -15,33 +15,44 @@
 
 // jclass NativeLibraryHelperWrapper extends Object
 // jfield NativeLibraryHelperWrapper libraryName loader anyType
+// jfieldref NativeLibraryHelperWrapper libraryName loader anyType
 var NativeLibraryHelperWrapper__sinit: int = 0
 fn NativeLibraryHelperWrapper__clinit(): int {
     if (NativeLibraryHelperWrapper__sinit != 0) {
+        if (NativeLibraryHelperWrapper__sinit == 2) {
+            return jr_noClassDef(jcid_NativeLibraryHelperWrapper)
+        }
         return 0
     }
     NativeLibraryHelperWrapper__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NativeLibraryHelperWrapper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NativeLibraryHelperWrapper__initFields(this: int): int {
     return 0
 }
 fn NativeLibraryHelperWrapper__init_1(this: int, p_libraryName: int): int {
-    var l_libraryName: int = p_libraryName
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_libraryName: int = jr_lhold(1, p_libraryName)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     NativeLibraryHelperWrapper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setLibraryName_1__hS(this, l_libraryName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NativeLibraryHelperWrapper__new_1(p_libraryName: int): int {
     NativeLibraryHelperWrapper__clinit()
@@ -53,67 +64,73 @@ fn NativeLibraryHelperWrapper__new_1(p_libraryName: int): int {
     return this
 }
 fn NativeLibraryHelperWrapper__m_load_0(this: int): int {
-        var l_params: int = jr_newArray(1)
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var l_params: int = jr_lset(1, jr_newArrayR(1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_params, 0, jm_getLibraryName_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_classes: int = jr_newArray(1)
+        var l_classes: int = jr_lset(2, jr_newArrayR(1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(l_classes, 0, jr_classNameOf(jm_getLibraryName_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NativeLibraryHelperWrapper__uset_loader(this, NativeLibraryClassLoader__new_1(jm_getClassLoader_0(jr_classNameOf(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_myClass: int = jm_loadClass_1__hS(NativeLibraryHelperWrapper__uget_loader(this), jr_str("dynamic.NativeLibraryHelper"))
+        var l_myClass: int = jr_lset(3, jm_loadClass_1__hS(NativeLibraryHelperWrapper__uget_loader(this), jr_str("dynamic.NativeLibraryHelper")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_constructor: int = jm_getConstructor_1__hA(l_myClass, l_classes)
+        var l_constructor: int = jr_lset(4, jm_getConstructor_1__hA(l_myClass, l_classes))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NativeLibraryHelperWrapper__uset_anyType(this, jm_newInstance_1__hA(l_constructor, l_params))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(5, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_method: int = jm_getMethod_2__hSN(jr_classNameOf(NativeLibraryHelperWrapper__uget_anyType(this)), jgetf_LOAD(l_commonStrings), 0)
+        var l_method: int = jr_lset(6, jm_getMethod_2__hSN(jr_classNameOf(NativeLibraryHelperWrapper__uget_anyType(this)), jgetf_LOAD(l_commonStrings), 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_invoke_2__hON(l_method, NativeLibraryHelperWrapper__uget_anyType(this), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NativeLibraryHelperWrapper__m_unload_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         NativeLibraryHelperWrapper__uset_anyType(this, 0)
         NativeLibraryHelperWrapper__uset_loader(this, 0)
         System__s_gc_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         System__s_gc_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NativeLibraryHelperWrapper__m_toString_0(this: int): int {
-        return jr_concat(jr_str("Library: "), jm_getLibraryName_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_concat(jr_str("Library: "), jm_getLibraryName_0(this)))
 }
 fn NativeLibraryHelperWrapper__m_getLibraryName_0(this: int): int {
         return NativeLibraryHelperWrapper__uget_libraryName(this)

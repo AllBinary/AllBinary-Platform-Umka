@@ -22,16 +22,24 @@ fn ImageCompleteUtil__sget_instance(): int {
 }
 fn ImageCompleteUtil__sset_instance(v: int): int {
     ImageCompleteUtil__clinit()
-    ImageCompleteUtil__sv_instance = v
+    ImageCompleteUtil__sv_instance = jr_swap(ImageCompleteUtil__sv_instance, v)
     return v
 }
 fn ImageCompleteUtil__clinit(): int {
     if (ImageCompleteUtil__sinit != 0) {
+        if (ImageCompleteUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCompleteUtil)
+        }
         return 0
     }
     ImageCompleteUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0()
+    ImageCompleteUtil__sv_instance = jr_swap(ImageCompleteUtil__sv_instance, ImageCompleteUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageCompleteUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCompleteUtil__initFields(this: int): int {

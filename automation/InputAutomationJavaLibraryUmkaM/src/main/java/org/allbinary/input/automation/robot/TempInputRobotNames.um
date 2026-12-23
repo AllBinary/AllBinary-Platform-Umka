@@ -22,7 +22,7 @@ fn TempInputRobotNames__sget_LOW_NAME(): int {
 }
 fn TempInputRobotNames__sset_LOW_NAME(v: int): int {
     TempInputRobotNames__clinit()
-    TempInputRobotNames__sv_LOW_NAME = v
+    TempInputRobotNames__sv_LOW_NAME = jr_swap(TempInputRobotNames__sv_LOW_NAME, v)
     return v
 }
 var TempInputRobotNames__sv_SYS_NAME: int = 0
@@ -32,7 +32,7 @@ fn TempInputRobotNames__sget_SYS_NAME(): int {
 }
 fn TempInputRobotNames__sset_SYS_NAME(v: int): int {
     TempInputRobotNames__clinit()
-    TempInputRobotNames__sv_SYS_NAME = v
+    TempInputRobotNames__sv_SYS_NAME = jr_swap(TempInputRobotNames__sv_SYS_NAME, v)
     return v
 }
 var TempInputRobotNames__sv_DX_NAME: int = 0
@@ -42,18 +42,26 @@ fn TempInputRobotNames__sget_DX_NAME(): int {
 }
 fn TempInputRobotNames__sset_DX_NAME(v: int): int {
     TempInputRobotNames__clinit()
-    TempInputRobotNames__sv_DX_NAME = v
+    TempInputRobotNames__sv_DX_NAME = jr_swap(TempInputRobotNames__sv_DX_NAME, v)
     return v
 }
 fn TempInputRobotNames__clinit(): int {
     if (TempInputRobotNames__sinit != 0) {
+        if (TempInputRobotNames__sinit == 2) {
+            return jr_noClassDef(jcid_TempInputRobotNames)
+        }
         return 0
     }
     TempInputRobotNames__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TempInputRobotNames__sv_LOW_NAME = jr_str("Low Level")
-    TempInputRobotNames__sv_SYS_NAME = jr_str("System Drivers")
-    TempInputRobotNames__sv_DX_NAME = jr_str("DirectX")
+    TempInputRobotNames__sv_LOW_NAME = jr_swap(TempInputRobotNames__sv_LOW_NAME, jr_str("Low Level"))
+    TempInputRobotNames__sv_SYS_NAME = jr_swap(TempInputRobotNames__sv_SYS_NAME, jr_str("System Drivers"))
+    TempInputRobotNames__sv_DX_NAME = jr_swap(TempInputRobotNames__sv_DX_NAME, jr_str("DirectX"))
+    if (jexc != 0 && jx0 == 0) {
+        TempInputRobotNames__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TempInputRobotNames__initFields(this: int): int {

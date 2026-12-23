@@ -15,6 +15,7 @@
 
 // jclass DrawVerticalStringUtil extends Object
 // jfield DrawVerticalStringUtil EMPTY_STRING anchor charHeight offsetY offsetXArray
+// jfieldref DrawVerticalStringUtil EMPTY_STRING offsetXArray
 var DrawVerticalStringUtil__sinit: int = 0
 var DrawVerticalStringUtil__sv_instance: int = 0
 fn DrawVerticalStringUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DrawVerticalStringUtil__sget_instance(): int {
 }
 fn DrawVerticalStringUtil__sset_instance(v: int): int {
     DrawVerticalStringUtil__clinit()
-    DrawVerticalStringUtil__sv_instance = v
+    DrawVerticalStringUtil__sv_instance = jr_swap(DrawVerticalStringUtil__sv_instance, v)
     return v
 }
 fn DrawVerticalStringUtil__clinit(): int {
     if (DrawVerticalStringUtil__sinit != 0) {
+        if (DrawVerticalStringUtil__sinit == 2) {
+            return jr_noClassDef(jcid_DrawVerticalStringUtil)
+        }
         return 0
     }
     DrawVerticalStringUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DrawVerticalStringUtil__sv_instance = DrawVerticalStringUtil__new_0()
+    DrawVerticalStringUtil__sv_instance = jr_swap(DrawVerticalStringUtil__sv_instance, DrawVerticalStringUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DrawVerticalStringUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DrawVerticalStringUtil__initFields(this: int): int {
@@ -71,19 +80,21 @@ fn DrawVerticalStringUtil__s_getInstance_0(): int {
         return DrawVerticalStringUtil__sget_instance()
 }
 fn DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String(this: int, p_graphics: int, p_string: int): int {
-    var l_graphics: int = p_graphics
-    var l_string: int = p_string
-        var l_openGLFeatureUtil: int = OpenGLFeatureUtil__s_getInstance_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+    var l_string: int = jr_lhold(2, p_string)
+        var l_openGLFeatureUtil: int = jr_lset(3, OpenGLFeatureUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_font: int = jm_getFont_0(l_graphics)
+        var l_font: int = jr_lset(4, jm_getFont_0(l_graphics))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DrawVerticalStringUtil__uset_charHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DrawVerticalStringUtil__uset_offsetY(this, 0)
         if jt(J2MEUtil__s_isHTML_0()) && jexc == 0 {
@@ -95,32 +106,33 @@ fn DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String(this: in
                 DrawVerticalStringUtil__uset_offsetY(this, ji(2 + (jidiv(ji(DrawVerticalStringUtil__uget_charHeight(this) * 2), 3))))
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_length_0(l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_aChar: int = 0
-        var l_offsetXArray: int = jr_newArray(l_size)
+        var l_offsetXArray: int = jr_lset(5, jr_newArray(l_size))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = ji(l_size - 1)
-            var jfirst_N69207: bool = true
+            var jfirst_N69217: bool = true
             for true {
-                if (!jfirst_N69207) {
+                if (!jfirst_N69217) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69207 = false
+                jfirst_N69217 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_aChar = jm_charAt_1__hI(l_string, l_index)
             if (jexc != 0) {
     break
@@ -137,33 +149,36 @@ fn DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String(this: in
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DrawVerticalStringUtil__uset_offsetXArray(this, l_offsetXArray)
-    return 0
+    return jr_fret(0)
 }
 fn DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_int(this: int, p_graphics: int, p_string: int, p_x: int, p_y: int, p_anchor: int): int {
-    var l_graphics: int = p_graphics
-    var l_string: int = p_string
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+    var l_string: int = jr_lhold(2, p_string)
     var l_x: int = p_x
     var l_y: int = p_y
     var l_anchor: int = p_anchor
         var l_size: int = jm_length_0(l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_aChar: int = 0
         {
             var l_index: int = ji(l_size - 1)
-            var jfirst_N69623: bool = true
+            var jfirst_N69641: bool = true
             for true {
-                if (!jfirst_N69623) {
+                if (!jfirst_N69641) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69623 = false
+                jfirst_N69641 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             l_aChar = jm_charAt_1__hI(l_string, l_index)
             if (jexc != 0) {
     break
@@ -175,20 +190,22 @@ fn DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_i
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int(this: int, p_graphics: int, p_string: int, p_offset: int, p_length: int, p_x: int, p_y: int): int {
-    var l_graphics: int = p_graphics
-    var l_string: int = p_string
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+    var l_string: int = jr_lhold(2, p_string)
     var l_offset: int = p_offset
     var l_length: int = p_length
     var l_x: int = p_x
     var l_y: int = p_y
         var l_width: int = (jishr(jm_substringWidth_3__hSII(jm_getFont_0(l_graphics), l_string, l_offset, l_length), 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
             jm_drawSubstring_6__hSIIIII(l_graphics, l_string, l_offset, l_length, ji(l_x - l_width), l_y, DrawVerticalStringUtil__uget_anchor(this))
@@ -198,37 +215,39 @@ fn DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_i
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Exception: stringLength: ")), jm_length_0(l_string)), jr_str(" offset: ")), l_offset), jr_str(" currentLength: ")), l_length)), this, jr_str("drawCenterString"))
+            var l_e: int = jr_catchTake(3)
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jr_tmp(jm_append_1__hS(StringMaker__new_0(), jr_str("Exception: stringLength: "))), jm_length_0(l_string)), jr_str(" offset: ")), l_offset), jr_str(" currentLength: ")), l_length)), this, jr_str("drawCenterString"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_int_int(this: int, p_graphics: int, p_stringArray: int, p_maxWidth: int, p_x: int, p_y: int): int {
-    var l_graphics: int = p_graphics
-    var l_stringArray: int = p_stringArray
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+    var l_stringArray: int = jr_lhold(2, p_stringArray)
     var l_maxWidth: int = p_maxWidth
     var l_x: int = p_x
     var l_y: int = p_y
         var l_extraLines: int = 0
         {
             var l_index: int = 0
-            var jfirst_N70612: bool = true
+            var jfirst_N70648: bool = true
             for true {
-                if (!jfirst_N70612) {
+                if (!jfirst_N70648) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70612 = false
+                jfirst_N70648 = false
                 if (!jt(jb(l_index < jr_alen(l_stringArray))) || jexc != 0) {
                     break
                 }
-            var l_string: int = jr_aget(l_stringArray, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_string: int = jr_lset(3, jr_aget(l_stringArray, l_index))
             if (jexc != 0) {
     break
     }
@@ -255,11 +274,13 @@ fn DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_
     break
     }
                 for jt(jb(l_offset < l_size)) {
+                    if jpendN > 0 { jr_safe() }
                     if jt(jb(ji(l_offset + l_currentLength) > l_size)) {
                         l_currentLength = ji(l_size - l_offset)
                     }
                     if jt(jb(ji(l_offset + l_currentLength) != l_size)) {
                         for jt(jb(jt(jb(l_currentLength > 0)) && jt(jb(jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji(l_offset + l_currentLength)) != 32)))) && jexc == 0 {
+                            if jpendN > 0 { jr_safe() }
                             l_currentLength = ji(l_currentLength - 1)
                         }
                         if (jexc != 0) {
@@ -284,8 +305,8 @@ fn DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

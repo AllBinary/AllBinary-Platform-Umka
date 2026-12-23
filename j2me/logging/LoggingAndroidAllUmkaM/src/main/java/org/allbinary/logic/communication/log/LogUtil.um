@@ -15,6 +15,7 @@
 
 // jclass LogUtil extends Object
 // jfield LogUtil commonSeps logFormatUtil LABEL
+// jfieldref LogUtil commonSeps logFormatUtil LABEL
 var LogUtil__sinit: int = 0
 var LogUtil__sv_instance: int = 0
 fn LogUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LogUtil__sget_instance(): int {
 }
 fn LogUtil__sset_instance(v: int): int {
     LogUtil__clinit()
-    LogUtil__sv_instance = v
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, v)
     return v
 }
 fn LogUtil__clinit(): int {
     if (LogUtil__sinit != 0) {
+        if (LogUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LogUtil)
+        }
         return 0
     }
     LogUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogUtil__sv_instance = LogUtil__new_0()
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, LogUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogUtil__initFields(this: int): int {
@@ -75,87 +84,97 @@ fn LogUtil__new_0(): int {
     return this
 }
 fn LogUtil__m_putL_1__pO__xLog(this: int, p_log: int): int {
-    var l_log: int = p_log
-        var l_specialMessage: int = jm_getSpecialMessage_0(l_log)
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_log: int = jr_lhold(1, p_log)
+        var l_specialMessage: int = jr_lset(2, jm_getSpecialMessage_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_anyType: int = jm_getObject_0(l_log)
+        var l_anyType: int = jr_lset(3, jm_getObject_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_functionName: int = jm_getFunctionName_0(l_log)
+        var l_functionName: int = jr_lset(4, jm_getFunctionName_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_exception: int = jm_getThrowable_0(l_log)
+        var l_exception: int = jr_lset(5, jm_getThrowable_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_4__hSOSO__xString_Any_String_Any(this, l_specialMessage, l_anyType, l_functionName, l_exception)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogUtil__m_putF_3__pSOS__xString_Any_String(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
         jm_put_4__hSOSU(this, l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogUtil__m_putFS_3__pSSS(this: int, p_specialMessage: int, p_string: int, p_functionName: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_string: int = p_string
-    var l_functionName: int = p_functionName
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_string: int = jr_lhold(2, p_string)
+    var l_functionName: int = jr_lhold(3, p_functionName)
         jm_putS_4__hSSSU(this, l_specialMessage, l_string, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int, p_exception: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
-        var l_className: int = LogUtil__uget_LABEL(this)
-        l_className = jr_newString1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_classNameOf(l_anyType)), jgetf_COLON(LogUtil__uget_commonSeps(this))), Integer__s_toHexString_1__hI(jm_hashCode_1__hO__xAny(TsUtil__s_getInstance_0(), l_anyType)))))
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_specialMessage: int = jr_lhold(2, p_specialMessage)
+    var l_anyType: int = jr_lhold(3, p_anyType)
+    var l_functionName: int = jr_lhold(4, p_functionName)
+    var l_exception: int = jr_lhold(5, p_exception)
+        var l_className: int = jr_lset(6, LogUtil__uget_LABEL(this))
+        l_className = jr_lset(6, jr_newString1(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_classNameOf(l_anyType)), jgetf_COLON(LogUtil__uget_commonSeps(this)))), Integer__s_toHexString_1__hI(jm_hashCode_1__hO__xAny(TsUtil__s_getInstance_0(), l_anyType))))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_message: int = jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage, l_exception)
+        var l_message: int = jr_lset(7, jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage, l_exception))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_i_2__hSS(jgetf_Log(android__sget_util()), LogUtil__uget_LABEL(this), l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogUtil__m_putS_4__pSSSO__xString_String_String_Any(this: int, p_specialMessage: int, p_string: int, p_functionName: int, p_exception: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_string: int = p_string
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
-        var l_className: int = LogUtil__uget_LABEL(this)
-        l_className = jr_newString1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_string), jgetf_COLON(LogUtil__uget_commonSeps(this))), Integer__s_toHexString_1__hI(jm_hashCode_1__hS(TsUtil__s_getInstance_0(), l_string)))))
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_specialMessage: int = jr_lhold(2, p_specialMessage)
+    var l_string: int = jr_lhold(3, p_string)
+    var l_functionName: int = jr_lhold(4, p_functionName)
+    var l_exception: int = jr_lhold(5, p_exception)
+        var l_className: int = jr_lset(6, LogUtil__uget_LABEL(this))
+        l_className = jr_lset(6, jr_newString1(jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), l_string), jgetf_COLON(LogUtil__uget_commonSeps(this)))), Integer__s_toHexString_1__hI(jm_hashCode_1__hS(TsUtil__s_getInstance_0(), l_string))))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_message: int = jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage, l_exception)
+        var l_message: int = jr_lset(7, jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage, l_exception))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_i_2__hSS(jgetf_Log(android__sget_util()), LogUtil__uget_LABEL(this), l_message)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

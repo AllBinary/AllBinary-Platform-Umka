@@ -17,10 +17,18 @@
 var NoAccelerometerSensor__sinit: int = 0
 fn NoAccelerometerSensor__clinit(): int {
     if (NoAccelerometerSensor__sinit != 0) {
+        if (NoAccelerometerSensor__sinit == 2) {
+            return jr_noClassDef(jcid_NoAccelerometerSensor)
+        }
         return 0
     }
     NoAccelerometerSensor__sinit = 1
+    jx0 := jexc
     AllBinaryOrientationSensor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NoAccelerometerSensor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoAccelerometerSensor__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn ItemIndexDx__sget_instance(): int {
 }
 fn ItemIndexDx__sset_instance(v: int): int {
     ItemIndexDx__clinit()
-    ItemIndexDx__sv_instance = v
+    ItemIndexDx__sv_instance = jr_swap(ItemIndexDx__sv_instance, v)
     return v
 }
 fn ItemIndexDx__clinit(): int {
     if (ItemIndexDx__sinit != 0) {
+        if (ItemIndexDx__sinit == 2) {
+            return jr_noClassDef(jcid_ItemIndexDx)
+        }
         return 0
     }
     ItemIndexDx__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ItemIndexDx__sv_instance = ItemIndexDx__new_0()
+    ItemIndexDx__sv_instance = jr_swap(ItemIndexDx__sv_instance, ItemIndexDx__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ItemIndexDx__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ItemIndexDx__initFields(this: int): int {

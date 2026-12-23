@@ -22,7 +22,7 @@ fn CategoryRequestHelperFactory__sget_CLASSNAME(): int {
 }
 fn CategoryRequestHelperFactory__sset_CLASSNAME(v: int): int {
     CategoryRequestHelperFactory__clinit()
-    CategoryRequestHelperFactory__sv_CLASSNAME = v
+    CategoryRequestHelperFactory__sv_CLASSNAME = jr_swap(CategoryRequestHelperFactory__sv_CLASSNAME, v)
     return v
 }
 var CategoryRequestHelperFactory__sv_FACTORYNAME: int = 0
@@ -32,17 +32,25 @@ fn CategoryRequestHelperFactory__sget_FACTORYNAME(): int {
 }
 fn CategoryRequestHelperFactory__sset_FACTORYNAME(v: int): int {
     CategoryRequestHelperFactory__clinit()
-    CategoryRequestHelperFactory__sv_FACTORYNAME = v
+    CategoryRequestHelperFactory__sv_FACTORYNAME = jr_swap(CategoryRequestHelperFactory__sv_FACTORYNAME, v)
     return v
 }
 fn CategoryRequestHelperFactory__clinit(): int {
     if (CategoryRequestHelperFactory__sinit != 0) {
+        if (CategoryRequestHelperFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CategoryRequestHelperFactory)
+        }
         return 0
     }
     CategoryRequestHelperFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CategoryRequestHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.CategoryRequestHelper")
-    CategoryRequestHelperFactory__sv_FACTORYNAME = jr_str("CategoryRequestHelperFactory")
+    CategoryRequestHelperFactory__sv_CLASSNAME = jr_swap(CategoryRequestHelperFactory__sv_CLASSNAME, jr_str("admin.taghelpers.CategoryRequestHelper"))
+    CategoryRequestHelperFactory__sv_FACTORYNAME = jr_swap(CategoryRequestHelperFactory__sv_FACTORYNAME, jr_str("CategoryRequestHelperFactory"))
+    if (jexc != 0 && jx0 == 0) {
+        CategoryRequestHelperFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CategoryRequestHelperFactory__initFields(this: int): int {
@@ -69,8 +77,10 @@ fn CategoryRequestHelperFactory__new_0(): int {
     return this
 }
 fn CategoryRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
-        return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(CategoryRequestHelperFactory__uget_FACTORYNAME(this), CategoryRequestHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
+        return jr_fret(HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(CategoryRequestHelperFactory__uget_FACTORYNAME(this), CategoryRequestHelperFactory__uget_CLASSNAME(this), l_hashMap, l_pageContext))
 }
 

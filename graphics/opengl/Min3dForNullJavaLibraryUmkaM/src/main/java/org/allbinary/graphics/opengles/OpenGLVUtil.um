@@ -22,16 +22,24 @@ fn OpenGLVUtil__sget_instance(): int {
 }
 fn OpenGLVUtil__sset_instance(v: int): int {
     OpenGLVUtil__clinit()
-    OpenGLVUtil__sv_instance = v
+    OpenGLVUtil__sv_instance = jr_swap(OpenGLVUtil__sv_instance, v)
     return v
 }
 fn OpenGLVUtil__clinit(): int {
     if (OpenGLVUtil__sinit != 0) {
+        if (OpenGLVUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLVUtil)
+        }
         return 0
     }
     OpenGLVUtil__sinit = 1
+    jx0 := jexc
     OpenGLVUtilBase__clinit()
-    OpenGLVUtil__sv_instance = OpenGLVUtil__new_0()
+    OpenGLVUtil__sv_instance = jr_swap(OpenGLVUtil__sv_instance, OpenGLVUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLVUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLVUtil__initFields(this: int): int {

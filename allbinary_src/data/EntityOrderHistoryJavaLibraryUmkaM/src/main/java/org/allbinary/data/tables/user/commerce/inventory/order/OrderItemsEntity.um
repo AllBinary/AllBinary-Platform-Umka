@@ -15,13 +15,22 @@
 
 // jclass OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface
 // jfield OrderItemsEntity logUtil basicItemData tableName
+// jfieldref OrderItemsEntity logUtil basicItemData tableName
 var OrderItemsEntity__sinit: int = 0
 fn OrderItemsEntity__clinit(): int {
     if (OrderItemsEntity__sinit != 0) {
+        if (OrderItemsEntity__sinit == 2) {
+            return jr_noClassDef(jcid_OrderItemsEntity)
+        }
         return 0
     }
     OrderItemsEntity__sinit = 1
+    jx0 := jexc
     AbSqlBean__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OrderItemsEntity__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OrderItemsEntity__initFields(this: int): int {
@@ -40,19 +49,21 @@ fn OrderItemsEntity__initFields(this: int): int {
     return 0
 }
 fn OrderItemsEntity__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         AbSqlBean__init_1(this, HistoryDbInitInfo__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OrderItemsEntity__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTableName_1__hS(this, OrderItemsEntity__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsEntity__new_0(): int {
     OrderItemsEntity__clinit()
@@ -64,34 +75,36 @@ fn OrderItemsEntity__new_0(): int {
     return this
 }
 fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userName: int, p_order: int): int {
-    var l_userName: int = p_userName
-    var l_order: int = p_order
-        var l_vector: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+    var l_userName: int = jr_lhold(1, p_userName)
+    var l_order: int = jr_lhold(2, p_order)
+        var l_vector: int = jr_lset(3, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_basket: int = jm_getBasket_0(l_order)
+            var l_basket: int = jr_lset(4, jm_getBasket_0(l_order))
             if (jexc != 0) {
     break
     }
-            var l_items: int = jm_getIds_0(l_basket)
+            var l_items: int = jr_lset(5, jm_getIds_0(l_basket))
             if (jexc != 0) {
     break
     }
-            var l_ZERO_STRING: int = jgetf_ZERO_STRING(TableDataFactory__s_getInstance_0())
+            var l_ZERO_STRING: int = jr_lset(6, jgetf_ZERO_STRING(TableDataFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_EMPTY_STRING: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            var l_EMPTY_STRING: int = jr_lset(7, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_inventoryEntity: int = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+            var l_inventoryEntity: int = jr_lset(8, jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_itemsArray: int = jm_toArray_0(l_items)
+            var l_itemsArray: int = jr_lset(9, jm_toArray_0(l_items))
             if (jexc != 0) {
     break
     }
@@ -101,24 +114,25 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
     }
             {
                 var l_i: int = 0
-                var jfirst_N79562: bool = true
+                var jfirst_N79602: bool = true
                 for true {
-                    if (!jfirst_N79562) {
+                    if (!jfirst_N79602) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N79562 = false
+                    jfirst_N79602 = false
                     if (!jt(jb(l_i < l_itemsSize))) {
                         break
                     }
-                var l_item: int = jr_aget(l_itemsArray, l_i)
+                if jpendN > 0 { jr_safe() }
+                var l_item: int = jr_lset(10, jr_cast(jr_aget(l_itemsArray, l_i), jccid_String))
                 if (jexc != 0) {
     break
     }
-                var l_itemInterface: int = jm_getItem_1__hS(l_inventoryEntity, l_item)
+                var l_itemInterface: int = jr_lset(11, jm_getItem_1__hS(l_inventoryEntity, l_item))
                 if (jexc != 0) {
     break
     }
-                l_vector = jr_keep(BasicArrayListD__new_0(), l_vector)
+                l_vector = jr_lset(3, jr_keep(BasicArrayListD__new_0(), l_vector))
                 if (jexc != 0) {
     break
     }
@@ -303,8 +317,8 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(OrderItemsEntity__uget_logUtil(this), jr_concat(jr_str("Command Success Added: "), jr_strOfLong(jm_size_0(l_items))), this, OrderItemsEntity__uget_INSERT(this))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(OrderItemsEntity__uget_logUtil(this)), jr_concatF(jr_str("Command Success Added: "), jr_strOfLong(jm_size_0(l_items)), 0, 1), this, OrderItemsEntity__uget_INSERT(this))
                 if (jexc != 0) {
     break
     }
@@ -315,33 +329,34 @@ fn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface(this: int, p_userNa
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jr_concat(jr_str("Command Failed: "), jm_toString_0(l_vector)), this, OrderItemsEntity__uget_INSERT(this), l_e)
+            var l_e: int = jr_catchTake(12)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_put_4__hSOSU(jr_tmp(OrderItemsEntity__uget_logUtil(this)), jr_concat(jr_str("Command Failed: "), jm_toString_0(l_vector)), this, OrderItemsEntity__uget_INSERT(this), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsEntity__m_setStatus_3__pSSS(this: int, p_orderId: int, p_groupId: int, p_status: int): int {
-    var l_orderId: int = p_orderId
-    var l_groupId: int = p_groupId
-    var l_status: int = p_status
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_orderId: int = jr_lhold(1, p_orderId)
+    var l_groupId: int = jr_lhold(2, p_groupId)
+    var l_status: int = jr_lhold(3, p_status)
         for true {
-            var l_whereHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_whereHashMap: int = jr_lset(4, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_updateHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_updateHashMap: int = jr_lset(5, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -364,28 +379,29 @@ fn OrderItemsEntity__m_setStatus_3__pSSS(this: int, p_orderId: int, p_groupId: i
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(6)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings(this)), this, jr_str("setStatus"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int {
-    var l_orderId: int = p_orderId
-        var jret_N82372: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_orderId: int = jr_lhold(1, p_orderId)
+        var jret_N82515: int = 0
         for true {
-            var l_itemStatusVector: int = AbSqlBean__m_getColumnWhere_3__hSSS(this, OrderHistoryData__sget_STATUS(), OrderData__sget_ID(), l_orderId)
+            var l_itemStatusVector: int = jr_lset(2, AbSqlBean__m_getColumnWhere_3__hSSS(this, OrderHistoryData__sget_STATUS(), OrderData__sget_ID(), l_orderId))
             if (jexc != 0) {
     break
     }
@@ -395,21 +411,22 @@ fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int
     }
             {
                 var l_index: int = 0
-                var jfirst_N82518: bool = true
+                var jfirst_N82663: bool = true
                 for true {
-                    if (!jfirst_N82518) {
+                    if (!jfirst_N82663) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N82518 = false
+                    jfirst_N82663 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_status: int = jm_get_1__hI(l_itemStatusVector, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_status: int = jr_lset(3, jr_cast(jm_get_1__hI(l_itemStatusVector, l_index), jccid_String))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) != 0)) && jexc == 0 {
-                    jret_N82372 = 0
+                    jret_N82515 = 0
                     if (jexc == 0) {
     jexc = -1
     }
@@ -423,44 +440,45 @@ fn OrderItemsEntity__m_isEverythingShipped_1__pS(this: int, p_orderId: int): int
             if (jexc != 0) {
     break
     }
-            jret_N82372 = 1
+            jret_N82515 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings(this)), this, jr_str("isEverythingShipped"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N82372
+    return jr_fret(jret_N82515)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
-    var l_orderId: int = p_orderId
-        var jret_N82952: int = 0
+    jr_fenter2(0, 11)
+    jr_lhold(0, this)
+    var l_orderId: int = jr_lhold(1, p_orderId)
+        var jret_N83107: int = 0
         for true {
-            var l_basketReview: int = BasketReview__new_0()
+            var l_basketReview: int = jr_lset(2, BasketReview__new_0())
             if (jexc != 0) {
     break
     }
-            var l_keyValues: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_keyValues: int = jr_lset(3, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -468,20 +486,20 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
             if (jexc != 0) {
     break
     }
-            var l_items: int = AbSqlBean__m_getRows_1__hO__xHashMap(this, l_keyValues)
+            var l_items: int = jr_lset(4, AbSqlBean__m_getRows_1__hO__xHashMap(this, l_keyValues))
             if (jexc != 0) {
     break
     }
-            var l_entryData: int = EntryData__s_getInstance_0()
+            var l_entryData: int = jr_lset(5, EntryData__s_getInstance_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(jt(jb(l_items != 0)) && jt(jb(jm_size_0(l_items) > 0)))) && jexc == 0 {
-                var l_EMPTY_STRING: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+                var l_EMPTY_STRING: int = jr_lset(6, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
                 if (jexc != 0) {
     break
     }
-                var l_itemsArray: int = jm_toArray_0(l_items)
+                var l_itemsArray: int = jr_lset(7, jm_toArray_0(l_items))
                 if (jexc != 0) {
     break
     }
@@ -491,16 +509,17 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
     }
                 {
                     var l_i: int = 0
-                    var jfirst_N83412: bool = true
+                    var jfirst_N83578: bool = true
                     for true {
-                        if (!jfirst_N83412) {
+                        if (!jfirst_N83578) {
                             l_i = ji(l_i + 1)
                         }
-                        jfirst_N83412 = false
+                        jfirst_N83578 = false
                         if (!jt(jb(l_i < l_itemsSize))) {
                             break
                         }
-                    var l_itemHashMap: int = jr_aget(l_itemsArray, l_i)
+                    if jpendN > 0 { jr_safe() }
+                    var l_itemHashMap: int = jr_lset(8, jr_cast(jr_aget(l_itemsArray, l_i), jccid_HashMap))
                     if (jexc != 0) {
     break
     }
@@ -536,7 +555,7 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
                     if (jexc != 0) {
     break
     }
-                    var l_item: int = Item__new_1(l_itemHashMap)
+                    var l_item: int = jr_lset(9, Item__new_1(l_itemHashMap))
                     if (jexc != 0) {
     break
     }
@@ -549,13 +568,13 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N82952 = l_basketReview
+                jret_N83107 = l_basketReview
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else if jexc == 0 {
-                jret_N82952 = 0
+                jret_N83107 = 0
                 if (jexc == 0) {
     jexc = -1
     }
@@ -567,419 +586,426 @@ fn OrderItemsEntity__m_getBasketReview_1__pS(this: int, p_orderId: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(10)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil(this), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings(this)), this, jr_str("getBasketReview"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N82952
+    return jr_fret(jret_N83107)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsEntity__m_createTableStatement_0(this: int): int {
-        var l_entryData: int = EntryData__s_getInstance_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_entryData: int = jr_lset(2, EntryData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("CREATE TABLE "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderItemsEntity__uget_tableName(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" ("))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_ID(l_entryData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderData__sget_ID())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingMethodData__sget_GROUP())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, UserData__sget_USERNAME())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NAME(StoreFrontData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_ID(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NUMBER(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_NEWORUSED(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SUMMARY(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DISTRIBUTOR(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_IDUSEDBYDISTRIBUTOR(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_PRODUCEDBY(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_PRODUCTIONDATE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_STARTPRODUCTIONDATE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DESCRIPTION(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_KEYWORDS(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_CATEGORY(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_TYPE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SMALLIMAGE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MEDIUMIMAGE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_LARGEIMAGE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_WEIGHT(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_PRICE(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" VARCHAR(20) NOT NULL,"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_COMMENT(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_CUSTOMS(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_DOWNLOADS(OrderItemsEntity__uget_basicItemData(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingMethodData__sget_COST())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_TAX())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingAddressData__sget_NAME())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingAddressData__sget_STREET())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingAddressData__sget_CITY())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingAddressData__sget_STATE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingAddressData__sget_CODE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingAddressData__sget_COUNTRY())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, ShippingMethodData__sget_NAME())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_SPECIAL(l_entryData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" VARCHAR(255) ,"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_STATUS())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_CANCELINFO())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_CANCELTYPE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_SHIPPEDDATE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" BIGINT(19) UNSIGNED ,"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_ORDERDATE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(OrderItemsEntity__uget_sqlTypeStrings(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_TRANSDATE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" BIGINT(19) UNSIGNED ,"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, OrderHistoryData__sget_CANCELDATE())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(" BIGINT(19) UNSIGNED ,"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("PRIMARY KEY("))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_ID(l_entryData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str(") )"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn OrderItemsEntity__m_createTable_0(this: int): int {
-        return AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(AbSqlBean__m_createTable_1__hS(this, jm_createTableStatement_0(this)))
 }
 fn OrderItemsEntity__m_dropTable_0(this: int): int {
-        return AbSqlBean__m_dropTable_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(AbSqlBean__m_dropTable_0(this))
 }
 fn OrderItemsEntity__m_insert_1__pO__xBasicArrayList(this: int, p_values: int): int {
-    var l_values: int = p_values
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_values: int = jr_lhold(1, p_values)
         AbSqlBean__m_insert_1__hO__xBasicArrayList(this, l_values)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass CommonStrings extends Object
 // jfield CommonStrings EMPTY CREATE_IMAGE PLEASE_WAIT PLEASE_WAIT_FOR_SERVER PERIODS LOADING CONSTRUCTOR START END EXCEPTION EXCEPTION_LABEL CLEANUP INIT CLOSE UP DOWN LEFT RIGHT DIRECTION_NAME CREATE REMOVE UPDATE DELETE delete LOAD SAVE ADD DROP INSERT VISIT START_METHOD_NAME END_METHOD_NAME GET PROCESS GET_INSTANCE GET_LIST RUN START_RUNNABLE RUNNING END_RUNNABLE DISABLE ENABLE SUCCESS FAILURE NOT_IMPLEMENTED UNKNOWN ON_EVENT IS_VALID TOSTRING ADD_LISTENER REMOVE_LISTENER SIZE
+// jfieldref CommonStrings EMPTY CREATE_IMAGE PLEASE_WAIT PLEASE_WAIT_FOR_SERVER PERIODS LOADING CONSTRUCTOR START END EXCEPTION EXCEPTION_LABEL CLEANUP INIT CLOSE UP DOWN LEFT RIGHT DIRECTION_NAME CREATE REMOVE UPDATE DELETE delete LOAD SAVE ADD DROP INSERT VISIT START_METHOD_NAME END_METHOD_NAME GET PROCESS GET_INSTANCE GET_LIST RUN START_RUNNABLE RUNNING END_RUNNABLE DISABLE ENABLE SUCCESS FAILURE NOT_IMPLEMENTED UNKNOWN ON_EVENT IS_VALID TOSTRING ADD_LISTENER REMOVE_LISTENER SIZE
 var CommonStrings__sinit: int = 0
 var CommonStrings__sv_instance: int = 0
 fn CommonStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommonStrings__sget_instance(): int {
 }
 fn CommonStrings__sset_instance(v: int): int {
     CommonStrings__clinit()
-    CommonStrings__sv_instance = v
+    CommonStrings__sv_instance = jr_swap(CommonStrings__sv_instance, v)
     return v
 }
 fn CommonStrings__clinit(): int {
     if (CommonStrings__sinit != 0) {
+        if (CommonStrings__sinit == 2) {
+            return jr_noClassDef(jcid_CommonStrings)
+        }
         return 0
     }
     CommonStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommonStrings__sv_instance = CommonStrings__new_0()
+    CommonStrings__sv_instance = jr_swap(CommonStrings__sv_instance, CommonStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommonStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommonStrings__initFields(this: int): int {
@@ -108,7 +117,7 @@ fn CommonStrings__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    CommonStrings__uset_DIRECTION_NAME(this, jr_arrayOf([]int{CommonStrings__uget_DOWN(this), CommonStrings__uget_LEFT(this), CommonStrings__uget_RIGHT(this), CommonStrings__uget_UP(this)}))
+    CommonStrings__uset_DIRECTION_NAME(this, jr_arrayOfR([]int{CommonStrings__uget_DOWN(this), CommonStrings__uget_LEFT(this), CommonStrings__uget_RIGHT(this), CommonStrings__uget_UP(this)}))
     if (jexc != 0) {
         return 0
     }

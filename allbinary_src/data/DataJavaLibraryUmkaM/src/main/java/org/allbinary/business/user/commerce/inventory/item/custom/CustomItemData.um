@@ -22,16 +22,24 @@ fn CustomItemData__sget_PACKAGE(): int {
 }
 fn CustomItemData__sset_PACKAGE(v: int): int {
     CustomItemData__clinit()
-    CustomItemData__sv_PACKAGE = v
+    CustomItemData__sv_PACKAGE = jr_swap(CustomItemData__sv_PACKAGE, v)
     return v
 }
 fn CustomItemData__clinit(): int {
     if (CustomItemData__sinit != 0) {
+        if (CustomItemData__sinit == 2) {
+            return jr_noClassDef(jcid_CustomItemData)
+        }
         return 0
     }
     CustomItemData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CustomItemData__sv_PACKAGE = jr_str("CUSTOMITEM_PACKAGE")
+    CustomItemData__sv_PACKAGE = jr_swap(CustomItemData__sv_PACKAGE, jr_str("CUSTOMITEM_PACKAGE"))
+    if (jexc != 0 && jx0 == 0) {
+        CustomItemData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CustomItemData__initFields(this: int): int {

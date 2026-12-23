@@ -15,6 +15,7 @@
 
 // jclass TransformInfoData extends Object
 // jfield TransformInfoData PARENT MAPPED NAME DESCRIPTION CATEGORY OBJECTFILENAME OBJECT OBJECTCONFIGFILENAME OBJECTCONFIG TEMPLATEFILENAME TEMPLATE DATAFILENAME DATA LABEL OWNER PARTIAL
+// jfieldref TransformInfoData PARENT MAPPED NAME DESCRIPTION CATEGORY OBJECTFILENAME OBJECT OBJECTCONFIGFILENAME OBJECTCONFIG TEMPLATEFILENAME TEMPLATE DATAFILENAME DATA LABEL OWNER PARTIAL
 var TransformInfoData__sinit: int = 0
 var TransformInfoData__sv_instance: int = 0
 fn TransformInfoData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TransformInfoData__sget_instance(): int {
 }
 fn TransformInfoData__sset_instance(v: int): int {
     TransformInfoData__clinit()
-    TransformInfoData__sv_instance = v
+    TransformInfoData__sv_instance = jr_swap(TransformInfoData__sv_instance, v)
     return v
 }
 fn TransformInfoData__clinit(): int {
     if (TransformInfoData__sinit != 0) {
+        if (TransformInfoData__sinit == 2) {
+            return jr_noClassDef(jcid_TransformInfoData)
+        }
         return 0
     }
     TransformInfoData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TransformInfoData__sv_instance = TransformInfoData__new_0()
+    TransformInfoData__sv_instance = jr_swap(TransformInfoData__sv_instance, TransformInfoData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TransformInfoData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformInfoData__initFields(this: int): int {

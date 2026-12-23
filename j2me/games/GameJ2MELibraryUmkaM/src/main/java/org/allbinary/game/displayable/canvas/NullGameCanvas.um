@@ -23,7 +23,7 @@ fn NullGameCanvas__sget_instance(): int {
 }
 fn NullGameCanvas__sset_instance(v: int): int {
     NullGameCanvas__clinit()
-    NullGameCanvas__sv_instance = v
+    NullGameCanvas__sv_instance = jr_swap(NullGameCanvas__sv_instance, v)
     return v
 }
 var NullGameCanvas__sv_NO_GAME: int = 0
@@ -33,12 +33,11 @@ fn NullGameCanvas__sget_NO_GAME(): int {
 }
 fn NullGameCanvas__sset_NO_GAME(v: int): int {
     NullGameCanvas__clinit()
-    NullGameCanvas__sv_NO_GAME = v
+    NullGameCanvas__sv_NO_GAME = jr_swap(NullGameCanvas__sv_NO_GAME, v)
     return v
 }
-var NullGameCanvas__sv_TYPE: int = 0
+var NullGameCanvas__sv_TYPE: int = 1
 fn NullGameCanvas__sget_TYPE(): int {
-    NullGameCanvas__clinit()
     return NullGameCanvas__sv_TYPE
 }
 fn NullGameCanvas__sset_TYPE(v: int): int {
@@ -48,13 +47,21 @@ fn NullGameCanvas__sset_TYPE(v: int): int {
 }
 fn NullGameCanvas__clinit(): int {
     if (NullGameCanvas__sinit != 0) {
+        if (NullGameCanvas__sinit == 2) {
+            return jr_noClassDef(jcid_NullGameCanvas)
+        }
         return 0
     }
     NullGameCanvas__sinit = 1
+    jx0 := jexc
     AllBinaryGameCanvas__clinit()
-    NullGameCanvas__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
-    NullGameCanvas__sv_NO_GAME = jr_str("No Background Game")
+    NullGameCanvas__sv_instance = jr_swap(NullGameCanvas__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    NullGameCanvas__sv_NO_GAME = jr_swap(NullGameCanvas__sv_NO_GAME, jr_str("No Background Game"))
     NullGameCanvas__sv_TYPE = 1
+    if (jexc != 0 && jx0 == 0) {
+        NullGameCanvas__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullGameCanvas__initFields(this: int): int {
@@ -65,39 +72,39 @@ fn NullGameCanvas__initFields(this: int): int {
     return 0
 }
 fn NullGameCanvas__s_createNull_0(): int {
+    jr_fenter2(0, 1)
     NullGameCanvas__clinit()
-        var jret_N83383: int = 0
+        var jret_N83408: int = 0
         for true {
-            jret_N83383 = NullGameCanvas__new_1(AllBinaryGameLayerManager__s_getNullInstance_0())
+            jret_N83408 = NullGameCanvas__new_1(AllBinaryGameLayerManager__s_getNullInstance_0())
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            jm_put_4__hSSSU(LogUtil__s_getInstance_0(), jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), jr_str("NullGameCanvas"), jgetf_GET_INSTANCE(CommonStrings__s_getInstance_0()), l_e)
+            var l_e: int = jr_catchTake(0)
+            jm_put_4__hSSSU(jr_tmp(LogUtil__s_getInstance_0()), jr_tmp(jgetf_EXCEPTION(CommonStrings__s_getInstance_0())), jr_str("NullGameCanvas"), jgetf_GET_INSTANCE(CommonStrings__s_getInstance_0()), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(RuntimeException__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N83383
+    return jr_fret(jret_N83408)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullGameCanvas__s_getInstance_0(): int {
     NullGameCanvas__clinit()
-        if jt(jb(NullGameCanvas__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(NullGameCanvas__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             NullGameCanvas__sset_instance(NullGameCanvas__s_createNull_0())
             if (jexc != 0) {
     return 0
@@ -109,37 +116,40 @@ fn NullGameCanvas__s_getInstance_0(): int {
         return NullGameCanvas__sget_instance()
 }
 fn NullGameCanvas__s_createCanvas_1__pO(p_gameLayerManager: int): int {
+    jr_fenter2(0, 2)
     NullGameCanvas__clinit()
-    var l_gameLayerManager: int = p_gameLayerManager
-        var l_nullGameCanvas: int = NullGameCanvas__new_1(l_gameLayerManager)
+    var l_gameLayerManager: int = jr_lhold(0, p_gameLayerManager)
+        var l_nullGameCanvas: int = jr_lset(1, NullGameCanvas__new_1(l_gameLayerManager))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setInitialized_1__hZ(l_nullGameCanvas, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTitle_1__hS(l_nullGameCanvas, NullGameCanvas__sget_NO_GAME())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_nullGameCanvas
+        return jr_fret(l_nullGameCanvas)
 }
 fn NullGameCanvas__init_1(this: int, p_gameLayerManager: int): int {
-    var l_gameLayerManager: int = p_gameLayerManager
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_gameLayerManager: int = jr_lhold(1, p_gameLayerManager)
         AllBinaryGameCanvas__init_5(this, NullCommandListener__sget_NULL_COMMAND_LISTENER(), l_gameLayerManager, NoHighScoresFactory__s_getInstance_0(), BasicBuildGameInitializerFactory__sget_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(), 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         NullGameCanvas__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AllBinaryGameCanvas__m_setWait_1__hI(this, 1200)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullGameCanvas__new_1(p_gameLayerManager: int): int {
     NullGameCanvas__clinit()
@@ -162,30 +172,36 @@ fn NullGameCanvas__m_isRunning_0(this: int): int {
         return NullGameCanvas__uget_runningNull(this)
 }
 fn NullGameCanvas__m_pause_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setPaused_1__hZ(this, 1)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullGameCanvas__m_unPause_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_setPaused_1__hZ(this, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullGameCanvas__m_initCommands_1__pO__xCommandListener(this: int, p_cmdListener: int): int {
-    var l_cmdListener: int = p_cmdListener
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_cmdListener: int = jr_lhold(1, p_cmdListener)
         jm_removeAllCommands_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullGameCanvas__m_buildGameInit_1__pZ(this: int, p_isProgress: int): int {
     var l_isProgress: int = p_isProgress
@@ -196,6 +212,8 @@ fn NullGameCanvas__m_draw_1__pO__xGraphics(this: int, p_graphics: int): int {
     return 0
 }
 fn NullGameCanvas__m_run_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         for true {
             jm_putF_3__hSOS(NullGameCanvas__uget_logUtil(this), jgetf_START_RUNNABLE(NullGameCanvas__uget_commonStrings(this)), this, jgetf_RUN(NullGameCanvas__uget_commonStrings(this)))
             if (jexc != 0) {
@@ -208,17 +226,16 @@ fn NullGameCanvas__m_run_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(NullGameCanvas__uget_logUtil(this), jgetf_EXCEPTION(NullGameCanvas__uget_commonStrings(this)), this, jgetf_RUN(NullGameCanvas__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn NullGameCanvas__m_getType_0(this: int): int {
         return NullGameCanvas__sget_TYPE()

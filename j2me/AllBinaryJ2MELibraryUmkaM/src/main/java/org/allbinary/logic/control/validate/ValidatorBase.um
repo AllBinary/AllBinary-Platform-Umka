@@ -22,16 +22,24 @@ fn ValidatorBase__sget_instance(): int {
 }
 fn ValidatorBase__sset_instance(v: int): int {
     ValidatorBase__clinit()
-    ValidatorBase__sv_instance = v
+    ValidatorBase__sv_instance = jr_swap(ValidatorBase__sv_instance, v)
     return v
 }
 fn ValidatorBase__clinit(): int {
     if (ValidatorBase__sinit != 0) {
+        if (ValidatorBase__sinit == 2) {
+            return jr_noClassDef(jcid_ValidatorBase)
+        }
         return 0
     }
     ValidatorBase__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ValidatorBase__sv_instance = ValidatorBase__new_0()
+    ValidatorBase__sv_instance = jr_swap(ValidatorBase__sv_instance, ValidatorBase__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ValidatorBase__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ValidatorBase__initFields(this: int): int {
@@ -62,15 +70,23 @@ fn ValidatorBase__new_0(): int {
     return this
 }
 fn ValidatorBase__m_isValid_0(this: int): int {
-        return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
 }
 fn ValidatorBase__m_validationInfo_0(this: int): int {
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
 }
 fn ValidatorBase__m_toHashtable_0(this: int): int {
-        return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
 }
 fn ValidatorBase__m_toList_0(this: int): int {
-        return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
 }
 

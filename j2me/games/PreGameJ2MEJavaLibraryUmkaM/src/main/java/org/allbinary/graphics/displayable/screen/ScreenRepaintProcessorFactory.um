@@ -22,16 +22,24 @@ fn ScreenRepaintProcessorFactory__sget_instance(): int {
 }
 fn ScreenRepaintProcessorFactory__sset_instance(v: int): int {
     ScreenRepaintProcessorFactory__clinit()
-    ScreenRepaintProcessorFactory__sv_instance = v
+    ScreenRepaintProcessorFactory__sv_instance = jr_swap(ScreenRepaintProcessorFactory__sv_instance, v)
     return v
 }
 fn ScreenRepaintProcessorFactory__clinit(): int {
     if (ScreenRepaintProcessorFactory__sinit != 0) {
+        if (ScreenRepaintProcessorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ScreenRepaintProcessorFactory)
+        }
         return 0
     }
     ScreenRepaintProcessorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ScreenRepaintProcessorFactory__sv_instance = ScreenRepaintProcessorFactory__new_0()
+    ScreenRepaintProcessorFactory__sv_instance = jr_swap(ScreenRepaintProcessorFactory__sv_instance, ScreenRepaintProcessorFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ScreenRepaintProcessorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ScreenRepaintProcessorFactory__initFields(this: int): int {
@@ -62,15 +70,17 @@ fn ScreenRepaintProcessorFactory__new_0(): int {
     return this
 }
 fn ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable(this: int, p_displayable: int): int {
-    var l_displayable: int = p_displayable
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_displayable: int = jr_lhold(1, p_displayable)
         if jt(jnot(J2MEUtil__s_isJ2ME_0())) && jexc == 0 {
-            return ScreenRepaintProcessor__new_1(l_displayable)
+            return jr_fret(ScreenRepaintProcessor__new_1(l_displayable))
         } else if jexc == 0 {
-            return Processor__s_getInstance_0()
+            return jr_fret(Processor__s_getInstance_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

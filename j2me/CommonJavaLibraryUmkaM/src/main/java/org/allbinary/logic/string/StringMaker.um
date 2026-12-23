@@ -3,13 +3,22 @@
 
 // jclass StringMaker extends Object
 // jfield StringMaker charArray currentLength
+// jfieldref StringMaker charArray
 var StringMaker__sinit: int = 0
 fn StringMaker__clinit(): int {
     if (StringMaker__sinit != 0) {
+        if (StringMaker__sinit == 2) {
+            return jr_noClassDef(jcid_StringMaker)
+        }
         return 0
     }
     StringMaker__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StringMaker__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StringMaker__initFields(this: int): int {
@@ -40,53 +49,60 @@ fn StringMaker__new_0(): int {
     return this
 }
 fn StringMaker__m_append_1__pS(this: int, p_string: int): int {
-    var l_string: int = p_string
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_string: int = jr_lhold(1, p_string)
         var l_stringLength: int = jm_length_0(l_string)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + l_stringLength))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_getChars_4__hIIAI(l_string, 0, l_stringLength, StringMaker__uget_charArray(this), StringMaker__uget_currentLength(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + l_stringLength))
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendchar_1__pC(this: int, p_c: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_c: int = p_c
         jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 1))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), l_c)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendCharArray_3__pAII__xcharA_int_int(this: int, p_charArray: int, p_start: int, p_end: int): int {
-    var l_charArray: int = p_charArray
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_charArray: int = jr_lhold(1, p_charArray)
     var l_start: int = p_start
     var l_end: int = p_end
         jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + (ji(l_end - l_start))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = l_start
-            var jfirst_N67341: bool = true
+            var jfirst_N67359: bool = true
             for true {
-                if (!jfirst_N67341) {
+                if (!jfirst_N67359) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N67341 = false
+                jfirst_N67359 = false
                 if (!jt(jb(l_index < l_end))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), jr_aget(l_charArray, l_index))
             if (jexc != 0) {
     break
@@ -94,127 +110,141 @@ fn StringMaker__m_appendCharArray_3__pAII__xcharA_int_int(this: int, p_charArray
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendbyte_1__pI(this: int, p_b: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_b: int = p_b
         jm_append_1__hS(this, jr_strOfLong(l_b))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendshort_1__pI(this: int, p_b: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_b: int = p_b
         jm_append_1__hS(this, jr_strOfLong(l_b))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendint_1__pI(this: int, p_i: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_i: int = p_i
         jm_append_1__hS(this, jr_strOfLong(l_i))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendlong_1__pL(this: int, p_l: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_l: int = p_l
         jm_append_1__hS(this, jr_strOfLong(l_l))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
-fn StringMaker__m_appendfloat_1__pD(this: int, p_f: int): int {
+fn StringMaker__m_appendfloat_1__pF(this: int, p_f: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_f: int = p_f
         jm_append_1__hS(this, jr_strOfFloat(l_f))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_appendboolean_1__pZ(this: int, p_bool: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_bool: int = p_bool
         if jt(l_bool) {
             jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 4))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 116)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 114)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 117)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 101)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jm_ensureCapacity_1__hI(this, ji(StringMaker__uget_currentLength(this) + 5))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 102)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 97)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 108)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 115)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_aset(StringMaker__uget_charArray(this), ji(StringMaker__uset_currentLength(this, ji(StringMaker__uget_currentLength(this) + 1)) - 1), 101)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return this
+        return jr_fret(this)
 }
 fn StringMaker__m_ensureCapacity_1__pI(this: int, p_minSize: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_minSize: int = p_minSize
         var l_oldCapacity: int = jr_alen(StringMaker__uget_charArray(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_minSize > l_oldCapacity)) {
             var l_newCapacity: int = ji(l_oldCapacity * 3)
             if jt(jb(l_newCapacity < l_minSize)) {
                 l_newCapacity = l_minSize
             }
-            var l_copy: int = jr_newArray(l_newCapacity)
+            var l_copy: int = jr_lset(1, jr_newArray(l_newCapacity))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_min: int = jm_min_2__hII(this, jr_alen(StringMaker__uget_charArray(this)), l_newCapacity)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jr_arraycopy(StringMaker__uget_charArray(this), 0, l_copy, 0, l_min)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             StringMaker__uset_charArray(this, l_copy)
         }
-    return 0
+    return jr_fret(0)
 }
 fn StringMaker__m_min_2__pII(this: int, p_value: int, p_value2: int): int {
     var l_value: int = p_value
@@ -231,6 +261,8 @@ fn StringMaker__m_length_0(this: int): int {
         return StringMaker__uget_currentLength(this)
 }
 fn StringMaker__m_toString_0(this: int): int {
-        return jr_newString3(StringMaker__uget_charArray(this), 0, StringMaker__uget_currentLength(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jr_newString3(StringMaker__uget_charArray(this), 0, StringMaker__uget_currentLength(this)))
 }
 

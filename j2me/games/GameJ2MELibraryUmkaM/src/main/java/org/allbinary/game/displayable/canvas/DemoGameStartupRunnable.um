@@ -15,10 +15,10 @@
 
 // jclass DemoGameStartupRunnable extends ABRunnable
 // jfield DemoGameStartupRunnable logUtil demoCanvas
+// jfieldref DemoGameStartupRunnable logUtil demoCanvas
 var DemoGameStartupRunnable__sinit: int = 0
-var DemoGameStartupRunnable__sv_TYPE: int = 0
+var DemoGameStartupRunnable__sv_TYPE: int = 4
 fn DemoGameStartupRunnable__sget_TYPE(): int {
-    DemoGameStartupRunnable__clinit()
     return DemoGameStartupRunnable__sv_TYPE
 }
 fn DemoGameStartupRunnable__sset_TYPE(v: int): int {
@@ -28,11 +28,19 @@ fn DemoGameStartupRunnable__sset_TYPE(v: int): int {
 }
 fn DemoGameStartupRunnable__clinit(): int {
     if (DemoGameStartupRunnable__sinit != 0) {
+        if (DemoGameStartupRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_DemoGameStartupRunnable)
+        }
         return 0
     }
     DemoGameStartupRunnable__sinit = 1
+    jx0 := jexc
     ABRunnable__clinit()
     DemoGameStartupRunnable__sv_TYPE = 4
+    if (jexc != 0 && jx0 == 0) {
+        DemoGameStartupRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DemoGameStartupRunnable__initFields(this: int): int {
@@ -65,6 +73,8 @@ fn DemoGameStartupRunnable__new_1(p_demoCanvas: int): int {
     return this
 }
 fn DemoGameStartupRunnable__m_run_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
             jm_setRunning_1__hZ(this, 1)
             if (jexc != 0) {
@@ -89,25 +99,24 @@ fn DemoGameStartupRunnable__m_run_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_setRunning_1__hZ(this, 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(DemoGameStartupRunnable__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_RUN(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DemoGameStartupRunnable__m_getType_0(this: int): int {
         return DemoGameStartupRunnable__sget_TYPE()

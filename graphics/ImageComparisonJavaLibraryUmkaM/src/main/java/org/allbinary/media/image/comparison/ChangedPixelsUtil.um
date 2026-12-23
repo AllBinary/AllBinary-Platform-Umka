@@ -17,7 +17,6 @@
 var ChangedPixelsUtil__sinit: int = 0
 var ChangedPixelsUtil__sv_START_X: int = 0
 fn ChangedPixelsUtil__sget_START_X(): int {
-    ChangedPixelsUtil__clinit()
     return ChangedPixelsUtil__sv_START_X
 }
 fn ChangedPixelsUtil__sset_START_X(v: int): int {
@@ -27,7 +26,6 @@ fn ChangedPixelsUtil__sset_START_X(v: int): int {
 }
 var ChangedPixelsUtil__sv_START_Y: int = 0
 fn ChangedPixelsUtil__sget_START_Y(): int {
-    ChangedPixelsUtil__clinit()
     return ChangedPixelsUtil__sv_START_Y
 }
 fn ChangedPixelsUtil__sset_START_Y(v: int): int {
@@ -37,7 +35,6 @@ fn ChangedPixelsUtil__sset_START_Y(v: int): int {
 }
 var ChangedPixelsUtil__sv_OFFSET: int = 0
 fn ChangedPixelsUtil__sget_OFFSET(): int {
-    ChangedPixelsUtil__clinit()
     return ChangedPixelsUtil__sv_OFFSET
 }
 fn ChangedPixelsUtil__sset_OFFSET(v: int): int {
@@ -47,7 +44,6 @@ fn ChangedPixelsUtil__sset_OFFSET(v: int): int {
 }
 var ChangedPixelsUtil__sv_SCAN_SIZE: int = 0
 fn ChangedPixelsUtil__sget_SCAN_SIZE(): int {
-    ChangedPixelsUtil__clinit()
     return ChangedPixelsUtil__sv_SCAN_SIZE
 }
 fn ChangedPixelsUtil__sset_SCAN_SIZE(v: int): int {
@@ -62,20 +58,28 @@ fn ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(): int {
 }
 fn ChangedPixelsUtil__sset_CLEAR_INT_ARRAY(v: int): int {
     ChangedPixelsUtil__clinit()
-    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = v
+    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_swap(ChangedPixelsUtil__sv_CLEAR_INT_ARRAY, v)
     return v
 }
 fn ChangedPixelsUtil__clinit(): int {
     if (ChangedPixelsUtil__sinit != 0) {
+        if (ChangedPixelsUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ChangedPixelsUtil)
+        }
         return 0
     }
     ChangedPixelsUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
     ChangedPixelsUtil__sv_START_X = 0
     ChangedPixelsUtil__sv_START_Y = 0
     ChangedPixelsUtil__sv_OFFSET = 0
     ChangedPixelsUtil__sv_SCAN_SIZE = 0
-    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_newArray(ji(1800 * 1600))
+    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_swap(ChangedPixelsUtil__sv_CLEAR_INT_ARRAY, jr_newArray(ji(1800 * 1600)))
+    if (jexc != 0 && jx0 == 0) {
+        ChangedPixelsUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ChangedPixelsUtil__initFields(this: int): int {
@@ -102,37 +106,39 @@ fn ChangedPixelsUtil__new_0(): int {
     return this
 }
 fn ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageComparisonInfo: int): int {
+    jr_fenter2(0, 8)
     ChangedPixelsUtil__clinit()
-    var l_imageComparisonInfo: int = p_imageComparisonInfo
-        var l_bufferedImageCacheables: int = 0
-        var l_originalBufferedImage: int = jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0)
+    var l_imageComparisonInfo: int = jr_lhold(0, p_imageComparisonInfo)
+        var l_bufferedImageCacheables: int = jr_lset(1, 0)
+        var l_originalBufferedImage: int = jr_lset(2, jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        l_bufferedImageCacheables = jr_newArray(2)
+        l_bufferedImageCacheables = jr_lset(1, jr_newArrayR(2))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_bufferedImageInfo: int = BufferedImageInfoFactory__s_getInstance_3__hIII(jgetf_imageWidth(l_imageComparisonInfo), jgetf_imageHeight(l_imageComparisonInfo), jm_getType_0(l_originalBufferedImage))
+        var l_bufferedImageInfo: int = jr_lset(3, BufferedImageInfoFactory__s_getInstance_3__hIII(jgetf_imageWidth(l_imageComparisonInfo), jgetf_imageHeight(l_imageComparisonInfo), jm_getType_0(l_originalBufferedImage)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_poolInterface: int = BufferedImagePoolSingleton__s_getInstance_0()
+        var l_poolInterface: int = jr_lset(4, BufferedImagePoolSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68481: bool = true
+            var jfirst_N68494: bool = true
             for true {
-                if (!jfirst_N68481) {
+                if (!jfirst_N68494) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68481 = false
+                jfirst_N68494 = false
                 if (!jt(jb(l_index < jr_alen(l_bufferedImageCacheables))) || jexc != 0) {
                     break
                 }
-            var l_bufferedImageCacheable: int = jm_remove_1__hO__xBufferedImageInfo(l_poolInterface, l_bufferedImageInfo)
+            if jpendN > 0 { jr_safe() }
+            var l_bufferedImageCacheable: int = jr_lset(5, jm_remove_1__hO__xBufferedImageInfo(l_poolInterface, l_bufferedImageInfo))
             if (jexc != 0) {
     break
     }
@@ -140,35 +146,36 @@ fn ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageComparison
             if (jexc != 0) {
     break
     }
-            jm_setRGB_7__hIIIIAII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, l_index)), ChangedPixelsUtil__sget_START_X(), ChangedPixelsUtil__sget_START_Y(), jm_getWidth_0(l_bufferedImageInfo), jm_getHeight_0(l_bufferedImageInfo), ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(), ChangedPixelsUtil__sget_OFFSET(), ChangedPixelsUtil__sget_SCAN_SIZE())
+            jm_setRGB_7__hIIIIAII(jr_tmp(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, l_index))), ChangedPixelsUtil__sget_START_X(), ChangedPixelsUtil__sget_START_Y(), jm_getWidth_0(l_bufferedImageInfo), jm_getHeight_0(l_bufferedImageInfo), ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(), ChangedPixelsUtil__sget_OFFSET(), ChangedPixelsUtil__sget_SCAN_SIZE())
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = jm_getNonMatchingPixelVector_0(l_imageComparisonInfo)
+        var l_vector: int = jr_lset(6, jm_getNonMatchingPixelVector_0(l_imageComparisonInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68939: bool = true
+            var jfirst_N68962: bool = true
             for true {
-                if (!jfirst_N68939) {
+                if (!jfirst_N68962) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68939 = false
+                jfirst_N68962 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_pixelDelta: int = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_pixelDelta: int = jr_lset(7, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
@@ -185,19 +192,19 @@ fn ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageComparison
             if (jexc != 0) {
     break
     }
-            jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb1_0(jm_getColorDelta_0(l_pixelDelta)))
+            jm_setRGB_3__hIII(jr_tmp(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0))), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb1_0(jm_getColorDelta_0(l_pixelDelta)))
             if (jexc != 0) {
     break
     }
-            jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb2_0(jm_getColorDelta_0(l_pixelDelta)))
+            jm_setRGB_3__hIII(jr_tmp(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1))), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb2_0(jm_getColorDelta_0(l_pixelDelta)))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_bufferedImageCacheables
+        return jr_fret(l_bufferedImageCacheables)
 }
 

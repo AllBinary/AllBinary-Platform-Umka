@@ -7,6 +7,7 @@
 
 // jclass JTreeInterfaceFactory extends Object
 // jfield JTreeInterfaceFactory jTreeInterface
+// jfieldref JTreeInterfaceFactory jTreeInterface
 var JTreeInterfaceFactory__sinit: int = 0
 var JTreeInterfaceFactory__sv_instance: int = 0
 fn JTreeInterfaceFactory__sget_instance(): int {
@@ -15,16 +16,24 @@ fn JTreeInterfaceFactory__sget_instance(): int {
 }
 fn JTreeInterfaceFactory__sset_instance(v: int): int {
     JTreeInterfaceFactory__clinit()
-    JTreeInterfaceFactory__sv_instance = v
+    JTreeInterfaceFactory__sv_instance = jr_swap(JTreeInterfaceFactory__sv_instance, v)
     return v
 }
 fn JTreeInterfaceFactory__clinit(): int {
     if (JTreeInterfaceFactory__sinit != 0) {
+        if (JTreeInterfaceFactory__sinit == 2) {
+            return jr_noClassDef(jcid_JTreeInterfaceFactory)
+        }
         return 0
     }
     JTreeInterfaceFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    JTreeInterfaceFactory__sv_instance = JTreeInterfaceFactory__new_0()
+    JTreeInterfaceFactory__sv_instance = jr_swap(JTreeInterfaceFactory__sv_instance, JTreeInterfaceFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        JTreeInterfaceFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn JTreeInterfaceFactory__initFields(this: int): int {

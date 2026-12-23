@@ -15,6 +15,7 @@
 
 // jclass CommandUriAction extends Object
 // jfield CommandUriAction logUtil hashtable
+// jfieldref CommandUriAction logUtil hashtable
 var CommandUriAction__sinit: int = 0
 var CommandUriAction__sv_instance: int = 0
 fn CommandUriAction__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CommandUriAction__sget_instance(): int {
 }
 fn CommandUriAction__sset_instance(v: int): int {
     CommandUriAction__clinit()
-    CommandUriAction__sv_instance = v
+    CommandUriAction__sv_instance = jr_swap(CommandUriAction__sv_instance, v)
     return v
 }
 fn CommandUriAction__clinit(): int {
     if (CommandUriAction__sinit != 0) {
+        if (CommandUriAction__sinit == 2) {
+            return jr_noClassDef(jcid_CommandUriAction)
+        }
         return 0
     }
     CommandUriAction__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CommandUriAction__sv_instance = CommandUriAction__new_0()
+    CommandUriAction__sv_instance = jr_swap(CommandUriAction__sv_instance, CommandUriAction__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CommandUriAction__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CommandUriAction__initFields(this: int): int {
@@ -67,18 +76,22 @@ fn CommandUriAction__s_getInstance_0(): int {
         return CommandUriAction__sget_instance()
 }
 fn CommandUriAction__m_add_2__pOS__xCommand_String(this: int, p_command: int, p_url: int): int {
-    var l_command: int = p_command
-    var l_url: int = p_url
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_command: int = jr_lhold(1, p_command)
+    var l_url: int = jr_lhold(2, p_url)
         jm_put_2__hOS__xCommand_String(CommandUriAction__uget_hashtable(this), l_command, l_url)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CommandUriAction__m_process_1__pO__xCommand(this: int, p_command: int): int {
-    var l_command: int = p_command
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_command: int = jr_lhold(1, p_command)
         for true {
-            var l_intent: int = jm_getIntent_1__hO__xCommand(this, l_command)
+            var l_intent: int = jr_lset(2, jm_getIntent_1__hO__xCommand(this, l_command))
             if (jexc != 0) {
     break
     }
@@ -89,36 +102,37 @@ fn CommandUriAction__m_process_1__pO__xCommand(this: int, p_command: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(CommandUriAction__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_PROCESS(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn CommandUriAction__m_getIntent_1__pO__xCommand(this: int, p_command: int): int {
-    var l_command: int = p_command
-        var l_url: int = jm_get_1__hO__xCommand(CommandUriAction__uget_hashtable(this), l_command)
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_command: int = jr_lhold(1, p_command)
+        var l_url: int = jr_lset(2, jm_get_1__hO__xCommand(CommandUriAction__uget_hashtable(this), l_command))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_uri: int = Uri__s_parse_1__hS(l_url)
+        var l_uri: int = jr_lset(3, Uri__s_parse_1__hS(l_url))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_intent: int = Intent__new_2(Intent__sget_ACTION_VIEW(), l_uri)
+        var l_intent: int = jr_lset(4, Intent__new_2(Intent__sget_ACTION_VIEW(), l_uri))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_intent
+        return jr_fret(l_intent)
 }
 

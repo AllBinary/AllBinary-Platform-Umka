@@ -15,6 +15,7 @@
 
 // jclass TimeData extends Object
 // jfield TimeData NAME START END
+// jfieldref TimeData NAME START END
 var TimeData__sinit: int = 0
 var TimeData__sv_instance: int = 0
 fn TimeData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TimeData__sget_instance(): int {
 }
 fn TimeData__sset_instance(v: int): int {
     TimeData__clinit()
-    TimeData__sv_instance = v
+    TimeData__sv_instance = jr_swap(TimeData__sv_instance, v)
     return v
 }
 fn TimeData__clinit(): int {
     if (TimeData__sinit != 0) {
+        if (TimeData__sinit == 2) {
+            return jr_noClassDef(jcid_TimeData)
+        }
         return 0
     }
     TimeData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TimeData__sv_instance = TimeData__new_0()
+    TimeData__sv_instance = jr_swap(TimeData__sv_instance, TimeData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TimeData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TimeData__initFields(this: int): int {

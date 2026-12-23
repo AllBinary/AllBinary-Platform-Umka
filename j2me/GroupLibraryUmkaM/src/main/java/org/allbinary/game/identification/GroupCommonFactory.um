@@ -15,6 +15,7 @@
 
 // jclass GroupCommonFactory extends Object
 // jfield GroupCommonFactory ID GROUP_NAME_LABEL ID_LABEL ADDING_LABEL TO_LABEL
+// jfieldref GroupCommonFactory ID GROUP_NAME_LABEL ID_LABEL ADDING_LABEL TO_LABEL
 var GroupCommonFactory__sinit: int = 0
 var GroupCommonFactory__sv_instance: int = 0
 fn GroupCommonFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GroupCommonFactory__sget_instance(): int {
 }
 fn GroupCommonFactory__sset_instance(v: int): int {
     GroupCommonFactory__clinit()
-    GroupCommonFactory__sv_instance = v
+    GroupCommonFactory__sv_instance = jr_swap(GroupCommonFactory__sv_instance, v)
     return v
 }
 fn GroupCommonFactory__clinit(): int {
     if (GroupCommonFactory__sinit != 0) {
+        if (GroupCommonFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GroupCommonFactory)
+        }
         return 0
     }
     GroupCommonFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GroupCommonFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    GroupCommonFactory__sv_instance = jr_swap(GroupCommonFactory__sv_instance, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        GroupCommonFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GroupCommonFactory__initFields(this: int): int {
@@ -76,7 +85,7 @@ fn GroupCommonFactory__new_0(): int {
 }
 fn GroupCommonFactory__s_getInstance_0(): int {
     GroupCommonFactory__clinit()
-        if jt(jb(GroupCommonFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(GroupCommonFactory__sget_instance()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             GroupCommonFactory__sset_instance(GroupCommonFactory__new_0())
             if (jexc != 0) {
     return 0

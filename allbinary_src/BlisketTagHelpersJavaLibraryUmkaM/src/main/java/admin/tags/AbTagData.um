@@ -22,16 +22,24 @@ fn AbTagData__sget_PARENT(): int {
 }
 fn AbTagData__sset_PARENT(v: int): int {
     AbTagData__clinit()
-    AbTagData__sv_PARENT = v
+    AbTagData__sv_PARENT = jr_swap(AbTagData__sv_PARENT, v)
     return v
 }
 fn AbTagData__clinit(): int {
     if (AbTagData__sinit != 0) {
+        if (AbTagData__sinit == 2) {
+            return jr_noClassDef(jcid_AbTagData)
+        }
         return 0
     }
     AbTagData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AbTagData__sv_PARENT = jr_str("TAG_PARENT")
+    AbTagData__sv_PARENT = jr_swap(AbTagData__sv_PARENT, jr_str("TAG_PARENT"))
+    if (jexc != 0 && jx0 == 0) {
+        AbTagData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbTagData__initFields(this: int): int {

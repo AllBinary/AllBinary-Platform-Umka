@@ -22,16 +22,24 @@ fn GameTickTimeDelayHelperFactory__sget_instance(): int {
 }
 fn GameTickTimeDelayHelperFactory__sset_instance(v: int): int {
     GameTickTimeDelayHelperFactory__clinit()
-    GameTickTimeDelayHelperFactory__sv_instance = v
+    GameTickTimeDelayHelperFactory__sv_instance = jr_swap(GameTickTimeDelayHelperFactory__sv_instance, v)
     return v
 }
 fn GameTickTimeDelayHelperFactory__clinit(): int {
     if (GameTickTimeDelayHelperFactory__sinit != 0) {
+        if (GameTickTimeDelayHelperFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameTickTimeDelayHelperFactory)
+        }
         return 0
     }
     GameTickTimeDelayHelperFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameTickTimeDelayHelperFactory__sv_instance = GameTickTimeDelayHelper__new_1((-1))
+    GameTickTimeDelayHelperFactory__sv_instance = jr_swap(GameTickTimeDelayHelperFactory__sv_instance, GameTickTimeDelayHelper__new_1((-1)))
+    if (jexc != 0 && jx0 == 0) {
+        GameTickTimeDelayHelperFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameTickTimeDelayHelperFactory__initFields(this: int): int {

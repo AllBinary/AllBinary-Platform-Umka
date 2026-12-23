@@ -15,6 +15,7 @@
 
 // jclass InputRobotFactory extends Object
 // jfield InputRobotFactory logUtil commonStrings hashtable helpSetListenerInterface
+// jfieldref InputRobotFactory logUtil commonStrings hashtable helpSetListenerInterface
 var InputRobotFactory__sinit: int = 0
 var InputRobotFactory__sv_inputRobotFactory: int = 0
 fn InputRobotFactory__sget_inputRobotFactory(): int {
@@ -23,16 +24,24 @@ fn InputRobotFactory__sget_inputRobotFactory(): int {
 }
 fn InputRobotFactory__sset_inputRobotFactory(v: int): int {
     InputRobotFactory__clinit()
-    InputRobotFactory__sv_inputRobotFactory = v
+    InputRobotFactory__sv_inputRobotFactory = jr_swap(InputRobotFactory__sv_inputRobotFactory, v)
     return v
 }
 fn InputRobotFactory__clinit(): int {
     if (InputRobotFactory__sinit != 0) {
+        if (InputRobotFactory__sinit == 2) {
+            return jr_noClassDef(jcid_InputRobotFactory)
+        }
         return 0
     }
     InputRobotFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InputRobotFactory__sv_inputRobotFactory = InputRobotFactory__new_0()
+    InputRobotFactory__sv_inputRobotFactory = jr_swap(InputRobotFactory__sv_inputRobotFactory, InputRobotFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InputRobotFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InputRobotFactory__initFields(this: int): int {
@@ -55,44 +64,47 @@ fn InputRobotFactory__s_getInstance_0(): int {
         return InputRobotFactory__sget_inputRobotFactory()
 }
 fn InputRobotFactory__init_0(this: int): int {
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     InputRobotFactory__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
-            var l_graphenv: int = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0()
+            var l_graphenv: int = jr_lset(1, GraphicsEnvironment__s_getLocalGraphicsEnvironment_0())
             if (jexc != 0) {
     break
     }
-            var l_screens: int = jm_getScreenDevices_0(l_graphenv)
+            var l_screens: int = jr_lset(2, jm_getScreenDevices_0(l_graphenv))
             if (jexc != 0) {
     break
     }
-            var l_inputRobotInterface: int = 0
+            var l_inputRobotInterface: int = jr_lset(3, 0)
             {
                 var l_i: int = 0
-                var jfirst_N70474: bool = true
+                var jfirst_N70504: bool = true
                 for true {
-                    if (!jfirst_N70474) {
+                    if (!jfirst_N70504) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N70474 = false
+                    jfirst_N70504 = false
                     if (!jt(jb(l_i < jr_alen(l_screens))) || jexc != 0) {
                         break
                     }
-                l_inputRobotInterface = jr_keep(InputRobot__new_1(jr_aget(l_screens, l_i)), l_inputRobotInterface)
+                if jpendN > 0 { jr_safe() }
+                l_inputRobotInterface = jr_lset(3, jr_keep(jr_cast(InputRobot__new_1(jr_aget(l_screens, l_i)), jccid_InputRobotInterface), l_inputRobotInterface))
                 if (jexc != 0) {
     break
     }
-                jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Adding Robot: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("getRobots"))
+                jm_putF_3__hSOS(jr_tmp(InputRobotFactory__uget_logUtil(this)), jr_concat(jr_str("Adding Robot: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("getRobots"))
                 if (jexc != 0) {
     break
     }
-                jm_put_2__hSO__xString_InputRobotInterface(jm_get_0(this), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
+                jm_put_2__hSO__xString_InputRobotInterface(jr_tmp(jm_get_0(this)), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
                 if (jexc != 0) {
     break
     }
@@ -101,24 +113,23 @@ fn InputRobotFactory__init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Number Of Robots: "), jr_strOfLong(jm_size_0(InputRobotFactory__uget_hashtable(this)))), this, jr_str("getRobots"))
+            jm_putF_3__hSOS(jr_tmp(InputRobotFactory__uget_logUtil(this)), jr_concatF(jr_str("Number Of Robots: "), jr_strOfLong(jm_size_0(InputRobotFactory__uget_hashtable(this))), 0, 1), this, jr_str("getRobots"))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jgetf_EXCEPTION(InputRobotFactory__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(InputRobotFactory__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputRobotFactory__new_0(): int {
     InputRobotFactory__clinit()
@@ -135,77 +146,82 @@ fn InputRobotFactory__m_addListener_1__pO__xHelpSetListener(this: int, p_helpSet
     return 0
 }
 fn InputRobotFactory__m_add_1__pO__xInputRobotInterface(this: int, p_inputRobotInterface: int): int {
-    var l_inputRobotInterface: int = p_inputRobotInterface
-        jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Adding InputRobotInterface: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("add"))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_inputRobotInterface: int = jr_lhold(1, p_inputRobotInterface)
+        jm_putF_3__hSOS(jr_tmp(InputRobotFactory__uget_logUtil(this)), jr_concat(jr_str("Adding InputRobotInterface: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("add"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSO__xString_InputRobotInterface(jm_get_0(this), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
+        jm_put_2__hSO__xString_InputRobotInterface(jr_tmp(jm_get_0(this)), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_helpSet: int = jm_getHelpSet_0(l_inputRobotInterface)
+        var l_helpSet: int = jr_lset(2, jm_getHelpSet_0(l_inputRobotInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(InputRobotFactory__uget_helpSetListenerInterface(this) != 0)) {
             if jt(jb(l_helpSet != 0)) {
                 if jt(jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet(l_helpSet))) && jexc == 0 {
-                    var l_helpSetEvent: int = HelpSetEvent__new_3(this, l_helpSet, HelpSetEvent__sget_HELPSET_ADDED())
+                    var l_helpSetEvent: int = jr_lset(3, HelpSetEvent__new_3(this, l_helpSet, HelpSetEvent__sget_HELPSET_ADDED()))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_helpSetAdded_1__hO__xHelpSetEvent(InputRobotFactory__uget_helpSetListenerInterface(this), l_helpSetEvent)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             } else {
-                jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Null HelpSet For: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("add"))
+                jm_putF_3__hSOS(jr_tmp(InputRobotFactory__uget_logUtil(this)), jr_concat(jr_str("Null HelpSet For: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("add"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         } else {
             jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_str("No HelpSet Listener"), this, jr_str("add"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn InputRobotFactory__m_loadLibraries_0(this: int): int {
-        var l_set: int = jm_keySet_0(jm_get_0(this))
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var l_set: int = jr_lset(1, jm_keySet_0(jm_get_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_str("Loading Libraries"), this, jr_str("loadLibraries"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nameArray: int = jm_toArray_0(l_set)
+        var l_nameArray: int = jr_lset(2, jm_toArray_0(l_set))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_nameArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71750: bool = true
+            var jfirst_N71816: bool = true
             for true {
-                if (!jfirst_N71750) {
+                if (!jfirst_N71816) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71750 = false
+                jfirst_N71816 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_inputRobotInterface: int = jm_get_1__hS(InputRobotFactory__s_getInstance_0(), jr_aget(l_nameArray, l_index))
+            if jpendN > 0 { jr_safe() }
+            var l_inputRobotInterface: int = jr_lset(3, jm_get_1__hS(InputRobotFactory__s_getInstance_0(), jr_aget(l_nameArray, l_index)))
             if (jexc != 0) {
     break
     }
@@ -216,98 +232,104 @@ fn InputRobotFactory__m_loadLibraries_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputRobotFactory__s_loadLibraries_1__pO(p_collection: int): int {
+    jr_fenter2(0, 3)
     InputRobotFactory__clinit()
-    var l_collection: int = p_collection
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_collection: int = jr_lhold(0, p_collection)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSSS(l_logUtil, jr_str("Loading Libraries"), jr_str("InputRobotFactory"), jr_str("loadLibraries"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_iterator: int = jm_iterator_0(l_collection)
+        var l_iterator: int = jr_lset(2, jm_iterator_0(l_collection))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for jt(jm_hasNext_0(l_iterator)) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface(jm_next_0(l_iterator))
             if (jexc != 0) {
     break
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputRobotFactory__s_loadLibrary_1__pO(p_inputRobotInterface: int): int {
+    jr_fenter2(0, 3)
     InputRobotFactory__clinit()
-    var l_inputRobotInterface: int = p_inputRobotInterface
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_inputRobotInterface: int = jr_lhold(0, p_inputRobotInterface)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), l_inputRobotInterface)) && jexc == 0 {
             jm_putF_3__hSSS(l_logUtil, jr_concat(jr_str("Loading Library: "), jm_getName_0(l_inputRobotInterface)), jr_str("InputRobotFactory"), jr_str("loadLibraries"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_securedNativeLibraryInterface: int = l_inputRobotInterface
+            var l_securedNativeLibraryInterface: int = jr_lset(2, l_inputRobotInterface)
             jm_load_0(l_securedNativeLibraryInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputRobotFactory__m_unloadLibraries_0(this: int): int {
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_str("Unloading Libraries"), this, jr_str("unloadLibraries"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_set: int = jm_keySet_0(jm_get_0(this))
+        var l_set: int = jr_lset(1, jm_keySet_0(jm_get_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inputRobotInterface: int = 0
-        var l_inputRobotArray: int = jm_toArray_0(l_set)
+        var l_inputRobotInterface: int = jr_lset(2, 0)
+        var l_inputRobotArray: int = jr_lset(3, jm_toArray_0(l_set))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_inputRobotArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N72780: bool = true
+            var jfirst_N72878: bool = true
             for true {
-                if (!jfirst_N72780) {
+                if (!jfirst_N72878) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N72780 = false
+                jfirst_N72878 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_inputRobotInterface = jm_get_1__hS(this, jr_aget(l_inputRobotArray, l_index))
+            if jpendN > 0 { jr_safe() }
+            l_inputRobotInterface = jr_lset(2, jm_get_1__hS(this, jr_aget(l_inputRobotArray, l_index)))
             if (jexc != 0) {
     break
     }
             if jt(InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), l_inputRobotInterface)) && jexc == 0 {
-                jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Unloading Library: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("unloadLibraries"))
+                jm_putF_3__hSOS(jr_tmp(InputRobotFactory__uget_logUtil(this)), jr_concat(jr_str("Unloading Library: "), jm_getName_0(l_inputRobotInterface)), this, jr_str("unloadLibraries"))
                 if (jexc != 0) {
     break
     }
-                var l_securedNativeLibraryInterface: int = l_inputRobotInterface
+                var l_securedNativeLibraryInterface: int = jr_lset(4, l_inputRobotInterface)
                 jm_unload_0(l_securedNativeLibraryInterface)
                 if (jexc != 0) {
     break
@@ -319,19 +341,21 @@ fn InputRobotFactory__m_unloadLibraries_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InputRobotFactory__m_get_0(this: int): int {
         return InputRobotFactory__uget_hashtable(this)
 }
 fn InputRobotFactory__m_get_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
         jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this), jr_concat(jr_str("Getting Robot: "), l_name), this, jr_str("getRobots"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_1__hS(InputRobotFactory__uget_hashtable(this), l_name)
+        return jr_fret(jm_get_1__hS(InputRobotFactory__uget_hashtable(this), l_name))
 }
 

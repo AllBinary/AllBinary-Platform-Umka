@@ -15,6 +15,7 @@
 
 // jclass ImageJ2MEScaleUtil extends Object
 // jfield ImageJ2MEScaleUtil logUtil
+// jfieldref ImageJ2MEScaleUtil logUtil
 var ImageJ2MEScaleUtil__sinit: int = 0
 var ImageJ2MEScaleUtil__sv_instance: int = 0
 fn ImageJ2MEScaleUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImageJ2MEScaleUtil__sget_instance(): int {
 }
 fn ImageJ2MEScaleUtil__sset_instance(v: int): int {
     ImageJ2MEScaleUtil__clinit()
-    ImageJ2MEScaleUtil__sv_instance = v
+    ImageJ2MEScaleUtil__sv_instance = jr_swap(ImageJ2MEScaleUtil__sv_instance, v)
     return v
 }
 fn ImageJ2MEScaleUtil__clinit(): int {
     if (ImageJ2MEScaleUtil__sinit != 0) {
+        if (ImageJ2MEScaleUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ImageJ2MEScaleUtil)
+        }
         return 0
     }
     ImageJ2MEScaleUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0()
+    ImageJ2MEScaleUtil__sv_instance = jr_swap(ImageJ2MEScaleUtil__sv_instance, ImageJ2MEScaleUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageJ2MEScaleUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageJ2MEScaleUtil__initFields(this: int): int {
@@ -67,21 +76,24 @@ fn ImageJ2MEScaleUtil__new_0(): int {
     return this
 }
 fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: int, p_images: int, p_width: int, p_height: int): int {
-    var l_images: int = p_images
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_images: int = jr_lhold(1, p_images)
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_scaledImages: int = jr_newArray(jr_alen(l_images))
+        var l_scaledImages: int = jr_lset(2, jr_newArrayR(jr_alen(l_images)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = jr_alen(l_images)
-            var jfirst_N72084: bool = true
+            var jfirst_N72089: bool = true
             for jexc == 0 {
-                jfirst_N72084 = false
+                jfirst_N72089 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height))
             if (jexc != 0) {
     break
@@ -89,48 +101,50 @@ fn ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int(this: int, p_images
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledImages
+        return jr_fret(l_scaledImages)
 }
 fn ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int(this: int, p_image: int, p_width: int, p_height: int): int {
-    var l_image: int = p_image
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
     var l_width: int = p_width
     var l_height: int = p_height
-        var l_originalPlayNImage: int = 0
+        var l_originalPlayNImage: int = jr_lset(2, 0)
         if jt(jm_isMutable_0(l_image)) && jexc == 0 {
-            var l_originalHTMLImage: int = l_image
-            l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+            var l_originalHTMLImage: int = jr_lset(4, l_image)
+            l_originalPlayNImage = jr_lset(2, jm_getImage_0(l_originalHTMLImage))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            var l_originalHTMLImage: int = l_image
-            l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+            var l_originalHTMLImage: int = jr_lset(3, l_image)
+            l_originalPlayNImage = jr_lset(2, jm_getImage_0(l_originalHTMLImage))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_scaledImage: int = Image__s_createImageWH_2(l_width, l_height)
+        var l_scaledImage: int = jr_lset(5, Image__s_createImageWH_2(l_width, l_height))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_htmlImage: int = l_scaledImage
-        var l_canvasImage: int = jm_getImage_0(l_htmlImage)
+        var l_htmlImage: int = jr_lset(6, l_scaledImage)
+        var l_canvasImage: int = jr_lset(7, jm_getImage_0(l_htmlImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_canvasSurface: int = jm_getCanvasSurface_1__hO__xCanvasImage(l_htmlImage, l_canvasImage)
+        var l_canvasSurface: int = jr_lset(8, jm_getCanvasSurface_1__hO__xCanvasImage(l_htmlImage, l_canvasImage))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawImage_9__hOIIIIIIII__xCoreImage_int_int_int_int_int_int_int_int(l_canvasSurface, l_originalPlayNImage, 0, 0, jm_getWidth_0(l_scaledImage), jm_getHeight_0(l_scaledImage), 0, 0, jm_getWidth_0(l_image), jm_getHeight_0(l_image))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_scaledImage
+        return jr_fret(l_scaledImage)
 }
 

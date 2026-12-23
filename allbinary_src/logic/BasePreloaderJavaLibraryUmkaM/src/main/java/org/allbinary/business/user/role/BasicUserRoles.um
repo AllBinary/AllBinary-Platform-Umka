@@ -15,6 +15,7 @@
 
 // jclass BasicUserRoles extends Object
 // jfield BasicUserRoles roleVector
+// jfieldref BasicUserRoles roleVector
 var BasicUserRoles__sinit: int = 0
 var BasicUserRoles__sv_instance: int = 0
 fn BasicUserRoles__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BasicUserRoles__sget_instance(): int {
 }
 fn BasicUserRoles__sset_instance(v: int): int {
     BasicUserRoles__clinit()
-    BasicUserRoles__sv_instance = v
+    BasicUserRoles__sv_instance = jr_swap(BasicUserRoles__sv_instance, v)
     return v
 }
 fn BasicUserRoles__clinit(): int {
     if (BasicUserRoles__sinit != 0) {
+        if (BasicUserRoles__sinit == 2) {
+            return jr_noClassDef(jcid_BasicUserRoles)
+        }
         return 0
     }
     BasicUserRoles__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BasicUserRoles__sv_instance = BasicUserRoles__new_0()
+    BasicUserRoles__sv_instance = jr_swap(BasicUserRoles__sv_instance, BasicUserRoles__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BasicUserRoles__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicUserRoles__initFields(this: int): int {
@@ -63,32 +72,35 @@ fn BasicUserRoles__s_getInstance_0(): int {
         return BasicUserRoles__sget_instance()
 }
 fn BasicUserRoles__m_getRole_1__pS(this: int, p_role: int): int {
-    var l_role: int = p_role
-        var l_roleVector: int = jm_getAll_0(this)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_role: int = jr_lhold(1, p_role)
+        var l_roleVector: int = jr_lset(2, jm_getAll_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_roleVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N66692: bool = true
+            var jfirst_N66698: bool = true
             for true {
-                if (!jfirst_N66692) {
+                if (!jfirst_N66698) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66692 = false
+                jfirst_N66698 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_userRole: int = jm_get_1__hI(l_roleVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_userRole: int = jr_lset(3, jm_get_1__hI(l_roleVector, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0)) && jexc == 0 {
-                return l_userRole
+                return jr_fret(l_userRole)
             }
             if (jexc != 0) {
     break
@@ -96,13 +108,13 @@ fn BasicUserRoles__m_getRole_1__pS(this: int, p_role: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jthrow(Exception__new_1(jr_str("Unable to get role - Unknown Role")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasicUserRoles__m_getAll_0(this: int): int {
         return BasicUserRoles__uget_roleVector(this)

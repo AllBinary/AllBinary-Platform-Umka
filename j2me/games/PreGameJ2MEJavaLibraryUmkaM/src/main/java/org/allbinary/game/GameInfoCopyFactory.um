@@ -17,10 +17,18 @@
 var GameInfoCopyFactory__sinit: int = 0
 fn GameInfoCopyFactory__clinit(): int {
     if (GameInfoCopyFactory__sinit != 0) {
+        if (GameInfoCopyFactory__sinit == 2) {
+            return jr_noClassDef(jcid_GameInfoCopyFactory)
+        }
         return 0
     }
     GameInfoCopyFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        GameInfoCopyFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameInfoCopyFactory__initFields(this: int): int {
@@ -43,14 +51,16 @@ fn GameInfoCopyFactory__new_0(): int {
     return this
 }
 fn GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI(p_gameInfo: int, p_maxLevel: int): int {
+    jr_fenter2(0, 1)
     GameInfoCopyFactory__clinit()
-    var l_gameInfo: int = p_gameInfo
+    var l_gameInfo: int = jr_lhold(0, p_gameInfo)
     var l_maxLevel: int = p_maxLevel
-        return GameInfo__new_5(jm_getGameType_0(l_gameInfo), jm_getGameMode_0(l_gameInfo), jm_getPlayerType_0(l_gameInfo), l_maxLevel, jm_getCurrentLevel_0(l_gameInfo))
+        return jr_fret(GameInfo__new_5(jr_tmp(jm_getGameType_0(l_gameInfo)), jr_tmp(jm_getGameMode_0(l_gameInfo)), jr_tmp(jm_getPlayerType_0(l_gameInfo)), l_maxLevel, jm_getCurrentLevel_0(l_gameInfo)))
 }
 fn GameInfoCopyFactory__s_getInstance_1__pO(p_gameInfo: int): int {
+    jr_fenter2(0, 1)
     GameInfoCopyFactory__clinit()
-    var l_gameInfo: int = p_gameInfo
-        return GameInfo__new_5(jm_getGameType_0(l_gameInfo), jm_getGameMode_0(l_gameInfo), jm_getPlayerType_0(l_gameInfo), jm_getHighestLevel_0(l_gameInfo), jm_getCurrentLevel_0(l_gameInfo))
+    var l_gameInfo: int = jr_lhold(0, p_gameInfo)
+        return jr_fret(GameInfo__new_5(jr_tmp(jm_getGameType_0(l_gameInfo)), jr_tmp(jm_getGameMode_0(l_gameInfo)), jr_tmp(jm_getPlayerType_0(l_gameInfo)), jm_getHighestLevel_0(l_gameInfo), jm_getCurrentLevel_0(l_gameInfo)))
 }
 

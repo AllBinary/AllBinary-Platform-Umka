@@ -15,13 +15,22 @@
 
 // jclass SmallInsert extends Object
 // jfield SmallInsert logUtil commonStrings fileName string
+// jfieldref SmallInsert logUtil commonStrings fileName string
 var SmallInsert__sinit: int = 0
 fn SmallInsert__clinit(): int {
     if (SmallInsert__sinit != 0) {
+        if (SmallInsert__sinit == 2) {
+            return jr_noClassDef(jcid_SmallInsert)
+        }
         return 0
     }
     SmallInsert__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        SmallInsert__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SmallInsert__initFields(this: int): int {
@@ -36,21 +45,23 @@ fn SmallInsert__initFields(this: int): int {
     return 0
 }
 fn SmallInsert__init_1(this: int, p_fileName: int): int {
-    var l_fileName: int = p_fileName
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_fileName: int = jr_lhold(1, p_fileName)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     SmallInsert__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         SmallInsert__uset_fileName(this, l_fileName)
         SmallInsert__uset_string(this, jm_readAsString_1__hS(AbFileSystem__s_getInstance_0(), l_fileName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SmallInsert__new_1(p_fileName: int): int {
     SmallInsert__clinit()
@@ -62,14 +73,16 @@ fn SmallInsert__new_1(p_fileName: int): int {
     return this
 }
 fn SmallInsert__m_atBeginning_1__pS(this: int, p_text: int): int {
-    var l_text: int = p_text
-        var jret_N69217: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_text: int = jr_lhold(1, p_text)
+        var jret_N69226: int = 0
         for true {
-            var l_idFile: int = FileOutputStream__new_1(SmallInsert__uget_fileName(this))
+            var l_idFile: int = jr_lset(2, FileOutputStream__new_1(SmallInsert__uget_fileName(this)))
             if (jexc != 0) {
     break
     }
-            var l_idOutData: int = DataOutputStream__new_1(l_idFile)
+            var l_idOutData: int = jr_lset(3, DataOutputStream__new_1(l_idFile))
             if (jexc != 0) {
     break
     }
@@ -77,50 +90,51 @@ fn SmallInsert__m_atBeginning_1__pS(this: int, p_text: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N69217 = 1
+            jret_N69226 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(SmallInsert__uget_logUtil(this), jgetf_EXCEPTION(SmallInsert__uget_commonStrings(this)), this, jr_str("insertAtBeginning"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69217
+    return jr_fret(jret_N69226)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SmallInsert__m_after_2__pSS(this: int, p_text: int, p_after: int): int {
-    var l_text: int = p_text
-    var l_after: int = p_after
-        var jret_N69603: int = 0
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_text: int = jr_lhold(2, p_text)
+    var l_after: int = jr_lhold(3, p_after)
+        var jret_N69624: int = 0
         for true {
             var l_index: int = jm_indexOf_1__hS(SmallInsert__uget_string(this), l_after)
             if (jexc != 0) {
     break
     }
             if jt(jb(l_index < 0)) {
-                jr_println(jr_concat(jr_concat(jr_concat(jr_str("No such start: "), l_after), jr_str(" in: ")), SmallInsert__uget_string(this)))
+                jr_println(jr_hold(0, jr_concatF(jr_concatF(jr_concat(jr_str("No such start: "), l_after), jr_str(" in: "), 1, 0), SmallInsert__uget_string(this), 1, 0)))
                 if (jexc != 0) {
     break
     }
-                jret_N69603 = 0
+                jret_N69624 = 0
                 if (jexc == 0) {
     jexc = -1
     }
@@ -130,23 +144,23 @@ fn SmallInsert__m_after_2__pSS(this: int, p_text: int, p_after: int): int {
             if (jexc != 0) {
     break
     }
-            var l_start: int = jm_substring_2__hII(SmallInsert__uget_string(this), 0, l_index)
+            var l_start: int = jr_lset(4, jm_substring_2__hII(SmallInsert__uget_string(this), 0, l_index))
             if (jexc != 0) {
     break
     }
-            var l_end: int = jm_substring_2__hII(SmallInsert__uget_string(this), ji(l_index + 1), jm_length_0(SmallInsert__uget_string(this)))
+            var l_end: int = jr_lset(5, jm_substring_2__hII(jr_tmp(SmallInsert__uget_string(this)), ji(l_index + 1), jm_length_0(SmallInsert__uget_string(this))))
             if (jexc != 0) {
     break
     }
-            var l_idFile: int = FileOutputStream__new_1(SmallInsert__uget_fileName(this))
+            var l_idFile: int = jr_lset(6, FileOutputStream__new_1(SmallInsert__uget_fileName(this)))
             if (jexc != 0) {
     break
     }
-            var l_idOutData: int = DataOutputStream__new_1(l_idFile)
+            var l_idOutData: int = jr_lset(7, DataOutputStream__new_1(l_idFile))
             if (jexc != 0) {
     break
     }
-            jm_writeBytes_1__hS(l_idOutData, jr_concat(jr_concat(l_start, l_text), l_end))
+            jm_writeBytes_1__hS(l_idOutData, jr_concatF(jr_concat(l_start, l_text), l_end, 1, 0))
             if (jexc != 0) {
     break
     }
@@ -158,44 +172,45 @@ fn SmallInsert__m_after_2__pSS(this: int, p_text: int, p_after: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N69603 = 1
+            jret_N69624 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(8)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(SmallInsert__uget_logUtil(this), jgetf_EXCEPTION(SmallInsert__uget_commonStrings(this)), this, jr_str("after"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69603
+    return jr_fret(jret_N69624)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn SmallInsert__m_atEnd_1__pS(this: int, p_text: int): int {
-    var l_text: int = p_text
-        var jret_N70437: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_text: int = jr_lhold(1, p_text)
+        var jret_N70477: int = 0
         for true {
-            var l_idFile: int = FileOutputStream__new_1(SmallInsert__uget_fileName(this))
+            var l_idFile: int = jr_lset(2, FileOutputStream__new_1(SmallInsert__uget_fileName(this)))
             if (jexc != 0) {
     break
     }
-            var l_idOutData: int = DataOutputStream__new_1(l_idFile)
+            var l_idOutData: int = jr_lset(3, DataOutputStream__new_1(l_idFile))
             if (jexc != 0) {
     break
     }
@@ -203,33 +218,32 @@ fn SmallInsert__m_atEnd_1__pS(this: int, p_text: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70437 = 1
+            jret_N70477 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(SmallInsert__uget_logUtil(this), jgetf_EXCEPTION(SmallInsert__uget_commonStrings(this)), this, jr_str("insertAtEnd"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70437
+    return jr_fret(jret_N70477)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,13 +15,22 @@
 
 // jclass StartIntermissionProcessor extends Processor
 // jfield StartIntermissionProcessor logUtil commonStrings gameCanvas WAIT
+// jfieldref StartIntermissionProcessor logUtil commonStrings gameCanvas
 var StartIntermissionProcessor__sinit: int = 0
 fn StartIntermissionProcessor__clinit(): int {
     if (StartIntermissionProcessor__sinit != 0) {
+        if (StartIntermissionProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_StartIntermissionProcessor)
+        }
         return 0
     }
     StartIntermissionProcessor__sinit = 1
+    jx0 := jexc
     Processor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StartIntermissionProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StartIntermissionProcessor__initFields(this: int): int {
@@ -62,19 +71,21 @@ fn StartIntermissionProcessor__new_1(p_gameCanvas: int): int {
     return this
 }
 fn StartIntermissionProcessor__m_process_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jm_isElapsedTNT_1__hL(jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this))), StartIntermissionProcessor__uget_WAIT(this))) && jexc == 0 {
             jm_putF_3__hSOS(StartIntermissionProcessor__uget_logUtil(this), jr_str("Intermission End"), this, jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_setEnabled_1__hZ(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this)), 0)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass ShaderManager extends Object
 // jfield ShaderManager LOAD_SHADER commonStrings GL_VERTEX_SHADER GL_FRAGMENT_SHADER
+// jfieldref ShaderManager LOAD_SHADER commonStrings
 var ShaderManager__sinit: int = 0
 var ShaderManager__sv_instance: int = 0
 fn ShaderManager__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ShaderManager__sget_instance(): int {
 }
 fn ShaderManager__sset_instance(v: int): int {
     ShaderManager__clinit()
-    ShaderManager__sv_instance = v
+    ShaderManager__sv_instance = jr_swap(ShaderManager__sv_instance, v)
     return v
 }
 fn ShaderManager__clinit(): int {
     if (ShaderManager__sinit != 0) {
+        if (ShaderManager__sinit == 2) {
+            return jr_noClassDef(jcid_ShaderManager)
+        }
         return 0
     }
     ShaderManager__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ShaderManager__sv_instance = ShaderManager__new_2((-1), (-1))
+    ShaderManager__sv_instance = jr_swap(ShaderManager__sv_instance, ShaderManager__new_2((-1), (-1)))
+    if (jexc != 0 && jx0 == 0) {
+        ShaderManager__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShaderManager__initFields(this: int): int {

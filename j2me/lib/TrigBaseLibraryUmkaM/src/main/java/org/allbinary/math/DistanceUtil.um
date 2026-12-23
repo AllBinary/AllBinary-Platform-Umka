@@ -15,6 +15,7 @@
 
 // jclass DistanceUtil extends Object
 // jfield DistanceUtil mathUtil
+// jfieldref DistanceUtil mathUtil
 var DistanceUtil__sinit: int = 0
 var DistanceUtil__sv_instance: int = 0
 fn DistanceUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn DistanceUtil__sget_instance(): int {
 }
 fn DistanceUtil__sset_instance(v: int): int {
     DistanceUtil__clinit()
-    DistanceUtil__sv_instance = v
+    DistanceUtil__sv_instance = jr_swap(DistanceUtil__sv_instance, v)
     return v
 }
 fn DistanceUtil__clinit(): int {
     if (DistanceUtil__sinit != 0) {
+        if (DistanceUtil__sinit == 2) {
+            return jr_noClassDef(jcid_DistanceUtil)
+        }
         return 0
     }
     DistanceUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DistanceUtil__sv_instance = DistanceUtil__new_0()
+    DistanceUtil__sv_instance = jr_swap(DistanceUtil__sv_instance, DistanceUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DistanceUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DistanceUtil__initFields(this: int): int {
@@ -63,12 +72,14 @@ fn DistanceUtil__s_getInstance_0(): int {
         return DistanceUtil__sget_instance()
 }
 fn DistanceUtil__m_getDistance_4__pIIII(this: int, p_x1: int, p_y1: int, p_x2: int, p_y2: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_x1: int = p_x1
     var l_y1: int = p_y1
     var l_x2: int = p_x2
     var l_y2: int = p_y2
         var l_dx: int = ji(l_x1 - l_x2)
         var l_dy: int = ji(l_y1 - l_y2)
-        return jm_sqrt_1__hI(DistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy))))
+        return jr_fret(jm_sqrt_1__hI(DistanceUtil__uget_mathUtil(this), ji((ji(l_dx * l_dx)) + (ji(l_dy * l_dy)))))
 }
 

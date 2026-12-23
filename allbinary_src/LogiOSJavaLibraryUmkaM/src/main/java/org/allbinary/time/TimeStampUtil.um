@@ -22,16 +22,24 @@ fn TimeStampUtil__sget_instance(): int {
 }
 fn TimeStampUtil__sset_instance(v: int): int {
     TimeStampUtil__clinit()
-    TimeStampUtil__sv_instance = v
+    TimeStampUtil__sv_instance = jr_swap(TimeStampUtil__sv_instance, v)
     return v
 }
 fn TimeStampUtil__clinit(): int {
     if (TimeStampUtil__sinit != 0) {
+        if (TimeStampUtil__sinit == 2) {
+            return jr_noClassDef(jcid_TimeStampUtil)
+        }
         return 0
     }
     TimeStampUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TimeStampUtil__sv_instance = TimeStampUtil__new_0()
+    TimeStampUtil__sv_instance = jr_swap(TimeStampUtil__sv_instance, TimeStampUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TimeStampUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TimeStampUtil__initFields(this: int): int {
@@ -62,14 +70,16 @@ fn TimeStampUtil__new_0(): int {
     return this
 }
 fn TimeStampUtil__m_getAsString_0(this: int): int {
-        var l_calendar: int = Calendar__s_getInstance_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_calendar: int = jr_lset(1, Calendar__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_date: int = jm_getTime_0(l_calendar)
+        var l_date: int = jr_lset(2, jm_getTime_0(l_calendar))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_date)
+        return jr_fret(jm_toString_0(l_date))
 }
 

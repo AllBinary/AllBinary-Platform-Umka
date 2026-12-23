@@ -17,27 +17,37 @@
 var DbInitInfo__sinit: int = 0
 fn DbInitInfo__clinit(): int {
     if (DbInitInfo__sinit != 0) {
+        if (DbInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_DbInitInfo)
+        }
         return 0
     }
     DbInitInfo__sinit = 1
+    jx0 := jexc
     DbConnectionInfo__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        DbInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DbInitInfo__initFields(this: int): int {
     return 0
 }
 fn DbInitInfo__init_2(this: int, p_initFileName: int, p_read: int): int {
-    var l_initFileName: int = p_initFileName
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_initFileName: int = jr_lhold(1, p_initFileName)
     var l_read: int = p_read
         DbConnectionInfo__init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DbInitInfo__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DbInitInfo__new_2(p_initFileName: int, p_read: int): int {
     DbInitInfo__clinit()
@@ -49,15 +59,17 @@ fn DbInitInfo__new_2(p_initFileName: int, p_read: int): int {
     return this
 }
 fn DbInitInfo__m_getUrl_0(this: int): int {
-        var l_url: int = DbConnectionInfo__m_getUrl_0(this)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_url: int = jr_lset(1, DbConnectionInfo__m_getUrl_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Url: "), l_url), this, jr_str("getUrl"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_url
+        return jr_fret(l_url)
 }
 fn DbInitInfo__m_write_0(this: int): int {
     return 0

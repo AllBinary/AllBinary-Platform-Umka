@@ -22,16 +22,24 @@ fn ColorFillPaintableFactory__sget_instance(): int {
 }
 fn ColorFillPaintableFactory__sset_instance(v: int): int {
     ColorFillPaintableFactory__clinit()
-    ColorFillPaintableFactory__sv_instance = v
+    ColorFillPaintableFactory__sv_instance = jr_swap(ColorFillPaintableFactory__sv_instance, v)
     return v
 }
 fn ColorFillPaintableFactory__clinit(): int {
     if (ColorFillPaintableFactory__sinit != 0) {
+        if (ColorFillPaintableFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ColorFillPaintableFactory)
+        }
         return 0
     }
     ColorFillPaintableFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ColorFillPaintableFactory__sv_instance = ColorFillPaintableFactory__new_0()
+    ColorFillPaintableFactory__sv_instance = jr_swap(ColorFillPaintableFactory__sv_instance, ColorFillPaintableFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ColorFillPaintableFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ColorFillPaintableFactory__initFields(this: int): int {
@@ -58,20 +66,22 @@ fn ColorFillPaintableFactory__s_getInstance_0(): int {
         return ColorFillPaintableFactory__sget_instance()
 }
 fn ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean(this: int, p_basicColor: int, p_forThreedCanvas: int): int {
-    var l_basicColor: int = p_basicColor
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_basicColor: int = jr_lhold(1, p_basicColor)
     var l_forThreedCanvas: int = p_forThreedCanvas
-        var l_operatingSystem: int = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+        var l_operatingSystem: int = jr_lset(2, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isOverScan_0(l_operatingSystem)) && jexc == 0 {
-            return OverScanColorFillPaintable__new_1(l_basicColor)
+            return jr_fret(OverScanColorFillPaintable__new_1(l_basicColor))
         } else if jexc == 0 {
-            return ColorFillPaintable__new_1(l_basicColor)
+            return jr_fret(ColorFillPaintable__new_1(l_basicColor))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

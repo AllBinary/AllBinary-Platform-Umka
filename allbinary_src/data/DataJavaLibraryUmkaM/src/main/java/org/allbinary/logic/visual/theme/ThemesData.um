@@ -15,6 +15,7 @@
 
 // jclass ThemesData extends Object
 // jfield ThemesData NAME
+// jfieldref ThemesData NAME
 var ThemesData__sinit: int = 0
 var ThemesData__sv_instance: int = 0
 fn ThemesData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ThemesData__sget_instance(): int {
 }
 fn ThemesData__sset_instance(v: int): int {
     ThemesData__clinit()
-    ThemesData__sv_instance = v
+    ThemesData__sv_instance = jr_swap(ThemesData__sv_instance, v)
     return v
 }
 fn ThemesData__clinit(): int {
     if (ThemesData__sinit != 0) {
+        if (ThemesData__sinit == 2) {
+            return jr_noClassDef(jcid_ThemesData)
+        }
         return 0
     }
     ThemesData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThemesData__sv_instance = ThemesData__new_0()
+    ThemesData__sv_instance = jr_swap(ThemesData__sv_instance, ThemesData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThemesData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThemesData__initFields(this: int): int {

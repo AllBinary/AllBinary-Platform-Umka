@@ -15,6 +15,7 @@
 
 // jclass HardwareFactory extends Object
 // jfield HardwareFactory logUtil tsUtil
+// jfieldref HardwareFactory logUtil tsUtil
 var HardwareFactory__sinit: int = 0
 var HardwareFactory__sv_instance: int = 0
 fn HardwareFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn HardwareFactory__sget_instance(): int {
 }
 fn HardwareFactory__sset_instance(v: int): int {
     HardwareFactory__clinit()
-    HardwareFactory__sv_instance = v
+    HardwareFactory__sv_instance = jr_swap(HardwareFactory__sv_instance, v)
     return v
 }
 fn HardwareFactory__clinit(): int {
     if (HardwareFactory__sinit != 0) {
+        if (HardwareFactory__sinit == 2) {
+            return jr_noClassDef(jcid_HardwareFactory)
+        }
         return 0
     }
     HardwareFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HardwareFactory__sv_instance = HardwareFactory__new_0()
+    HardwareFactory__sv_instance = jr_swap(HardwareFactory__sv_instance, HardwareFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        HardwareFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HardwareFactory__initFields(this: int): int {
@@ -71,21 +80,23 @@ fn HardwareFactory__new_0(): int {
     return this
 }
 fn HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: int, p_os: int): int {
-    var l_os: int = p_os
-        var jret_N68698: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_os: int = jr_lhold(1, p_os)
+        var jret_N68702: int = 0
         for true {
-            var l_operatingSystems: int = OperatingSystems__s_getInstance_0()
+            var l_operatingSystems: int = jr_lset(2, OperatingSystems__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            if jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0)) && jexc == 0 {
-                jret_N68698 = AndroidHardware__new_0()
+            if jt(jb(jm_compareTo_2__hSS(jr_tmp(HardwareFactory__uget_tsUtil(this)), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0)) && jexc == 0 {
+                jret_N68702 = AndroidHardware__new_0()
                 if (jexc == 0) {
     jexc = -1
     }
                 break
-            } else if jexc == 0 && jt(jb(jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) && jexc == 0 {
-                jret_N68698 = AndroidHardware__new_0()
+            } else if jexc == 0 && jt(jb(jm_compareTo_2__hSS(jr_tmp(HardwareFactory__uget_tsUtil(this)), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0)) && jexc == 0 {
+                jret_N68702 = AndroidHardware__new_0()
                 if (jexc == 0) {
     jexc = -1
     }
@@ -101,25 +112,24 @@ fn HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem(this: int, p_os
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_put_4__hSOSU(HardwareFactory__uget_logUtil(this), jr_str("Ignoring Exception Returning NoHardware"), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return NoHardware__new_0()
+            return jr_fret(NoHardware__new_0())
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N68698
+    return jr_fret(jret_N68702)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

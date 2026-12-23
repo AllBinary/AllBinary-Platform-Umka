@@ -15,6 +15,7 @@
 
 // jclass GameMode extends Object
 // jfield GameMode name
+// jfieldref GameMode name
 var GameMode__sinit: int = 0
 var GameMode__sv_NONE: int = 0
 fn GameMode__sget_NONE(): int {
@@ -23,7 +24,7 @@ fn GameMode__sget_NONE(): int {
 }
 fn GameMode__sset_NONE(v: int): int {
     GameMode__clinit()
-    GameMode__sv_NONE = v
+    GameMode__sv_NONE = jr_swap(GameMode__sv_NONE, v)
     return v
 }
 var GameMode__sv_SERVER: int = 0
@@ -33,7 +34,7 @@ fn GameMode__sget_SERVER(): int {
 }
 fn GameMode__sset_SERVER(v: int): int {
     GameMode__clinit()
-    GameMode__sv_SERVER = v
+    GameMode__sv_SERVER = jr_swap(GameMode__sv_SERVER, v)
     return v
 }
 var GameMode__sv_CLIENT: int = 0
@@ -43,18 +44,26 @@ fn GameMode__sget_CLIENT(): int {
 }
 fn GameMode__sset_CLIENT(v: int): int {
     GameMode__clinit()
-    GameMode__sv_CLIENT = v
+    GameMode__sv_CLIENT = jr_swap(GameMode__sv_CLIENT, v)
     return v
 }
 fn GameMode__clinit(): int {
     if (GameMode__sinit != 0) {
+        if (GameMode__sinit == 2) {
+            return jr_noClassDef(jcid_GameMode)
+        }
         return 0
     }
     GameMode__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GameMode__sv_NONE = GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
-    GameMode__sv_SERVER = GameMode__new_1(jr_str("Server"))
-    GameMode__sv_CLIENT = GameMode__new_1(jr_str("Client"))
+    GameMode__sv_NONE = jr_swap(GameMode__sv_NONE, GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())))
+    GameMode__sv_SERVER = jr_swap(GameMode__sv_SERVER, GameMode__new_1(jr_str("Server")))
+    GameMode__sv_CLIENT = jr_swap(GameMode__sv_CLIENT, GameMode__new_1(jr_str("Client")))
+    if (jexc != 0 && jx0 == 0) {
+        GameMode__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameMode__initFields(this: int): int {
@@ -65,20 +74,22 @@ fn GameMode__initFields(this: int): int {
     return 0
 }
 fn GameMode__init_1(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_name: int = jr_lhold(1, p_name)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GameMode__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setName_1__hS(this, l_name)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameMode__new_1(p_name: int): int {
     GameMode__clinit()
@@ -98,6 +109,8 @@ fn GameMode__m_getName_0(this: int): int {
         return GameMode__uget_name(this)
 }
 fn GameMode__m_toString_0(this: int): int {
-        return jm_getName_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getName_0(this))
 }
 

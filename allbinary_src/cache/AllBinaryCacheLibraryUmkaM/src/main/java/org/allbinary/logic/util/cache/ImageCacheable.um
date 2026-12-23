@@ -15,13 +15,22 @@
 
 // jclass ImageCacheable extends Object
 // jfield ImageCacheable name
+// jfieldref ImageCacheable name
 var ImageCacheable__sinit: int = 0
 fn ImageCacheable__clinit(): int {
     if (ImageCacheable__sinit != 0) {
+        if (ImageCacheable__sinit == 2) {
+            return jr_noClassDef(jcid_ImageCacheable)
+        }
         return 0
     }
     ImageCacheable__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageCacheable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageCacheable__initFields(this: int): int {

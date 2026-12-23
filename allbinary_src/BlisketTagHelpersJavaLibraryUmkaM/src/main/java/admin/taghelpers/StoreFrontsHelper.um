@@ -15,6 +15,7 @@
 
 // jclass StoreFrontsHelper extends BasicTable
 // jfield StoreFrontsHelper logUtil portion commonPhoneStrings
+// jfieldref StoreFrontsHelper logUtil portion commonPhoneStrings
 var StoreFrontsHelper__sinit: int = 0
 var StoreFrontsHelper__sv_CLASS: int = 0
 fn StoreFrontsHelper__sget_CLASS(): int {
@@ -23,7 +24,7 @@ fn StoreFrontsHelper__sget_CLASS(): int {
 }
 fn StoreFrontsHelper__sset_CLASS(v: int): int {
     StoreFrontsHelper__clinit()
-    StoreFrontsHelper__sv_CLASS = v
+    StoreFrontsHelper__sv_CLASS = jr_swap(StoreFrontsHelper__sv_CLASS, v)
     return v
 }
 var StoreFrontsHelper__sv_TEXT: int = 0
@@ -33,17 +34,25 @@ fn StoreFrontsHelper__sget_TEXT(): int {
 }
 fn StoreFrontsHelper__sset_TEXT(v: int): int {
     StoreFrontsHelper__clinit()
-    StoreFrontsHelper__sv_TEXT = v
+    StoreFrontsHelper__sv_TEXT = jr_swap(StoreFrontsHelper__sv_TEXT, v)
     return v
 }
 fn StoreFrontsHelper__clinit(): int {
     if (StoreFrontsHelper__sinit != 0) {
+        if (StoreFrontsHelper__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontsHelper)
+        }
         return 0
     }
     StoreFrontsHelper__sinit = 1
+    jx0 := jexc
     BasicTable__clinit()
-    StoreFrontsHelper__sv_CLASS = jr_str("class")
-    StoreFrontsHelper__sv_TEXT = jr_str("text")
+    StoreFrontsHelper__sv_CLASS = jr_swap(StoreFrontsHelper__sv_CLASS, jr_str("class"))
+    StoreFrontsHelper__sv_TEXT = jr_swap(StoreFrontsHelper__sv_TEXT, jr_str("text"))
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontsHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontsHelper__initFields(this: int): int {
@@ -58,21 +67,23 @@ fn StoreFrontsHelper__initFields(this: int): int {
     return 0
 }
 fn StoreFrontsHelper__init_2(this: int, p_hashMap: int, p_pageContext: int): int {
-    var l_hashMap: int = p_hashMap
-    var l_pageContext: int = p_pageContext
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
+    var l_pageContext: int = jr_lhold(2, p_pageContext)
     BasicTable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     StoreFrontsHelper__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         StoreFrontsHelper__uset_portion(this, Portion__new_1(l_hashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     StoreFrontsHelper__clinit()
@@ -84,13 +95,15 @@ fn StoreFrontsHelper__new_2(p_hashMap: int, p_pageContext: int): int {
     return this
 }
 fn StoreFrontsHelper__m_drop_0(this: int): int {
-        var jret_N70760: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N70771: int = 0
         for true {
-            var l_success: int = jm_dropTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+            var l_success: int = jr_lset(1, jm_dropTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jgetf_DROP(StoreFrontsHelper__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
@@ -99,44 +112,45 @@ fn StoreFrontsHelper__m_drop_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N70760 = l_success
+            jret_N70771 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to drop storefronts table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to drop storefronts table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)), this, jgetf_DROP(StoreFrontsHelper__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70760
+    return jr_fret(jret_N70771)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsHelper__m_create_0(this: int): int {
-        var jret_N71210: int = 0
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        var jret_N71231: int = 0
         for true {
-            var l_success: int = jm_createTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+            var l_success: int = jr_lset(1, jm_createTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
                 if (jexc != 0) {
     break
@@ -145,45 +159,46 @@ fn StoreFrontsHelper__m_create_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71210 = l_success
+            jret_N71231 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to create new storefronts table")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            var l_error: int = jr_lset(3, jr_str("Failed to create new storefronts table"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)), this, jr_str("create()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71210
+    return jr_fret(jret_N71231)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsHelper__m_restore_0(this: int): int {
-        var jret_N71625: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N71657: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0(), jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()), StoreFrontsHelper__uget_portion(this))
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_restoreTable_2__hUO(jr_tmp(AbSqlTableUtil__s_getInstance_0()), jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()), StoreFrontsHelper__uget_portion(this)))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
                 if (jexc != 0) {
     break
@@ -192,45 +207,46 @@ fn StoreFrontsHelper__m_restore_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71625 = l_result
+            jret_N71657 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to restore backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to restore backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)), this, jr_str("restore()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71625
+    return jr_fret(jret_N71657)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsHelper__m_backup_0(this: int): int {
-        var jret_N72115: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N72160: int = 0
         for true {
-            var l_success: int = jr_str("Restore Successful")
-            var l_result: int = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0(), jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+            var l_success: int = jr_lset(1, jr_str("Restore Successful"))
+            var l_result: int = jr_lset(2, jm_backupTable_1__hU(jr_tmp(AbSqlTableUtil__s_getInstance_0()), jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
                 if (jexc != 0) {
     break
@@ -239,48 +255,49 @@ fn StoreFrontsHelper__m_backup_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72115 = l_result
+            jret_N72160 = l_result
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to make backup")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(3)
+            var l_error: int = jr_lset(4, jr_str("Failed to make backup"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)), this, jr_str("backup()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72115
+    return jr_fret(jret_N72160)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontsHelper__m_generateSelect_0(this: int): int {
-        var jret_N72728: int = 0
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var jret_N72786: int = 0
         for true {
-            var l_success: int = jgetf_SPACE(CommonSeps__s_getInstance_0())
+            var l_success: int = jr_lset(1, jgetf_SPACE(CommonSeps__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            var l_storeNamesVector: int = jm_getStoreFrontNames_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+            var l_storeNamesVector: int = jr_lset(2, jm_getStoreFrontNames_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            var l_storeSelect: int = HtmlSelect__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_ONE(StoreFrontsHelper__uget_commonPhoneStrings(this)), jgetf_SELECTSTORENAME(StoreFrontData__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            var l_storeSelect: int = jr_lset(3, HtmlSelect__new_4(jr_tmp(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), jr_tmp(jgetf_ONE(StoreFrontsHelper__uget_commonPhoneStrings(this))), jr_tmp(jgetf_SELECTSTORENAME(StoreFrontData__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
@@ -294,16 +311,17 @@ fn StoreFrontsHelper__m_generateSelect_0(this: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N73088: bool = true
+                var jfirst_N73154: bool = true
                 for true {
-                    if (!jfirst_N73088) {
+                    if (!jfirst_N73154) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N73088 = false
+                    jfirst_N73154 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_storeName: int = jm_get_1__hI(l_storeNamesVector, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_storeName: int = jr_lset(4, jr_cast(jm_get_1__hI(l_storeNamesVector, l_index), jccid_String))
                 if (jexc != 0) {
     break
     }
@@ -316,8 +334,8 @@ fn StoreFrontsHelper__m_generateSelect_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            l_success = jr_concat(l_success, jr_strOf(l_storeSelect))
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            l_success = jr_lset(1, jr_concat(l_success, jr_strOf(l_storeSelect)))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("generateSelect()"))
                 if (jexc != 0) {
     break
@@ -326,34 +344,33 @@ fn StoreFrontsHelper__m_generateSelect_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N72728 = l_success
+            jret_N72786 = l_success
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to generate storefronts select")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(5)
+            var l_error: int = jr_lset(6, jr_str("Failed to generate storefronts select"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil(this), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)), this, jr_str("generateSelect()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72728
+    return jr_fret(jret_N72786)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

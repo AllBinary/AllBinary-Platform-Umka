@@ -22,16 +22,24 @@ fn NoPlayer__sget_NO_PLAYER(): int {
 }
 fn NoPlayer__sset_NO_PLAYER(v: int): int {
     NoPlayer__clinit()
-    NoPlayer__sv_NO_PLAYER = v
+    NoPlayer__sv_NO_PLAYER = jr_swap(NoPlayer__sv_NO_PLAYER, v)
     return v
 }
 fn NoPlayer__clinit(): int {
     if (NoPlayer__sinit != 0) {
+        if (NoPlayer__sinit == 2) {
+            return jr_noClassDef(jcid_NoPlayer)
+        }
         return 0
     }
     NoPlayer__sinit = 1
+    jx0 := jexc
     BasicPlayer__clinit()
-    NoPlayer__sv_NO_PLAYER = NoPlayer__new_0()
+    NoPlayer__sv_NO_PLAYER = jr_swap(NoPlayer__sv_NO_PLAYER, NoPlayer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoPlayer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoPlayer__initFields(this: int): int {
@@ -61,13 +69,17 @@ fn NoPlayer__m_close_0(this: int): int {
     return 0
 }
 fn NoPlayer__m_getContentType_0(this: int): int {
-        return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
 }
 fn NoPlayer__m_getControl_1__pS(this: int, p_controlType: int): int {
-    var l_controlType: int = p_controlType
-        return NullControl__new_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_controlType: int = jr_lhold(1, p_controlType)
+        return jr_fret(NullControl__new_0())
 }
 fn NoPlayer__m_getControls_0(this: int): int {
-        return jr_newArray(0)
+        return jr_newArrayR(0)
 }
 

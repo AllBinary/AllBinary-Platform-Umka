@@ -22,16 +22,24 @@ fn SimpleShaderInitializer__sget_instanceC(): int {
 }
 fn SimpleShaderInitializer__sset_instanceC(v: int): int {
     SimpleShaderInitializer__clinit()
-    SimpleShaderInitializer__sv_instanceC = v
+    SimpleShaderInitializer__sv_instanceC = jr_swap(SimpleShaderInitializer__sv_instanceC, v)
     return v
 }
 fn SimpleShaderInitializer__clinit(): int {
     if (SimpleShaderInitializer__sinit != 0) {
+        if (SimpleShaderInitializer__sinit == 2) {
+            return jr_noClassDef(jcid_SimpleShaderInitializer)
+        }
         return 0
     }
     SimpleShaderInitializer__sinit = 1
+    jx0 := jexc
     ShaderInitializer__clinit()
-    SimpleShaderInitializer__sv_instanceC = SimpleShaderInitializer__new_0()
+    SimpleShaderInitializer__sv_instanceC = jr_swap(SimpleShaderInitializer__sv_instanceC, SimpleShaderInitializer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SimpleShaderInitializer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SimpleShaderInitializer__initFields(this: int): int {

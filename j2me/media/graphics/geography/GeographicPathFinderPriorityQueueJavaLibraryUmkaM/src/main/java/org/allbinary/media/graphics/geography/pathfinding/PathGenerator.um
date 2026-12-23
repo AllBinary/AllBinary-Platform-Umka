@@ -22,16 +22,24 @@ fn PathGenerator__sget_SINGLETON(): int {
 }
 fn PathGenerator__sset_SINGLETON(v: int): int {
     PathGenerator__clinit()
-    PathGenerator__sv_SINGLETON = v
+    PathGenerator__sv_SINGLETON = jr_swap(PathGenerator__sv_SINGLETON, v)
     return v
 }
 fn PathGenerator__clinit(): int {
     if (PathGenerator__sinit != 0) {
+        if (PathGenerator__sinit == 2) {
+            return jr_noClassDef(jcid_PathGenerator)
+        }
         return 0
     }
     PathGenerator__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PathGenerator__sv_SINGLETON = PathGenerator__new_0()
+    PathGenerator__sv_SINGLETON = jr_swap(PathGenerator__sv_SINGLETON, PathGenerator__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PathGenerator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PathGenerator__initFields(this: int): int {
@@ -67,78 +75,88 @@ fn PathGenerator__m_init_2__pOI__xAny_int(this: int, p_geographicMapInterface: i
     return 0
 }
 fn PathGenerator__m_getInstanceNoCache_3__pOOI__xBasicGeographicMap_PathFindingInfo_int(this: int, p_geographicMapInterface: int, p_pathFindingInfo: int, p_totalPaths: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_pathFindingInfo: int = p_pathFindingInfo
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_pathFindingInfo: int = jr_lhold(2, p_pathFindingInfo)
     var l_totalPaths: int = p_totalPaths
-        var l_geographicMapCellPositionBasicArrayList: int = jm_create_3__hOOI__xBasicGeographicMap_PathFindingInfo_int(this, l_geographicMapInterface, l_pathFindingInfo, l_totalPaths)
+        var l_geographicMapCellPositionBasicArrayList: int = jr_lset(3, jm_create_3__hOOI__xBasicGeographicMap_PathFindingInfo_int(this, l_geographicMapInterface, l_pathFindingInfo, l_totalPaths))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionBasicArrayList
+        return jr_fret(l_geographicMapCellPositionBasicArrayList)
 }
 fn PathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int(this: int, p_geographicMapInterface: int, p_geographicMapCellHistory: int, p_pathFindingInfo: int, p_totalPaths: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_geographicMapCellHistory: int = p_geographicMapCellHistory
-    var l_pathFindingInfo: int = p_pathFindingInfo
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_geographicMapCellHistory: int = jr_lhold(2, p_geographicMapCellHistory)
+    var l_pathFindingInfo: int = jr_lhold(3, p_pathFindingInfo)
     var l_totalPaths: int = p_totalPaths
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PathGenerator__m_create_3__pOOI__xBasicGeographicMap_PathFindingInfo_int(this: int, p_geographicMapInterface: int, p_pathFindingInfo: int, p_totalPaths: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_pathFindingInfo: int = p_pathFindingInfo
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_pathFindingInfo: int = jr_lhold(2, p_pathFindingInfo)
     var l_totalPaths: int = p_totalPaths
-        var l_startPathFindingNodeList: int = jm_getStartPathFindingNodeList_0(l_pathFindingInfo)
+        var l_startPathFindingNodeList: int = jr_lset(3, jm_getStartPathFindingNodeList_0(l_pathFindingInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_endPathFindingNodeList: int = jm_getEndPathFindingNodeList_0(l_pathFindingInfo)
+        var l_endPathFindingNodeList: int = jr_lset(4, jm_getEndPathFindingNodeList_0(l_pathFindingInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_geographicPathFinderInterface: int = jm_getPathFinder_0(l_pathFindingInfo)
+        var l_geographicPathFinderInterface: int = jr_lset(5, jm_getPathFinder_0(l_pathFindingInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_geographicMapCellPositionBasicArrayList: int = jm_searchTotalPath_3__hOOI__xBasicArrayList_BasicArrayList_int(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths)
+        var l_geographicMapCellPositionBasicArrayList: int = jr_lset(6, jm_searchTotalPath_3__hOOI__xBasicArrayList_BasicArrayList_int(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionBasicArrayList
+        return jr_fret(l_geographicMapCellPositionBasicArrayList)
 }
 fn PathGenerator__m_createN_4__pOOIO__xBasicGeographicMap_PathFindingInfo_int_MultipassState(this: int, p_geographicMapInterface: int, p_pathFindingInfo: int, p_totalPaths: int, p_multipassState: int): int {
-    var l_geographicMapInterface: int = p_geographicMapInterface
-    var l_pathFindingInfo: int = p_pathFindingInfo
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_geographicMapInterface: int = jr_lhold(1, p_geographicMapInterface)
+    var l_pathFindingInfo: int = jr_lhold(2, p_pathFindingInfo)
     var l_totalPaths: int = p_totalPaths
-    var l_multipassState: int = p_multipassState
-        var l_startPathFindingNodeList: int = jm_getStartPathFindingNodeList_0(l_pathFindingInfo)
+    var l_multipassState: int = jr_lhold(3, p_multipassState)
+        var l_startPathFindingNodeList: int = jr_lset(4, jm_getStartPathFindingNodeList_0(l_pathFindingInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_endPathFindingNodeList: int = jm_getEndPathFindingNodeList_0(l_pathFindingInfo)
+        var l_endPathFindingNodeList: int = jr_lset(5, jm_getEndPathFindingNodeList_0(l_pathFindingInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_geographicPathFinderInterface: int = jm_getPathFinder_0(l_pathFindingInfo)
+        var l_geographicPathFinderInterface: int = jr_lset(6, jm_getPathFinder_0(l_pathFindingInfo))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_geographicMapCellPositionBasicArrayList: int = jm_searchTotalPathN_4__hOOIO__xBasicArrayList_BasicArrayList_int_MultipassState(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths, l_multipassState)
+        var l_geographicMapCellPositionBasicArrayList: int = jr_lset(7, jm_searchTotalPathN_4__hOOIO__xBasicArrayList_BasicArrayList_int_MultipassState(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths, l_multipassState))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_geographicMapCellPositionBasicArrayList
+        return jr_fret(l_geographicMapCellPositionBasicArrayList)
 }
 fn PathGenerator__m_isValid_2__pOO__xBasicArrayList_GeographicMapCellHistory(this: int, p_pathList: int, p_geographicMapCellHistory: int): int {
-    var l_pathList: int = p_pathList
-    var l_geographicMapCellHistory: int = p_geographicMapCellHistory
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_pathList: int = jr_lhold(1, p_pathList)
+    var l_geographicMapCellHistory: int = jr_lhold(2, p_geographicMapCellHistory)
         jthrow(RuntimeException__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

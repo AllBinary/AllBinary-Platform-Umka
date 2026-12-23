@@ -22,16 +22,24 @@ fn AllBinaryMediaManagerShutdown__sget_instance(): int {
 }
 fn AllBinaryMediaManagerShutdown__sset_instance(v: int): int {
     AllBinaryMediaManagerShutdown__clinit()
-    AllBinaryMediaManagerShutdown__sv_instance = v
+    AllBinaryMediaManagerShutdown__sv_instance = jr_swap(AllBinaryMediaManagerShutdown__sv_instance, v)
     return v
 }
 fn AllBinaryMediaManagerShutdown__clinit(): int {
     if (AllBinaryMediaManagerShutdown__sinit != 0) {
+        if (AllBinaryMediaManagerShutdown__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinaryMediaManagerShutdown)
+        }
         return 0
     }
     AllBinaryMediaManagerShutdown__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AllBinaryMediaManagerShutdown__sv_instance = AllBinaryMediaManagerShutdown__new_0()
+    AllBinaryMediaManagerShutdown__sv_instance = jr_swap(AllBinaryMediaManagerShutdown__sv_instance, AllBinaryMediaManagerShutdown__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AllBinaryMediaManagerShutdown__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinaryMediaManagerShutdown__initFields(this: int): int {
@@ -54,16 +62,17 @@ fn AllBinaryMediaManagerShutdown__new_0(): int {
     return this
 }
 fn AllBinaryMediaManagerShutdown__s_shutdown_1__pO(p_soundsFactoryInterface: int): int {
+    jr_fenter2(0, 2)
     AllBinaryMediaManagerShutdown__clinit()
-    var l_soundsFactoryInterface: int = p_soundsFactoryInterface
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+    var l_soundsFactoryInterface: int = jr_lhold(0, p_soundsFactoryInterface)
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_putF_3__hSOS(l_logUtil, jr_str("No Media Shutdown for Android Process"), AllBinaryMediaManagerShutdown__sget_instance(), jr_str("shutdown"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass EntryData extends Object
 // jfield EntryData ID ENCRYPTION TIMECREATED LASTMODIFIED DEFAULT SPECIAL ENABLE YES NO
+// jfieldref EntryData ID ENCRYPTION TIMECREATED LASTMODIFIED DEFAULT SPECIAL ENABLE YES NO
 var EntryData__sinit: int = 0
 var EntryData__sv_instance: int = 0
 fn EntryData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn EntryData__sget_instance(): int {
 }
 fn EntryData__sset_instance(v: int): int {
     EntryData__clinit()
-    EntryData__sv_instance = v
+    EntryData__sv_instance = jr_swap(EntryData__sv_instance, v)
     return v
 }
 fn EntryData__clinit(): int {
     if (EntryData__sinit != 0) {
+        if (EntryData__sinit == 2) {
+            return jr_noClassDef(jcid_EntryData)
+        }
         return 0
     }
     EntryData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    EntryData__sv_instance = EntryData__new_0()
+    EntryData__sv_instance = jr_swap(EntryData__sv_instance, EntryData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        EntryData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn EntryData__initFields(this: int): int {

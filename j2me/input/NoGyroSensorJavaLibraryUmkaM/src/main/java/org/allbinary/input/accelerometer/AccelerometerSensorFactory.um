@@ -22,16 +22,24 @@ fn AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor(): int {
 }
 fn AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(v: int): int {
     AccelerometerSensorFactory__clinit()
-    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = v
+    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = jr_swap(AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor, v)
     return v
 }
 fn AccelerometerSensorFactory__clinit(): int {
     if (AccelerometerSensorFactory__sinit != 0) {
+        if (AccelerometerSensorFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AccelerometerSensorFactory)
+        }
         return 0
     }
     AccelerometerSensorFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR()
+    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = jr_swap(AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor, AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR())
+    if (jexc != 0 && jx0 == 0) {
+        AccelerometerSensorFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AccelerometerSensorFactory__initFields(this: int): int {
@@ -54,40 +62,41 @@ fn AccelerometerSensorFactory__new_0(): int {
     return this
 }
 fn AccelerometerSensorFactory__s_init_0(): int {
+    jr_fenter2(0, 2)
     AccelerometerSensorFactory__clinit()
-        var l_features: int = Features__s_getInstance_0()
+        var l_features: int = jr_lset(0, Features__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_sensorFeatureFactory: int = SensorFeatureFactory__s_getInstance_0()
+        var l_sensorFeatureFactory: int = jr_lset(1, SensorFeatureFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isFeature_1__hU(l_features, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory))) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("No Orientation Sensors")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory))) && jexc == 0 {
             jthrow(Exception__new_1(jr_str("No Simulation Sensors")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 && jt(jm_isFeature_1__hU(l_features, jgetf_NO_ORIENTATION(l_sensorFeatureFactory))) && jexc == 0 {
             AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_str("Not Such SensorFeature")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AccelerometerSensorFactory__s_getInstance_0(): int {
     AccelerometerSensorFactory__clinit()

@@ -15,6 +15,7 @@
 
 // jclass BooleanFactory extends Object
 // jfield BooleanFactory TRUE FALSE TRUE_STRING FALSE_STRING YES NO
+// jfieldref BooleanFactory TRUE FALSE TRUE_STRING FALSE_STRING YES NO
 var BooleanFactory__sinit: int = 0
 var BooleanFactory__sv_instance: int = 0
 fn BooleanFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn BooleanFactory__sget_instance(): int {
 }
 fn BooleanFactory__sset_instance(v: int): int {
     BooleanFactory__clinit()
-    BooleanFactory__sv_instance = v
+    BooleanFactory__sv_instance = jr_swap(BooleanFactory__sv_instance, v)
     return v
 }
 fn BooleanFactory__clinit(): int {
     if (BooleanFactory__sinit != 0) {
+        if (BooleanFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BooleanFactory)
+        }
         return 0
     }
     BooleanFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BooleanFactory__sv_instance = BooleanFactory__new_0()
+    BooleanFactory__sv_instance = jr_swap(BooleanFactory__sv_instance, BooleanFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BooleanFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BooleanFactory__initFields(this: int): int {

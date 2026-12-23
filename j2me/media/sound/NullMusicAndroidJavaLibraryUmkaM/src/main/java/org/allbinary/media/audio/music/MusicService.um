@@ -17,10 +17,18 @@
 var MusicService__sinit: int = 0
 fn MusicService__clinit(): int {
     if (MusicService__sinit != 0) {
+        if (MusicService__sinit == 2) {
+            return jr_noClassDef(jcid_MusicService)
+        }
         return 0
     }
     MusicService__sinit = 1
+    jx0 := jexc
     BaseMusicService__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        MusicService__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MusicService__initFields(this: int): int {

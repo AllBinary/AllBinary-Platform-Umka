@@ -15,6 +15,7 @@
 
 // jclass LogUtil extends Object
 // jfield LogUtil MESSAGE isFirstException timeDelayHelper abeClientInformation stringBuffer
+// jfieldref LogUtil MESSAGE timeDelayHelper abeClientInformation stringBuffer
 var LogUtil__sinit: int = 0
 var LogUtil__sv_instance: int = 0
 fn LogUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn LogUtil__sget_instance(): int {
 }
 fn LogUtil__sset_instance(v: int): int {
     LogUtil__clinit()
-    LogUtil__sv_instance = v
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, v)
     return v
 }
 fn LogUtil__clinit(): int {
     if (LogUtil__sinit != 0) {
+        if (LogUtil__sinit == 2) {
+            return jr_noClassDef(jcid_LogUtil)
+        }
         return 0
     }
     LogUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    LogUtil__sv_instance = LogUtil__new_0()
+    LogUtil__sv_instance = jr_swap(LogUtil__sv_instance, LogUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        LogUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LogUtil__initFields(this: int): int {
@@ -79,31 +88,33 @@ fn LogUtil__new_0(): int {
     return this
 }
 fn LogUtil__m_putL_1__pO__xLog(this: int, p_log: int): int {
-    var l_log: int = p_log
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_log: int = jr_lhold(1, p_log)
         if jt(jb(l_log == 0)) {
-            return 0
+            return jr_fret(0)
         }
-        var l_specialMessage: int = jm_getSpecialMessage_0(l_log)
+        var l_specialMessage: int = jr_lset(2, jm_getSpecialMessage_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_anyType: int = jm_getObject_0(l_log)
+        var l_anyType: int = jr_lset(3, jm_getObject_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_functionName: int = jm_getFunctionName_0(l_log)
+        var l_functionName: int = jr_lset(4, jm_getFunctionName_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_exception: int = jm_getThrowable_0(l_log)
+        var l_exception: int = jr_lset(5, jm_getThrowable_0(l_log))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_4__hSOSO__xString_Any_String_Any(this, l_specialMessage, l_anyType, l_functionName, l_exception)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LogUtil__m_putF_3__pSOS__xString_Any_String(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int): int {
     var l_specialMessage: int = p_specialMessage
@@ -118,41 +129,43 @@ fn LogUtil__m_putFS_3__pSSS(this: int, p_specialMessage: int, p_className: int, 
     return 0
 }
 fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: int, p_anyType: int, p_functionName: int, p_exception: int): int {
-    var l_specialMessage: int = p_specialMessage
-    var l_anyType: int = p_anyType
-    var l_functionName: int = p_functionName
-    var l_exception: int = p_exception
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_specialMessage: int = jr_lhold(1, p_specialMessage)
+    var l_anyType: int = jr_lhold(2, p_anyType)
+    var l_functionName: int = jr_lhold(3, p_functionName)
+    var l_exception: int = jr_lhold(4, p_exception)
         if jt(jb(l_exception != 0)) {
-            if jt(jb(jm_compareTo_1__hS(jr_classNameOf(l_exception), jm_getName_0(jr_str("XmlRpcException"))) == 0)) && jexc == 0 {
-                return 0
+            if jt(jb(jm_compareTo_1__hS(jr_tmp(jr_classNameOf(l_exception)), jm_getName_0(jr_str("XmlRpcException"))) == 0)) && jexc == 0 {
+                return jr_fret(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jb(jm_compareTo_1__hS(jr_classNameOf(l_exception), jm_getName_0(jr_str("IOException"))) == 0)) && jexc == 0 {
-                return 0
+            if jt(jb(jm_compareTo_1__hS(jr_tmp(jr_classNameOf(l_exception)), jm_getName_0(jr_str("IOException"))) == 0)) && jexc == 0 {
+                return jr_fret(0)
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jb(jt(LogUtil__uget_isFirstException(this)) || jt(jm_isTimeTNT_0(LogUtil__uget_timeDelayHelper(this))))) && jexc == 0 {
-                var l_className: int = jgetf_EMPTY(CommonStrings__s_getInstance_0())
+                var l_className: int = jr_lset(5, jgetf_EMPTY(CommonStrings__s_getInstance_0()))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 LogUtil__uset_isFirstException(this, 0)
                 if jt(jb(jt(jb(l_anyType != 0)) && jt(jb(jr_classNameOf(l_anyType) != 0)))) && jexc == 0 {
-                    l_className = jr_newString1(jr_classNameOf(l_anyType))
+                    l_className = jr_lset(5, jr_newString1(jr_classNameOf(l_anyType)))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                var l_message: int = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
+                var l_message: int = jr_lset(6, jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 for true {
                     jr_println(jr_str("Eeeek"))
@@ -165,11 +178,11 @@ fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: 
     break
     }
                     }
-                    var l_hashtable: int = jm_toHashtable_0(LogUtil__uget_abeClientInformation(this))
+                    var l_hashtable: int = jr_lset(7, jm_toHashtable_0(LogUtil__uget_abeClientInformation(this)))
                     if (jexc != 0) {
     break
     }
-                    jm_delete_2__hII(LogUtil__uget_stringBuffer(this), 0, jm_length_0(LogUtil__uget_stringBuffer(this)))
+                    jm_delete_2__hII(jr_tmp(LogUtil__uget_stringBuffer(this)), 0, jm_length_0(LogUtil__uget_stringBuffer(this)))
                     if (jexc != 0) {
     break
     }
@@ -177,15 +190,15 @@ fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: 
                     if (jexc != 0) {
     break
     }
-                    jm_append_1__hS(LogUtil__uget_stringBuffer(this), jgetf_SPACE(CommonSeps__s_getInstance_0()))
+                    jm_append_1__hS(jr_tmp(LogUtil__uget_stringBuffer(this)), jgetf_SPACE(CommonSeps__s_getInstance_0()))
                     if (jexc != 0) {
     break
     }
-                    jm_append_1__hS(LogUtil__uget_stringBuffer(this), jm_get_0(SpecialMessageUtil__s_getInstance_0()))
+                    jm_append_1__hS(jr_tmp(LogUtil__uget_stringBuffer(this)), jm_get_0(SpecialMessageUtil__s_getInstance_0()))
                     if (jexc != 0) {
     break
     }
-                    jm_put_2__hSS(l_hashtable, LogUtil__uget_MESSAGE(this), jm_toString_0(LogUtil__uget_stringBuffer(this)))
+                    jm_put_2__hSS(l_hashtable, jr_tmp(LogUtil__uget_MESSAGE(this)), jm_toString_0(LogUtil__uget_stringBuffer(this)))
                     if (jexc != 0) {
     break
     }
@@ -196,25 +209,24 @@ fn LogUtil__m_put_4__pSOSO__xString_Any_String_Any(this: int, p_specialMessage: 
                     break
                 }
                 if (jexc != 0 && (jr_catch(jcid_Throwable))) {
-                    var l_e: int = jexc
-                    jexc = 0
+                    var l_e: int = jr_catchTake(8)
                     jr_println(jr_str("Exception"))
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                     jm_printStackTrace_0(l_e)
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 

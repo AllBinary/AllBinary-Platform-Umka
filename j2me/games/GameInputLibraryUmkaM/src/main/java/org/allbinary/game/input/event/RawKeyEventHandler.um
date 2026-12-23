@@ -15,6 +15,7 @@
 
 // jclass RawKeyEventHandler extends Object
 // jfield RawKeyEventHandler logUtil eventListenerInterfaceList
+// jfieldref RawKeyEventHandler logUtil eventListenerInterfaceList
 var RawKeyEventHandler__sinit: int = 0
 var RawKeyEventHandler__sv_instance: int = 0
 fn RawKeyEventHandler__sget_instance(): int {
@@ -23,7 +24,7 @@ fn RawKeyEventHandler__sget_instance(): int {
 }
 fn RawKeyEventHandler__sset_instance(v: int): int {
     RawKeyEventHandler__clinit()
-    RawKeyEventHandler__sv_instance = v
+    RawKeyEventHandler__sv_instance = jr_swap(RawKeyEventHandler__sv_instance, v)
     return v
 }
 var RawKeyEventHandler__sv_TOTAL_LISTENERS: int = 0
@@ -33,7 +34,7 @@ fn RawKeyEventHandler__sget_TOTAL_LISTENERS(): int {
 }
 fn RawKeyEventHandler__sset_TOTAL_LISTENERS(v: int): int {
     RawKeyEventHandler__clinit()
-    RawKeyEventHandler__sv_TOTAL_LISTENERS = v
+    RawKeyEventHandler__sv_TOTAL_LISTENERS = jr_swap(RawKeyEventHandler__sv_TOTAL_LISTENERS, v)
     return v
 }
 var RawKeyEventHandler__sv_LISTENER_LABEL: int = 0
@@ -43,18 +44,26 @@ fn RawKeyEventHandler__sget_LISTENER_LABEL(): int {
 }
 fn RawKeyEventHandler__sset_LISTENER_LABEL(v: int): int {
     RawKeyEventHandler__clinit()
-    RawKeyEventHandler__sv_LISTENER_LABEL = v
+    RawKeyEventHandler__sv_LISTENER_LABEL = jr_swap(RawKeyEventHandler__sv_LISTENER_LABEL, v)
     return v
 }
 fn RawKeyEventHandler__clinit(): int {
     if (RawKeyEventHandler__sinit != 0) {
+        if (RawKeyEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_RawKeyEventHandler)
+        }
         return 0
     }
     RawKeyEventHandler__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RawKeyEventHandler__sv_instance = RawKeyEventHandler__new_0()
-    RawKeyEventHandler__sv_TOTAL_LISTENERS = jr_str("Total Listeners: ")
-    RawKeyEventHandler__sv_LISTENER_LABEL = jr_str(" Listener: ")
+    RawKeyEventHandler__sv_instance = jr_swap(RawKeyEventHandler__sv_instance, RawKeyEventHandler__new_0())
+    RawKeyEventHandler__sv_TOTAL_LISTENERS = jr_swap(RawKeyEventHandler__sv_TOTAL_LISTENERS, jr_str("Total Listeners: "))
+    RawKeyEventHandler__sv_LISTENER_LABEL = jr_swap(RawKeyEventHandler__sv_LISTENER_LABEL, jr_str(" Listener: "))
+    if (jexc != 0 && jx0 == 0) {
+        RawKeyEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RawKeyEventHandler__initFields(this: int): int {
@@ -69,19 +78,21 @@ fn RawKeyEventHandler__s_getInstance_0(): int {
         return RawKeyEventHandler__sget_instance()
 }
 fn RawKeyEventHandler__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     RawKeyEventHandler__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         RawKeyEventHandler__uset_eventListenerInterfaceList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__new_0(): int {
     RawKeyEventHandler__clinit()
@@ -93,31 +104,36 @@ fn RawKeyEventHandler__new_0(): int {
     return this
 }
 fn RawKeyEventHandler__m_removeAllListeners_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         RawKeyEventHandler__uset_eventListenerInterfaceList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList(this: int, p_vector: int): int {
-    var l_vector: int = p_vector
-        var l_eventListenerInterface: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_vector: int = jr_lhold(1, p_vector)
+        var l_eventListenerInterface: int = jr_lset(2, 0)
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N68224: bool = true
+            var jfirst_N68238: bool = true
             for true {
-                if (!jfirst_N68224) {
+                if (!jfirst_N68238) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N68224 = false
+                jfirst_N68238 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_eventListenerInterface = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_eventListenerInterface = jr_lset(2, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
@@ -128,61 +144,72 @@ fn RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList(this: int, p_vector
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         if jt(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) && jexc == 0 {
             jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         if jt(jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface))) && jexc == 0 {
             jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xRawKeyEventListener(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_removeListener_1__pO__xRawKeyEventListener(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_fireEvent_3__pIIZ(this: int, p_keyCode: int, p_deviceId: int, p_repeated: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
     var l_keyCode: int = p_keyCode
     var l_deviceId: int = p_deviceId
     var l_repeated: int = p_repeated
-        var l_eventListenerInterface: int = 0
+        var l_eventListenerInterface: int = jr_lset(1, 0)
         var l_index: int = 0
         for jt(jb(l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             for true {
-                l_eventListenerInterface = jr_keep(jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index), l_eventListenerInterface)
+                l_eventListenerInterface = jr_lset(1, jr_keep(jr_cast(jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index), jccid_RawKeyEventListener), l_eventListenerInterface))
                 if (jexc != 0) {
     break
     }
@@ -193,13 +220,12 @@ fn RawKeyEventHandler__m_fireEvent_3__pIIZ(this: int, p_keyCode: int, p_deviceId
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+                var l_e: int = jr_catchTake(2)
+                var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
-                jm_put_4__hSOSU(RawKeyEventHandler__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+                jm_put_4__hSOSU(jr_tmp(RawKeyEventHandler__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(l_commonStrings)), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
                 if (jexc != 0) {
     break
     }
@@ -210,42 +236,47 @@ fn RawKeyEventHandler__m_fireEvent_3__pIIZ(this: int, p_keyCode: int, p_deviceId
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_process_4__pIIZO__xint_int_boolean_RawKeyEventListener(this: int, p_keyCode: int, p_deviceId: int, p_repeated: int, p_eventListenerInterface: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_keyCode: int = p_keyCode
     var l_deviceId: int = p_deviceId
     var l_repeated: int = p_repeated
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_onEventRaw_3__hIIZ(l_eventListenerInterface, l_keyCode, l_deviceId, l_repeated)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn RawKeyEventHandler__m_getEventListenerInterfaceListP_0(this: int): int {
         return RawKeyEventHandler__uget_eventListenerInterfaceList(this)
 }
 fn RawKeyEventHandler__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, RawKeyEventHandler__sget_TOTAL_LISTENERS())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_eventListenerInterface: int = 0
+        var l_eventListenerInterface: int = jr_lset(2, 0)
         var l_index: int = 0
         for jt(jb(l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this)))) && jexc == 0 {
+            if jpendN > 0 { jr_safe() }
             for true {
-                l_eventListenerInterface = jr_keep(jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index), l_eventListenerInterface)
+                l_eventListenerInterface = jr_lset(2, jr_keep(jr_cast(jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this), l_index), jccid_RawKeyEventListener), l_eventListenerInterface))
                 if (jexc != 0) {
     break
     }
@@ -260,9 +291,8 @@ fn RawKeyEventHandler__m_toString_0(this: int): int {
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+                var l_e: int = jr_catchTake(3)
+                var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
@@ -277,8 +307,8 @@ fn RawKeyEventHandler__m_toString_0(this: int): int {
             l_index = ji(l_index + 1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

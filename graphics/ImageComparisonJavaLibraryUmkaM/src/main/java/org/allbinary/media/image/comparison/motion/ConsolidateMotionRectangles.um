@@ -15,6 +15,7 @@
 
 // jclass ConsolidateMotionRectangles extends MotionRectangles
 // jfield ConsolidateMotionRectangles logUtil
+// jfieldref ConsolidateMotionRectangles logUtil
 var ConsolidateMotionRectangles__sinit: int = 0
 var ConsolidateMotionRectangles__sv_NAME: int = 0
 fn ConsolidateMotionRectangles__sget_NAME(): int {
@@ -23,16 +24,24 @@ fn ConsolidateMotionRectangles__sget_NAME(): int {
 }
 fn ConsolidateMotionRectangles__sset_NAME(v: int): int {
     ConsolidateMotionRectangles__clinit()
-    ConsolidateMotionRectangles__sv_NAME = v
+    ConsolidateMotionRectangles__sv_NAME = jr_swap(ConsolidateMotionRectangles__sv_NAME, v)
     return v
 }
 fn ConsolidateMotionRectangles__clinit(): int {
     if (ConsolidateMotionRectangles__sinit != 0) {
+        if (ConsolidateMotionRectangles__sinit == 2) {
+            return jr_noClassDef(jcid_ConsolidateMotionRectangles)
+        }
         return 0
     }
     ConsolidateMotionRectangles__sinit = 1
+    jx0 := jexc
     MotionRectangles__clinit()
-    ConsolidateMotionRectangles__sv_NAME = jr_str("consolidatedMotionRectangles_")
+    ConsolidateMotionRectangles__sv_NAME = jr_swap(ConsolidateMotionRectangles__sv_NAME, jr_str("consolidatedMotionRectangles_"))
+    if (jexc != 0 && jx0 == 0) {
+        ConsolidateMotionRectangles__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ConsolidateMotionRectangles__initFields(this: int): int {
@@ -43,35 +52,38 @@ fn ConsolidateMotionRectangles__initFields(this: int): int {
     return 0
 }
 fn ConsolidateMotionRectangles__init_1(this: int, p_motionRectangles: int): int {
-    var l_motionRectangles: int = p_motionRectangles
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_motionRectangles: int = jr_lhold(1, p_motionRectangles)
         MotionRectangles__init_2(this, ConsolidateMotionRectangles__uget_NAME(this), jm_getImageComparisonResult_0(l_motionRectangles))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ConsolidateMotionRectangles__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = jm_getVector_0(l_motionRectangles)
+        var l_vector: int = jr_lset(2, jm_getVector_0(l_motionRectangles))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69148: bool = true
+            var jfirst_N69178: bool = true
             for true {
-                if (!jfirst_N69148) {
+                if (!jfirst_N69178) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69148 = false
+                jfirst_N69178 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_motionRectangle: int = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_motionRectangle: int = jr_lset(3, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
@@ -82,13 +94,13 @@ fn ConsolidateMotionRectangles__init_1(this: int, p_motionRectangles: int): int 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_consolidateMotionRectangles_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ConsolidateMotionRectangles__new_1(p_motionRectangles: int): int {
     ConsolidateMotionRectangles__clinit()
@@ -100,57 +112,61 @@ fn ConsolidateMotionRectangles__new_1(p_motionRectangles: int): int {
     return this
 }
 fn ConsolidateMotionRectangles__m_consolidateMotionRectangles_0(this: int): int {
-        var l_vector: int = jm_getVector_0(this)
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var l_vector: int = jr_lset(1, jm_getVector_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_putF_3__hSOS(ConsolidateMotionRectangles__uget_logUtil(this), jr_concat(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(l_vector))), this, jr_str("consolidateMotionRectangleConstraints"))
+        jm_putF_3__hSOS(jr_tmp(ConsolidateMotionRectangles__uget_logUtil(this)), jr_concatF(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(l_vector)), 0, 1), this, jr_str("consolidateMotionRectangleConstraints"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_removeVector: int = BasicArrayListD__new_0()
+        var l_removeVector: int = jr_lset(2, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69600: bool = true
+            var jfirst_N69644: bool = true
             for true {
-                if (!jfirst_N69600) {
+                if (!jfirst_N69644) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69600 = false
+                jfirst_N69644 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_motionRectangle: int = jm_get_1__hI(l_vector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_motionRectangle: int = jr_lset(3, jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
             {
                 var l_i: int = ji(l_index + 1)
-                var jfirst_N69675: bool = true
+                var jfirst_N69721: bool = true
                 for true {
-                    if (!jfirst_N69675) {
+                    if (!jfirst_N69721) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N69675 = false
+                    jfirst_N69721 = false
                     if (!jt(jb(l_i < jm_size_0(l_vector))) || jexc != 0) {
                         break
                     }
-                var l_motionRectangle2: int = jm_get_1__hI(l_vector, l_i)
+                if jpendN > 0 { jr_safe() }
+                var l_motionRectangle2: int = jr_lset(4, jm_get_1__hI(l_vector, l_i))
                 if (jexc != 0) {
     break
     }
-                var l_rectangle: int = jm_getRectangle_0(l_motionRectangle)
+                var l_rectangle: int = jr_lset(5, jm_getRectangle_0(l_motionRectangle))
                 if (jexc != 0) {
     break
     }
-                var l_rectangle2: int = jm_getRectangle_0(l_motionRectangle2)
+                var l_rectangle2: int = jr_lset(6, jm_getRectangle_0(l_motionRectangle2))
                 if (jexc != 0) {
     break
     }
@@ -187,35 +203,38 @@ fn ConsolidateMotionRectangles__m_consolidateMotionRectangles_0(this: int): int 
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_remove_1__hO__xBasicArrayList(this, l_removeVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList(this: int, p_removeVector: int): int {
-    var l_removeVector: int = p_removeVector
-        var l_vector: int = jm_getVector_0(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_removeVector: int = jr_lhold(1, p_removeVector)
+        var l_vector: int = jr_lset(2, jm_getVector_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_removeVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70597: bool = true
+            var jfirst_N70671: bool = true
             for true {
-                if (!jfirst_N70597) {
+                if (!jfirst_N70671) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70597 = false
+                jfirst_N70671 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_remove_1__hU(l_vector, jm_get_1__hI(l_removeVector, l_index))
             if (jexc != 0) {
     break
@@ -223,8 +242,8 @@ fn ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList(this: int, p_rem
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

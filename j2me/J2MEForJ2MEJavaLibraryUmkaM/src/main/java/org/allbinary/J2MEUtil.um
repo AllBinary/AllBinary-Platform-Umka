@@ -17,10 +17,18 @@
 var J2MEUtil__sinit: int = 0
 fn J2MEUtil__clinit(): int {
     if (J2MEUtil__sinit != 0) {
+        if (J2MEUtil__sinit == 2) {
+            return jr_noClassDef(jcid_J2MEUtil)
+        }
         return 0
     }
     J2MEUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        J2MEUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn J2MEUtil__initFields(this: int): int {

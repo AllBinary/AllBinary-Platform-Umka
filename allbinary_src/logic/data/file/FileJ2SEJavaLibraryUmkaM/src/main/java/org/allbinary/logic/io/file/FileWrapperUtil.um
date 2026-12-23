@@ -17,10 +17,18 @@
 var FileWrapperUtil__sinit: int = 0
 fn FileWrapperUtil__clinit(): int {
     if (FileWrapperUtil__sinit != 0) {
+        if (FileWrapperUtil__sinit == 2) {
+            return jr_noClassDef(jcid_FileWrapperUtil)
+        }
         return 0
     }
     FileWrapperUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        FileWrapperUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FileWrapperUtil__initFields(this: int): int {
@@ -43,26 +51,28 @@ fn FileWrapperUtil__new_0(): int {
     return this
 }
 fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
+    jr_fenter2(0, 3)
     FileWrapperUtil__clinit()
-    var l_files: int = p_files
-        var jret_N67237: int = 0
+    var l_files: int = jr_lhold(0, p_files)
+        var jret_N67240: int = 0
         for true {
-            var l_abFileArray: int = jr_newArray(jr_alen(l_files))
+            var l_abFileArray: int = jr_lset(1, jr_newArrayR(jr_alen(l_files)))
             if (jexc != 0) {
     break
     }
             {
                 var l_index: int = ji(jr_alen(l_files) - 1)
-                var jfirst_N67322: bool = true
+                var jfirst_N67326: bool = true
                 for jexc == 0 {
-                    if (!jfirst_N67322) {
+                    if (!jfirst_N67326) {
                         l_index = ji(l_index - 1)
                     }
-                    jfirst_N67322 = false
+                    jfirst_N67326 = false
                     if (!jt(jb(l_index >= 0))) {
                         break
                     }
-                jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_aget(l_files, l_index)))
+                if jpendN > 0 { jr_safe() }
+                jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_cast(jr_aget(l_files, l_index), jccid_File)))
                 if (jexc != 0) {
     break
     }
@@ -71,57 +81,56 @@ fn FileWrapperUtil__s_wrapFiles_1__pA(p_files: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N67237 = l_abFileArray
+            jret_N67240 = l_abFileArray
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping Files"), jr_str("FileWrapperUtil"), jr_str("wrapFiles"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_newArray(0)
+            return jr_fret(jr_newArrayR(0))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67237
+    return jr_fret(jret_N67240)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FileWrapperUtil__s_wrapFile_1__pO(p_file: int): int {
+    jr_fenter2(0, 2)
     FileWrapperUtil__clinit()
-    var l_file: int = p_file
-        var jret_N67686: int = 0
+    var l_file: int = jr_lhold(0, p_file)
+        var jret_N67696: int = 0
         for true {
-            jret_N67686 = AbFile__new_1(l_file)
+            jret_N67696 = AbFile__new_1(l_file)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping File"), jr_str("FileWrapperUtil"), jr_str("wrapFile"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return AbFile__sget_NULL_FILE()
+            return jr_fret(AbFile__sget_NULL_FILE())
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N67686
+    return jr_fret(jret_N67696)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

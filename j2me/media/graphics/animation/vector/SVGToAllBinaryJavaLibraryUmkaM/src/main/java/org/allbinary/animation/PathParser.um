@@ -5,10 +5,18 @@
 var PathParser__sinit: int = 0
 fn PathParser__clinit(): int {
     if (PathParser__sinit != 0) {
+        if (PathParser__sinit == 2) {
+            return jr_noClassDef(jcid_PathParser)
+        }
         return 0
     }
     PathParser__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PathParser__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PathParser__initFields(this: int): int {
@@ -31,27 +39,29 @@ fn PathParser__new_0(): int {
     return this
 }
 fn PathParser__s_tokenize_1__pS(p_d: int): int {
+    jr_fenter2(0, 4)
     PathParser__clinit()
-    var l_d: int = p_d
-        var l_tokens: int = BasicArrayListD__new_0()
+    var l_d: int = jr_lhold(0, p_d)
+        var l_tokens: int = jr_lset(1, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_sb: int = StringBuffer__new_0()
+        var l_sb: int = jr_lset(2, StringBuffer__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_i: int = 0
-            var jfirst_N67749: bool = true
+            var jfirst_N67776: bool = true
             for true {
-                if (!jfirst_N67749) {
+                if (!jfirst_N67776) {
                     l_i = ji(l_i + 1)
                 }
-                jfirst_N67749 = false
+                jfirst_N67776 = false
                 if (!jt(jb(l_i < jm_length_0(l_d))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             var l_c: int = jm_charAt_1__hI(l_d, l_i)
             if (jexc != 0) {
     break
@@ -97,44 +107,45 @@ fn PathParser__s_tokenize_1__pS(p_d: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_length_0(l_sb) > 0)) && jexc == 0 {
             jm_add_1__hS(l_tokens, jm_toString_0(l_sb))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_res: int = jr_newArray(jm_size_0(l_tokens))
+        var l_res: int = jr_lset(3, jr_newArrayR(jm_size_0(l_tokens)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_toArrayType_1__hA(l_tokens, l_res)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_res
+        return jr_fret(l_res)
 }
 fn PathParser__s_parsePath_4__pSAAI(p_d: int, p_outX: int, p_outY: int, p_maxPoints: int): int {
+    jr_fenter2(0, 7)
     PathParser__clinit()
-    var l_d: int = p_d
-    var l_outX: int = p_outX
-    var l_outY: int = p_outY
+    var l_d: int = jr_lhold(0, p_d)
+    var l_outX: int = jr_lhold(1, p_outX)
+    var l_outY: int = jr_lhold(2, p_outY)
     var l_maxPoints: int = p_maxPoints
-        var l_tokens: int = PathParser__s_tokenize_1__hS(l_d)
+        var l_tokens: int = jr_lset(3, PathParser__s_tokenize_1__hS(l_d))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_count: int = jr_arrayOf([]int{0})
+        var l_count: int = jr_lset(4, jr_arrayOf([]int{0}))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_fixedPoint: int = FixedPoint__s_getInstance_0()
+        var l_fixedPoint: int = jr_lset(5, FixedPoint__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_curX: int = 0
         var l_curY: int = 0
@@ -142,7 +153,8 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: int, p_outX: int, p_outY: int, p_maxPoi
         var l_startY: int = 0
         var l_idx: int = 0
         for jt(jb(l_idx < jr_alen(l_tokens))) && jexc == 0 {
-            var l_tok: int = jr_aget(l_tokens, jr_postinc(&l_idx))
+            if jpendN > 0 { jr_safe() }
+            var l_tok: int = jr_lset(6, jr_aget(l_tokens, jr_postinc(&l_idx)))
             if (jexc != 0) {
     break
     }
@@ -283,6 +295,7 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: int, p_outX: int, p_outY: int, p_maxPoi
     }
             }
             for jt(jb(jt(jb(l_idx < jr_alen(l_tokens))) && jt(jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx)))))) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 if jt(jb(jt(jb(jt(jb(jt(jb(l_cmd == 77)) || jt(jb(l_cmd == 109)))) || jt(jb(l_cmd == 76)))) || jt(jb(l_cmd == 108)))) {
                     var l_x: int = jm_toFixed_1__hD(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(&l_idx))))
                     if (jexc != 0) {
@@ -338,17 +351,18 @@ fn PathParser__s_parsePath_4__pSAAI(p_d: int, p_outX: int, p_outY: int, p_maxPoi
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(l_count, 0)
+        return jr_fret(jr_aget(l_count, 0))
 }
 fn PathParser__s_isCommand_1__pS(p_tok: int): int {
+    jr_fenter2(0, 1)
     PathParser__clinit()
-    var l_tok: int = p_tok
+    var l_tok: int = jr_lhold(0, p_tok)
         var l_c: int = jm_charAt_1__hI(l_tok, 0)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jb(String__m_indexOfChar_1(jr_str("MmLlVvCcZz"), l_c) >= 0)
+        return jr_fret(jb(String__m_indexOfChar_1(jr_str("MmLlVvCcZz"), l_c) >= 0))
 }
 

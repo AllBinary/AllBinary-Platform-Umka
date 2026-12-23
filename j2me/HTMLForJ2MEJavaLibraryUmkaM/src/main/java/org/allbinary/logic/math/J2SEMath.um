@@ -22,16 +22,24 @@ fn J2SEMath__sget_instance(): int {
 }
 fn J2SEMath__sset_instance(v: int): int {
     J2SEMath__clinit()
-    J2SEMath__sv_instance = v
+    J2SEMath__sv_instance = jr_swap(J2SEMath__sv_instance, v)
     return v
 }
 fn J2SEMath__clinit(): int {
     if (J2SEMath__sinit != 0) {
+        if (J2SEMath__sinit == 2) {
+            return jr_noClassDef(jcid_J2SEMath)
+        }
         return 0
     }
     J2SEMath__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    J2SEMath__sv_instance = J2SEMath__new_0()
+    J2SEMath__sv_instance = jr_swap(J2SEMath__sv_instance, J2SEMath__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        J2SEMath__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn J2SEMath__initFields(this: int): int {
@@ -57,16 +65,18 @@ fn J2SEMath__s_getInstance_0(): int {
     J2SEMath__clinit()
         return J2SEMath__sget_instance()
 }
-fn J2SEMath__m_round_1__pD(this: int, p_value: int): int {
+fn J2SEMath__m_round_1__pF(this: int, p_value: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_value: int = p_value
-        return Math__s_roundFloat_1(l_value)
+        return jr_fret(Math__s_roundFloat_1(l_value))
 }
-fn J2SEMath__m_abs_1__pD(this: int, p_value: int): int {
+fn J2SEMath__m_abs_1__pF(this: int, p_value: int): int {
     var l_value: int = p_value
-        return ((jt((jb(jf(l_value) < jf(jd(0.0)))))) ? jd(0.0 - jf(l_value)) : l_value)
+        return ((jt((jb(jf(l_value) < jf(jd(0.0)))))) ? jd(-jf(l_value)) : l_value)
 }
 fn J2SEMath__m_absdouble_1__pD(this: int, p_value: int): int {
     var l_value: int = p_value
-        return ((jt((jb(jf(l_value) < jf(jd(0.0)))))) ? jd(0.0 - jf(l_value)) : l_value)
+        return ((jt((jb(jf(l_value) < jf(jd(0.0)))))) ? jd(-jf(l_value)) : l_value)
 }
 

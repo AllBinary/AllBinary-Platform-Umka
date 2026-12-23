@@ -15,6 +15,7 @@
 
 // jclass FilePathData extends Object
 // jfield FilePathData SEPARATORCHAR PATH_START
+// jfieldref FilePathData PATH_START
 var FilePathData__sinit: int = 0
 var FilePathData__sv_instance: int = 0
 fn FilePathData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn FilePathData__sget_instance(): int {
 }
 fn FilePathData__sset_instance(v: int): int {
     FilePathData__clinit()
-    FilePathData__sv_instance = v
+    FilePathData__sv_instance = jr_swap(FilePathData__sv_instance, v)
     return v
 }
 fn FilePathData__clinit(): int {
     if (FilePathData__sinit != 0) {
+        if (FilePathData__sinit == 2) {
+            return jr_noClassDef(jcid_FilePathData)
+        }
         return 0
     }
     FilePathData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    FilePathData__sv_instance = FilePathData__new_0()
+    FilePathData__sv_instance = jr_swap(FilePathData__sv_instance, FilePathData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        FilePathData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FilePathData__initFields(this: int): int {

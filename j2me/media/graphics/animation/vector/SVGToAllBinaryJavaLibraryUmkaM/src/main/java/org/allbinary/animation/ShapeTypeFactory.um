@@ -15,6 +15,7 @@
 
 // jclass ShapeTypeFactory extends Object
 // jfield ShapeTypeFactory KEY_LINE KEY_CIRCLE KEY_RECTANGLE KEY_RECT LINE CIRCLE RECTANGLE
+// jfieldref ShapeTypeFactory KEY_LINE KEY_CIRCLE KEY_RECTANGLE KEY_RECT LINE CIRCLE RECTANGLE
 var ShapeTypeFactory__sinit: int = 0
 var ShapeTypeFactory__sv_instance: int = 0
 fn ShapeTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ShapeTypeFactory__sget_instance(): int {
 }
 fn ShapeTypeFactory__sset_instance(v: int): int {
     ShapeTypeFactory__clinit()
-    ShapeTypeFactory__sv_instance = v
+    ShapeTypeFactory__sv_instance = jr_swap(ShapeTypeFactory__sv_instance, v)
     return v
 }
 fn ShapeTypeFactory__clinit(): int {
     if (ShapeTypeFactory__sinit != 0) {
+        if (ShapeTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ShapeTypeFactory)
+        }
         return 0
     }
     ShapeTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ShapeTypeFactory__sv_instance = ShapeTypeFactory__new_0()
+    ShapeTypeFactory__sv_instance = jr_swap(ShapeTypeFactory__sv_instance, ShapeTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ShapeTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShapeTypeFactory__initFields(this: int): int {
@@ -59,27 +68,29 @@ fn ShapeTypeFactory__s_getInstance_0(): int {
         return ShapeTypeFactory__sget_instance()
 }
 fn ShapeTypeFactory__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ShapeTypeFactory__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         ShapeTypeFactory__uset_LINE(this, ShapeType__new_1(ShapeTypeFactory__uget_KEY_LINE(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ShapeTypeFactory__uset_CIRCLE(this, ShapeType__new_1(ShapeTypeFactory__uget_KEY_CIRCLE(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ShapeTypeFactory__uset_RECTANGLE(this, ShapeType__new_1(ShapeTypeFactory__uget_KEY_RECTANGLE(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ShapeTypeFactory__new_0(): int {
     ShapeTypeFactory__clinit()

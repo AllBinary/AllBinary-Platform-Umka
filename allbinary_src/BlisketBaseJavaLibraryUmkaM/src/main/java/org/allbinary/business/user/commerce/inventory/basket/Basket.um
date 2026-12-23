@@ -15,13 +15,22 @@
 
 // jclass Basket extends Object implements BasketInterface Serializable
 // jfield Basket items
+// jfieldref Basket items
 var Basket__sinit: int = 0
 fn Basket__clinit(): int {
     if (Basket__sinit != 0) {
+        if (Basket__sinit == 2) {
+            return jr_noClassDef(jcid_Basket)
+        }
         return 0
     }
     Basket__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Basket__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Basket__initFields(this: int): int {
@@ -52,111 +61,120 @@ fn Basket__new_0(): int {
     return this
 }
 fn Basket__m_addItem_2__pSS(this: int, p_id: int, p_num: int): int {
-    var l_id: int = p_id
-    var l_num: int = p_num
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_id: int = jr_lhold(1, p_id)
+    var l_num: int = jr_lhold(2, p_num)
         if jt(jm_containsKey_1__hS(Basket__uget_items(this), l_id)) && jexc == 0 {
-            var l_oldNumStr: int = jr_newString1(jm_get_1__hS(Basket__uget_items(this), l_id))
+            var l_oldNumStr: int = jr_lset(3, jr_newString1(jm_get_1__hS(Basket__uget_items(this), l_id)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_oldNumInt: int = Integer__s_valueOfString_1(l_oldNumStr)
+            var l_oldNumInt: int = jr_lset(4, Integer__s_valueOfString_1(l_oldNumStr))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_numInt: int = Integer__s_valueOfString_1(l_num)
+            var l_numInt: int = jr_lset(5, Integer__s_valueOfString_1(l_num))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_newNumInt: int = Integer__new_1(ji(jm_intValue_0(l_oldNumInt) + jm_intValue_0(l_numInt)))
+            var l_newNumInt: int = jr_lset(6, Integer__new_1(ji(jm_intValue_0(l_oldNumInt) + jm_intValue_0(l_numInt))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_put_2__hSS(Basket__uget_items(this), l_id, jm_toString_0(l_newNumInt))
+            jm_put_2__hSS(jr_tmp(Basket__uget_items(this)), l_id, jm_toString_0(l_newNumInt))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Basket__m_removeItem_1__pS(this: int, p_id: int): int {
-    var l_id: int = p_id
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_id: int = jr_lhold(1, p_id)
         jm_remove_1__hS(Basket__uget_items(this), l_id)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Basket__m_adjustItem_2__pSS(this: int, p_id: int, p_num: int): int {
-    var l_id: int = p_id
-    var l_num: int = p_num
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_id: int = jr_lhold(1, p_id)
+    var l_num: int = jr_lhold(2, p_num)
         if jt(jb(jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0)) && jexc == 0 {
             jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_remove_1__hS(Basket__uget_items(this), l_id)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Basket__m_getTotalWeight_0(this: int): int {
-        var l_itemsAndNumberInBasket: int = jm_getItems_0(this)
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+        var l_itemsAndNumberInBasket: int = jr_lset(1, jm_getItems_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_totalWeight: int = Money__new_0()
+        var l_totalWeight: int = jr_lset(2, Money__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) && jexc == 0 {
-            var l_items: int = jm_keySet_0(l_itemsAndNumberInBasket)
+            var l_items: int = jr_lset(3, jm_keySet_0(l_itemsAndNumberInBasket))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_product: int = 0
-            var l_weightFloat: int = 0
-            var l_itemArray: int = jm_toArray_0(l_items)
+            var l_product: int = jr_lset(4, 0)
+            var l_weightFloat: int = jr_lset(5, 0)
+            var l_itemArray: int = jr_lset(6, jm_toArray_0(l_items))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_size: int = jr_alen(l_itemArray)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N73233: bool = true
+                var jfirst_N73293: bool = true
                 for true {
-                    if (!jfirst_N73233) {
+                    if (!jfirst_N73293) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N73233 = false
+                    jfirst_N73293 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                l_product = jr_newString1(jr_aget(l_itemArray, l_index))
+                if jpendN > 0 { jr_safe() }
+                l_product = jr_lset(4, jr_newString1(jr_aget(l_itemArray, l_index)))
                 if (jexc != 0) {
     break
     }
-                l_weightFloat = Float__new_1(jm_getWeight_1__hS(InventoryEntity__new_0(), l_product))
+                l_weightFloat = jr_lset(5, Float__new_1(jm_getWeight_1__hS(InventoryEntity__new_0(), l_product)))
                 if (jexc != 0) {
     break
     }
-                l_weightFloat = Float__new_1(jd2f(jd(jf(jm_floatValue_0(Basket__u_getNumberOf_1__hS(this, l_product))) * jf(jm_floatValue_0(l_weightFloat)))))
+                l_weightFloat = jr_lset(5, Float__new_1(jd2f(jd(jf(jm_floatValue_0(Basket__u_getNumberOf_1__hS(this, l_product))) * jf(jm_floatValue_0(l_weightFloat))))))
                 if (jexc != 0) {
     break
     }
@@ -167,85 +185,94 @@ fn Basket__m_getTotalWeight_0(this: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_totalWeight)
+        return jr_fret(jm_toString_0(l_totalWeight))
 }
 fn Basket__m_getNumberOfItems_0(this: int): int {
-        return Integer__new_1(jm_size_0(Basket__uget_items(this)))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(Integer__new_1(jm_size_0(Basket__uget_items(this))))
 }
 fn Basket__m_getIds_0(this: int): int {
-        var l_set: int = jm_keySet_0(Basket__uget_items(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_set: int = jr_lset(1, jm_keySet_0(Basket__uget_items(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_set
+        return jr_fret(l_set)
 }
 fn Basket__m_getItems_0(this: int): int {
         return Basket__uget_items(this)
 }
 fn Basket__m_getNumberOf_1__pS(this: int, p_product: int): int {
-    var l_product: int = p_product
-        var l_numStr: int = jm_get_1__hS(Basket__uget_items(this), l_product)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_product: int = jr_lhold(1, p_product)
+        var l_numStr: int = jr_lset(2, jm_get_1__hS(Basket__uget_items(this), l_product))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return Integer__s_valueOfString_1(l_numStr)
+        return jr_fret(Integer__s_valueOfString_1(l_numStr))
 }
 fn Basket__m_getSubTotal_0(this: int): int {
-        var l_itemsAndNumberInBasket: int = jm_getItems_0(this)
+    jr_fenter2(0, 10)
+    jr_lhold(0, this)
+        var l_itemsAndNumberInBasket: int = jr_lset(1, jm_getItems_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_subTotal: int = Money__new_0()
+        var l_subTotal: int = jr_lset(2, Money__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_size_0(l_itemsAndNumberInBasket) > 0)) && jexc == 0 {
-            var l_items: int = jm_keySet_0(l_itemsAndNumberInBasket)
+            var l_items: int = jr_lset(3, jm_keySet_0(l_itemsAndNumberInBasket))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_inventoryEntityFactory: int = InventoryEntityFactory__s_getInstance_0()
+            var l_inventoryEntityFactory: int = jr_lset(4, InventoryEntityFactory__s_getInstance_0())
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_inventoryEntity: int = jm_getInventoryEntityInstance_0(l_inventoryEntityFactory)
+            var l_inventoryEntity: int = jr_lset(5, jm_getInventoryEntityInstance_0(l_inventoryEntityFactory))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            var l_itemArray: int = jm_toArray_0(l_items)
+            var l_itemArray: int = jr_lset(6, jm_toArray_0(l_items))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             var l_size: int = jr_alen(l_itemArray)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N74337: bool = true
+                var jfirst_N74436: bool = true
                 for true {
-                    if (!jfirst_N74337) {
+                    if (!jfirst_N74436) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N74337 = false
+                    jfirst_N74436 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_product: int = jr_newString1(jr_aget(l_itemArray, l_index))
+                if jpendN > 0 { jr_safe() }
+                var l_product: int = jr_lset(7, jr_newString1(jr_aget(l_itemArray, l_index)))
                 if (jexc != 0) {
     break
     }
-                var l_itemInterface: int = jm_getItem_1__hS(l_inventoryEntity, l_product)
+                var l_itemInterface: int = jr_lset(8, jm_getItem_1__hS(l_inventoryEntity, l_product))
                 if (jexc != 0) {
     break
     }
-                var l_productTotal: int = jm_getPrice_0(l_itemInterface)
+                var l_productTotal: int = jr_lset(9, jm_getPrice_0(l_itemInterface))
                 if (jexc != 0) {
     break
     }
@@ -260,12 +287,12 @@ fn Basket__m_getSubTotal_0(this: int): int {
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_subTotal
+        return jr_fret(l_subTotal)
 }
 

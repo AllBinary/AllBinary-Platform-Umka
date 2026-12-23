@@ -22,16 +22,24 @@ fn ColorUtil__sget_instance(): int {
 }
 fn ColorUtil__sset_instance(v: int): int {
     ColorUtil__clinit()
-    ColorUtil__sv_instance = v
+    ColorUtil__sv_instance = jr_swap(ColorUtil__sv_instance, v)
     return v
 }
 fn ColorUtil__clinit(): int {
     if (ColorUtil__sinit != 0) {
+        if (ColorUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ColorUtil)
+        }
         return 0
     }
     ColorUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ColorUtil__sv_instance = ColorUtil__new_0()
+    ColorUtil__sv_instance = jr_swap(ColorUtil__sv_instance, ColorUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ColorUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ColorUtil__initFields(this: int): int {
@@ -58,23 +66,27 @@ fn ColorUtil__s_getInstance_0(): int {
         return ColorUtil__sget_instance()
 }
 fn ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor(this: int, p_color: int): int {
-    var l_color: int = p_color
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_color: int = jr_lhold(1, p_color)
         if jt(jb(jt(jb(jt(jb(jr_iabs(ji(jm_getRed_0(l_color) - jm_getGreen_0(l_color))) > 20)) || jt(jb(jr_iabs(ji(jm_getRed_0(l_color) - jm_getBlue_0(l_color))) > 20)))) || jt(jb(jr_iabs(ji(jm_getGreen_0(l_color) - jm_getBlue_0(l_color))) > 20)))) && jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 1
+        return jr_fret(1)
 }
 fn ColorUtil__m_isDark_1__pO__xColor(this: int, p_color: int): int {
-    var l_color: int = p_color
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_color: int = jr_lhold(1, p_color)
         if jt(jb(jt(jb(jt(jb(jm_getRed_0(l_color) < 0x77)) && jt(jb(jm_getRed_0(l_color) < 0x77)))) && jt(jb(jm_getRed_0(l_color) < 0x77)))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 

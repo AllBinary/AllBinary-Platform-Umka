@@ -22,16 +22,24 @@ fn SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT(): int {
 }
 fn SpecialGameInputFactory__sset_NO_SPECIAL_GAME_INPUT(v: int): int {
     SpecialGameInputFactory__clinit()
-    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = v
+    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = jr_swap(SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT, v)
     return v
 }
 fn SpecialGameInputFactory__clinit(): int {
     if (SpecialGameInputFactory__sinit != 0) {
+        if (SpecialGameInputFactory__sinit == 2) {
+            return jr_noClassDef(jcid_SpecialGameInputFactory)
+        }
         return 0
     }
     SpecialGameInputFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = SpecialGameInput__new_0()
+    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT = jr_swap(SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT, SpecialGameInput__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        SpecialGameInputFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn SpecialGameInputFactory__initFields(this: int): int {

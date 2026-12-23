@@ -15,6 +15,7 @@
 
 // jclass TenderTypeFactory extends Object
 // jfield TenderTypeFactory CREDITCARD CHECK ACH
+// jfieldref TenderTypeFactory CREDITCARD CHECK ACH
 var TenderTypeFactory__sinit: int = 0
 var TenderTypeFactory__sv_instance: int = 0
 fn TenderTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TenderTypeFactory__sget_instance(): int {
 }
 fn TenderTypeFactory__sset_instance(v: int): int {
     TenderTypeFactory__clinit()
-    TenderTypeFactory__sv_instance = v
+    TenderTypeFactory__sv_instance = jr_swap(TenderTypeFactory__sv_instance, v)
     return v
 }
 fn TenderTypeFactory__clinit(): int {
     if (TenderTypeFactory__sinit != 0) {
+        if (TenderTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TenderTypeFactory)
+        }
         return 0
     }
     TenderTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TenderTypeFactory__sv_instance = TenderTypeFactory__new_0()
+    TenderTypeFactory__sv_instance = jr_swap(TenderTypeFactory__sv_instance, TenderTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TenderTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TenderTypeFactory__initFields(this: int): int {

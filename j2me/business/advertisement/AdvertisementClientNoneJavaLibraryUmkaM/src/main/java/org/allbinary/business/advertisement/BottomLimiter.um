@@ -23,16 +23,24 @@ fn BottomLimiter__sget_instance(): int {
 }
 fn BottomLimiter__sset_instance(v: int): int {
     BottomLimiter__clinit()
-    BottomLimiter__sv_instance = v
+    BottomLimiter__sv_instance = jr_swap(BottomLimiter__sv_instance, v)
     return v
 }
 fn BottomLimiter__clinit(): int {
     if (BottomLimiter__sinit != 0) {
+        if (BottomLimiter__sinit == 2) {
+            return jr_noClassDef(jcid_BottomLimiter)
+        }
         return 0
     }
     BottomLimiter__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    BottomLimiter__sv_instance = BottomLimiter__new_0()
+    BottomLimiter__sv_instance = jr_swap(BottomLimiter__sv_instance, BottomLimiter__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        BottomLimiter__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BottomLimiter__initFields(this: int): int {
@@ -70,13 +78,15 @@ fn BottomLimiter__m_init_2__pII(this: int, p_lower: int, p_higher: int): int {
     return 0
 }
 fn BottomLimiter__m_update_0(this: int): int {
-        var l_displayInfo: int = DisplayInfoSingleton__s_getInstance_0()
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_displayInfo: int = jr_lset(1, DisplayInfoSingleton__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_gameAdState: int = jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0())
+        var l_gameAdState: int = jr_lset(2, jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_isShowingAt_0(l_gameAdState)) && jexc == 0 {
             BottomLimiter__uset_deltaY(this, BottomLimiter__uget_higher(this))
@@ -84,13 +94,13 @@ fn BottomLimiter__m_update_0(this: int): int {
             BottomLimiter__uset_deltaY(this, BottomLimiter__uget_lower(this))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BottomLimiter__uset_bottom(this, ji(jm_getLastHeight_0(l_displayInfo) - BottomLimiter__uget_deltaY(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BottomLimiter__m_getDeltaY_0(this: int): int {
         return BottomLimiter__uget_deltaY(this)

@@ -22,16 +22,28 @@ fn CapitalEventHandlerFactory__sget_capitalEventHandlerArray(): int {
 }
 fn CapitalEventHandlerFactory__sset_capitalEventHandlerArray(v: int): int {
     CapitalEventHandlerFactory__clinit()
-    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = v
+    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_swap(CapitalEventHandlerFactory__sv_capitalEventHandlerArray, v)
     return v
 }
 fn CapitalEventHandlerFactory__clinit(): int {
     if (CapitalEventHandlerFactory__sinit != 0) {
+        if (CapitalEventHandlerFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CapitalEventHandlerFactory)
+        }
         return 0
     }
     CapitalEventHandlerFactory__sinit = 1
+    jx0 := jexc
+    CapitalEventHandlerFactory__clinitb()
+    if (jexc != 0 && jx0 == 0) {
+        CapitalEventHandlerFactory__sinit = 2
+        return jr_clinitFail()
+    }
+    return 0
+}
+fn CapitalEventHandlerFactory__clinitb(): int {
     Object__clinit()
-    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_newArray(10)
+    CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_swap(CapitalEventHandlerFactory__sv_capitalEventHandlerArray, jr_newArrayR(10))
         {
             var l_index: int = ji(jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray()) - 1)
             var jfirst_N68856: bool = true
@@ -43,7 +55,7 @@ fn CapitalEventHandlerFactory__clinit(): int {
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }
-            jr_aset(CapitalEventHandlerFactory__sget_capitalEventHandlerArray(), l_index, CapitalEventHandler__new_0())
+            jr_aset(jr_tmp(CapitalEventHandlerFactory__sget_capitalEventHandlerArray()), l_index, CapitalEventHandler__new_0())
             if (jexc != 0) {
     break
     }
@@ -74,24 +86,25 @@ fn CapitalEventHandlerFactory__new_0(): int {
     return this
 }
 fn CapitalEventHandlerFactory__s_getInstance_1__pO(p_groupInterface: int): int {
+    jr_fenter2(0, 1)
     CapitalEventHandlerFactory__clinit()
-    var l_groupInterface: int = p_groupInterface
+    var l_groupInterface: int = jr_lhold(0, p_groupInterface)
         var l_groupId: int = jm_getGroupId_0(l_groupInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray(), l_groupId)
+        return jr_fret(jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray(), l_groupId))
 }
 fn CapitalEventHandlerFactory__s_removeAll_0(): int {
     CapitalEventHandlerFactory__clinit()
         {
             var l_index: int = ji(jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray()) - 1)
-            var jfirst_N69168: bool = true
+            var jfirst_N69174: bool = true
             for jexc == 0 {
-                if (!jfirst_N69168) {
+                if (!jfirst_N69174) {
                     l_index = ji(l_index - 1)
                 }
-                jfirst_N69168 = false
+                jfirst_N69174 = false
                 if (!jt(jb(l_index >= 0))) {
                     break
                 }

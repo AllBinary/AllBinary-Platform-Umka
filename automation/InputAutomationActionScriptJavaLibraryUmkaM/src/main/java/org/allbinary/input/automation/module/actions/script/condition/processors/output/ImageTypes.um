@@ -15,13 +15,22 @@
 
 // jclass ImageTypes extends Object
 // jfield ImageTypes vector
+// jfieldref ImageTypes vector
 var ImageTypes__sinit: int = 0
 fn ImageTypes__clinit(): int {
     if (ImageTypes__sinit != 0) {
+        if (ImageTypes__sinit == 2) {
+            return jr_noClassDef(jcid_ImageTypes)
+        }
         return 0
     }
     ImageTypes__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ImageTypes__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageTypes__initFields(this: int): int {
@@ -52,40 +61,43 @@ fn ImageTypes__new_0(): int {
     return this
 }
 fn ImageTypes__init_1(this: int, p_node: int): int {
-    var l_node: int = p_node
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_node: int = jr_lhold(1, p_node)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ImageTypes__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        var l_nodeList: int = jm_getChildNodes_0(l_node)
+        var l_nodeList: int = jr_lset(2, jm_getChildNodes_0(l_node))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69802: bool = true
+            var jfirst_N69830: bool = true
             for true {
-                if (!jfirst_N69802) {
+                if (!jfirst_N69830) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69802 = false
+                jfirst_N69830 = false
                 if (!jt(jb(l_index < jm_getLength_0(l_nodeList))) || jexc != 0) {
                     break
                 }
-            var l_childNode: int = jm_item_1__hI(l_nodeList, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_childNode: int = jr_lset(3, jm_item_1__hI(l_nodeList, l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), ImageActionScriptOutputData__sget_TYPE()) == 0)) && jexc == 0 {
-                var l_nextImageTypeString: int = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode)
+                var l_nextImageTypeString: int = jr_lset(4, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode))
                 if (jexc != 0) {
     break
     }
-                jm_add_1__hU(jm_getVector_0(this), InputImageType__s_getInstance_1__hS(l_nextImageTypeString))
+                jm_add_1__hU(jr_tmp(jm_getVector_0(this)), InputImageType__s_getInstance_1__hS(l_nextImageTypeString))
                 if (jexc != 0) {
     break
     }
@@ -101,9 +113,9 @@ fn ImageTypes__init_1(this: int, p_node: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ImageTypes__new_1(p_node: int): int {
     ImageTypes__clinit()
@@ -115,24 +127,26 @@ fn ImageTypes__new_1(p_node: int): int {
     return this
 }
 fn ImageTypes__s_valueOf_1__pA(p_anyType: int): int {
+    jr_fenter2(0, 3)
     ImageTypes__clinit()
-    var l_anyType: int = p_anyType
-        var l_imageTypes: int = ImageTypes__new_0()
+    var l_anyType: int = jr_lhold(0, p_anyType)
+        var l_imageTypes: int = jr_lset(1, ImageTypes__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70240: bool = true
+            var jfirst_N70280: bool = true
             for true {
-                if (!jfirst_N70240) {
+                if (!jfirst_N70280) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70240 = false
+                jfirst_N70280 = false
                 if (!jt(jb(l_index < jr_alen(l_anyType))) || jexc != 0) {
                     break
                 }
-            var l_imageType: int = InputImageType__s_getInstance_1__hS(jr_aget(l_anyType, l_index))
+            if jpendN > 0 { jr_safe() }
+            var l_imageType: int = jr_lset(2, InputImageType__s_getInstance_1__hS(jr_aget(l_anyType, l_index)))
             if (jexc != 0) {
     break
     }
@@ -143,74 +157,80 @@ fn ImageTypes__s_valueOf_1__pA(p_anyType: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_imageTypes
+        return jr_fret(l_imageTypes)
 }
 fn ImageTypes__m_getVector_0(this: int): int {
         return ImageTypes__uget_vector(this)
 }
 fn ImageTypes__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_newNode: int = jm_createElement_1__hS(l_document, ImageActionScriptOutputData__sget_TYPES())
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var l_newNode: int = jr_lset(2, jm_createElement_1__hS(l_document, ImageActionScriptOutputData__sget_TYPES()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(ImageTypes__uget_vector(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70689: bool = true
+            var jfirst_N70740: bool = true
             for true {
-                if (!jfirst_N70689) {
+                if (!jfirst_N70740) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70689 = false
+                jfirst_N70740 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_imageType: int = jm_get_1__hI(ImageTypes__uget_vector(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_imageType: int = jr_lset(3, jm_get_1__hI(ImageTypes__uget_vector(this), l_index))
             if (jexc != 0) {
     break
     }
-            jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, ImageActionScriptOutputData__sget_TYPE(), jm_getName_0(l_imageType)))
+            jm_appendChild_1__hU(l_newNode, ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, jr_tmp(ImageActionScriptOutputData__sget_TYPE()), jm_getName_0(l_imageType)))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_newNode
+        return jr_fret(l_newNode)
 }
 fn ImageTypes__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("ImageTypes: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(ImageTypes__uget_vector(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71118: bool = true
+            var jfirst_N71184: bool = true
             for true {
-                if (!jfirst_N71118) {
+                if (!jfirst_N71184) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71118 = false
+                jfirst_N71184 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_imageType: int = jm_get_1__hI(ImageTypes__uget_vector(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_imageType: int = jr_lset(2, jm_get_1__hI(ImageTypes__uget_vector(this), l_index))
             if (jexc != 0) {
     break
     }
@@ -227,8 +247,8 @@ fn ImageTypes__m_toString_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

@@ -17,10 +17,18 @@
 var BasicRandomAIFactory__sinit: int = 0
 fn BasicRandomAIFactory__clinit(): int {
     if (BasicRandomAIFactory__sinit != 0) {
+        if (BasicRandomAIFactory__sinit == 2) {
+            return jr_noClassDef(jcid_BasicRandomAIFactory)
+        }
         return 0
     }
     BasicRandomAIFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BasicRandomAIFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasicRandomAIFactory__initFields(this: int): int {
@@ -43,23 +51,25 @@ fn BasicRandomAIFactory__new_0(): int {
     return this
 }
 fn BasicRandomAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
-    var l_hashtable: int = p_hashtable
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
-        var l_visitor: int = jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_AI_VISITOR())
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+    var l_ownerLayerInterface: int = jr_lhold(2, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(3, p_gameInput)
+        var l_visitor: int = jr_lset(4, jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_AI_VISITOR()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_visitor == 0)) {
             jthrow(Exception__new_1(jr_str("No Visitor Provided")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        var l_inputProbability: int = jm_get_1__hO__xAny(l_hashtable, InputProbability__sget_INPUT_PROBABILITY())
+        var l_inputProbability: int = jr_lset(5, jm_get_1__hO__xAny(l_hashtable, InputProbability__sget_INPUT_PROBABILITY()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return BasicRandomAI__new_4(l_ownerLayerInterface, l_gameInput, l_inputProbability, l_visitor)
+        return jr_fret(BasicRandomAI__new_4(l_ownerLayerInterface, l_gameInput, l_inputProbability, l_visitor))
 }
 

@@ -15,13 +15,22 @@
 
 // jclass ShippingAddressesView extends HttpStoreComponentView implements DomNodeInterface
 // jfield ShippingAddressesView logUtil request streetAddressList
+// jfieldref ShippingAddressesView logUtil request streetAddressList
 var ShippingAddressesView__sinit: int = 0
 fn ShippingAddressesView__clinit(): int {
     if (ShippingAddressesView__sinit != 0) {
+        if (ShippingAddressesView__sinit == 2) {
+            return jr_noClassDef(jcid_ShippingAddressesView)
+        }
         return 0
     }
     ShippingAddressesView__sinit = 1
+    jx0 := jexc
     HttpStoreComponentView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ShippingAddressesView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShippingAddressesView__initFields(this: int): int {
@@ -32,24 +41,26 @@ fn ShippingAddressesView__initFields(this: int): int {
     return 0
 }
 fn ShippingAddressesView__init_1(this: int, p_transformInfoInterface: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
         HttpStoreComponentView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ShippingAddressesView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_httpTransformInfoInterface: int = jm_getTransformInfoInterface_0(this)
+        var l_httpTransformInfoInterface: int = jr_lset(2, jm_getTransformInfoInterface_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ShippingAddressesView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(l_httpTransformInfoInterface)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ShippingAddressesView__new_1(p_transformInfoInterface: int): int {
     ShippingAddressesView__clinit()
@@ -64,10 +75,12 @@ fn ShippingAddressesView__m_getRequest_0(this: int): int {
         return ShippingAddressesView__uget_request(this)
 }
 fn ShippingAddressesView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var jret_N72378: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var jret_N72390: int = 0
         for true {
-            var l_billingAddressesNode: int = jm_createElement_1__hS(l_document, ShippingAddressData__sget_MULTIPLE())
+            var l_billingAddressesNode: int = jr_lset(2, jm_createElement_1__hS(l_document, ShippingAddressData__sget_MULTIPLE()))
             if (jexc != 0) {
     break
     }
@@ -77,16 +90,17 @@ fn ShippingAddressesView__m_toXmlNode_1__pO__xDocument(this: int, p_document: in
     }
             {
                 var l_index: int = 0
-                var jfirst_N72492: bool = true
+                var jfirst_N72506: bool = true
                 for true {
-                    if (!jfirst_N72492) {
+                    if (!jfirst_N72506) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72492 = false
+                    jfirst_N72506 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_streetAddress: int = jm_get_1__hI(ShippingAddressesView__uget_streetAddressList(this), l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_streetAddress: int = jr_lset(3, jr_cast(jm_get_1__hI(ShippingAddressesView__uget_streetAddressList(this), l_index), jccid_StreetAddress))
                 if (jexc != 0) {
     break
     }
@@ -99,86 +113,88 @@ fn ShippingAddressesView__m_toXmlNode_1__pO__xDocument(this: int, p_document: in
             if (jexc != 0) {
     break
     }
-            jm_appendChild_1__hU(l_billingAddressesNode, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, StreetAddressData__sget_NUMBEROFADDRESSES(), jm_toString_0(Integer__new_1(jm_size_0(ShippingAddressesView__uget_streetAddressList(this))))))
+            jm_appendChild_1__hU(l_billingAddressesNode, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jr_tmp(StreetAddressData__sget_NUMBEROFADDRESSES()), jm_toString_0(Integer__new_1(jm_size_0(ShippingAddressesView__uget_streetAddressList(this))))))
             if (jexc != 0) {
     break
     }
-            jret_N72378 = l_billingAddressesNode
+            jret_N72390 = l_billingAddressesNode
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(4)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(ShippingAddressesView__uget_logUtil(this), jgetf_FAILURE(ShippingAddressesView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72378
+    return jr_fret(jret_N72390)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ShippingAddressesView__m_addDomNodeInterfaces_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_addDomNodeInterface_1__hO__xDomNodeInterface(this, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ShippingAddressesView__m_view_0(this: int): int {
-        var jret_N73100: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N73137: int = 0
         for true {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            jret_N73100 = HttpStoreComponentView__m_view_0(this)
+            jret_N73137 = HttpStoreComponentView__m_view_0(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(ShippingAddressesView__uget_logUtil(this), jgetf_EXCEPTION(ShippingAddressesView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73100
+    return jr_fret(jret_N73137)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

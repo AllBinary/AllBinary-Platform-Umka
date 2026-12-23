@@ -15,6 +15,7 @@
 
 // jclass StoreFrontStatisticsData extends Object
 // jfield StoreFrontStatisticsData NAME
+// jfieldref StoreFrontStatisticsData NAME
 var StoreFrontStatisticsData__sinit: int = 0
 var StoreFrontStatisticsData__sv_instance: int = 0
 fn StoreFrontStatisticsData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn StoreFrontStatisticsData__sget_instance(): int {
 }
 fn StoreFrontStatisticsData__sset_instance(v: int): int {
     StoreFrontStatisticsData__clinit()
-    StoreFrontStatisticsData__sv_instance = v
+    StoreFrontStatisticsData__sv_instance = jr_swap(StoreFrontStatisticsData__sv_instance, v)
     return v
 }
 fn StoreFrontStatisticsData__clinit(): int {
     if (StoreFrontStatisticsData__sinit != 0) {
+        if (StoreFrontStatisticsData__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontStatisticsData)
+        }
         return 0
     }
     StoreFrontStatisticsData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StoreFrontStatisticsData__sv_instance = StoreFrontStatisticsData__new_0()
+    StoreFrontStatisticsData__sv_instance = jr_swap(StoreFrontStatisticsData__sv_instance, StoreFrontStatisticsData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontStatisticsData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontStatisticsData__initFields(this: int): int {

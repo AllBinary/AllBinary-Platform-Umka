@@ -22,31 +22,41 @@ fn GameBeginSound__sget_soundInterface(): int {
 }
 fn GameBeginSound__sset_soundInterface(v: int): int {
     GameBeginSound__clinit()
-    GameBeginSound__sv_soundInterface = v
+    GameBeginSound__sv_soundInterface = jr_swap(GameBeginSound__sv_soundInterface, v)
     return v
 }
 fn GameBeginSound__clinit(): int {
     if (GameBeginSound__sinit != 0) {
+        if (GameBeginSound__sinit == 2) {
+            return jr_noClassDef(jcid_GameBeginSound)
+        }
         return 0
     }
     GameBeginSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    GameBeginSound__sv_soundInterface = GameBeginSound__new_0()
+    GameBeginSound__sv_soundInterface = jr_swap(GameBeginSound__sv_soundInterface, GameBeginSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GameBeginSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GameBeginSound__initFields(this: int): int {
     return 0
 }
 fn GameBeginSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/begin.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GameBeginSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GameBeginSound__new_0(): int {
     GameBeginSound__clinit()

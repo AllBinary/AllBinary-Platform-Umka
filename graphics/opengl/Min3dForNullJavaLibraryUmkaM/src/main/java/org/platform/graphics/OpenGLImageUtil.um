@@ -10,16 +10,24 @@ fn OpenGLImageUtil__sget_instance(): int {
 }
 fn OpenGLImageUtil__sset_instance(v: int): int {
     OpenGLImageUtil__clinit()
-    OpenGLImageUtil__sv_instance = v
+    OpenGLImageUtil__sv_instance = jr_swap(OpenGLImageUtil__sv_instance, v)
     return v
 }
 fn OpenGLImageUtil__clinit(): int {
     if (OpenGLImageUtil__sinit != 0) {
+        if (OpenGLImageUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLImageUtil)
+        }
         return 0
     }
     OpenGLImageUtil__sinit = 1
+    jx0 := jexc
     OpenGLImageUtilBase__clinit()
-    OpenGLImageUtil__sv_instance = OpenGLImageUtil__new_0()
+    OpenGLImageUtil__sv_instance = jr_swap(OpenGLImageUtil__sv_instance, OpenGLImageUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLImageUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLImageUtil__initFields(this: int): int {

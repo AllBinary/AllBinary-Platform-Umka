@@ -3,6 +3,7 @@
 
 // jclass OpenGLBitmapFactory extends PlatformBitmapBaseFactory
 // jfield OpenGLBitmapFactory ARGB_8888
+// jfieldref OpenGLBitmapFactory ARGB_8888
 var OpenGLBitmapFactory__sinit: int = 0
 var OpenGLBitmapFactory__sv_instance: int = 0
 fn OpenGLBitmapFactory__sget_instance(): int {
@@ -11,16 +12,24 @@ fn OpenGLBitmapFactory__sget_instance(): int {
 }
 fn OpenGLBitmapFactory__sset_instance(v: int): int {
     OpenGLBitmapFactory__clinit()
-    OpenGLBitmapFactory__sv_instance = v
+    OpenGLBitmapFactory__sv_instance = jr_swap(OpenGLBitmapFactory__sv_instance, v)
     return v
 }
 fn OpenGLBitmapFactory__clinit(): int {
     if (OpenGLBitmapFactory__sinit != 0) {
+        if (OpenGLBitmapFactory__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLBitmapFactory)
+        }
         return 0
     }
     OpenGLBitmapFactory__sinit = 1
+    jx0 := jexc
     PlatformBitmapBaseFactory__clinit()
-    OpenGLBitmapFactory__sv_instance = OpenGLBitmapFactory__new_0()
+    OpenGLBitmapFactory__sv_instance = jr_swap(OpenGLBitmapFactory__sv_instance, OpenGLBitmapFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLBitmapFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLBitmapFactory__initFields(this: int): int {
@@ -51,17 +60,23 @@ fn OpenGLBitmapFactory__s_getInstance_0(): int {
         return OpenGLBitmapFactory__sget_instance()
 }
 fn OpenGLBitmapFactory__m_createBitmap_3__pIIO__xint_int_OpenGLBitmapConfig(this: int, p_width: int, p_height: int, p_config: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_width: int = p_width
     var l_height: int = p_height
-    var l_config: int = p_config
-        return OpenGLBitmap__new_1(Image__s_createImageWH_2(l_width, l_height))
+    var l_config: int = jr_lhold(1, p_config)
+        return jr_fret(OpenGLBitmap__new_1(Image__s_createImageWH_2(l_width, l_height)))
 }
 fn OpenGLBitmapFactory__m_decodeStream_1__pO__xInputStream(this: int, p_inputStream: int): int {
-    var l_inputStream: int = p_inputStream
-        return OpenGLBitmap__new_1(jm_createImageFromInputStream_1__hO__xInputStream(ImageFactory__s_getInstance_0(), l_inputStream))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_inputStream: int = jr_lhold(1, p_inputStream)
+        return jr_fret(OpenGLBitmap__new_1(jm_createImageFromInputStream_1__hO__xInputStream(ImageFactory__s_getInstance_0(), l_inputStream)))
 }
 fn OpenGLBitmapFactory__m_createBitmap_1__pO__xImage(this: int, p_image: int): int {
-    var l_image: int = p_image
-        return OpenGLBitmap__new_1(l_image)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_image: int = jr_lhold(1, p_image)
+        return jr_fret(OpenGLBitmap__new_1(l_image))
 }
 

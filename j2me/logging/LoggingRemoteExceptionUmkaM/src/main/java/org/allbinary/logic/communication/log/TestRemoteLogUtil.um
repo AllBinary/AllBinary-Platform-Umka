@@ -22,47 +22,57 @@ fn TestRemoteLogUtil__sget_PATH(): int {
 }
 fn TestRemoteLogUtil__sset_PATH(v: int): int {
     TestRemoteLogUtil__clinit()
-    TestRemoteLogUtil__sv_PATH = v
+    TestRemoteLogUtil__sv_PATH = jr_swap(TestRemoteLogUtil__sv_PATH, v)
     return v
 }
 fn TestRemoteLogUtil__clinit(): int {
     if (TestRemoteLogUtil__sinit != 0) {
+        if (TestRemoteLogUtil__sinit == 2) {
+            return jr_noClassDef(jcid_TestRemoteLogUtil)
+        }
         return 0
     }
     TestRemoteLogUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TestRemoteLogUtil__sv_PATH = jr_str("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\")
+    TestRemoteLogUtil__sv_PATH = jr_swap(TestRemoteLogUtil__sv_PATH, jr_str("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"))
+    if (jexc != 0 && jx0 == 0) {
+        TestRemoteLogUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TestRemoteLogUtil__initFields(this: int): int {
     return 0
 }
 fn TestRemoteLogUtil__init_0(this: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     TestRemoteLogUtil__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        jm_init_2__hUS(Globals__s_getInstance_0(), jm_getClassLoader_0(jr_classNameOf(this)), TestRemoteLogUtil__sget_PATH())
+        jm_init_2__hUS(jr_tmp(Globals__s_getInstance_0()), jm_getClassLoader_0(jr_classNameOf(this)), TestRemoteLogUtil__sget_PATH())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_logUtil: int = LogUtil__s_getInstance_0()
+        var l_logUtil: int = jr_lset(1, LogUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_commonStrings: int = CommonStrings__s_getInstance_0()
+        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("Test"), jr_str("TestClass"), Exception__new_1(jr_str("Pretend Exception")))
+        jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_tmp(jgetf_EXCEPTION(l_commonStrings)), jr_str("Test"), jr_str("TestClass"), Exception__new_1(jr_str("Pretend Exception")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TestRemoteLogUtil__new_0(): int {
     TestRemoteLogUtil__clinit()
@@ -74,12 +84,13 @@ fn TestRemoteLogUtil__new_0(): int {
     return this
 }
 fn TestRemoteLogUtil__s_main_1__pA(p_args: int): int {
+    jr_fenter2(0, 1)
     TestRemoteLogUtil__clinit()
-    var l_args: int = p_args
+    var l_args: int = jr_lhold(0, p_args)
         TestRemoteLogUtil__new_0()
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

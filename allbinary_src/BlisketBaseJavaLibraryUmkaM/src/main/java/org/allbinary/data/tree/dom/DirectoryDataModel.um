@@ -15,13 +15,22 @@
 
 // jclass DirectoryDataModel extends Object implements DomNodeInterface TransformInterface
 // jfield DirectoryDataModel fileBasicArrayList transformDocumentInterface NO_TYPE
+// jfieldref DirectoryDataModel fileBasicArrayList transformDocumentInterface
 var DirectoryDataModel__sinit: int = 0
 fn DirectoryDataModel__clinit(): int {
     if (DirectoryDataModel__sinit != 0) {
+        if (DirectoryDataModel__sinit == 2) {
+            return jr_noClassDef(jcid_DirectoryDataModel)
+        }
         return 0
     }
     DirectoryDataModel__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        DirectoryDataModel__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DirectoryDataModel__initFields(this: int): int {
@@ -32,24 +41,26 @@ fn DirectoryDataModel__initFields(this: int): int {
     return 0
 }
 fn DirectoryDataModel__init_1(this: int, p_file: int): int {
-    var l_file: int = p_file
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     DirectoryDataModel__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         DirectoryDataModel__uset_fileBasicArrayList(this, jm_search_1__hO__xAbFile(Directory__s_getInstance_0(), l_file))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         DirectoryDataModel__uset_transformDocumentInterface(this, TransformDocumentFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn DirectoryDataModel__new_1(p_file: int): int {
     DirectoryDataModel__clinit()
@@ -75,33 +86,36 @@ fn DirectoryDataModel__m_getTransformDocumentInterface_0(this: int): int {
         return DirectoryDataModel__uget_transformDocumentInterface(this)
 }
 fn DirectoryDataModel__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var l_dirNode: int = jm_createElement_1__hS(l_document, jr_str("dir"))
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_document: int = jr_lhold(2, p_document)
+        var l_dirNode: int = jr_lset(3, jm_createElement_1__hS(l_document, jr_str("dir")))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(DirectoryDataModel__uget_fileBasicArrayList(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_nextFile: int = 0
-        var l_fileNode: int = 0
+        var l_nextFile: int = jr_lset(4, 0)
+        var l_fileNode: int = jr_lset(5, 0)
         {
             var l_index: int = 0
-            var jfirst_N70987: bool = true
+            var jfirst_N71002: bool = true
             for true {
-                if (!jfirst_N70987) {
+                if (!jfirst_N71002) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70987 = false
+                jfirst_N71002 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_nextFile = jm_get_1__hI(DirectoryDataModel__uget_fileBasicArrayList(this), l_index)
+            if jpendN > 0 { jr_safe() }
+            l_nextFile = jr_lset(4, jm_get_1__hI(DirectoryDataModel__uget_fileBasicArrayList(this), l_index))
             if (jexc != 0) {
     break
     }
-            l_fileNode = jm_toXmlNode_1__hO__xDocument(FileDomDataModel__new_1(l_nextFile), l_document)
+            l_fileNode = jr_lset(5, jm_toXmlNode_1__hO__xDocument(jr_hold(0, FileDomDataModel__new_1(l_nextFile)), l_document))
             if (jexc != 0) {
     break
     }
@@ -112,22 +126,26 @@ fn DirectoryDataModel__m_toXmlNode_1__pO__xDocument(this: int, p_document: int):
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_dirNode
+        return jr_fret(l_dirNode)
 }
 fn DirectoryDataModel__m_toXmlDoc_0(this: int): int {
-        return jm_getDoc_0(jm_getTransformDocumentInterface_0(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)))
 }
 fn DirectoryDataModel__m_view_0(this: int): int {
-        var l_node: int = jm_toXmlNode_1__hU(this, jm_getDoc_0(jm_getTransformDocumentInterface_0(this)))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_node: int = jr_lset(1, jm_toXmlNode_1__hU(this, jm_getDoc_0(jm_getTransformDocumentInterface_0(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendChild_1__hO__xNode(jm_getBaseNode_0(jm_getTransformDocumentInterface_0(this)), l_node)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)))
+        return jr_fret(XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(jm_getTransformDocumentInterface_0(this))))
 }
 

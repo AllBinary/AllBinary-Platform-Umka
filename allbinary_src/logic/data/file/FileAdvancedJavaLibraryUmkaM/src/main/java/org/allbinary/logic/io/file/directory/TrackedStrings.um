@@ -15,6 +15,7 @@
 
 // jclass TrackedStrings extends Object
 // jfield TrackedStrings TARGET_PATH_WINDOWS TARGET_PATH_UNIX HTML_TEMP APPLICATION APP GIT_COMMAND CHANGE_DIRECTORY_OPTION LIST_FILES_COMMAND ERROR_UNMATCH_OPTION PATHSPEC_SEPARATOR SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE
+// jfieldref TrackedStrings TARGET_PATH_WINDOWS TARGET_PATH_UNIX HTML_TEMP APPLICATION APP GIT_COMMAND CHANGE_DIRECTORY_OPTION LIST_FILES_COMMAND ERROR_UNMATCH_OPTION PATHSPEC_SEPARATOR SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE
 var TrackedStrings__sinit: int = 0
 var TrackedStrings__sv_instance: int = 0
 fn TrackedStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn TrackedStrings__sget_instance(): int {
 }
 fn TrackedStrings__sset_instance(v: int): int {
     TrackedStrings__clinit()
-    TrackedStrings__sv_instance = v
+    TrackedStrings__sv_instance = jr_swap(TrackedStrings__sv_instance, v)
     return v
 }
 fn TrackedStrings__clinit(): int {
     if (TrackedStrings__sinit != 0) {
+        if (TrackedStrings__sinit == 2) {
+            return jr_noClassDef(jcid_TrackedStrings)
+        }
         return 0
     }
     TrackedStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TrackedStrings__sv_instance = TrackedStrings__new_0()
+    TrackedStrings__sv_instance = jr_swap(TrackedStrings__sv_instance, TrackedStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TrackedStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TrackedStrings__initFields(this: int): int {

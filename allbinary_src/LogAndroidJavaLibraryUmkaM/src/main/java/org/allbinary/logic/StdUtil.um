@@ -15,6 +15,7 @@
 
 // jclass StdUtil extends Object
 // jfield StdUtil EMPTY_VECTOR NULL_TABLE NULL_MAP
+// jfieldref StdUtil EMPTY_VECTOR NULL_TABLE NULL_MAP
 var StdUtil__sinit: int = 0
 var StdUtil__sv_instance: int = 0
 fn StdUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn StdUtil__sget_instance(): int {
 }
 fn StdUtil__sset_instance(v: int): int {
     StdUtil__clinit()
-    StdUtil__sv_instance = v
+    StdUtil__sv_instance = jr_swap(StdUtil__sv_instance, v)
     return v
 }
 fn StdUtil__clinit(): int {
     if (StdUtil__sinit != 0) {
+        if (StdUtil__sinit == 2) {
+            return jr_noClassDef(jcid_StdUtil)
+        }
         return 0
     }
     StdUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StdUtil__sv_instance = StdUtil__new_0()
+    StdUtil__sv_instance = jr_swap(StdUtil__sv_instance, StdUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StdUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StdUtil__initFields(this: int): int {
@@ -71,15 +80,23 @@ fn StdUtil__s_getInstance_0(): int {
         return StdUtil__sget_instance()
 }
 fn StdUtil__m_createStack_0(this: int): int {
-        return ABStack__new_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ABStack__new_0())
 }
 fn StdUtil__m_createVector_0(this: int): int {
-        return ABVector__new_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ABVector__new_0())
 }
 fn StdUtil__m_createHashtable_0(this: int): int {
-        return ABHashtable__new_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ABHashtable__new_0())
 }
 fn StdUtil__m_createHashMap_0(this: int): int {
-        return ABHashMap__new_0()
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(ABHashMap__new_0())
 }
 

@@ -15,13 +15,22 @@
 
 // jclass BaseBasicArrayListCache extends Object
 // jfield BaseBasicArrayListCache list
+// jfieldref BaseBasicArrayListCache list
 var BaseBasicArrayListCache__sinit: int = 0
 fn BaseBasicArrayListCache__clinit(): int {
     if (BaseBasicArrayListCache__sinit != 0) {
+        if (BaseBasicArrayListCache__sinit == 2) {
+            return jr_noClassDef(jcid_BaseBasicArrayListCache)
+        }
         return 0
     }
     BaseBasicArrayListCache__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        BaseBasicArrayListCache__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BaseBasicArrayListCache__initFields(this: int): int {
@@ -48,18 +57,20 @@ fn BaseBasicArrayListCache__new_0(): int {
     return this
 }
 fn BaseBasicArrayListCache__m_log_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("S: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(BaseBasicArrayListCache__uget_list(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

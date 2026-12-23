@@ -15,6 +15,7 @@
 
 // jclass CombatBaseBehavior extends Object
 // jfield CombatBaseBehavior damageableBaseBehavior destroyableBaseBehavior readyForExplosion
+// jfieldref CombatBaseBehavior damageableBaseBehavior destroyableBaseBehavior
 var CombatBaseBehavior__sinit: int = 0
 var CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR: int = 0
 fn CombatBaseBehavior__sget_NULL_COMBAT_BEHAVIOR(): int {
@@ -23,16 +24,24 @@ fn CombatBaseBehavior__sget_NULL_COMBAT_BEHAVIOR(): int {
 }
 fn CombatBaseBehavior__sset_NULL_COMBAT_BEHAVIOR(v: int): int {
     CombatBaseBehavior__clinit()
-    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = v
+    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = jr_swap(CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR, v)
     return v
 }
 fn CombatBaseBehavior__clinit(): int {
     if (CombatBaseBehavior__sinit != 0) {
+        if (CombatBaseBehavior__sinit == 2) {
+            return jr_noClassDef(jcid_CombatBaseBehavior)
+        }
         return 0
     }
     CombatBaseBehavior__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = CombatBaseBehavior__new_2(DamageableBaseBehavior__s_getInstance_0(), DestroyableBaseBehavior__s_getInstance_0())
+    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR = jr_swap(CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR, CombatBaseBehavior__new_2(jr_tmp(DamageableBaseBehavior__s_getInstance_0()), DestroyableBaseBehavior__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        CombatBaseBehavior__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CombatBaseBehavior__initFields(this: int): int {

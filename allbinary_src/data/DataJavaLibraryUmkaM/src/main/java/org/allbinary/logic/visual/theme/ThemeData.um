@@ -15,6 +15,7 @@
 
 // jclass ThemeData extends Object
 // jfield ThemeData NAME PATH PREVIEW_IMAGE_NAME PREVIEW_IMAGE_PATH
+// jfieldref ThemeData NAME PATH PREVIEW_IMAGE_NAME PREVIEW_IMAGE_PATH
 var ThemeData__sinit: int = 0
 var ThemeData__sv_instance: int = 0
 fn ThemeData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ThemeData__sget_instance(): int {
 }
 fn ThemeData__sset_instance(v: int): int {
     ThemeData__clinit()
-    ThemeData__sv_instance = v
+    ThemeData__sv_instance = jr_swap(ThemeData__sv_instance, v)
     return v
 }
 fn ThemeData__clinit(): int {
     if (ThemeData__sinit != 0) {
+        if (ThemeData__sinit == 2) {
+            return jr_noClassDef(jcid_ThemeData)
+        }
         return 0
     }
     ThemeData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ThemeData__sv_instance = ThemeData__new_0()
+    ThemeData__sv_instance = jr_swap(ThemeData__sv_instance, ThemeData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ThemeData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ThemeData__initFields(this: int): int {

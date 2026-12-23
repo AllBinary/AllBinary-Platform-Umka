@@ -15,6 +15,7 @@
 
 // jclass InitInfo extends Object
 // jfield InitInfo TESTING MAINPATH TESTHTMLPATH testing mainPath testHtmlPath hasRead
+// jfieldref InitInfo TESTING MAINPATH TESTHTMLPATH testing mainPath testHtmlPath
 var InitInfo__sinit: int = 0
 var InitInfo__sv_instance: int = 0
 fn InitInfo__sget_instance(): int {
@@ -23,16 +24,24 @@ fn InitInfo__sget_instance(): int {
 }
 fn InitInfo__sset_instance(v: int): int {
     InitInfo__clinit()
-    InitInfo__sv_instance = v
+    InitInfo__sv_instance = jr_swap(InitInfo__sv_instance, v)
     return v
 }
 fn InitInfo__clinit(): int {
     if (InitInfo__sinit != 0) {
+        if (InitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_InitInfo)
+        }
         return 0
     }
     InitInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    InitInfo__sv_instance = InitInfo__new_0()
+    InitInfo__sv_instance = jr_swap(InitInfo__sv_instance, InitInfo__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        InitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn InitInfo__initFields(this: int): int {
@@ -91,12 +100,14 @@ fn InitInfo__new_0(): int {
     return this
 }
 fn InitInfo__m_set_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
-            var l_initInfoEntity: int = InitInfoEntity__new_0()
+            var l_initInfoEntity: int = jr_lset(1, InitInfoEntity__new_0())
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_put_3__hSSS(jr_str("created entity"), jr_str("InitInfo"), jr_str("set()"))
                 if (jexc != 0) {
     break
@@ -106,7 +117,7 @@ fn InitInfo__m_set_0(this: int): int {
     break
     }
             if jt(jnot(jm_is_0(l_initInfoEntity))) && jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     PreLogUtil__s_put_3__hSSS(jr_str("adding"), jr_str("InitInfo"), jr_str("set()"))
                     if (jexc != 0) {
     break
@@ -120,7 +131,7 @@ fn InitInfo__m_set_0(this: int): int {
     break
     }
             } else if jexc == 0 {
-                if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                     PreLogUtil__s_put_3__hSSS(jr_str("update"), jr_str("InitInfo"), jr_str("set()"))
                     if (jexc != 0) {
     break
@@ -141,64 +152,66 @@ fn InitInfo__m_set_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_set_1__pO__xHashMap(this: int, p_hashMap: int): int {
-    var l_hashMap: int = p_hashMap
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_hashMap: int = jr_lhold(1, p_hashMap)
         for true {
-            InitInfo__uset_testing(this, jm_get_1__hS(l_hashMap, InitInfo__uget_TESTING(this)))
+            InitInfo__uset_testing(this, jr_cast(jm_get_1__hS(l_hashMap, InitInfo__uget_TESTING(this)), jccid_String))
             if (jexc != 0) {
     break
     }
-            InitInfo__uset_mainPath(this, AbPath__new_2(jm_get_1__hS(l_hashMap, InitInfo__uget_MAINPATH(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+            InitInfo__uset_mainPath(this, AbPath__new_2(jr_tmp(jr_cast(jm_get_1__hS(l_hashMap, InitInfo__uget_MAINPATH(this)), jccid_String)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            InitInfo__uset_testHtmlPath(this, AbPath__new_2(jm_get_1__hS(l_hashMap, InitInfo__uget_TESTHTMLPATH(this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+            InitInfo__uset_testHtmlPath(this, AbPath__new_2(jr_tmp(jr_cast(jm_get_1__hS(l_hashMap, InitInfo__uget_TESTHTMLPATH(this)), jccid_String)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_get_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         for true {
             InitInfo__uset_testing(this, 0)
             InitInfo__uset_mainPath(this, 0)
             InitInfo__uset_testHtmlPath(this, 0)
-            var l_initInfoEntity: int = InitInfoEntity__new_0()
+            var l_initInfoEntity: int = jr_lset(1, InitInfoEntity__new_0())
             if (jexc != 0) {
     break
     }
@@ -209,23 +222,22 @@ fn InitInfo__m_get_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_setHasRead_1__pZ(this: int, p_value: int): int {
     var l_value: int = p_value
@@ -233,6 +245,8 @@ fn InitInfo__m_setHasRead_1__pZ(this: int, p_value: int): int {
     return 0
 }
 fn InitInfo__m_updateIfNeeded_0(this: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
         for true {
             if jt(jnot(InitInfo__uget_hasRead(this))) {
                 InitInfo__uset_hasRead(this, 1)
@@ -244,90 +258,96 @@ fn InitInfo__m_updateIfNeeded_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("updateIfNeeded()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_isTesting_0(this: int): int {
-        var jret_N73580: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N73649: int = 0
         for true {
             jm_updateIfNeeded_0(this)
             if (jexc != 0) {
     break
     }
-            jret_N73580 = jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), InitInfo__uget_testing(this))
+            jret_N73649 = jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), InitInfo__uget_testing(this))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("updateIfNeeded()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73580
+    return jr_fret(jret_N73649)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_getTesting_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return InitInfo__uget_testing(this)
+        return jr_fret(InitInfo__uget_testing(this))
 }
 fn InitInfo__m_getTestHtmlPath_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(InitInfo__uget_testHtmlPath(this) != 0)) {
-            return jm_toString_0(InitInfo__uget_testHtmlPath(this))
+            return jr_fret(jm_toString_0(InitInfo__uget_testHtmlPath(this)))
         } else {
-            return 0
+            return jr_fret(0)
         }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_getMainPath_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateIfNeeded_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(InitInfo__uget_mainPath(this) != 0)) {
-            return jm_toString_0(InitInfo__uget_mainPath(this))
+            return jr_fret(jm_toString_0(InitInfo__uget_mainPath(this)))
         } else {
-            return 0
+            return jr_fret(0)
         }
-    return 0
+    return jr_fret(0)
 }
 fn InitInfo__m_setTesting_1__pS(this: int, p_value: int): int {
     var l_value: int = p_value
@@ -353,26 +373,30 @@ fn InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath(this: int, p_abPath: int): int
         return 1
 }
 fn InitInfo__m_isTestingValid_1__pS(this: int, p_testing: int): int {
-    var l_testing: int = p_testing
-        return jm_isStringBoolean_1__hS(BooleanUtil__s_getInstance_0(), l_testing)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_testing: int = jr_lhold(1, p_testing)
+        return jr_fret(jm_isStringBoolean_1__hS(BooleanUtil__s_getInstance_0(), l_testing))
 }
 fn InitInfo__m_toHashMap_0(this: int): int {
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_hashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, InitInfo__uget_TESTING(this), jm_getTesting_0(this))
+        jm_put_2__hSS(l_hashMap, jr_tmp(InitInfo__uget_TESTING(this)), jm_getTesting_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, InitInfo__uget_MAINPATH(this), jm_getMainPath_0(this))
+        jm_put_2__hSS(l_hashMap, jr_tmp(InitInfo__uget_MAINPATH(this)), jm_getMainPath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, InitInfo__uget_TESTHTMLPATH(this), jm_getTestHtmlPath_0(this))
+        jm_put_2__hSS(l_hashMap, jr_tmp(InitInfo__uget_TESTHTMLPATH(this)), jm_getTestHtmlPath_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 

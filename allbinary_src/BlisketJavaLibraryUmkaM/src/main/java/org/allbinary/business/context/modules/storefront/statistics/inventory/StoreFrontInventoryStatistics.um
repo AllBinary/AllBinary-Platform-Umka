@@ -15,56 +15,68 @@
 
 // jclass StoreFrontInventoryStatistics extends Object implements StoreFrontInventoryStatisticsInterface
 // jfield StoreFrontInventoryStatistics totalNumberOfItems totalInventorySaleValueMoney
+// jfieldref StoreFrontInventoryStatistics totalInventorySaleValueMoney
 var StoreFrontInventoryStatistics__sinit: int = 0
 fn StoreFrontInventoryStatistics__clinit(): int {
     if (StoreFrontInventoryStatistics__sinit != 0) {
+        if (StoreFrontInventoryStatistics__sinit == 2) {
+            return jr_noClassDef(jcid_StoreFrontInventoryStatistics)
+        }
         return 0
     }
     StoreFrontInventoryStatistics__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        StoreFrontInventoryStatistics__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StoreFrontInventoryStatistics__initFields(this: int): int {
     return 0
 }
 fn StoreFrontInventoryStatistics__init_1(this: int, p_storeFrontInterface: int): int {
-    var l_storeFrontInterface: int = p_storeFrontInterface
+    jr_fenter3(0, 6, 0)
+    jr_lhold(0, this)
+    var l_storeFrontInterface: int = jr_lhold(1, p_storeFrontInterface)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     StoreFrontInventoryStatistics__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         StoreFrontInventoryStatistics__uset_totalInventorySaleValueMoney(this, Money__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inventoryEntityInterface: int = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+        var l_inventoryEntityInterface: int = jr_lset(2, jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_itemVector: int = jm_getItems_1__hO__xStoreFrontInterface(l_inventoryEntityInterface, l_storeFrontInterface)
+        var l_itemVector: int = jr_lset(3, jm_getItems_1__hO__xStoreFrontInterface(l_inventoryEntityInterface, l_storeFrontInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_itemVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69907: bool = true
+            var jfirst_N69938: bool = true
             for true {
-                if (!jfirst_N69907) {
+                if (!jfirst_N69938) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69907 = false
+                jfirst_N69938 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_itemInterface: int = jm_get_1__hI(l_itemVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_itemInterface: int = jr_lset(4, jm_get_1__hI(l_itemVector, l_index))
             if (jexc != 0) {
     break
     }
@@ -73,7 +85,7 @@ fn StoreFrontInventoryStatistics__init_1(this: int, p_storeFrontInterface: int):
     break
     }
             StoreFrontInventoryStatistics__uset_totalNumberOfItems(this, jladd(StoreFrontInventoryStatistics__uget_totalNumberOfItems(this), l_numberInStock))
-            var l_itemPriceMoney: int = jm_getPrice_0(l_itemInterface)
+            var l_itemPriceMoney: int = jr_lset(5, jm_getPrice_0(l_itemInterface))
             if (jexc != 0) {
     break
     }
@@ -81,16 +93,16 @@ fn StoreFrontInventoryStatistics__init_1(this: int, p_storeFrontInterface: int):
             if (jexc != 0) {
     break
     }
-            jm_add_1__hS(StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney(this), jm_toString_0(l_itemPriceMoney))
+            jm_add_1__hS(jr_tmp(StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney(this)), jm_toString_0(l_itemPriceMoney))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn StoreFrontInventoryStatistics__new_1(p_storeFrontInterface: int): int {
     StoreFrontInventoryStatistics__clinit()
@@ -102,25 +114,29 @@ fn StoreFrontInventoryStatistics__new_1(p_storeFrontInterface: int): int {
     return this
 }
 fn StoreFrontInventoryStatistics__m_getNumber_0(this: int): int {
-        return Long__new_1(StoreFrontInventoryStatistics__uget_totalNumberOfItems(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(Long__new_1(StoreFrontInventoryStatistics__uget_totalNumberOfItems(this)))
 }
 fn StoreFrontInventoryStatistics__m_getTotal_0(this: int): int {
         return StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney(this)
 }
 fn StoreFrontInventoryStatistics__m_toHashMap_0(this: int): int {
-        var l_hashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_hashMap: int = jr_lset(1, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, jgetf_NUMBEROFITEMS(StoreFrontInventoryStatisticsData__s_getInstance_0()), jm_toString_0(jm_getNumber_0(this)))
+        jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_NUMBEROFITEMS(StoreFrontInventoryStatisticsData__s_getInstance_0())), jm_toString_0(jm_getNumber_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, jgetf_TOTALVALUE(StoreFrontInventoryStatisticsData__s_getInstance_0()), jm_toString_0(jm_getTotal_0(this)))
+        jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_TOTALVALUE(StoreFrontInventoryStatisticsData__s_getInstance_0())), jm_toString_0(jm_getTotal_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_hashMap
+        return jr_fret(l_hashMap)
 }
 fn StoreFrontInventoryStatistics__m_toVector_0(this: int): int {
         return 0

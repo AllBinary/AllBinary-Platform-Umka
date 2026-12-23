@@ -17,10 +17,18 @@
 var ABHashMap__sinit: int = 0
 fn ABHashMap__clinit(): int {
     if (ABHashMap__sinit != 0) {
+        if (ABHashMap__sinit == 2) {
+            return jr_noClassDef(jcid_ABHashMap)
+        }
         return 0
     }
     ABHashMap__sinit = 1
+    jx0 := jexc
     HashMap__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABHashMap__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABHashMap__initFields(this: int): int {

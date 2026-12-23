@@ -15,13 +15,22 @@
 
 // jclass LineAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
 // jfield LineAnimationFactory basicColor
+// jfieldref LineAnimationFactory basicColor
 var LineAnimationFactory__sinit: int = 0
 fn LineAnimationFactory__clinit(): int {
     if (LineAnimationFactory__sinit != 0) {
+        if (LineAnimationFactory__sinit == 2) {
+            return jr_noClassDef(jcid_LineAnimationFactory)
+        }
         return 0
     }
     LineAnimationFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LineAnimationFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LineAnimationFactory__initFields(this: int): int {
@@ -50,8 +59,10 @@ fn LineAnimationFactory__new_1(p_basicColor: int): int {
     return this
 }
 fn LineAnimationFactory__m_getInstance_1__pI(this: int, p_instanceId: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_instanceId: int = p_instanceId
-        return LineAnimation__new_1(LineAnimationFactory__uget_basicColor(this))
+        return jr_fret(LineAnimation__new_1(LineAnimationFactory__uget_basicColor(this)))
 }
 fn LineAnimationFactory__m_setInitialScale_1__pO__xScaleProperties(this: int, p_scaleProperties: int): int {
     var l_scaleProperties: int = p_scaleProperties

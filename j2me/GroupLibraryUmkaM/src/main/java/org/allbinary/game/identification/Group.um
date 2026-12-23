@@ -15,13 +15,22 @@
 
 // jclass Group extends Object implements GroupInterface
 // jfield Group name teamId string
+// jfieldref Group name string
 var Group__sinit: int = 0
 fn Group__clinit(): int {
     if (Group__sinit != 0) {
+        if (Group__sinit == 2) {
+            return jr_noClassDef(jcid_Group)
+        }
         return 0
     }
     Group__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Group__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Group__initFields(this: int): int {
@@ -36,22 +45,24 @@ fn Group__initFields(this: int): int {
     return 0
 }
 fn Group__init_2(this: int, p_teamName: int, p_teamId: int): int {
-    var l_teamName: int = p_teamName
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_teamName: int = jr_lhold(1, p_teamName)
     var l_teamId: int = p_teamId
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Group__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Group__uset_teamId(this, l_teamId)
         jm_setName_1__hS(this, l_teamName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Group__new_2(p_teamName: int, p_teamId: int): int {
     Group__clinit()
@@ -66,37 +77,39 @@ fn Group__m_getGroupName_0(this: int): int {
         return Group__uget_name(this)
 }
 fn Group__m_setName_1__pS(this: int, p_name: int): int {
-    var l_name: int = p_name
+    jr_fenter2(1, 4)
+    jr_lhold(1, this)
+    var l_name: int = jr_lhold(2, p_name)
         Group__uset_name(this, l_name)
-        var l_groupCommonFactory: int = GroupCommonFactory__s_getInstance_0()
+        var l_groupCommonFactory: int = jr_lset(3, GroupCommonFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringBuffer: int = StringMaker__new_0()
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_GROUP_NAME_LABEL(l_groupCommonFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, Group__uget_name(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jgetf_ID_LABEL(l_groupCommonFactory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendshort_1__hI(l_stringBuffer, Group__uget_teamId(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         Group__uset_string(this, jm_toString_0(l_stringBuffer))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Group__m_getGroupId_0(this: int): int {
         return Group__uget_teamId(this)

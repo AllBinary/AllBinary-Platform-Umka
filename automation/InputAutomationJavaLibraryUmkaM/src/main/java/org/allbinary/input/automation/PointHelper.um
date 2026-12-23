@@ -27,11 +27,19 @@ fn PointHelper__sset_two(v: int): int {
 }
 fn PointHelper__clinit(): int {
     if (PointHelper__sinit != 0) {
+        if (PointHelper__sinit == 2) {
+            return jr_noClassDef(jcid_PointHelper)
+        }
         return 0
     }
     PointHelper__sinit = 1
+    jx0 := jexc
     Object__clinit()
     PointHelper__sv_two = jd(2.0)
+    if (jexc != 0 && jx0 == 0) {
+        PointHelper__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PointHelper__initFields(this: int): int {
@@ -58,16 +66,17 @@ fn PointHelper__new_0(): int {
     return this
 }
 fn PointHelper__s_getCenterPoint_1__pO(p_rectangle: int): int {
+    jr_fenter2(0, 1)
     PointHelper__clinit()
-    var l_rectangle: int = p_rectangle
+    var l_rectangle: int = jr_lhold(0, p_rectangle)
         var l_x: int = jd(jf(jm_getX_0(l_rectangle)) + jf(jd(jr_ddiv(jf(jm_getWidth_0(l_rectangle)), jf(PointHelper__sget_two())))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_y: int = jd(jf(jm_getY_0(l_rectangle)) + jf(jd(jr_ddiv(jf(jm_getHeight_0(l_rectangle)), jf(PointHelper__sget_two())))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return PointFactory__s_getInstance_2__hII(jr_d2i(l_x), jr_d2i(l_y))
+        return jr_fret(PointFactory__s_getInstance_2__hII(jr_d2i(l_x), jr_d2i(l_y)))
 }
 

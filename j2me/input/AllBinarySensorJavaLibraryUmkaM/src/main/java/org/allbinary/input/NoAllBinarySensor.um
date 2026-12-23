@@ -22,16 +22,24 @@ fn NoAllBinarySensor__sget_instance(): int {
 }
 fn NoAllBinarySensor__sset_instance(v: int): int {
     NoAllBinarySensor__clinit()
-    NoAllBinarySensor__sv_instance = v
+    NoAllBinarySensor__sv_instance = jr_swap(NoAllBinarySensor__sv_instance, v)
     return v
 }
 fn NoAllBinarySensor__clinit(): int {
     if (NoAllBinarySensor__sinit != 0) {
+        if (NoAllBinarySensor__sinit == 2) {
+            return jr_noClassDef(jcid_NoAllBinarySensor)
+        }
         return 0
     }
     NoAllBinarySensor__sinit = 1
+    jx0 := jexc
     AllBinarySensor__clinit()
-    NoAllBinarySensor__sv_instance = NoAllBinarySensor__new_0()
+    NoAllBinarySensor__sv_instance = jr_swap(NoAllBinarySensor__sv_instance, NoAllBinarySensor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoAllBinarySensor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoAllBinarySensor__initFields(this: int): int {

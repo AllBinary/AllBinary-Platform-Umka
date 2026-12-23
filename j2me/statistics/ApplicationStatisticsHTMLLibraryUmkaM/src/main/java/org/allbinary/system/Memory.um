@@ -17,10 +17,18 @@
 var Memory__sinit: int = 0
 fn Memory__clinit(): int {
     if (Memory__sinit != 0) {
+        if (Memory__sinit == 2) {
+            return jr_noClassDef(jcid_Memory)
+        }
         return 0
     }
     Memory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Memory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Memory__initFields(this: int): int {

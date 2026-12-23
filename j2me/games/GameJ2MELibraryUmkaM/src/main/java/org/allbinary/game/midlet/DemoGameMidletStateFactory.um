@@ -15,6 +15,7 @@
 
 // jclass DemoGameMidletStateFactory extends Object
 // jfield DemoGameMidletStateFactory NONE START_DEMO START_GAME START_INPUT_MAPPING
+// jfieldref DemoGameMidletStateFactory NONE START_DEMO START_GAME START_INPUT_MAPPING
 var DemoGameMidletStateFactory__sinit: int = 0
 var DemoGameMidletStateFactory__sv_STATE: int = 0
 fn DemoGameMidletStateFactory__sget_STATE(): int {
@@ -23,16 +24,24 @@ fn DemoGameMidletStateFactory__sget_STATE(): int {
 }
 fn DemoGameMidletStateFactory__sset_STATE(v: int): int {
     DemoGameMidletStateFactory__clinit()
-    DemoGameMidletStateFactory__sv_STATE = v
+    DemoGameMidletStateFactory__sv_STATE = jr_swap(DemoGameMidletStateFactory__sv_STATE, v)
     return v
 }
 fn DemoGameMidletStateFactory__clinit(): int {
     if (DemoGameMidletStateFactory__sinit != 0) {
+        if (DemoGameMidletStateFactory__sinit == 2) {
+            return jr_noClassDef(jcid_DemoGameMidletStateFactory)
+        }
         return 0
     }
     DemoGameMidletStateFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    DemoGameMidletStateFactory__sv_STATE = DemoGameMidletStateFactory__new_0()
+    DemoGameMidletStateFactory__sv_STATE = jr_swap(DemoGameMidletStateFactory__sv_STATE, DemoGameMidletStateFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        DemoGameMidletStateFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DemoGameMidletStateFactory__initFields(this: int): int {

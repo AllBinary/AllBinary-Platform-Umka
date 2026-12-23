@@ -15,6 +15,7 @@
 
 // jclass GDLazyResources extends Object
 // jfield GDLazyResources imageResourceWidthArray imageResourceHeightArray requiredResourcesBeforeLoadingArray
+// jfieldref GDLazyResources imageResourceWidthArray imageResourceHeightArray requiredResourcesBeforeLoadingArray
 var GDLazyResources__sinit: int = 0
 var GDLazyResources__sv_instance: int = 0
 fn GDLazyResources__sget_instance(): int {
@@ -23,16 +24,24 @@ fn GDLazyResources__sget_instance(): int {
 }
 fn GDLazyResources__sset_instance(v: int): int {
     GDLazyResources__clinit()
-    GDLazyResources__sv_instance = v
+    GDLazyResources__sv_instance = jr_swap(GDLazyResources__sv_instance, v)
     return v
 }
 fn GDLazyResources__clinit(): int {
     if (GDLazyResources__sinit != 0) {
+        if (GDLazyResources__sinit == 2) {
+            return jr_noClassDef(jcid_GDLazyResources)
+        }
         return 0
     }
     GDLazyResources__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GDLazyResources__sv_instance = GDLazyResources__new_0()
+    GDLazyResources__sv_instance = jr_swap(GDLazyResources__sv_instance, GDLazyResources__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        GDLazyResources__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GDLazyResources__initFields(this: int): int {

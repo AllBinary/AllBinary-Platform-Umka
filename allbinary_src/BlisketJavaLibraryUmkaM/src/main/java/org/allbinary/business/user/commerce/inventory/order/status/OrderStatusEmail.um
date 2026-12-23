@@ -15,13 +15,22 @@
 
 // jclass OrderStatusEmail extends Object
 // jfield OrderStatusEmail logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
+// jfieldref OrderStatusEmail logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
 var OrderStatusEmail__sinit: int = 0
 fn OrderStatusEmail__clinit(): int {
     if (OrderStatusEmail__sinit != 0) {
+        if (OrderStatusEmail__sinit == 2) {
+            return jr_noClassDef(jcid_OrderStatusEmail)
+        }
         return 0
     }
     OrderStatusEmail__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OrderStatusEmail__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OrderStatusEmail__initFields(this: int): int {
@@ -36,31 +45,33 @@ fn OrderStatusEmail__initFields(this: int): int {
     return 0
 }
 fn OrderStatusEmail__init_2(this: int, p_abeClientInformation: int, p_orderHistory: int): int {
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_orderHistory: int = p_orderHistory
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_abeClientInformation: int = jr_lhold(1, p_abeClientInformation)
+    var l_orderHistory: int = jr_lhold(2, p_orderHistory)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     OrderStatusEmail__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         OrderStatusEmail__uset_abeClientInformation(this, l_abeClientInformation)
         OrderStatusEmail__uset_orderHistory(this, l_orderHistory)
-        var l_storeName: int = jm_getStoreName_0(l_orderHistory)
+        var l_storeName: int = jr_lset(3, jm_getStoreName_0(l_orderHistory))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         OrderStatusEmail__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        OrderStatusEmail__uset_user(this, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(l_orderHistory)))
+        OrderStatusEmail__uset_user(this, jm_getUser_1__hS(jr_tmp(UserEntityFactory__s_getInstance_0()), jm_getUserName_0(l_orderHistory)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderStatusEmail__new_2(p_abeClientInformation: int, p_orderHistory: int): int {
     OrderStatusEmail__clinit()
@@ -72,19 +83,23 @@ fn OrderStatusEmail__new_2(p_abeClientInformation: int, p_orderHistory: int): in
     return this
 }
 fn OrderStatusEmail__m_process_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_notifyStoreAdmin_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_notifyUser_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderStatusEmail__m_notifyStoreAdmin_0(this: int): int {
+    jr_fenter2(0, 11)
+    jr_lhold(0, this)
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this), jr_str("Order Email"), this, jr_str("emailStoreAdmin"))
                 if (jexc != 0) {
     break
@@ -93,39 +108,39 @@ fn OrderStatusEmail__m_notifyStoreAdmin_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_adminEmailSubject: int = jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"))
+            var l_adminEmailSubject: int = jr_lset(1, jr_concatF(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"), 1, 0))
             if (jexc != 0) {
     break
     }
-            var l_adminEmailTextBody: int = jr_concat(jr_concat(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: ")), jm_getUserName_0(OrderStatusEmail__uget_user(this)))
+            var l_adminEmailTextBody: int = jr_lset(2, jr_concatF(jr_concatF(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: "), 1, 0), jm_getUserName_0(OrderStatusEmail__uget_user(this)), 1, 0))
             if (jexc != 0) {
     break
     }
-            var l_adminBasicEmailInfo: int = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
+            var l_adminBasicEmailInfo: int = jr_lset(3, jr_cast(AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody), jccid_BasicEmailInfo))
             if (jexc != 0) {
     break
     }
-            var l_storeAdminBasicEmailInfo: int = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_adminEmailSubject, l_adminEmailTextBody)
+            var l_storeAdminBasicEmailInfo: int = jr_lset(4, jr_cast(StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_adminEmailSubject, l_adminEmailTextBody), jccid_BasicEmailInfo))
             if (jexc != 0) {
     break
     }
-            var l_storeAdminEmailInfo: int = EmailInfo__new_1(l_storeAdminBasicEmailInfo)
+            var l_storeAdminEmailInfo: int = jr_lset(5, EmailInfo__new_1(l_storeAdminBasicEmailInfo))
             if (jexc != 0) {
     break
     }
-            var l_adminEmailInfo: int = EmailInfo__new_1(l_adminBasicEmailInfo)
+            var l_adminEmailInfo: int = jr_lset(6, EmailInfo__new_1(l_adminBasicEmailInfo))
             if (jexc != 0) {
     break
     }
-            var l_userEmailEventNameData: int = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)))
+            var l_userEmailEventNameData: int = jr_lset(7, UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))))
             if (jexc != 0) {
     break
     }
-            var l_adminUserEmailEventHandler: int = jm_getInstance_2__hOO(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this), l_userEmailEventNameData)
+            var l_adminUserEmailEventHandler: int = jr_lset(8, jm_getInstance_2__hOO(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this), l_userEmailEventNameData))
             if (jexc != 0) {
     break
     }
-            var l_storeAdminUserEmailEventHandler: int = jm_getInstance_3__hOOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), l_userEmailEventNameData, OrderStatusEmail__uget_abeClientInformation(this), OrderStatusEmail__uget_storeFrontInterface(this))
+            var l_storeAdminUserEmailEventHandler: int = jr_lset(9, jm_getInstance_3__hOOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), l_userEmailEventNameData, OrderStatusEmail__uget_abeClientInformation(this), OrderStatusEmail__uget_storeFrontInterface(this)))
             if (jexc != 0) {
     break
     }
@@ -140,26 +155,27 @@ fn OrderStatusEmail__m_notifyStoreAdmin_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(10)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderStatusEmail__uget_logUtil(this), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)), this, jr_str("emailAdmin"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderStatusEmail__m_notifyUser_0(this: int): int {
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
         for true {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this), jr_str("Email User"), this, jr_str("notifyUser()"))
                 if (jexc != 0) {
     break
@@ -168,27 +184,27 @@ fn OrderStatusEmail__m_notifyUser_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_subject: int = jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"))
+            var l_subject: int = jr_lset(1, jr_concatF(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"), 1, 0))
             if (jexc != 0) {
     break
     }
-            var l_textBody: int = jr_concat(jr_concat(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: ")), jm_getUserName_0(OrderStatusEmail__uget_user(this)))
+            var l_textBody: int = jr_lset(2, jr_concatF(jr_concatF(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: "), 1, 0), jm_getUserName_0(OrderStatusEmail__uget_user(this)), 1, 0))
             if (jexc != 0) {
     break
     }
-            var l_basicEmailInfo: int = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_subject, l_textBody)
+            var l_basicEmailInfo: int = jr_lset(3, jr_cast(StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_subject, l_textBody), jccid_BasicEmailInfo))
             if (jexc != 0) {
     break
     }
-            var l_emailInfo: int = EmailInfo__new_1(l_basicEmailInfo)
+            var l_emailInfo: int = jr_lset(4, EmailInfo__new_1(l_basicEmailInfo))
             if (jexc != 0) {
     break
     }
-            var l_userEmailEventNameData: int = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)))
+            var l_userEmailEventNameData: int = jr_lset(5, UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))))
             if (jexc != 0) {
     break
     }
-            var l_userEmailEventHandler: int = jm_getInstance_3__hOOO(UserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this), l_userEmailEventNameData, OrderStatusEmail__uget_user(this))
+            var l_userEmailEventHandler: int = jr_lset(6, jm_getInstance_3__hOOO(UserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this), l_userEmailEventNameData, OrderStatusEmail__uget_user(this)))
             if (jexc != 0) {
     break
     }
@@ -199,25 +215,24 @@ fn OrderStatusEmail__m_notifyUser_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderStatusEmail__uget_logUtil(this), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)), this, jr_str("notifyUser"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

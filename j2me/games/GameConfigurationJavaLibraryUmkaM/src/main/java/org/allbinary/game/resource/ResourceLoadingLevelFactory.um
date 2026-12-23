@@ -15,6 +15,7 @@
 
 // jclass ResourceLoadingLevelFactory extends Object
 // jfield ResourceLoadingLevelFactory LOAD_EARLY LOAD_TOUCH LOAD_GAME LEVEL MAX_LEVEL LOAD_ALL RESOURCE_LOADING_LEVEL_ARRAY
+// jfieldref ResourceLoadingLevelFactory LOAD_EARLY LOAD_TOUCH LOAD_GAME LEVEL MAX_LEVEL LOAD_ALL RESOURCE_LOADING_LEVEL_ARRAY
 var ResourceLoadingLevelFactory__sinit: int = 0
 var ResourceLoadingLevelFactory__sv_instance: int = 0
 fn ResourceLoadingLevelFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ResourceLoadingLevelFactory__sget_instance(): int {
 }
 fn ResourceLoadingLevelFactory__sset_instance(v: int): int {
     ResourceLoadingLevelFactory__clinit()
-    ResourceLoadingLevelFactory__sv_instance = v
+    ResourceLoadingLevelFactory__sv_instance = jr_swap(ResourceLoadingLevelFactory__sv_instance, v)
     return v
 }
 fn ResourceLoadingLevelFactory__clinit(): int {
     if (ResourceLoadingLevelFactory__sinit != 0) {
+        if (ResourceLoadingLevelFactory__sinit == 2) {
+            return jr_noClassDef(jcid_ResourceLoadingLevelFactory)
+        }
         return 0
     }
     ResourceLoadingLevelFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ResourceLoadingLevelFactory__sv_instance = ResourceLoadingLevelFactory__new_0()
+    ResourceLoadingLevelFactory__sv_instance = jr_swap(ResourceLoadingLevelFactory__sv_instance, ResourceLoadingLevelFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ResourceLoadingLevelFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ResourceLoadingLevelFactory__initFields(this: int): int {
@@ -60,7 +69,7 @@ fn ResourceLoadingLevelFactory__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    ResourceLoadingLevelFactory__uset_RESOURCE_LOADING_LEVEL_ARRAY(this, jr_arrayOf([]int{ResourceLoadingLevelFactory__uget_LOAD_ALL(this), ResourceLoadingLevelFactory__uget_MAX_LEVEL(this), ResourceLoadingLevelFactory__uget_LEVEL(this), ResourceLoadingLevelFactory__uget_LOAD_GAME(this), ResourceLoadingLevelFactory__uget_LOAD_TOUCH(this), ResourceLoadingLevelFactory__uget_LOAD_EARLY(this)}))
+    ResourceLoadingLevelFactory__uset_RESOURCE_LOADING_LEVEL_ARRAY(this, jr_arrayOfR([]int{ResourceLoadingLevelFactory__uget_LOAD_ALL(this), ResourceLoadingLevelFactory__uget_MAX_LEVEL(this), ResourceLoadingLevelFactory__uget_LEVEL(this), ResourceLoadingLevelFactory__uget_LOAD_GAME(this), ResourceLoadingLevelFactory__uget_LOAD_TOUCH(this), ResourceLoadingLevelFactory__uget_LOAD_EARLY(this)}))
     if (jexc != 0) {
         return 0
     }
@@ -87,20 +96,23 @@ fn ResourceLoadingLevelFactory__s_getInstance_0(): int {
         return ResourceLoadingLevelFactory__sget_instance()
 }
 fn ResourceLoadingLevelFactory__m_getLevelString_1__pI(this: int, p_level: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_level: int = p_level
         {
             var l_index: int = 0
-            var jfirst_N66747: bool = true
+            var jfirst_N66751: bool = true
             for true {
-                if (!jfirst_N66747) {
+                if (!jfirst_N66751) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66747 = false
+                jfirst_N66751 = false
                 if (!jt(jb(l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this))))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             if jt(jb(l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index)))) && jexc == 0 {
-                return jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index))
+                return jr_fret(jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this), l_index)))
             }
             if (jexc != 0) {
     break
@@ -108,8 +120,8 @@ fn ResourceLoadingLevelFactory__m_getLevelString_1__pI(this: int, p_level: int):
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jr_strOfLong(l_level)
+        return jr_fret(jr_strOfLong(l_level))
 }
 

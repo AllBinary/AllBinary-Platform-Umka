@@ -15,13 +15,22 @@
 
 // jclass RemoteHighScoresSubmissionProcessor extends Object implements RemoteHighScoresSubmissionProcessorInterface
 // jfield RemoteHighScoresSubmissionProcessor logUtil commonStrings noCrypt
+// jfieldref RemoteHighScoresSubmissionProcessor logUtil commonStrings noCrypt
 var RemoteHighScoresSubmissionProcessor__sinit: int = 0
 fn RemoteHighScoresSubmissionProcessor__clinit(): int {
     if (RemoteHighScoresSubmissionProcessor__sinit != 0) {
+        if (RemoteHighScoresSubmissionProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_RemoteHighScoresSubmissionProcessor)
+        }
         return 0
     }
     RemoteHighScoresSubmissionProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        RemoteHighScoresSubmissionProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RemoteHighScoresSubmissionProcessor__initFields(this: int): int {
@@ -60,23 +69,25 @@ fn RemoteHighScoresSubmissionProcessor__new_0(): int {
     return this
 }
 fn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_HighScore(this: int, p_remoteHighScores: int, p_abeClientInformation: int, p_highScore: int): int {
-    var l_remoteHighScores: int = p_remoteHighScores
-    var l_abeClientInformation: int = p_abeClientInformation
-    var l_highScore: int = p_highScore
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_remoteHighScores: int = jr_lhold(1, p_remoteHighScores)
+    var l_abeClientInformation: int = jr_lhold(2, p_abeClientInformation)
+    var l_highScore: int = jr_lhold(3, p_highScore)
         for true {
             jm_putF_3__hSOS(RemoteHighScoresSubmissionProcessor__uget_logUtil(this), jr_str("Begin Remote HighScores Submission"), this, jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings(this)))
             if (jexc != 0) {
     break
     }
-            var l_gameInfoData: int = GameInfoData__s_getInstance_0()
+            var l_gameInfoData: int = jr_lset(4, GameInfoData__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_hashtable: int = jm_toHashtable_0(l_abeClientInformation)
+            var l_hashtable: int = jr_lset(5, jm_toHashtable_0(l_abeClientInformation))
             if (jexc != 0) {
     break
     }
-            jm_putAll_2__hUO(HashtableUtil__s_getInstance_0(), jm_toHashtable_0(jm_getGameInfo_0(l_highScore)), l_hashtable)
+            jm_putAll_2__hUO(jr_tmp(HashtableUtil__s_getInstance_0()), jm_toHashtable_0(jm_getGameInfo_0(l_highScore)), l_hashtable)
             if (jexc != 0) {
     break
     }
@@ -84,36 +95,36 @@ fn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_Abe
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashtable, jgetf_DISPLAY_NAME(RemoteHighScoresData__s_getInstance_0()), jm_getName_0(l_highScore))
+            jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_DISPLAY_NAME(RemoteHighScoresData__s_getInstance_0())), jm_getName_0(l_highScore))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashtable, jgetf_SOFTWARE_INFORMATION(l_gameInfoData), jm_toString_0(jm_getSoftwareInformation_0(l_remoteHighScores)))
+            jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_SOFTWARE_INFORMATION(l_gameInfoData)), jm_toString_0(jm_getSoftwareInformation_0(l_remoteHighScores)))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashtable, jgetf_ASCENDING(l_remoteHighScores), jm_toString_0(jm_getAscending_0(l_remoteHighScores)))
+            jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_ASCENDING(l_remoteHighScores)), jm_toString_0(jm_getAscending_0(l_remoteHighScores)))
             if (jexc != 0) {
     break
     }
-            var l_displayInfoSingleton: int = DisplayInfoSingleton__s_getInstance_0()
+            var l_displayInfoSingleton: int = jr_lset(6, DisplayInfoSingleton__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashtable, jgetf_ORIENTATION(l_displayInfoSingleton), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0(), jm_isPortrait_0(l_displayInfoSingleton)))
+            jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_ORIENTATION(l_displayInfoSingleton)), jm_toStringb_1__hZ(jr_tmp(BooleanFactory__s_getInstance_0()), jm_isPortrait_0(l_displayInfoSingleton)))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashtable, jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0()), jm_toString_0(GameConfigurationCentral__s_getInstance_0()))
+            jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0())), jm_toString_0(GameConfigurationCentral__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
-            jm_put_2__hSS(l_hashtable, jgetf_SCORE(RemoteHighScoresData__s_getInstance_0()), jr_strOfLong(jm_getScore_0(l_highScore)))
+            jm_put_2__hSS(l_hashtable, jr_tmp(jgetf_SCORE(RemoteHighScoresData__s_getInstance_0())), jr_strOfLong(jm_getScore_0(l_highScore)))
             if (jexc != 0) {
     break
     }
             if jt(XmlRpcAbeClient__sget_isOnline()) {
-                var l_resultHashtable: int = jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str("highscoresubmissionservicessl.php"), jr_str("HighScoreSubmissionService.process")), l_hashtable, RemoteHighScoresSubmissionProcessor__uget_noCrypt(this))
+                var l_resultHashtable: int = jr_lset(7, jr_cast(jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str("highscoresubmissionservicessl.php"), jr_str("HighScoreSubmissionService.process")), l_hashtable, RemoteHighScoresSubmissionProcessor__uget_noCrypt(this)), jccid_ABHashtable))
                 if (jexc != 0) {
     break
     }
@@ -125,16 +136,15 @@ fn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_Abe
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(8)
             jm_put_4__hSOSU(RemoteHighScoresSubmissionProcessor__uget_logUtil(this), jgetf_EXCEPTION(RemoteHighScoresSubmissionProcessor__uget_commonStrings(this)), this, jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

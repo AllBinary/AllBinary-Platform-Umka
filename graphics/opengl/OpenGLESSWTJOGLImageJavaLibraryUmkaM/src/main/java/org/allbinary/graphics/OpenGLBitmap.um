@@ -3,13 +3,22 @@
 
 // jclass OpenGLBitmap extends PlatformBitmapBase
 // jfield OpenGLBitmap image
+// jfieldref OpenGLBitmap image
 var OpenGLBitmap__sinit: int = 0
 fn OpenGLBitmap__clinit(): int {
     if (OpenGLBitmap__sinit != 0) {
+        if (OpenGLBitmap__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLBitmap)
+        }
         return 0
     }
     OpenGLBitmap__sinit = 1
+    jx0 := jexc
     PlatformBitmapBase__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLBitmap__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLBitmap__initFields(this: int): int {
@@ -41,20 +50,24 @@ fn OpenGLBitmap__m_getImage_0(this: int): int {
         return OpenGLBitmap__uget_image(this)
 }
 fn OpenGLBitmap__m_getDepth_0(this: int): int {
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
         if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) && jexc == 0 {
-            var l_mutableImage: int = OpenGLBitmap__uget_image(this)
-            return jm_getDepth_0(l_mutableImage)
+            var l_mutableImage: int = jr_lset(2, OpenGLBitmap__uget_image(this))
+            return jr_fret(jm_getDepth_0(l_mutableImage))
         } else if jexc == 0 {
-            var l_immutableImage: int = OpenGLBitmap__uget_image(this)
-            return jm_getDepth_0(l_immutableImage)
+            var l_immutableImage: int = jr_lset(1, OpenGLBitmap__uget_image(this))
+            return jr_fret(jm_getDepth_0(l_immutableImage))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: int, p_pixels: int, p_offset: int, p_stride: int, p_x: int, p_y: int, p_width: int, p_height: int): int {
-    var l_pixels: int = p_pixels
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_pixels: int = jr_lhold(1, p_pixels)
     var l_offset: int = p_offset
     var l_stride: int = p_stride
     var l_x: int = p_x
@@ -62,25 +75,27 @@ fn OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: in
     var l_width: int = p_width
     var l_height: int = p_height
         if jt(jm_isMutable_0(OpenGLBitmap__uget_image(this))) && jexc == 0 {
-            var l_mutableImage: int = OpenGLBitmap__uget_image(this)
+            var l_mutableImage: int = jr_lset(3, OpenGLBitmap__uget_image(this))
             jm_getRGB_7__hAIIIIII(l_mutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
-            var l_immutableImage: int = OpenGLBitmap__uget_image(this)
+            var l_immutableImage: int = jr_lset(2, OpenGLBitmap__uget_image(this))
             jm_getRGB_7__hAIIIIII(l_immutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: int, p_pixels: int, p_offset: int, p_stride: int, p_x: int, p_y: int, p_width: int, p_height: int): int {
-    var l_pixels: int = p_pixels
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_pixels: int = jr_lhold(1, p_pixels)
     var l_offset: int = p_offset
     var l_stride: int = p_stride
     var l_x: int = p_x
@@ -89,21 +104,27 @@ fn OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int(this: in
     var l_height: int = p_height
         jm_setRGB2_7__hAIIIIII(OpenGLBitmap__uget_image(this), l_pixels, l_offset, l_height, l_x, l_y, l_width, l_height)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OpenGLBitmap__m_getWidth_0(this: int): int {
-        return jm_getWidth_0(OpenGLBitmap__uget_image(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getWidth_0(OpenGLBitmap__uget_image(this)))
 }
 fn OpenGLBitmap__m_getHeight_0(this: int): int {
-        return jm_getHeight_0(OpenGLBitmap__uget_image(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getHeight_0(OpenGLBitmap__uget_image(this)))
 }
 fn OpenGLBitmap__m_recycle_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), OpenGLBitmap__uget_image(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

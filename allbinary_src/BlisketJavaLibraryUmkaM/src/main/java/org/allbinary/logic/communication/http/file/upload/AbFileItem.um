@@ -15,13 +15,22 @@
 
 // jclass AbFileItem extends Object implements FileItem
 // jfield AbFileItem logUtil commonStrings name fieldName byteArray
+// jfieldref AbFileItem logUtil commonStrings name fieldName byteArray
 var AbFileItem__sinit: int = 0
 fn AbFileItem__clinit(): int {
     if (AbFileItem__sinit != 0) {
+        if (AbFileItem__sinit == 2) {
+            return jr_noClassDef(jcid_AbFileItem)
+        }
         return 0
     }
     AbFileItem__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbFileItem__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbFileItem__initFields(this: int): int {
@@ -62,11 +71,13 @@ fn AbFileItem__new_3(p_name: int, p_fieldName: int, p_byteArray: int): int {
     return this
 }
 fn AbFileItem__m_getInputStream_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_getContentType_0(this: int): int {
         return 0
@@ -84,63 +95,72 @@ fn AbFileItem__m_get_0(this: int): int {
         return AbFileItem__uget_byteArray(this)
 }
 fn AbFileItem__m_getString_1__pS(this: int, p_encoding: int): int {
-    var l_encoding: int = p_encoding
-        return jr_newString1(AbFileItem__uget_byteArray(this))
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_encoding: int = jr_lhold(1, p_encoding)
+        return jr_fret(jr_newString1(AbFileItem__uget_byteArray(this)))
 }
 fn AbFileItem__m_getString_0(this: int): int {
-        var jret_N72075: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N72088: int = 0
         for true {
-            jret_N72075 = jm_getString_1__hA(FileItemUtil__s_getInstance_0(), AbFileItem__uget_byteArray(this))
+            jret_N72088 = jm_getString_1__hA(FileItemUtil__s_getInstance_0(), AbFileItem__uget_byteArray(this))
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(AbFileItem__uget_logUtil(this), jgetf_EXCEPTION(AbFileItem__uget_commonStrings(this)), this, jr_str("getString"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return jr_fret(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72075
+    return jr_fret(jret_N72088)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_write_1__pO__xFile(this: int, p_file: int): int {
-    var l_file: int = p_file
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_write_1__pO__xAbFile(this: int, p_file: int): int {
-    var l_file: int = p_file
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
         jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_delete_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         ForcedLogUtil__s_log_2__hSS(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this)), jr_str("delete()"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_getFieldName_0(this: int): int {
         return AbFileItem__uget_fieldName(this)
@@ -151,40 +171,48 @@ fn AbFileItem__m_setFieldName_1__pS(this: int, p_name: int): int {
     return 0
 }
 fn AbFileItem__m_isFormField_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), AbFileItem__uget_fieldName(this))) && jexc == 0 {
-            return 0
+            return jr_fret(0)
         } else if jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_setFormField_1__pZ(this: int, p_state: int): int {
     var l_state: int = p_state
     return 0
 }
 fn AbFileItem__m_getOutputStream_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_getHeaders_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbFileItem__m_setHeaders_1__pO__xFileItemHeaders(this: int, p_fih: int): int {
-    var l_fih: int = p_fih
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_fih: int = jr_lhold(1, p_fih)
         jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

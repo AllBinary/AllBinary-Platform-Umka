@@ -15,6 +15,7 @@
 
 // jclass AllBinaryEventObject extends Object
 // jfield AllBinaryEventObject source
+// jfieldref AllBinaryEventObject source
 var AllBinaryEventObject__sinit: int = 0
 var AllBinaryEventObject__sv_NULL_EVENT: int = 0
 fn AllBinaryEventObject__sget_NULL_EVENT(): int {
@@ -23,16 +24,24 @@ fn AllBinaryEventObject__sget_NULL_EVENT(): int {
 }
 fn AllBinaryEventObject__sset_NULL_EVENT(v: int): int {
     AllBinaryEventObject__clinit()
-    AllBinaryEventObject__sv_NULL_EVENT = v
+    AllBinaryEventObject__sv_NULL_EVENT = jr_swap(AllBinaryEventObject__sv_NULL_EVENT, v)
     return v
 }
 fn AllBinaryEventObject__clinit(): int {
     if (AllBinaryEventObject__sinit != 0) {
+        if (AllBinaryEventObject__sinit == 2) {
+            return jr_noClassDef(jcid_AllBinaryEventObject)
+        }
         return 0
     }
     AllBinaryEventObject__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AllBinaryEventObject__sv_NULL_EVENT = AllBinaryEventObject__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    AllBinaryEventObject__sv_NULL_EVENT = jr_swap(AllBinaryEventObject__sv_NULL_EVENT, AllBinaryEventObject__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())))
+    if (jexc != 0 && jx0 == 0) {
+        AllBinaryEventObject__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AllBinaryEventObject__initFields(this: int): int {

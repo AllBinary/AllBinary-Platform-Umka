@@ -15,6 +15,7 @@
 
 // jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
 // jfield UniqueIdGenerator logUtil idGeneratorEntity name
+// jfieldref UniqueIdGenerator logUtil idGeneratorEntity name
 var UniqueIdGenerator__sinit: int = 0
 var UniqueIdGenerator__sv_EXT: int = 0
 fn UniqueIdGenerator__sget_EXT(): int {
@@ -23,16 +24,24 @@ fn UniqueIdGenerator__sget_EXT(): int {
 }
 fn UniqueIdGenerator__sset_EXT(v: int): int {
     UniqueIdGenerator__clinit()
-    UniqueIdGenerator__sv_EXT = v
+    UniqueIdGenerator__sv_EXT = jr_swap(UniqueIdGenerator__sv_EXT, v)
     return v
 }
 fn UniqueIdGenerator__clinit(): int {
     if (UniqueIdGenerator__sinit != 0) {
+        if (UniqueIdGenerator__sinit == 2) {
+            return jr_noClassDef(jcid_UniqueIdGenerator)
+        }
         return 0
     }
     UniqueIdGenerator__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    UniqueIdGenerator__sv_EXT = jr_str(".unq")
+    UniqueIdGenerator__sv_EXT = jr_swap(UniqueIdGenerator__sv_EXT, jr_str(".unq"))
+    if (jexc != 0 && jx0 == 0) {
+        UniqueIdGenerator__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UniqueIdGenerator__initFields(this: int): int {
@@ -43,19 +52,21 @@ fn UniqueIdGenerator__initFields(this: int): int {
     return 0
 }
 fn UniqueIdGenerator__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     UniqueIdGenerator__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         UniqueIdGenerator__uset_idGeneratorEntity(this, IdGeneratorEntityFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UniqueIdGenerator__new_0(): int {
     UniqueIdGenerator__clinit()
@@ -67,9 +78,11 @@ fn UniqueIdGenerator__new_0(): int {
     return this
 }
 fn UniqueIdGenerator__m_initialize_1__pI(this: int, p_value: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
     var l_value: int = p_value
         for true {
-            var l_vector: int = BasicArrayListD__new_0()
+            var l_vector: int = jr_lset(1, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
@@ -88,26 +101,25 @@ fn UniqueIdGenerator__m_initialize_1__pI(this: int, p_value: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(3, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("initialize"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UniqueIdGenerator__m_setFile_2__pSS(this: int, p_filePathName: int, p_name: int): int {
     var l_filePathName: int = p_filePathName
@@ -116,13 +128,15 @@ fn UniqueIdGenerator__m_setFile_2__pSS(this: int, p_filePathName: int, p_name: i
     return 0
 }
 fn UniqueIdGenerator__m_getNext_0(this: int): int {
-        var jret_N73762: int = 0
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+        var jret_N73805: int = 0
         for true {
-            var l_idLong: int = jm_get_1__hS(UniqueIdGenerator__uget_idGeneratorEntity(this), UniqueIdGenerator__uget_name(this))
+            var l_idLong: int = jr_lset(1, jm_get_1__hS(UniqueIdGenerator__uget_idGeneratorEntity(this), UniqueIdGenerator__uget_name(this)))
             if (jexc != 0) {
     break
     }
-            var l_newValue: int = Long__s_valueOf_1__hL(jladd(jm_longValue_0(l_idLong), 1))
+            var l_newValue: int = jr_lset(2, Long__s_valueOf_1__hL(jladd(jm_longValue_0(l_idLong), 1)))
             if (jexc != 0) {
     break
     }
@@ -130,37 +144,36 @@ fn UniqueIdGenerator__m_getNext_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N73762 = jm_toString_0(l_idLong)
+            jret_N73805 = jm_toString_0(l_idLong)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+            var l_e: int = jr_catchTake(3)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                var l_commonStrings: int = jr_lset(4, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jr_str("getNext"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return jr_str("Error")
+            return jr_fret(jr_str("Error"))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73762
+    return jr_fret(jret_N73805)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

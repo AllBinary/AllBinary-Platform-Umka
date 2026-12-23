@@ -17,10 +17,18 @@
 var NoMagneticFieldSensor__sinit: int = 0
 fn NoMagneticFieldSensor__clinit(): int {
     if (NoMagneticFieldSensor__sinit != 0) {
+        if (NoMagneticFieldSensor__sinit == 2) {
+            return jr_noClassDef(jcid_NoMagneticFieldSensor)
+        }
         return 0
     }
     NoMagneticFieldSensor__sinit = 1
+    jx0 := jexc
     AllBinaryMagneticFieldSensor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        NoMagneticFieldSensor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoMagneticFieldSensor__initFields(this: int): int {

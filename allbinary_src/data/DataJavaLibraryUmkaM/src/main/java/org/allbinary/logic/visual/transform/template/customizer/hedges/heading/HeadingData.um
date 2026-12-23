@@ -22,16 +22,24 @@ fn HeadingData__sget_NAME(): int {
 }
 fn HeadingData__sset_NAME(v: int): int {
     HeadingData__clinit()
-    HeadingData__sv_NAME = v
+    HeadingData__sv_NAME = jr_swap(HeadingData__sv_NAME, v)
     return v
 }
 fn HeadingData__clinit(): int {
     if (HeadingData__sinit != 0) {
+        if (HeadingData__sinit == 2) {
+            return jr_noClassDef(jcid_HeadingData)
+        }
         return 0
     }
     HeadingData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    HeadingData__sv_NAME = jr_str("HEADER_NAME")
+    HeadingData__sv_NAME = jr_swap(HeadingData__sv_NAME, jr_str("HEADER_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        HeadingData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn HeadingData__initFields(this: int): int {

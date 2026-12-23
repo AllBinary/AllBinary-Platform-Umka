@@ -17,10 +17,18 @@
 var TextItemVisitor__sinit: int = 0
 fn TextItemVisitor__clinit(): int {
     if (TextItemVisitor__sinit != 0) {
+        if (TextItemVisitor__sinit == 2) {
+            return jr_noClassDef(jcid_TextItemVisitor)
+        }
         return 0
     }
     TextItemVisitor__sinit = 1
+    jx0 := jexc
     Visitor__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TextItemVisitor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TextItemVisitor__initFields(this: int): int {
@@ -47,16 +55,18 @@ fn TextItemVisitor__new_0(): int {
     return this
 }
 fn TextItemVisitor__m_visit_1__pO__xAny(this: int, p_anyType: int): int {
-    var l_anyType: int = p_anyType
-        var l_value: int = l_anyType
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_anyType: int = jr_lhold(1, p_anyType)
+        var l_value: int = jr_lset(2, l_anyType)
         if jt(jb(jm_length_0(l_value) < 2)) && jexc == 0 {
-            return jgetf_TRUE(BooleanFactory__s_getInstance_0())
+            return jr_fret(jgetf_TRUE(BooleanFactory__s_getInstance_0()))
         } else if jexc == 0 {
-            return jgetf_FALSE(BooleanFactory__s_getInstance_0())
+            return jr_fret(jgetf_FALSE(BooleanFactory__s_getInstance_0()))
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

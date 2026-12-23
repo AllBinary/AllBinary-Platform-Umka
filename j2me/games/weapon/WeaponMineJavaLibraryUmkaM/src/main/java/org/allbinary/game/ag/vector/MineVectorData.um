@@ -22,16 +22,24 @@ fn MineVectorData__sget_points(): int {
 }
 fn MineVectorData__sset_points(v: int): int {
     MineVectorData__clinit()
-    MineVectorData__sv_points = v
+    MineVectorData__sv_points = jr_swap(MineVectorData__sv_points, v)
     return v
 }
 fn MineVectorData__clinit(): int {
     if (MineVectorData__sinit != 0) {
+        if (MineVectorData__sinit == 2) {
+            return jr_noClassDef(jcid_MineVectorData)
+        }
         return 0
     }
     MineVectorData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MineVectorData__sv_points = jr_arrayOf([]int{jr_arrayOf([]int{jr_arrayOf([]int{10, 5}), jr_arrayOf([]int{2, 6}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{2, 2}), jr_arrayOf([]int{10, 9}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{10, 2}), jr_arrayOf([]int{2, 9}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{2, 5}), jr_arrayOf([]int{10, 6}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{7, 9}), jr_arrayOf([]int{5, 2}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{7, 2}), jr_arrayOf([]int{5, 9}), jr_arrayOf([]int{1000, 1000})})})
+    MineVectorData__sv_points = jr_swap(MineVectorData__sv_points, jr_arrayOfR([]int{jr_arrayOfR([]int{jr_arrayOf([]int{10, 5}), jr_arrayOf([]int{2, 6}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{2, 2}), jr_arrayOf([]int{10, 9}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{10, 2}), jr_arrayOf([]int{2, 9}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{2, 5}), jr_arrayOf([]int{10, 6}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{7, 9}), jr_arrayOf([]int{5, 2}), jr_arrayOf([]int{1000, 1000}), jr_arrayOf([]int{7, 2}), jr_arrayOf([]int{5, 9}), jr_arrayOf([]int{1000, 1000})})}))
+    if (jexc != 0 && jx0 == 0) {
+        MineVectorData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MineVectorData__initFields(this: int): int {

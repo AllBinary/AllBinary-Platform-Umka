@@ -3,6 +3,7 @@
 
 // jclass TimeTypeUtil extends Object
 // jfield TimeTypeUtil NIGHT DAY
+// jfieldref TimeTypeUtil NIGHT DAY
 var TimeTypeUtil__sinit: int = 0
 var TimeTypeUtil__sv_instance: int = 0
 fn TimeTypeUtil__sget_instance(): int {
@@ -11,16 +12,24 @@ fn TimeTypeUtil__sget_instance(): int {
 }
 fn TimeTypeUtil__sset_instance(v: int): int {
     TimeTypeUtil__clinit()
-    TimeTypeUtil__sv_instance = v
+    TimeTypeUtil__sv_instance = jr_swap(TimeTypeUtil__sv_instance, v)
     return v
 }
 fn TimeTypeUtil__clinit(): int {
     if (TimeTypeUtil__sinit != 0) {
+        if (TimeTypeUtil__sinit == 2) {
+            return jr_noClassDef(jcid_TimeTypeUtil)
+        }
         return 0
     }
     TimeTypeUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    TimeTypeUtil__sv_instance = TimeTypeUtil__new_0()
+    TimeTypeUtil__sv_instance = jr_swap(TimeTypeUtil__sv_instance, TimeTypeUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        TimeTypeUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TimeTypeUtil__initFields(this: int): int {
@@ -55,44 +64,56 @@ fn TimeTypeUtil__s_getInstance_0(): int {
         return TimeTypeUtil__sget_instance()
 }
 fn TimeTypeUtil__m_isNight_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         var l_hoursOfDay: int = jm_getHourOfDay_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jb(jt(jb(l_hoursOfDay < 6)) || jt(jb(l_hoursOfDay > 18)))
+        return jr_fret(jb(jt(jb(l_hoursOfDay < 6)) || jt(jb(l_hoursOfDay > 18))))
 }
 fn TimeTypeUtil__m_getHourOfDay_0(this: int): int {
-        var l_calendar: int = Calendar__s_getInstance_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_calendar: int = jr_lset(1, Calendar__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY())
+        return jr_fret(jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY()))
 }
 fn TimeTypeUtil__m_getNightOrDay_0(this: int): int {
-        return ((jt(jm_isNight_0(this))) ? TimeTypeUtil__uget_NIGHT(this) : TimeTypeUtil__uget_DAY(this))
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(((jt(jm_isNight_0(this))) ? TimeTypeUtil__uget_NIGHT(this) : TimeTypeUtil__uget_DAY(this)))
 }
 fn TimeTypeUtil__m_getHourOfDay_1__pL(this: int, p_timeInMillis: int): int {
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
     var l_timeInMillis: int = p_timeInMillis
-        var l_calendar: int = Calendar__s_getInstance_0()
+        var l_calendar: int = jr_lset(1, Calendar__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTimeInMillis_1__hL(l_calendar, l_timeInMillis)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY())
+        return jr_fret(jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY()))
 }
 fn TimeTypeUtil__m_isNight_1__pL(this: int, p_timeInMillis: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_timeInMillis: int = p_timeInMillis
         var l_hoursOfDay: int = jm_getHourOfDay_1__hL(this, l_timeInMillis)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jb(jt(jb(l_hoursOfDay < 6)) || jt(jb(l_hoursOfDay > 18)))
+        return jr_fret(jb(jt(jb(l_hoursOfDay < 6)) || jt(jb(l_hoursOfDay > 18))))
 }
 fn TimeTypeUtil__m_getNightOrDay_1__pL(this: int, p_timeInMillis: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
     var l_timeInMillis: int = p_timeInMillis
-        return ((jt(jm_isNight_1__hL(this, l_timeInMillis))) ? TimeTypeUtil__uget_NIGHT(this) : TimeTypeUtil__uget_DAY(this))
+        return jr_fret(((jt(jm_isNight_1__hL(this, l_timeInMillis))) ? TimeTypeUtil__uget_NIGHT(this) : TimeTypeUtil__uget_DAY(this)))
 }
 

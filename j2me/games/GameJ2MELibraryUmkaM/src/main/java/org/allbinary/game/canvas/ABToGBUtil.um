@@ -15,6 +15,7 @@
 
 // jclass ABToGBUtil extends Object
 // jfield ABToGBUtil abCanvas allBinaryGameLayerManager
+// jfieldref ABToGBUtil abCanvas allBinaryGameLayerManager
 var ABToGBUtil__sinit: int = 0
 var ABToGBUtil__sv_instance: int = 0
 fn ABToGBUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ABToGBUtil__sget_instance(): int {
 }
 fn ABToGBUtil__sset_instance(v: int): int {
     ABToGBUtil__clinit()
-    ABToGBUtil__sv_instance = v
+    ABToGBUtil__sv_instance = jr_swap(ABToGBUtil__sv_instance, v)
     return v
 }
 fn ABToGBUtil__clinit(): int {
     if (ABToGBUtil__sinit != 0) {
+        if (ABToGBUtil__sinit == 2) {
+            return jr_noClassDef(jcid_ABToGBUtil)
+        }
         return 0
     }
     ABToGBUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ABToGBUtil__sv_instance = ABToGBUtil__new_0()
+    ABToGBUtil__sv_instance = jr_swap(ABToGBUtil__sv_instance, ABToGBUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ABToGBUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABToGBUtil__initFields(this: int): int {

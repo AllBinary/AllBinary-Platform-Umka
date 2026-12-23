@@ -18,10 +18,18 @@
 var ABRunnable__sinit: int = 0
 fn ABRunnable__clinit(): int {
     if (ABRunnable__sinit != 0) {
+        if (ABRunnable__sinit == 2) {
+            return jr_noClassDef(jcid_ABRunnable)
+        }
         return 0
     }
     ABRunnable__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ABRunnable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ABRunnable__initFields(this: int): int {

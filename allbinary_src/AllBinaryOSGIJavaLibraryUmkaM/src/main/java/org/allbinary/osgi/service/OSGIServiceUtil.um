@@ -15,6 +15,7 @@
 
 // jclass OSGIServiceUtil extends Object
 // jfield OSGIServiceUtil logUtil
+// jfieldref OSGIServiceUtil logUtil
 var OSGIServiceUtil__sinit: int = 0
 var OSGIServiceUtil__sv_instance: int = 0
 fn OSGIServiceUtil__sget_instance(): int {
@@ -23,16 +24,24 @@ fn OSGIServiceUtil__sget_instance(): int {
 }
 fn OSGIServiceUtil__sset_instance(v: int): int {
     OSGIServiceUtil__clinit()
-    OSGIServiceUtil__sv_instance = v
+    OSGIServiceUtil__sv_instance = jr_swap(OSGIServiceUtil__sv_instance, v)
     return v
 }
 fn OSGIServiceUtil__clinit(): int {
     if (OSGIServiceUtil__sinit != 0) {
+        if (OSGIServiceUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OSGIServiceUtil)
+        }
         return 0
     }
     OSGIServiceUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OSGIServiceUtil__sv_instance = OSGIServiceUtil__new_0()
+    OSGIServiceUtil__sv_instance = jr_swap(OSGIServiceUtil__sv_instance, OSGIServiceUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OSGIServiceUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OSGIServiceUtil__initFields(this: int): int {
@@ -67,38 +76,41 @@ fn OSGIServiceUtil__new_0(): int {
     return this
 }
 fn OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA(this: int, p_bundleContext: int, p_serviceReferences: int): int {
-    var l_bundleContext: int = p_bundleContext
-    var l_serviceReferences: int = p_serviceReferences
-        var l_vector: int = BasicArrayListD__new_0()
+    jr_fenter2(0, 6)
+    jr_lhold(0, this)
+    var l_bundleContext: int = jr_lhold(1, p_bundleContext)
+    var l_serviceReferences: int = jr_lhold(2, p_serviceReferences)
+        var l_vector: int = jr_lset(3, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_serviceReferences != 0)) {
             var l_size: int = jr_alen(l_serviceReferences)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil(this), jr_concat(jr_str("Service References: "), jr_strOfLong(l_size)), this, jr_str("getServicesObjectVector"))
+            jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil(this), jr_concatF(jr_str("Service References: "), jr_strOfLong(l_size), 0, 1), this, jr_str("getServicesObjectVector"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N68822: bool = true
+                var jfirst_N68849: bool = true
                 for true {
-                    if (!jfirst_N68822) {
+                    if (!jfirst_N68849) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68822 = false
+                    jfirst_N68849 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_serviceReference: int = jr_aget(l_serviceReferences, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_serviceReference: int = jr_lset(4, jr_aget(l_serviceReferences, l_index))
                 if (jexc != 0) {
     break
     }
                 if jt(jb(l_serviceReference != 0)) {
-                    var l_osgiServiceInterface: int = jm_getService_1__hO__xServiceReference(l_bundleContext, l_serviceReference)
+                    var l_osgiServiceInterface: int = jr_lset(5, jm_getService_1__hO__xServiceReference(l_bundleContext, l_serviceReference))
                     if (jexc != 0) {
     break
     }
@@ -116,9 +128,9 @@ fn OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceRefe
                 }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_vector
+        return jr_fret(l_vector)
 }
 

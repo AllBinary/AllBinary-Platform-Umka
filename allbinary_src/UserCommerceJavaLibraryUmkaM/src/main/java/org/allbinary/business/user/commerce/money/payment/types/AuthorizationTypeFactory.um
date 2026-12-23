@@ -15,6 +15,7 @@
 
 // jclass AuthorizationTypeFactory extends Object
 // jfield AuthorizationTypeFactory NONE VOICE RETINAL IMAGE DNA PRINT CHIP
+// jfieldref AuthorizationTypeFactory NONE VOICE RETINAL IMAGE DNA PRINT CHIP
 var AuthorizationTypeFactory__sinit: int = 0
 var AuthorizationTypeFactory__sv_instance: int = 0
 fn AuthorizationTypeFactory__sget_instance(): int {
@@ -23,16 +24,24 @@ fn AuthorizationTypeFactory__sget_instance(): int {
 }
 fn AuthorizationTypeFactory__sset_instance(v: int): int {
     AuthorizationTypeFactory__clinit()
-    AuthorizationTypeFactory__sv_instance = v
+    AuthorizationTypeFactory__sv_instance = jr_swap(AuthorizationTypeFactory__sv_instance, v)
     return v
 }
 fn AuthorizationTypeFactory__clinit(): int {
     if (AuthorizationTypeFactory__sinit != 0) {
+        if (AuthorizationTypeFactory__sinit == 2) {
+            return jr_noClassDef(jcid_AuthorizationTypeFactory)
+        }
         return 0
     }
     AuthorizationTypeFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AuthorizationTypeFactory__sv_instance = AuthorizationTypeFactory__new_0()
+    AuthorizationTypeFactory__sv_instance = jr_swap(AuthorizationTypeFactory__sv_instance, AuthorizationTypeFactory__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AuthorizationTypeFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AuthorizationTypeFactory__initFields(this: int): int {

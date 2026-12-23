@@ -15,13 +15,22 @@
 
 // jclass OrderItemsTag extends TableTag
 // jfield OrderItemsTag logUtil status
+// jfieldref OrderItemsTag logUtil status
 var OrderItemsTag__sinit: int = 0
 fn OrderItemsTag__clinit(): int {
     if (OrderItemsTag__sinit != 0) {
+        if (OrderItemsTag__sinit == 2) {
+            return jr_noClassDef(jcid_OrderItemsTag)
+        }
         return 0
     }
     OrderItemsTag__sinit = 1
+    jx0 := jexc
     TableTag__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        OrderItemsTag__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OrderItemsTag__initFields(this: int): int {
@@ -32,23 +41,25 @@ fn OrderItemsTag__initFields(this: int): int {
     return 0
 }
 fn OrderItemsTag__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     TableTag__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     OrderItemsTag__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         jm_setTagHelperFactory_1__hO__xOrderItemsHelperFactory(this, OrderItemsHelperFactory__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setTagRequestHelperFactory_1__hO__xOrderItemsRequestHelperFactory(this, OrderItemsRequestHelperFactory__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsTag__new_0(): int {
     OrderItemsTag__clinit()
@@ -65,49 +76,51 @@ fn OrderItemsTag__m_setStatus_1__pS(this: int, p_value: int): int {
     return 0
 }
 fn OrderItemsTag__m_setOrderStatus_0(this: int): int {
-        var jret_N70223: int = 0
+    jr_fenter2(0, 13)
+    jr_lhold(0, this)
+        var jret_N70231: int = 0
         for true {
-            var l_anyType: int = jm_getInstance_2__hUU(OrderItemsRequestHelperFactory__new_0(), jm_getPropertiesHashMap_0(this), OrderItemsTag__uget_pageContext(this))
+            var l_anyType: int = jr_lset(1, jm_getInstance_2__hUU(OrderItemsRequestHelperFactory__new_0(), jm_getPropertiesHashMap_0(this), OrderItemsTag__uget_pageContext(this)))
             if (jexc != 0) {
     break
     }
             if jt(jb(OrderItemsTag__uget_status(this) == 0)) {
-                var l_helperClass: int = jr_classNameOf(l_anyType)
+                var l_helperClass: int = jr_lset(7, jr_classNameOf(l_anyType))
                 if (jexc != 0) {
     break
     }
-                var l_method: int = jm_getMethod_2__hSN(l_helperClass, jr_str("setOrderStatus"), 0)
+                var l_method: int = jr_lset(8, jm_getMethod_2__hSN(l_helperClass, jr_str("setOrderStatus"), 0))
                 if (jexc != 0) {
     break
     }
-                var l_result: int = jm_invoke_2__hON(l_method, l_anyType, 0)
+                var l_result: int = jr_lset(9, jr_cast(jm_invoke_2__hON(l_method, l_anyType, 0), jccid_String))
                 if (jexc != 0) {
     break
     }
-                jret_N70223 = l_result
+                jret_N70231 = l_result
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             } else {
-                var l_helperClass: int = jr_classNameOf(l_anyType)
+                var l_helperClass: int = jr_lset(2, jr_classNameOf(l_anyType))
                 if (jexc != 0) {
     break
     }
-                var l_methodParams: int = jr_arrayOf([]int{jr_classNameOf(OrderItemsTag__uget_status(this))})
+                var l_methodParams: int = jr_lset(3, jr_arrayOfR([]int{jr_classNameOf(OrderItemsTag__uget_status(this))}))
                 if (jexc != 0) {
     break
     }
-                var l_method: int = jm_getMethod_2__hSA(l_helperClass, jr_str("setOrderStatus"), l_methodParams)
+                var l_method: int = jr_lset(4, jm_getMethod_2__hSA(l_helperClass, jr_str("setOrderStatus"), l_methodParams))
                 if (jexc != 0) {
     break
     }
-                var l_methodArgs: int = jr_arrayOf([]int{OrderItemsTag__uget_status(this)})
-                var l_result: int = jm_invoke_2__hOA(l_method, l_anyType, l_methodArgs)
+                var l_methodArgs: int = jr_lset(5, jr_arrayOfR([]int{OrderItemsTag__uget_status(this)}))
+                var l_result: int = jr_lset(6, jr_cast(jm_invoke_2__hOA(l_method, l_anyType, l_methodArgs), jccid_String))
                 if (jexc != 0) {
     break
     }
-                jret_N70223 = l_result
+                jret_N70231 = l_result
                 if (jexc == 0) {
     jexc = -1
     }
@@ -116,38 +129,38 @@ fn OrderItemsTag__m_setOrderStatus_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(10)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_concat(jr_str("Failed to set Order status to: "), OrderItemsTag__uget_status(this))
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(11)
+            var l_error: int = jr_lset(12, jr_concat(jr_str("Failed to set Order status to: "), OrderItemsTag__uget_status(this)))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(OrderItemsTag__uget_logUtil(this), jgetf_EXCEPTION(OrderItemsTag__uget_commonStrings(this)), this, jr_str("setOrderStatus()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N70223
+    return jr_fret(jret_N70231)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn OrderItemsTag__m_doStartTag_0(this: int): int {
-        var jret_N71123: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N71158: int = 0
         for true {
             if jt(jm_isEnabled_0(this)) && jexc == 0 {
                 if jt(jb(jm_getCommand_0(this) != 0)) && jexc == 0 {
@@ -156,12 +169,12 @@ fn OrderItemsTag__m_doStartTag_0(this: int): int {
     break
     }
                     if jt(jb(jm_compareTo_1__hS(jm_getCommand_0(this), OrderHistoryData__sget_SETSTATUS()) == 0)) && jexc == 0 {
-                        jm_print_1__hS(jm_getOut_0(OrderItemsTag__uget_pageContext(this)), jm_setOrderStatus_0(this))
+                        jm_print_1__hS(jr_tmp(jm_getOut_0(OrderItemsTag__uget_pageContext(this))), jm_setOrderStatus_0(this))
                         if (jexc != 0) {
     break
     }
                     } else if jexc == 0 {
-                        jret_N71123 = TableTag__m_doStartTag_0(this)
+                        jret_N71158 = TableTag__m_doStartTag_0(this)
                         if (jexc == 0) {
     jexc = -1
     }
@@ -178,36 +191,34 @@ fn OrderItemsTag__m_doStartTag_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N71123 = OrderItemsTag__uget_SKIP_BODY(this)
+            jret_N71158 = OrderItemsTag__uget_SKIP_BODY(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_LicensingException))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(OrderItemsTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return OrderItemsTag__uget_SKIP_BODY(this)
+            return jr_fret(OrderItemsTag__uget_SKIP_BODY(this))
         } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             AbResponseHandler__s_sendJspTagRedirect_2__hUU(OrderItemsTag__uget_pageContext(this), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return OrderItemsTag__uget_SKIP_BODY(this)
+            return jr_fret(OrderItemsTag__uget_SKIP_BODY(this))
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N71123
+    return jr_fret(jret_N71158)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -22,16 +22,24 @@ fn AlphaBaseProcessor__sget_instance(): int {
 }
 fn AlphaBaseProcessor__sset_instance(v: int): int {
     AlphaBaseProcessor__clinit()
-    AlphaBaseProcessor__sv_instance = v
+    AlphaBaseProcessor__sv_instance = jr_swap(AlphaBaseProcessor__sv_instance, v)
     return v
 }
 fn AlphaBaseProcessor__clinit(): int {
     if (AlphaBaseProcessor__sinit != 0) {
+        if (AlphaBaseProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_AlphaBaseProcessor)
+        }
         return 0
     }
     AlphaBaseProcessor__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    AlphaBaseProcessor__sv_instance = AlphaBaseProcessor__new_0()
+    AlphaBaseProcessor__sv_instance = jr_swap(AlphaBaseProcessor__sv_instance, AlphaBaseProcessor__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        AlphaBaseProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AlphaBaseProcessor__initFields(this: int): int {

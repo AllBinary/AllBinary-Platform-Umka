@@ -18,36 +18,46 @@
 var FlockingAI__sinit: int = 0
 fn FlockingAI__clinit(): int {
     if (FlockingAI__sinit != 0) {
+        if (FlockingAI__sinit == 2) {
+            return jr_noClassDef(jcid_FlockingAI)
+        }
         return 0
     }
     FlockingAI__sinit = 1
+    jx0 := jexc
     BasicAI__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        FlockingAI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn FlockingAI__initFields(this: int): int {
     return 0
 }
 fn FlockingAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
-    var l_hashtable: int = p_hashtable
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
+    jr_fenter3(0, 5, 0)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+    var l_ownerLayerInterface: int = jr_lhold(2, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(3, p_gameInput)
         BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         FlockingAI__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_allowedDistance: int = jm_get_1__hU(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE())
+        var l_allowedDistance: int = jr_lset(4, jm_get_1__hU(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         FlockingAI__uset_allowedDistance(this, jm_intValue_0(l_allowedDistance))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn FlockingAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
     FlockingAI__clinit()
@@ -59,35 +69,38 @@ fn FlockingAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: 
     return this
 }
 fn FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
-    var l_allBinaryLayerManager: int = p_allBinaryLayerManager
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
+    var l_allBinaryLayerManager: int = jr_lhold(1, p_allBinaryLayerManager)
         var l_maxDistance: int = 0
-        var l_farAllbinaryLayer: int = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
-        var l_groupLayerManagerListener: int = GroupLayerManagerListener__s_getInstance_0()
+        var l_farAllbinaryLayer: int = jr_lset(2, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())
+        var l_groupLayerManagerListener: int = jr_lset(3, GroupLayerManagerListener__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_list: int = jm_getList_1__hU(l_groupLayerManagerListener, jgetf_ENEMY(BasicGroupFactory__s_getInstance_0()))
+        var l_list: int = jr_lset(4, jm_getList_1__hU(l_groupLayerManagerListener, jgetf_ENEMY(BasicGroupFactory__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_allBinaryLayer: int = 0
-        var l_ownerLayerInterface: int = 0
+        var l_allBinaryLayer: int = jr_lset(5, 0)
+        var l_ownerLayerInterface: int = jr_lset(6, 0)
         {
             var l_index: int = 0
-            var jfirst_N80917: bool = true
+            var jfirst_N80940: bool = true
             for true {
-                if (!jfirst_N80917) {
+                if (!jfirst_N80940) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80917 = false
+                jfirst_N80940 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            l_allBinaryLayer = jm_get_1__hI(l_list, l_index)
+            if jpendN > 0 { jr_safe() }
+            l_allBinaryLayer = jr_lset(5, jm_get_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
     }
@@ -98,7 +111,7 @@ fn FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryL
     }
                 if jt(jb(l_distance > l_maxDistance)) {
                     l_maxDistance = l_distance
-                    l_farAllbinaryLayer = l_allBinaryLayer
+                    l_farAllbinaryLayer = jr_lset(2, l_allBinaryLayer)
                     if jt(jb(l_distance > FlockingAI__uget_allowedDistance(this))) {
                         break
                     }
@@ -110,64 +123,66 @@ fn FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryL
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_maxDistance > FlockingAI__uget_allowedDistance(this))) {
             if jt(jb(l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())) {
-                l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this)
+                l_ownerLayerInterface = jr_lset(6, jm_getOwnerLayerInterface_0(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 if jt(jb(jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface))) && jexc == 0 {
                     jm_processKeyAI_1__hI(this, Canvas__sget_LEFT())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else if jexc == 0 && jt(jb(jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface))) && jexc == 0 {
                     jm_processKeyAI_1__hI(this, Canvas__sget_RIGHT())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else if jexc == 0 && jt(jb(jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface))) && jexc == 0 {
                     jm_processKeyAI_1__hI(this, Canvas__sget_UP())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 } else if jexc == 0 && jt(jb(jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface))) && jexc == 0 {
                     jm_processKeyAI_1__hI(this, Canvas__sget_DOWN())
                     if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
                 }
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
-    return 0
+    return jr_fret(0)
 }
 fn FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer(this: int, p_allBinaryLayer: int): int {
-    var l_allBinaryLayer: int = p_allBinaryLayer
-        var l_ownerLayerInterface: int = jm_getOwnerLayerInterface_0(this)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_allBinaryLayer: int = jr_lhold(1, p_allBinaryLayer)
+        var l_ownerLayerInterface: int = jr_lset(2, jm_getOwnerLayerInterface_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_xTotalDistance: int = ji((ji(jm_getXP_0(l_allBinaryLayer) + jm_getHalfWidth_0(l_allBinaryLayer))) - (ji(jm_getXP_0(l_ownerLayerInterface) + jm_getHalfWidth_0(l_ownerLayerInterface))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_yTotalDistance: int = ji((ji(jm_getYP_0(l_allBinaryLayer) + jm_getHalfHeight_0(l_allBinaryLayer))) - (ji(jm_getYP_0(l_ownerLayerInterface) + jm_getHalfHeight_0(l_ownerLayerInterface))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_mathUtil: int = MathUtil__s_getInstance_0()
+        var l_mathUtil: int = jr_lset(3, MathUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_totalDistance: int = ji(jm_abs_1__hI(l_mathUtil, l_xTotalDistance) + jm_abs_1__hI(l_mathUtil, l_yTotalDistance))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_totalDistance
+        return jr_fret(l_totalDistance)
 }
 

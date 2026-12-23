@@ -15,13 +15,22 @@
 
 // jclass Log extends Object
 // jfield Log logFormatUtil specialMessage anyType functionName exception
+// jfieldref Log logFormatUtil specialMessage anyType functionName exception
 var Log__sinit: int = 0
 fn Log__clinit(): int {
     if (Log__sinit != 0) {
+        if (Log__sinit == 2) {
+            return jr_noClassDef(jcid_Log)
+        }
         return 0
     }
     Log__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Log__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Log__initFields(this: int): int {
@@ -72,23 +81,25 @@ fn Log__m_getThrowable_0(this: int): int {
         return Log__uget_exception(this)
 }
 fn Log__m_toString_0(this: int): int {
-        var l_className: int = jgetf_EMPTY(CommonStrings__s_getInstance_0())
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_className: int = jr_lset(1, jgetf_EMPTY(CommonStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_clazz: int = jr_classNameOf(Log__uget_anyType(this))
+        var l_clazz: int = jr_lset(2, jr_classNameOf(Log__uget_anyType(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jm_getName_0(l_clazz) != 0)) && jexc == 0 {
-            l_className = jm_getName_0(l_clazz)
+            l_className = jr_lset(1, jm_getName_0(l_clazz))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_get_4__hSSSO(Log__uget_logFormatUtil(this), l_className, Log__uget_functionName(this), Log__uget_specialMessage(this), Log__uget_exception(this))
+        return jr_fret(jm_get_4__hSSSO(Log__uget_logFormatUtil(this), l_className, Log__uget_functionName(this), Log__uget_specialMessage(this), Log__uget_exception(this)))
 }
 

@@ -22,16 +22,24 @@ fn OpenGLFeatureUtil__sget_instance(): int {
 }
 fn OpenGLFeatureUtil__sset_instance(v: int): int {
     OpenGLFeatureUtil__clinit()
-    OpenGLFeatureUtil__sv_instance = v
+    OpenGLFeatureUtil__sv_instance = jr_swap(OpenGLFeatureUtil__sv_instance, v)
     return v
 }
 fn OpenGLFeatureUtil__clinit(): int {
     if (OpenGLFeatureUtil__sinit != 0) {
+        if (OpenGLFeatureUtil__sinit == 2) {
+            return jr_noClassDef(jcid_OpenGLFeatureUtil)
+        }
         return 0
     }
     OpenGLFeatureUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    OpenGLFeatureUtil__sv_instance = OpenGLFeatureUtil__new_0()
+    OpenGLFeatureUtil__sv_instance = jr_swap(OpenGLFeatureUtil__sv_instance, OpenGLFeatureUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        OpenGLFeatureUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn OpenGLFeatureUtil__initFields(this: int): int {

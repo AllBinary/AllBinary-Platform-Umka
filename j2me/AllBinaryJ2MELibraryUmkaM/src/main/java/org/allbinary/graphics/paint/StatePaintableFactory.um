@@ -22,16 +22,24 @@ fn StatePaintableFactory__sget_instance(): int {
 }
 fn StatePaintableFactory__sset_instance(v: int): int {
     StatePaintableFactory__clinit()
-    StatePaintableFactory__sv_instance = v
+    StatePaintableFactory__sv_instance = jr_swap(StatePaintableFactory__sv_instance, v)
     return v
 }
 fn StatePaintableFactory__clinit(): int {
     if (StatePaintableFactory__sinit != 0) {
+        if (StatePaintableFactory__sinit == 2) {
+            return jr_noClassDef(jcid_StatePaintableFactory)
+        }
         return 0
     }
     StatePaintableFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    StatePaintableFactory__sv_instance = StatePaintable__new_0()
+    StatePaintableFactory__sv_instance = jr_swap(StatePaintableFactory__sv_instance, StatePaintable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        StatePaintableFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn StatePaintableFactory__initFields(this: int): int {

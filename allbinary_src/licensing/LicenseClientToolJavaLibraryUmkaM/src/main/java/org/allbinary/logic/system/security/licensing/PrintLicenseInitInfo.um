@@ -22,36 +22,46 @@ fn PrintLicenseInitInfo__sget_PATH(): int {
 }
 fn PrintLicenseInitInfo__sset_PATH(v: int): int {
     PrintLicenseInitInfo__clinit()
-    PrintLicenseInitInfo__sv_PATH = v
+    PrintLicenseInitInfo__sv_PATH = jr_swap(PrintLicenseInitInfo__sv_PATH, v)
     return v
 }
 fn PrintLicenseInitInfo__clinit(): int {
     if (PrintLicenseInitInfo__sinit != 0) {
+        if (PrintLicenseInitInfo__sinit == 2) {
+            return jr_noClassDef(jcid_PrintLicenseInitInfo)
+        }
         return 0
     }
     PrintLicenseInitInfo__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PrintLicenseInitInfo__sv_PATH = jr_str("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\")
+    PrintLicenseInitInfo__sv_PATH = jr_swap(PrintLicenseInitInfo__sv_PATH, jr_str("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"))
+    if (jexc != 0 && jx0 == 0) {
+        PrintLicenseInitInfo__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PrintLicenseInitInfo__initFields(this: int): int {
     return 0
 }
 fn PrintLicenseInitInfo__init_1(this: int, p_options: int): int {
-    var l_options: int = p_options
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_options: int = jr_lhold(1, p_options)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     PrintLicenseInitInfo__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
-        jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jr_concat(PrintLicenseInitInfo__sget_PATH(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
+        jm_setFilePath_1__hS(jr_tmp(LicenseInitInfoUtil__s_getInstance_0()), jr_concat(jr_tmp(PrintLicenseInitInfo__sget_PATH()), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PrintLicenseInitInfo__new_1(p_options: int): int {
     PrintLicenseInitInfo__clinit()
@@ -63,35 +73,39 @@ fn PrintLicenseInitInfo__new_1(p_options: int): int {
     return this
 }
 fn PrintLicenseInitInfo__m_getLicenseInitInfo_0(this: int): int {
-        var l_licenseInitInfoUtil: int = LicenseInitInfoUtil__s_getInstance_0()
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+        var l_licenseInitInfoUtil: int = jr_lset(2, LicenseInitInfoUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), jm_getFilePath_0(l_licenseInitInfoUtil))) && jexc == 0 {
-            return jm_read_0(l_licenseInitInfoUtil)
+        if jt(jm_isFile_1__hS(jr_tmp(FileFactory__s_getInstance_0()), jm_getFilePath_0(l_licenseInitInfoUtil))) && jexc == 0 {
+            return jr_fret(jm_read_0(l_licenseInitInfoUtil))
         } else if jexc == 0 {
-            jr_println(jr_concat(jr_str("No Licence File at: "), jm_getFilePath_0(l_licenseInitInfoUtil)))
+            jr_println(jr_hold(0, jr_concat(jr_str("No Licence File at: "), jm_getFilePath_0(l_licenseInitInfoUtil))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return LicenseInitInfo__new_0()
+            return jr_fret(LicenseInitInfo__new_0())
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PrintLicenseInitInfo__m_printInitInfo_0(this: int): int {
+    jr_fenter2(3, 7)
+    jr_lhold(3, this)
         for true {
-            var l_licenseInitInfo: int = jm_getLicenseInitInfo_0(this)
+            var l_licenseInitInfo: int = jr_lset(4, jm_getLicenseInitInfo_0(this))
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("License ID: "), jm_getLicenseId_0(l_licenseInitInfo)))
+            jr_println(jr_hold(0, jr_concat(jr_str("License ID: "), jm_getLicenseId_0(l_licenseInitInfo))))
             if (jexc != 0) {
     break
     }
-            var l_list: int = jm_getServerList_0(l_licenseInitInfo)
+            var l_list: int = jr_lset(5, jm_getServerList_0(l_licenseInitInfo))
             if (jexc != 0) {
     break
     }
@@ -101,16 +115,17 @@ fn PrintLicenseInitInfo__m_printInitInfo_0(this: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N68627: bool = true
+                var jfirst_N68656: bool = true
                 for true {
-                    if (!jfirst_N68627) {
+                    if (!jfirst_N68656) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N68627 = false
+                    jfirst_N68656 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                jr_println(jr_concat(jr_str("Lic Serv: "), jr_strOf(jm_get_1__hI(l_list, l_index))))
+                if jpendN > 0 { jr_safe() }
+                jr_println(jr_hold(1, jr_concat(jr_str("Lic Serv: "), jr_strOf(jm_get_1__hI(l_list, l_index)))))
                 if (jexc != 0) {
     break
     }
@@ -122,33 +137,33 @@ fn PrintLicenseInitInfo__m_printInitInfo_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            jr_print(jr_concat(jr_str("Error: "), jr_strOf(l_e)))
+            var l_e: int = jr_catchTake(6)
+            jr_print(jr_hold(2, jr_concat(jr_str("Error: "), jr_strOf(l_e))))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_printStackTrace_0(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PrintLicenseInitInfo__s_main_1__pA(p_args: int): int {
+    jr_fenter2(1, 2)
     PrintLicenseInitInfo__clinit()
-    var l_args: int = p_args
-        var l_initInfo: int = PrintLicenseInitInfo__new_1(l_args)
+    var l_args: int = jr_lhold(1, p_args)
+        var l_initInfo: int = jr_hold(0, PrintLicenseInitInfo__new_1(l_args))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_printInitInfo_0(l_initInfo)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

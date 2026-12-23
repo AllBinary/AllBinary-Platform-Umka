@@ -15,6 +15,7 @@
 
 // jclass MediaData extends Object
 // jfield MediaData name type extension
+// jfieldref MediaData name type extension
 var MediaData__sinit: int = 0
 var MediaData__sv_hashMap: int = 0
 fn MediaData__sget_hashMap(): int {
@@ -23,42 +24,52 @@ fn MediaData__sget_hashMap(): int {
 }
 fn MediaData__sset_hashMap(v: int): int {
     MediaData__clinit()
-    MediaData__sv_hashMap = v
+    MediaData__sv_hashMap = jr_swap(MediaData__sv_hashMap, v)
     return v
 }
 fn MediaData__clinit(): int {
     if (MediaData__sinit != 0) {
+        if (MediaData__sinit == 2) {
+            return jr_noClassDef(jcid_MediaData)
+        }
         return 0
     }
     MediaData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    MediaData__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+    MediaData__sv_hashMap = jr_swap(MediaData__sv_hashMap, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        MediaData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn MediaData__initFields(this: int): int {
     return 0
 }
 fn MediaData__init_1(this: int, p_a_Name: int): int {
-    var l_a_Name: int = p_a_Name
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_a_Name: int = jr_lhold(1, p_a_Name)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     MediaData__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         MediaData__uset_name(this, l_a_Name)
         MediaData__uset_extension(this, jr_concat(jr_str("."), MediaData__uget_name(this)))
         MediaData__uset_type(this, jgetf_NOT_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hSO(MediaData__sget_hashMap(), l_a_Name, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn MediaData__new_1(p_a_Name: int): int {
     MediaData__clinit()
@@ -79,34 +90,39 @@ fn MediaData__m_getExtension_0(this: int): int {
         return MediaData__uget_extension(this)
 }
 fn MediaData__m_isConvertableTo_1__pO__xMediaData(this: int, p_mediaData: int): int {
-    var l_mediaData: int = p_mediaData
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_mediaData: int = jr_lhold(1, p_mediaData)
         if jt(jb(jt(jb(this == jgetf_GIF(MediaDataFactory__s_getInstance_0()))) && jt(jb(l_mediaData == jgetf_JPG(MediaDataFactory__s_getInstance_0()))))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn MediaData__m_toString_0(this: int): int {
-        return jm_getName_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_getName_0(this))
 }
 fn MediaData__s_get_1__pS(p_a_Name: int): int {
+    jr_fenter2(0, 2)
     MediaData__clinit()
-    var l_a_Name: int = p_a_Name
-        var l_mediaData: int = jm_get_1__hS(MediaData__sget_hashMap(), l_a_Name)
+    var l_a_Name: int = jr_lhold(0, p_a_Name)
+        var l_mediaData: int = jr_lset(1, jm_get_1__hS(MediaData__sget_hashMap(), l_a_Name))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_mediaData != 0)) {
-            return l_mediaData
+            return jr_fret(l_mediaData)
         } else {
             jthrow(Exception__new_1(jr_str("No Such MediaData")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn MediaData__s_getDefault_0(): int {
     MediaData__clinit()

@@ -15,6 +15,7 @@
 
 // jclass XslData extends Object
 // jfield XslData NAME ROOT_IMPORT_URI
+// jfieldref XslData NAME ROOT_IMPORT_URI
 var XslData__sinit: int = 0
 var XslData__sv_instance: int = 0
 fn XslData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn XslData__sget_instance(): int {
 }
 fn XslData__sset_instance(v: int): int {
     XslData__clinit()
-    XslData__sv_instance = v
+    XslData__sv_instance = jr_swap(XslData__sv_instance, v)
     return v
 }
 fn XslData__clinit(): int {
     if (XslData__sinit != 0) {
+        if (XslData__sinit == 2) {
+            return jr_noClassDef(jcid_XslData)
+        }
         return 0
     }
     XslData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    XslData__sv_instance = XslData__new_0()
+    XslData__sv_instance = jr_swap(XslData__sv_instance, XslData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        XslData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn XslData__initFields(this: int): int {

@@ -10,16 +10,24 @@ fn NullDisplayable__sget_SINGLETON(): int {
 }
 fn NullDisplayable__sset_SINGLETON(v: int): int {
     NullDisplayable__clinit()
-    NullDisplayable__sv_SINGLETON = v
+    NullDisplayable__sv_SINGLETON = jr_swap(NullDisplayable__sv_SINGLETON, v)
     return v
 }
 fn NullDisplayable__clinit(): int {
     if (NullDisplayable__sinit != 0) {
+        if (NullDisplayable__sinit == 2) {
+            return jr_noClassDef(jcid_NullDisplayable)
+        }
         return 0
     }
     NullDisplayable__sinit = 1
+    jx0 := jexc
     Canvas__clinit()
-    NullDisplayable__sv_SINGLETON = NullDisplayable__new_0()
+    NullDisplayable__sv_SINGLETON = jr_swap(NullDisplayable__sv_SINGLETON, NullDisplayable__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NullDisplayable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NullDisplayable__initFields(this: int): int {

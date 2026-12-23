@@ -15,13 +15,22 @@
 
 // jclass PaymentGatewaysView extends HttpStoreComponentView implements DomNodeInterface
 // jfield PaymentGatewaysView logUtil paymentGatewayVector
+// jfieldref PaymentGatewaysView logUtil paymentGatewayVector
 var PaymentGatewaysView__sinit: int = 0
 fn PaymentGatewaysView__clinit(): int {
     if (PaymentGatewaysView__sinit != 0) {
+        if (PaymentGatewaysView__sinit == 2) {
+            return jr_noClassDef(jcid_PaymentGatewaysView)
+        }
         return 0
     }
     PaymentGatewaysView__sinit = 1
+    jx0 := jexc
     HttpStoreComponentView__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        PaymentGatewaysView__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PaymentGatewaysView__initFields(this: int): int {
@@ -32,18 +41,20 @@ fn PaymentGatewaysView__initFields(this: int): int {
     return 0
 }
 fn PaymentGatewaysView__init_2(this: int, p_transformInfoInterface: int, p_gatewayVector: int): int {
-    var l_transformInfoInterface: int = p_transformInfoInterface
-    var l_gatewayVector: int = p_gatewayVector
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_transformInfoInterface: int = jr_lhold(1, p_transformInfoInterface)
+    var l_gatewayVector: int = jr_lhold(2, p_gatewayVector)
         HttpStoreComponentView__init_1(this, l_transformInfoInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PaymentGatewaysView__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         PaymentGatewaysView__uset_paymentGatewayVector(this, l_gatewayVector)
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewaysView__new_2(p_transformInfoInterface: int, p_gatewayVector: int): int {
     PaymentGatewaysView__clinit()
@@ -55,14 +66,16 @@ fn PaymentGatewaysView__new_2(p_transformInfoInterface: int, p_gatewayVector: in
     return this
 }
 fn PaymentGatewaysView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int): int {
-    var l_document: int = p_document
-        var jret_N72289: int = 0
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_document: int = jr_lhold(1, p_document)
+        var jret_N72301: int = 0
         for true {
-            var l_storeName: int = jm_getStoreName_0(jm_getTransformInfoInterface_0(this))
+            var l_storeName: int = jr_lset(2, jm_getStoreName_0(jm_getTransformInfoInterface_0(this)))
             if (jexc != 0) {
     break
     }
-            var l_paymentGatewaysNode: int = jm_createElement_1__hS(l_document, PaymentGatewaysData__sget_NAME())
+            var l_paymentGatewaysNode: int = jr_lset(3, jm_createElement_1__hS(l_document, PaymentGatewaysData__sget_NAME()))
             if (jexc != 0) {
     break
     }
@@ -72,28 +85,29 @@ fn PaymentGatewaysView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int)
     }
             {
                 var l_index: int = 0
-                var jfirst_N72450: bool = true
+                var jfirst_N72465: bool = true
                 for true {
-                    if (!jfirst_N72450) {
+                    if (!jfirst_N72465) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N72450 = false
+                    jfirst_N72465 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_paymentType: int = jm_get_1__hI(PaymentGatewaysView__uget_paymentGatewayVector(this), l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_paymentType: int = jr_lset(4, jr_cast(jm_get_1__hI(PaymentGatewaysView__uget_paymentGatewayVector(this), l_index), jccid_BasicPaymentType))
                 if (jexc != 0) {
     break
     }
-                var l_hashMap: int = jm_toHashMap_0(l_paymentType)
+                var l_hashMap: int = jr_lset(5, jm_toHashMap_0(l_paymentType))
                 if (jexc != 0) {
     break
     }
-                jm_put_2__hSS(l_hashMap, jgetf_DEFAULT(EntryData__s_getInstance_0()), jm_getName_0(jm_getBasicPaymentType_0(jm_getDefault_1__hS(PaymentTypeUtil__s_getInstance_0(), l_storeName))))
+                jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_DEFAULT(EntryData__s_getInstance_0())), jm_getName_0(jm_getBasicPaymentType_0(jm_getDefault_1__hS(PaymentTypeUtil__s_getInstance_0(), l_storeName))))
                 if (jexc != 0) {
     break
     }
-                var l_paymentGatewayNode: int = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jm_toString_0(PaymentGatewayData__sget_NAME()), l_hashMap)
+                var l_paymentGatewayNode: int = jr_lset(6, ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jm_toString_0(PaymentGatewayData__sget_NAME()), l_hashMap))
                 if (jexc != 0) {
     break
     }
@@ -106,80 +120,82 @@ fn PaymentGatewaysView__m_toXmlNode_1__pO__xDocument(this: int, p_document: int)
             if (jexc != 0) {
     break
     }
-            jret_N72289 = l_paymentGatewaysNode
+            jret_N72301 = l_paymentGatewaysNode
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(7)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewaysView__uget_logUtil(this), jgetf_FAILURE(PaymentGatewaysView__uget_commonStrings(this)), this, jr_str("toXmlNode"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N72289
+    return jr_fret(jret_N72301)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewaysView__m_addDomNodeInterfaces_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_addDomNodeInterface_1__hO__xDomNodeInterface(this, this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn PaymentGatewaysView__m_view_0(this: int): int {
-        var jret_N73166: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N73206: int = 0
         for true {
             jm_addDomNodeInterfaces_0(this)
             if (jexc != 0) {
     break
     }
-            jret_N73166 = HttpStoreComponentView__m_view_0(this)
+            jret_N73206 = HttpStoreComponentView__m_view_0(this)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            var l_error: int = jr_str("Failed to view payment gateways")
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(1)
+            var l_error: int = jr_lset(2, jr_str("Failed to view payment gateways"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(PaymentGatewaysView__uget_logUtil(this), jgetf_EXCEPTION(PaymentGatewaysView__uget_commonStrings(this)), this, jr_str("view()"), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            return l_error
+            return jr_fret(l_error)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N73166
+    return jr_fret(jret_N73206)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -15,6 +15,7 @@
 
 // jclass ViewPositionEventHandler extends BasicEventHandler
 // jfield ViewPositionEventHandler list
+// jfieldref ViewPositionEventHandler list
 var ViewPositionEventHandler__sinit: int = 0
 var ViewPositionEventHandler__sv_SINGLETON: int = 0
 fn ViewPositionEventHandler__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn ViewPositionEventHandler__sget_SINGLETON(): int {
 }
 fn ViewPositionEventHandler__sset_SINGLETON(v: int): int {
     ViewPositionEventHandler__clinit()
-    ViewPositionEventHandler__sv_SINGLETON = v
+    ViewPositionEventHandler__sv_SINGLETON = jr_swap(ViewPositionEventHandler__sv_SINGLETON, v)
     return v
 }
 fn ViewPositionEventHandler__clinit(): int {
     if (ViewPositionEventHandler__sinit != 0) {
+        if (ViewPositionEventHandler__sinit == 2) {
+            return jr_noClassDef(jcid_ViewPositionEventHandler)
+        }
         return 0
     }
     ViewPositionEventHandler__sinit = 1
+    jx0 := jexc
     BasicEventHandler__clinit()
-    ViewPositionEventHandler__sv_SINGLETON = ViewPositionEventHandler__new_0()
+    ViewPositionEventHandler__sv_SINGLETON = jr_swap(ViewPositionEventHandler__sv_SINGLETON, ViewPositionEventHandler__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ViewPositionEventHandler__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ViewPositionEventHandler__initFields(this: int): int {
@@ -67,66 +76,74 @@ fn ViewPositionEventHandler__new_0(): int {
     return this
 }
 fn ViewPositionEventHandler__m_addListener_1__pO__xAllBinaryLayer(this: int, p_layerInterface: int): int {
-    var l_layerInterface: int = p_layerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_layerInterface: int = jr_lhold(1, p_layerInterface)
         if jt(jnot(jm_contains_1__hO__xAllBinaryLayer(ViewPositionEventHandler__uget_list(this), l_layerInterface))) && jexc == 0 {
             jm_add_1__hO__xAllBinaryLayer(ViewPositionEventHandler__uget_list(this), l_layerInterface)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ViewPositionEventHandler__m_removeAllListeners_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_clear_0(ViewPositionEventHandler__uget_list(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeAllListeners_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ViewPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
-    var l_eventListenerInterface: int = p_eventListenerInterface
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
         jm_remove_1__hO__xEventListenerInterface(ViewPositionEventHandler__uget_list(this), l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ViewPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
-    var l_eventObject: int = p_eventObject
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
         {
             var l_index: int = jm_size_0(ViewPositionEventHandler__uget_list(this))
-            var jfirst_N69711: bool = true
+            var jfirst_N69733: bool = true
             for jexc == 0 {
-                jfirst_N69711 = false
+                jfirst_N69733 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             for true {
-                var l_layerInterface: int = jr_aget(jgetf_objectArray(ViewPositionEventHandler__uget_list(this)), l_index)
+                var l_layerInterface: int = jr_lset(2, jr_cast(jr_aget(jgetf_objectArray(ViewPositionEventHandler__uget_list(this)), l_index), jccid_AllBinaryLayer))
                 if (jexc != 0) {
     break
     }
-                jm_onChangeEvent_1__hO__xViewPositionEvent(l_layerInterface, l_eventObject)
+                jm_onChangeEvent_1__hO__xViewPositionEvent(l_layerInterface, jr_cast(l_eventObject, jccid_ViewPositionEvent))
                 if (jexc != 0) {
     break
     }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                var l_e: int = jexc
-                jexc = 0
-                jm_put_4__hSOSU(ViewPositionEventHandler__uget_logUtil(this), jgetf_EXCEPTION(ViewPositionEventHandler__uget_commonStrings(this)), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+                var l_e: int = jr_catchTake(3)
+                jm_put_4__hSOSU(jr_tmp(ViewPositionEventHandler__uget_logUtil(this)), jr_tmp(jgetf_EXCEPTION(ViewPositionEventHandler__uget_commonStrings(this))), this, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
                 if (jexc != 0) {
     break
     }
@@ -137,22 +154,24 @@ fn ViewPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int,
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ViewPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface(this: int, p_eventObject: int, p_eventListenerInterface: int): int {
-    var l_eventObject: int = p_eventObject
-    var l_eventListenerInterface: int = p_eventListenerInterface
-        var l_viewPositionEventListenerInterface: int = (l_eventListenerInterface)
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+    var l_eventObject: int = jr_lhold(1, p_eventObject)
+    var l_eventListenerInterface: int = jr_lhold(2, p_eventListenerInterface)
+        var l_viewPositionEventListenerInterface: int = jr_lset(3, (l_eventListenerInterface))
         jm_onChangeEvent_1__hO__xViewPositionEvent(l_viewPositionEventListenerInterface, l_eventObject)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

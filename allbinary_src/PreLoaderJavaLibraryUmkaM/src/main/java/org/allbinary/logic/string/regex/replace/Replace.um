@@ -15,13 +15,22 @@
 
 // jclass Replace extends Object
 // jfield Replace logUtil j2seUtil REPLACERS_ ALL FOUND_KEY hashMap
+// jfieldref Replace logUtil j2seUtil REPLACERS_ ALL FOUND_KEY hashMap
 var Replace__sinit: int = 0
 fn Replace__clinit(): int {
     if (Replace__sinit != 0) {
+        if (Replace__sinit == 2) {
+            return jr_noClassDef(jcid_Replace)
+        }
         return 0
     }
     Replace__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Replace__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Replace__initFields(this: int): int {
@@ -48,25 +57,27 @@ fn Replace__initFields(this: int): int {
     return 0
 }
 fn Replace__init_2(this: int, p_key: int, p_value: int): int {
-    var l_key: int = p_key
-    var l_value: int = p_value
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_key: int = jr_lhold(1, p_key)
+    var l_value: int = jr_lhold(2, p_value)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Replace__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Replace__uset_hashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hAA__xStringA_StringA(Replace__uget_hashMap(this), jr_arrayOf([]int{l_key}), jr_arrayOf([]int{l_value}))
+        jm_put_2__hAA__xStringA_StringA(Replace__uget_hashMap(this), jr_arrayOfR([]int{l_key}), jr_arrayOfR([]int{l_value}))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Replace__new_2(p_key: int, p_value: int): int {
     Replace__clinit()
@@ -78,25 +89,27 @@ fn Replace__new_2(p_key: int, p_value: int): int {
     return this
 }
 fn Replace__init_b_2(this: int, p_keys: int, p_values: int): int {
-    var l_keys: int = p_keys
-    var l_values: int = p_values
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
+    var l_keys: int = jr_lhold(1, p_keys)
+    var l_values: int = jr_lhold(2, p_values)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Replace__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Replace__uset_hashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_put_2__hAA(Replace__uget_hashMap(this), l_keys, l_values)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Replace__new_b_2(p_keys: int, p_values: int): int {
     Replace__clinit()
@@ -130,53 +143,59 @@ fn Replace__new_1(p_hashMap: int): int {
     return this
 }
 fn Replace__m_all_1__pS(this: int, p_replace: int): int {
-    var l_replace: int = p_replace
-        return jm_upTo_2__hSI(this, l_replace, Integer__sget_MIN_VALUE())
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_replace: int = jr_lhold(1, p_replace)
+        return jr_fret(jm_upTo_2__hSI(this, l_replace, Integer__sget_MIN_VALUE()))
 }
 fn Replace__m_upTo_2__pSI(this: int, p_replace: int, p_total: int): int {
-    var l_replace: int = p_replace
+    jr_fenter2(1, 8)
+    jr_lhold(1, this)
+    var l_replace: int = jr_lhold(2, p_replace)
     var l_total: int = p_total
-        var l_newStringBuffer: int = StringMaker__new_0()
+        var l_newStringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_totalNumberOfReplaces: int = 0
-        var l_keys: int = 0
-        var l_values: int = 0
-        var l_keyArray: int = jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this), Replace__uget_hashMap(this))
+        var l_keys: int = jr_lset(3, 0)
+        var l_values: int = jr_lset(4, 0)
+        var l_keyArray: int = jr_lset(5, jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this), Replace__uget_hashMap(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_keyArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index2: int = 0
-            var jfirst_N70834: bool = true
+            var jfirst_N70883: bool = true
             for true {
-                if (!jfirst_N70834) {
+                if (!jfirst_N70883) {
                     l_index2 = ji(l_index2 + 1)
                 }
-                jfirst_N70834 = false
+                jfirst_N70883 = false
                 if (!jt(jb(l_index2 < l_size))) {
                     break
                 }
-            l_keys = jr_aget(l_keyArray, l_index2)
+            if jpendN > 0 { jr_safe() }
+            l_keys = jr_lset(3, jr_aget(l_keyArray, l_index2))
             if (jexc != 0) {
     break
     }
-            l_values = jm_get_1__hA(Replace__uget_hashMap(this), l_keys)
+            l_values = jr_lset(4, jm_get_1__hA(Replace__uget_hashMap(this), l_keys))
             if (jexc != 0) {
     break
     }
             var l_foundTotal: int = 0
             var l_index: int = 0
-            var l_nextKey: int = 0
+            var l_nextKey: int = jr_lset(6, 0)
             var l_end: int = 0
-            var l_nextSecondKey: int = 0
+            var l_nextSecondKey: int = jr_lset(7, 0)
             var l_begin2: int = 0
             for jt(jb(l_index < jm_length_0(l_replace))) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 var l_begin: int = jm_indexOf_2__hSI(l_replace, jr_aget(l_keys, 0), l_index)
                 if (jexc != 0) {
     break
@@ -184,12 +203,12 @@ fn Replace__m_upTo_2__pSI(this: int, p_replace: int, p_total: int): int {
                 if jt(jb(l_begin != (-1))) {
                     l_foundTotal = jladd(l_foundTotal, 1)
                     if jt(jb(jlrem(l_foundTotal, 100) == 0)) {
-                        jr_println(jr_concat(Replace__uget_FOUND_KEY(this), jr_strOfLong(l_foundTotal)))
+                        jr_println(jr_concatF(Replace__uget_FOUND_KEY(this), jr_strOfLong(l_foundTotal), 0, 1))
                         if (jexc != 0) {
     break
     }
                     }
-                    l_nextKey = jr_aget(l_keys, 0)
+                    l_nextKey = jr_lset(6, jr_aget(l_keys, 0))
                     if (jexc != 0) {
     break
     }
@@ -222,7 +241,7 @@ fn Replace__m_upTo_2__pSI(this: int, p_replace: int, p_total: int): int {
     break
     }
                     if jt(jb(jr_alen(l_keys) > 1)) && jexc == 0 {
-                        l_nextSecondKey = jr_aget(l_keys, 1)
+                        l_nextSecondKey = jr_lset(7, jr_aget(l_keys, 1))
                         if (jexc != 0) {
     break
     }
@@ -278,59 +297,63 @@ fn Replace__m_upTo_2__pSI(this: int, p_replace: int, p_total: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_totalNumberOfReplaces > 0)) {
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concat(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces)), this, Replace__uget_ALL(this))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concatF(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces), 0, 1), this, Replace__uget_ALL(this))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-        return l_replace
+        return jr_fret(l_replace)
 }
 fn Replace__m_line_1__pS(this: int, p_replace: int): int {
-    var l_replace: int = p_replace
-        var l_newStringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 6)
+    jr_lhold(1, this)
+    var l_replace: int = jr_lhold(2, p_replace)
+        var l_newStringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_totalNumberOfReplaces: int = 0
-        var l_key: int = 0
-        var l_value: int = 0
-        var l_keyArray: int = jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this), Replace__uget_hashMap(this))
+        var l_key: int = jr_lset(3, 0)
+        var l_value: int = jr_lset(4, 0)
+        var l_keyArray: int = jr_lset(5, jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this), Replace__uget_hashMap(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_keyArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index2: int = 0
-            var jfirst_N72959: bool = true
+            var jfirst_N73039: bool = true
             for true {
-                if (!jfirst_N72959) {
+                if (!jfirst_N73039) {
                     l_index2 = ji(l_index2 + 1)
                 }
-                jfirst_N72959 = false
+                jfirst_N73039 = false
                 if (!jt(jb(l_index2 < l_size))) {
                     break
                 }
-            l_key = jr_aget(l_keyArray, l_index2)
+            if jpendN > 0 { jr_safe() }
+            l_key = jr_lset(3, jr_aget(l_keyArray, l_index2))
             if (jexc != 0) {
     break
     }
-            l_value = jm_get_1__hS(Replace__uget_hashMap(this), l_key)
+            l_value = jr_lset(4, jm_get_1__hS(Replace__uget_hashMap(this), l_key))
             if (jexc != 0) {
     break
     }
             var l_index: int = 0
             for jt(jb(l_index < jm_length_0(l_replace))) && jexc == 0 {
+                if jpendN > 0 { jr_safe() }
                 jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer))
                 if (jexc != 0) {
     break
@@ -377,28 +400,29 @@ fn Replace__m_line_1__pS(this: int, p_replace: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-            jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concat(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces)), this, Replace__uget_ALL(this))
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            jm_putF_3__hSOS(Replace__uget_logUtil(this), jr_concatF(jr_str("Total Number Of Replaces: "), jr_strOfLong(l_totalNumberOfReplaces), 0, 1), this, Replace__uget_ALL(this))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_replace
+        return jr_fret(l_replace)
 }
 fn Replace__s_main_1__pA(p_args: int): int {
+    jr_fenter2(3, 10)
     Replace__clinit()
-    var l_args: int = p_args
+    var l_args: int = jr_lhold(3, p_args)
         for true {
-            var l_stringUtil: int = StringUtil__s_getInstance_0()
+            var l_stringUtil: int = jr_lset(4, StringUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_appUrlGlobals: int = AppUrlGlobals__new_0()
+            var l_appUrlGlobals: int = jr_lset(5, AppUrlGlobals__new_0())
             if (jexc != 0) {
     break
     }
@@ -410,44 +434,43 @@ fn Replace__s_main_1__pA(p_args: int): int {
             if (jexc != 0) {
     break
     }
-            var l_testString: int = jr_str("\"super gun\" big tank \"goodgunriflegun")
-            var l_replace: int = Replace__new_2(jr_str("gun"), jr_str("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"))
+            var l_testString: int = jr_lset(6, jr_str("\"super gun\" big tank \"goodgunriflegun"))
+            var l_replace: int = jr_lset(7, Replace__new_2(jr_str("gun"), jr_str("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")))
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("Old String: "), l_testString))
+            jr_println(jr_hold(0, jr_concat(jr_str("Old String: "), l_testString)))
             if (jexc != 0) {
     break
     }
-            l_testString = jr_keep(jm_all_1__hS(l_replace, l_testString), l_testString)
+            l_testString = jr_lset(6, jr_keep(jm_all_1__hS(l_replace, l_testString), l_testString))
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("New String: "), l_testString))
+            jr_println(jr_hold(1, jr_concat(jr_str("New String: "), l_testString)))
             if (jexc != 0) {
     break
     }
-            var l_replaceCat: int = Replace__new_2(jr_str("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"), jgetf_EMPTY_STRING(l_stringUtil))
+            var l_replaceCat: int = jr_lset(8, Replace__new_2(jr_str("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"), jgetf_EMPTY_STRING(l_stringUtil)))
             if (jexc != 0) {
     break
     }
-            l_testString = jr_keep(jm_all_1__hS(l_replaceCat, l_testString), l_testString)
+            l_testString = jr_lset(6, jr_keep(jm_all_1__hS(l_replaceCat, l_testString), l_testString))
             if (jexc != 0) {
     break
     }
-            jr_println(jr_concat(jr_str("New String: "), l_testString))
+            jr_println(jr_hold(2, jr_concat(jr_str("New String: "), l_testString)))
             if (jexc != 0) {
     break
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(9)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

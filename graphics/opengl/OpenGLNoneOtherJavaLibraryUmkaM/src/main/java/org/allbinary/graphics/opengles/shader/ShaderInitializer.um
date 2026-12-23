@@ -15,6 +15,7 @@
 
 // jclass ShaderInitializer extends Object
 // jfield ShaderInitializer commonStrings
+// jfieldref ShaderInitializer commonStrings
 var ShaderInitializer__sinit: int = 0
 var ShaderInitializer__sv_instance: int = 0
 fn ShaderInitializer__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ShaderInitializer__sget_instance(): int {
 }
 fn ShaderInitializer__sset_instance(v: int): int {
     ShaderInitializer__clinit()
-    ShaderInitializer__sv_instance = v
+    ShaderInitializer__sv_instance = jr_swap(ShaderInitializer__sv_instance, v)
     return v
 }
 fn ShaderInitializer__clinit(): int {
     if (ShaderInitializer__sinit != 0) {
+        if (ShaderInitializer__sinit == 2) {
+            return jr_noClassDef(jcid_ShaderInitializer)
+        }
         return 0
     }
     ShaderInitializer__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ShaderInitializer__sv_instance = ShaderInitializer__new_0()
+    ShaderInitializer__sv_instance = jr_swap(ShaderInitializer__sv_instance, ShaderInitializer__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ShaderInitializer__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShaderInitializer__initFields(this: int): int {

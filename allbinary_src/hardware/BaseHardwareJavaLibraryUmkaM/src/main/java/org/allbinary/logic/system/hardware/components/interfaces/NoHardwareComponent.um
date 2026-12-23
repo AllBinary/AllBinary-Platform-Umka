@@ -22,16 +22,24 @@ fn NoHardwareComponent__sget_instance(): int {
 }
 fn NoHardwareComponent__sset_instance(v: int): int {
     NoHardwareComponent__clinit()
-    NoHardwareComponent__sv_instance = v
+    NoHardwareComponent__sv_instance = jr_swap(NoHardwareComponent__sv_instance, v)
     return v
 }
 fn NoHardwareComponent__clinit(): int {
     if (NoHardwareComponent__sinit != 0) {
+        if (NoHardwareComponent__sinit == 2) {
+            return jr_noClassDef(jcid_NoHardwareComponent)
+        }
         return 0
     }
     NoHardwareComponent__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    NoHardwareComponent__sv_instance = NoHardwareComponent__new_0()
+    NoHardwareComponent__sv_instance = jr_swap(NoHardwareComponent__sv_instance, NoHardwareComponent__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        NoHardwareComponent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn NoHardwareComponent__initFields(this: int): int {
@@ -65,6 +73,8 @@ fn NoHardwareComponent__m_compareTo_1__pO__xHardwareComponentInterface(this: int
         return 0
 }
 fn NoHardwareComponent__m_toString_0(this: int): int {
-        return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
 }
 

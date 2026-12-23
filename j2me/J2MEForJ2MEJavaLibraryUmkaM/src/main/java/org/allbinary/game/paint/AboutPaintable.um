@@ -15,13 +15,22 @@
 
 // jclass AboutPaintable extends Paintable implements UpdateMyFontInterface
 // jfield AboutPaintable displayInfoSingleton ABOUT info developers paintableArray myFontProcessor charHeight aboutBeginWidth infoBeginWidth developersBeginWidth anchor
+// jfieldref AboutPaintable displayInfoSingleton ABOUT info developers paintableArray myFontProcessor infoBeginWidth developersBeginWidth
 var AboutPaintable__sinit: int = 0
 fn AboutPaintable__clinit(): int {
     if (AboutPaintable__sinit != 0) {
+        if (AboutPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_AboutPaintable)
+        }
         return 0
     }
     AboutPaintable__sinit = 1
+    jx0 := jexc
     Paintable__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AboutPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AboutPaintable__initFields(this: int): int {
@@ -33,7 +42,7 @@ fn AboutPaintable__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
-    AboutPaintable__uset_paintableArray(this, jr_arrayOf([]int{this}))
+    AboutPaintable__uset_paintableArray(this, jr_arrayOfR([]int{this}))
     if (jexc != 0) {
         return 0
     }
@@ -48,10 +57,11 @@ fn AboutPaintable__initFields(this: int): int {
     return 0
 }
 fn AboutPaintable__s_getInstance_2__pAA(p_info: int, p_developers: int): int {
+    jr_fenter2(0, 2)
     AboutPaintable__clinit()
-    var l_info: int = p_info
-    var l_developers: int = p_developers
-        return AboutPaintable__new_2(l_info, l_developers)
+    var l_info: int = jr_lhold(0, p_info)
+    var l_developers: int = jr_lhold(1, p_developers)
+        return jr_fret(AboutPaintable__new_2(l_info, l_developers))
 }
 fn AboutPaintable__init_2(this: int, p_info: int, p_developers: int): int {
     var l_info: int = p_info
@@ -86,105 +96,112 @@ fn AboutPaintable__new_2(p_info: int, p_developers: int): int {
     return this
 }
 fn AboutPaintable__m_updateMeasurement_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
-        var l_font: int = jm_getFont_0(l_graphics)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
+        var l_font: int = jr_lset(2, jm_getFont_0(l_graphics))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AboutPaintable__uset_charHeight(this, jm_getHeight_0(l_font))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AboutPaintable__uset_aboutBeginWidth(this, (jishr(jm_stringWidth_1__hS(l_font, AboutPaintable__uget_ABOUT(this)), 1)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_infoSize: int = jr_alen(AboutPaintable__uget_info(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70414: bool = true
+            var jfirst_N70427: bool = true
             for true {
-                if (!jfirst_N70414) {
+                if (!jfirst_N70427) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70414 = false
+                jfirst_N70427 = false
                 if (!jt(jb(l_index < l_infoSize))) {
                     break
                 }
-            jr_aset(AboutPaintable__uget_infoBeginWidth(this), l_index, (jishr(jm_stringWidth_1__hS(l_font, jr_aget(AboutPaintable__uget_info(this), l_index)), 1)))
+            if jpendN > 0 { jr_safe() }
+            jr_aset(jr_tmp(AboutPaintable__uget_infoBeginWidth(this)), l_index, (jishr(jm_stringWidth_1__hS(l_font, jr_aget(AboutPaintable__uget_info(this), l_index)), 1)))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(AboutPaintable__uget_developers(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70641: bool = true
+            var jfirst_N70656: bool = true
             for true {
-                if (!jfirst_N70641) {
+                if (!jfirst_N70656) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70641 = false
+                jfirst_N70656 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            jr_aset(AboutPaintable__uget_developersBeginWidth(this), l_index, (jishr(jm_stringWidth_1__hS(l_font, jr_aget(AboutPaintable__uget_developers(this), l_index)), 1)))
+            if jpendN > 0 { jr_safe() }
+            jr_aset(jr_tmp(AboutPaintable__uget_developersBeginWidth(this)), l_index, (jishr(jm_stringWidth_1__hS(l_font, jr_aget(AboutPaintable__uget_developers(this), l_index)), 1)))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AboutPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AboutPaintable__m_getPaintableArrayInstance_0(this: int): int {
         return AboutPaintable__uget_paintableArray(this)
 }
 fn AboutPaintable__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         jm_process_1__hO__xGraphics(AboutPaintable__uget_myFontProcessor(this), l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_halfWidth: int = jm_getLastHalfWidth_0(AboutPaintable__uget_displayInfoSingleton(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_drawString_4__hSIII(l_graphics, AboutPaintable__uget_ABOUT(this), ji(l_halfWidth - AboutPaintable__uget_aboutBeginWidth(this)), ji(2 * AboutPaintable__uget_charHeight(this)), AboutPaintable__uget_anchor(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_infoSize: int = jr_alen(AboutPaintable__uget_info(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71198: bool = true
+            var jfirst_N71222: bool = true
             for true {
-                if (!jfirst_N71198) {
+                if (!jfirst_N71222) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71198 = false
+                jfirst_N71222 = false
                 if (!jt(jb(l_index < l_infoSize))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_drawString_4__hSIII(l_graphics, jr_aget(AboutPaintable__uget_info(this), l_index), ji(l_halfWidth - jr_aget(AboutPaintable__uget_infoBeginWidth(this), l_index)), ji((ji(4 + l_index)) * AboutPaintable__uget_charHeight(this)), AboutPaintable__uget_anchor(this))
             if (jexc != 0) {
     break
@@ -192,23 +209,24 @@ fn AboutPaintable__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(AboutPaintable__uget_developers(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N71472: bool = true
+            var jfirst_N71497: bool = true
             for true {
-                if (!jfirst_N71472) {
+                if (!jfirst_N71497) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71472 = false
+                jfirst_N71497 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             jm_drawString_4__hSIII(l_graphics, jr_aget(AboutPaintable__uget_developers(this), l_index), ji(l_halfWidth - jr_aget(AboutPaintable__uget_developersBeginWidth(this), l_index)), ji((ji(ji(5 + l_infoSize) + l_index)) * AboutPaintable__uget_charHeight(this)), AboutPaintable__uget_anchor(this))
             if (jexc != 0) {
     break
@@ -216,8 +234,8 @@ fn AboutPaintable__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

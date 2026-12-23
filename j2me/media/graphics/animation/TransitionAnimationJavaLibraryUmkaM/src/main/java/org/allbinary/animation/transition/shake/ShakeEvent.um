@@ -17,10 +17,18 @@
 var ShakeEvent__sinit: int = 0
 fn ShakeEvent__clinit(): int {
     if (ShakeEvent__sinit != 0) {
+        if (ShakeEvent__sinit == 2) {
+            return jr_noClassDef(jcid_ShakeEvent)
+        }
         return 0
     }
     ShakeEvent__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ShakeEvent__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ShakeEvent__initFields(this: int): int {

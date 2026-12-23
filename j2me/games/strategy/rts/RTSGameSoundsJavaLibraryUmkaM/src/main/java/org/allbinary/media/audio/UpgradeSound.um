@@ -21,31 +21,41 @@ fn UpgradeSound__sget_soundInterface(): int {
 }
 fn UpgradeSound__sset_soundInterface(v: int): int {
     UpgradeSound__clinit()
-    UpgradeSound__sv_soundInterface = v
+    UpgradeSound__sv_soundInterface = jr_swap(UpgradeSound__sv_soundInterface, v)
     return v
 }
 fn UpgradeSound__clinit(): int {
     if (UpgradeSound__sinit != 0) {
+        if (UpgradeSound__sinit == 2) {
+            return jr_noClassDef(jcid_UpgradeSound)
+        }
         return 0
     }
     UpgradeSound__sinit = 1
+    jx0 := jexc
     CompositeSound__clinit()
-    UpgradeSound__sv_soundInterface = UpgradeSound__new_0()
+    UpgradeSound__sv_soundInterface = jr_swap(UpgradeSound__sv_soundInterface, UpgradeSound__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        UpgradeSound__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn UpgradeSound__initFields(this: int): int {
     return 0
 }
 fn UpgradeSound__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
         CompositeSound__init_1(this, jr_str("resource:/wav/upgrade.wav"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         UpgradeSound__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn UpgradeSound__new_0(): int {
     UpgradeSound__clinit()

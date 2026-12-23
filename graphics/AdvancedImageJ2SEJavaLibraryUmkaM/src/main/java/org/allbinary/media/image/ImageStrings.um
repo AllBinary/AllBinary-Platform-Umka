@@ -15,6 +15,7 @@
 
 // jclass ImageStrings extends Object
 // jfield ImageStrings PNG PNG_EXTENSION
+// jfieldref ImageStrings PNG PNG_EXTENSION
 var ImageStrings__sinit: int = 0
 var ImageStrings__sv_instance: int = 0
 fn ImageStrings__sget_instance(): int {
@@ -23,16 +24,24 @@ fn ImageStrings__sget_instance(): int {
 }
 fn ImageStrings__sset_instance(v: int): int {
     ImageStrings__clinit()
-    ImageStrings__sv_instance = v
+    ImageStrings__sv_instance = jr_swap(ImageStrings__sv_instance, v)
     return v
 }
 fn ImageStrings__clinit(): int {
     if (ImageStrings__sinit != 0) {
+        if (ImageStrings__sinit == 2) {
+            return jr_noClassDef(jcid_ImageStrings)
+        }
         return 0
     }
     ImageStrings__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    ImageStrings__sv_instance = ImageStrings__new_0()
+    ImageStrings__sv_instance = jr_swap(ImageStrings__sv_instance, ImageStrings__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        ImageStrings__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ImageStrings__initFields(this: int): int {

@@ -15,13 +15,22 @@
 
 // jclass LineReader extends Object
 // jfield LineReader logUtil commonStrings fileName string index idFile idData
+// jfieldref LineReader logUtil commonStrings fileName string idFile idData
 var LineReader__sinit: int = 0
 fn LineReader__clinit(): int {
     if (LineReader__sinit != 0) {
+        if (LineReader__sinit == 2) {
+            return jr_noClassDef(jcid_LineReader)
+        }
         return 0
     }
     LineReader__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        LineReader__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn LineReader__initFields(this: int): int {
@@ -40,22 +49,24 @@ fn LineReader__initFields(this: int): int {
     return 0
 }
 fn LineReader__init_1(this: int, p_fileName: int): int {
-    var l_fileName: int = p_fileName
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_fileName: int = jr_lhold(1, p_fileName)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     LineReader__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
-            var l_bytes: int = jr_newArray(100000)
+            var l_bytes: int = jr_lset(2, jr_newArray(100000))
             if (jexc != 0) {
     break
     }
             LineReader__uset_fileName(this, l_fileName)
-            LineReader__uset_idFile(this, AbFileInputStream__new_1(l_fileName))
+            LineReader__uset_idFile(this, AbFileInputStream__new_b_1(l_fileName))
             if (jexc != 0) {
     break
     }
@@ -70,19 +81,18 @@ fn LineReader__init_1(this: int, p_fileName: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(3)
             jm_put_4__hSOSU(LineReader__uget_logUtil(this), jr_concat(jr_str("File: "), l_fileName), this, jr_str("LineReader"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LineReader__new_1(p_fileName: int): int {
     LineReader__clinit()
@@ -94,49 +104,52 @@ fn LineReader__new_1(p_fileName: int): int {
     return this
 }
 fn LineReader__m_hasNext_0(this: int): int {
-        var jret_N69626: int = 0
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var jret_N69639: int = 0
         for true {
-            var l_nextIndex: int = jm_indexOf_2__hSI(LineReader__uget_string(this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this))
+            var l_nextIndex: int = jm_indexOf_2__hSI(jr_tmp(LineReader__uget_string(this)), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_nextIndex == (-1))) {
-                jret_N69626 = 0
+                jret_N69639 = 0
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             }
-            jret_N69626 = 1
+            jret_N69639 = 1
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(1)
             jm_put_4__hSOSU(LineReader__uget_logUtil(this), jgetf_EXCEPTION(LineReader__uget_commonStrings(this)), this, jr_str("hasNext"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
             }
-            return 0
+            return jr_fret(0)
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69626
+    return jr_fret(jret_N69639)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn LineReader__m_next_0(this: int): int {
-        var jret_N69908: int = 0
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var jret_N69929: int = 0
         for true {
-            var l_nextIndex: int = jm_indexOf_2__hSI(LineReader__uget_string(this), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this))
+            var l_nextIndex: int = jm_indexOf_2__hSI(jr_tmp(LineReader__uget_string(this)), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this))
             if (jexc != 0) {
     break
     }
@@ -146,38 +159,37 @@ fn LineReader__m_next_0(this: int): int {
     break
     }
             }
-            var l_temp: int = jm_substring_2__hII(LineReader__uget_string(this), LineReader__uget_index(this), l_nextIndex)
+            var l_temp: int = jr_lset(1, jm_substring_2__hII(LineReader__uget_string(this), LineReader__uget_index(this), l_nextIndex))
             if (jexc != 0) {
     break
     }
             LineReader__uset_index(this, ji(l_nextIndex + 1))
-            jret_N69908 = l_temp
+            jret_N69929 = l_temp
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(2)
             jm_put_4__hSOSU(LineReader__uget_logUtil(this), jgetf_EXCEPTION(LineReader__uget_commonStrings(this)), this, jr_str("next"), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             {
             }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N69908
+    return jr_fret(jret_N69929)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

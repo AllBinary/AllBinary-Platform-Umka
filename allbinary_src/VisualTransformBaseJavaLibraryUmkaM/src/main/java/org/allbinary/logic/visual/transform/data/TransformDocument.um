@@ -15,13 +15,22 @@
 
 // jclass TransformDocument extends Object implements TransformDocumentInterface
 // jfield TransformDocument logUtil commonStrings baseNode document
+// jfieldref TransformDocument logUtil commonStrings baseNode document
 var TransformDocument__sinit: int = 0
 fn TransformDocument__clinit(): int {
     if (TransformDocument__sinit != 0) {
+        if (TransformDocument__sinit == 2) {
+            return jr_noClassDef(jcid_TransformDocument)
+        }
         return 0
     }
     TransformDocument__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TransformDocument__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TransformDocument__initFields(this: int): int {
@@ -36,20 +45,22 @@ fn TransformDocument__initFields(this: int): int {
     return 0
 }
 fn TransformDocument__init_0(this: int): int {
+    jr_fenter3(0, 3, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     TransformDocument__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         for true {
             TransformDocument__uset_document(this, DomDocumentHelper__s_create_0())
             if (jexc != 0) {
     break
     }
-            var l_allbinaryNode: int = jm_createElement_1__hS(TransformDocument__uget_document(this), jr_str("allbinary"))
+            var l_allbinaryNode: int = jr_lset(1, jm_createElement_1__hS(TransformDocument__uget_document(this), jr_str("allbinary")))
             if (jexc != 0) {
     break
     }
@@ -58,8 +69,8 @@ fn TransformDocument__init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(TransformDocument__uget_logUtil(this), jm_log_0(this), this, jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(TransformDocument__uget_logUtil(this)), jm_log_0(this), this, jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)))
                 if (jexc != 0) {
     break
     }
@@ -70,26 +81,25 @@ fn TransformDocument__init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            var l_e: int = jr_catchTake(2)
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_put_4__hSOSU(TransformDocument__uget_logUtil(this), jgetf_EXCEPTION(TransformDocument__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn TransformDocument__new_0(): int {
     TransformDocument__clinit()
@@ -107,33 +117,35 @@ fn TransformDocument__m_getDoc_0(this: int): int {
         return TransformDocument__uget_document(this)
 }
 fn TransformDocument__m_log_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 2)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(TransformDocument__uget_baseNode(this) != 0)) {
             jm_append_1__hS(l_stringBuffer, jr_str("BaseNode: "))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_append_1__hU(l_stringBuffer, jm_getNodeName_0(TransformDocument__uget_baseNode(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jm_append_1__hS(l_stringBuffer, jr_str("Log-Error: BaseNode is Null"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         jm_append_1__hS(l_stringBuffer, jr_str("\nDocument: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, XmlDocumentHelper__s_toString_1__hO(TransformDocument__uget_document(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 

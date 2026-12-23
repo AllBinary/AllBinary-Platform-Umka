@@ -15,6 +15,7 @@
 
 // jclass BasePatrolAI extends BasicAI
 // jfield BasePatrolAI maxDistance currentDistance xTotalDistance lastKeyDirection keyDirection
+// jfieldref BasePatrolAI maxDistance
 var BasePatrolAI__sinit: int = 0
 var BasePatrolAI__sv_MAX_DISTANCE: int = 0
 fn BasePatrolAI__sget_MAX_DISTANCE(): int {
@@ -23,7 +24,7 @@ fn BasePatrolAI__sget_MAX_DISTANCE(): int {
 }
 fn BasePatrolAI__sset_MAX_DISTANCE(v: int): int {
     BasePatrolAI__clinit()
-    BasePatrolAI__sv_MAX_DISTANCE = v
+    BasePatrolAI__sv_MAX_DISTANCE = jr_swap(BasePatrolAI__sv_MAX_DISTANCE, v)
     return v
 }
 var BasePatrolAI__sv_DIRECTION_ARRAY: int = 0
@@ -33,7 +34,7 @@ fn BasePatrolAI__sget_DIRECTION_ARRAY(): int {
 }
 fn BasePatrolAI__sset_DIRECTION_ARRAY(v: int): int {
     BasePatrolAI__clinit()
-    BasePatrolAI__sv_DIRECTION_ARRAY = v
+    BasePatrolAI__sv_DIRECTION_ARRAY = jr_swap(BasePatrolAI__sv_DIRECTION_ARRAY, v)
     return v
 }
 var BasePatrolAI__sv_FIRING_DISTANCE: int = 0
@@ -43,7 +44,7 @@ fn BasePatrolAI__sget_FIRING_DISTANCE(): int {
 }
 fn BasePatrolAI__sset_FIRING_DISTANCE(v: int): int {
     BasePatrolAI__clinit()
-    BasePatrolAI__sv_FIRING_DISTANCE = v
+    BasePatrolAI__sv_FIRING_DISTANCE = jr_swap(BasePatrolAI__sv_FIRING_DISTANCE, v)
     return v
 }
 var BasePatrolAI__sv_SPEED: int = 0
@@ -53,19 +54,27 @@ fn BasePatrolAI__sget_SPEED(): int {
 }
 fn BasePatrolAI__sset_SPEED(v: int): int {
     BasePatrolAI__clinit()
-    BasePatrolAI__sv_SPEED = v
+    BasePatrolAI__sv_SPEED = jr_swap(BasePatrolAI__sv_SPEED, v)
     return v
 }
 fn BasePatrolAI__clinit(): int {
     if (BasePatrolAI__sinit != 0) {
+        if (BasePatrolAI__sinit == 2) {
+            return jr_noClassDef(jcid_BasePatrolAI)
+        }
         return 0
     }
     BasePatrolAI__sinit = 1
+    jx0 := jexc
     BasicAI__clinit()
-    BasePatrolAI__sv_MAX_DISTANCE = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
-    BasePatrolAI__sv_DIRECTION_ARRAY = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3)
-    BasePatrolAI__sv_FIRING_DISTANCE = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 4)
-    BasePatrolAI__sv_SPEED = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 5)
+    BasePatrolAI__sv_MAX_DISTANCE = jr_swap(BasePatrolAI__sv_MAX_DISTANCE, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2))
+    BasePatrolAI__sv_DIRECTION_ARRAY = jr_swap(BasePatrolAI__sv_DIRECTION_ARRAY, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3))
+    BasePatrolAI__sv_FIRING_DISTANCE = jr_swap(BasePatrolAI__sv_FIRING_DISTANCE, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 4))
+    BasePatrolAI__sv_SPEED = jr_swap(BasePatrolAI__sv_SPEED, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 5))
+    if (jexc != 0 && jx0 == 0) {
+        BasePatrolAI__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn BasePatrolAI__initFields(this: int): int {
@@ -80,26 +89,28 @@ fn BasePatrolAI__initFields(this: int): int {
     return 0
 }
 fn BasePatrolAI__init_3(this: int, p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
-    var l_hashtable: int = p_hashtable
-    var l_ownerLayerInterface: int = p_ownerLayerInterface
-    var l_gameInput: int = p_gameInput
+    jr_fenter3(0, 4, 0)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
+    var l_ownerLayerInterface: int = jr_lhold(2, p_ownerLayerInterface)
+    var l_gameInput: int = jr_lhold(3, p_gameInput)
         BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasePatrolAI__initFields(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasePatrolAI__uset_maxDistance(this, jm_get_1__hO(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasePatrolAI__uset_currentDistance(this, jm_intValue_0(BasePatrolAI__uget_maxDistance(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasePatrolAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput: int): int {
     BasePatrolAI__clinit()
@@ -111,47 +122,53 @@ fn BasePatrolAI__new_3(p_hashtable: int, p_ownerLayerInterface: int, p_gameInput
     return this
 }
 fn BasePatrolAI__m_update_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
         jm_updateTotalDistance_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_changeDirectionIfReachedPacingAreaMax_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasePatrolAI__m_updateTotalDistance_0(this: int): int {
-        var l_velocityInterfaceCompositeInterface: int = jm_getOwnerLayerInterface_0(this)
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+        var l_velocityInterfaceCompositeInterface: int = jr_lset(1, jm_getOwnerLayerInterface_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_velocityProperties: int = jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface)
+        var l_velocityProperties: int = jr_lset(2, jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         BasePatrolAI__uset_xTotalDistance(this, ji(BasePatrolAI__uget_xTotalDistance(this) + jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn BasePatrolAI__m_changeDirectionIfReachedPacingAreaMax_0(this: int): int {
-        var l_mathUtil: int = MathUtil__s_getInstance_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_mathUtil: int = jr_lset(1, MathUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_totalDistance: int = jm_abs_1__hI(l_mathUtil, BasePatrolAI__uget_xTotalDistance(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_totalDistance > BasePatrolAI__uget_currentDistance(this))) {
             jm_nextDirection_0(this)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 fn BasePatrolAI__m_nextDirection_0(this: int): int {
         if jt(jb(BasePatrolAI__uget_lastKeyDirection(this) == Canvas__sget_LEFT())) {

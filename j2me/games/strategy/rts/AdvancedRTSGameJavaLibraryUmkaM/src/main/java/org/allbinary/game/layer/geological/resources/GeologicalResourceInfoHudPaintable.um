@@ -15,6 +15,7 @@
 
 // jclass GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
 // jfield GeologicalResourceInfoHudPaintable keyvalueDrawString fontHeight
+// jfieldref GeologicalResourceInfoHudPaintable keyvalueDrawString
 var GeologicalResourceInfoHudPaintable__sinit: int = 0
 var GeologicalResourceInfoHudPaintable__sv_RESOURCES: int = 0
 fn GeologicalResourceInfoHudPaintable__sget_RESOURCES(): int {
@@ -23,16 +24,24 @@ fn GeologicalResourceInfoHudPaintable__sget_RESOURCES(): int {
 }
 fn GeologicalResourceInfoHudPaintable__sset_RESOURCES(v: int): int {
     GeologicalResourceInfoHudPaintable__clinit()
-    GeologicalResourceInfoHudPaintable__sv_RESOURCES = v
+    GeologicalResourceInfoHudPaintable__sv_RESOURCES = jr_swap(GeologicalResourceInfoHudPaintable__sv_RESOURCES, v)
     return v
 }
 fn GeologicalResourceInfoHudPaintable__clinit(): int {
     if (GeologicalResourceInfoHudPaintable__sinit != 0) {
+        if (GeologicalResourceInfoHudPaintable__sinit == 2) {
+            return jr_noClassDef(jcid_GeologicalResourceInfoHudPaintable)
+        }
         return 0
     }
     GeologicalResourceInfoHudPaintable__sinit = 1
+    jx0 := jexc
     WaypointInfoHudPaintable__clinit()
-    GeologicalResourceInfoHudPaintable__sv_RESOURCES = jr_str("Resources: ")
+    GeologicalResourceInfoHudPaintable__sv_RESOURCES = jr_swap(GeologicalResourceInfoHudPaintable__sv_RESOURCES, jr_str("Resources: "))
+    if (jexc != 0 && jx0 == 0) {
+        GeologicalResourceInfoHudPaintable__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GeologicalResourceInfoHudPaintable__initFields(this: int): int {
@@ -43,19 +52,21 @@ fn GeologicalResourceInfoHudPaintable__initFields(this: int): int {
     return 0
 }
 fn GeologicalResourceInfoHudPaintable__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     WaypointInfoHudPaintable__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     GeologicalResourceInfoHudPaintable__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         GeologicalResourceInfoHudPaintable__uset_keyvalueDrawString(this, KeyValueDrawCharArray__new_2(GeologicalResourceInfoHudPaintable__sget_RESOURCES(), GeologicalResourceInfoHudPaintable__uget_textX(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeologicalResourceInfoHudPaintable__new_0(): int {
     GeologicalResourceInfoHudPaintable__clinit()
@@ -67,41 +78,46 @@ fn GeologicalResourceInfoHudPaintable__new_0(): int {
     return this
 }
 fn GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 3)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         WaypointInfoHudPaintable__m_updateMeasurement_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_font: int = jm_getFont_0(l_graphics)
+        var l_font: int = jr_lset(2, jm_getFont_0(l_graphics))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         GeologicalResourceInfoHudPaintable__uset_fontHeight(this, (ji(2 * jm_getHeight_0(l_font))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0(this: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
         WaypointInfoHudPaintable__m_updateSelectionInfo_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_rtsLayer: int = GeologicalResourceInfoHudPaintable__uget_rtsLayerP(this)
-        var l_list: int = jm_getOccupyingGeographicMapCellPositionList_0(jgetf_geographicMapCellPositionAreaBase(l_rtsLayer))
+        var l_rtsLayer: int = jr_lset(1, GeologicalResourceInfoHudPaintable__uget_rtsLayerP(this))
+        var l_list: int = jr_lset(2, jm_getOccupyingGeographicMapCellPositionList_0(jgetf_geographicMapCellPositionAreaBase(l_rtsLayer)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_total: int = 0
         {
             var l_index: int = jm_size_0(l_list)
-            var jfirst_N77151: bool = true
+            var jfirst_N77171: bool = true
             for jexc == 0 {
-                jfirst_N77151 = false
+                jfirst_N77171 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
-            var l_geographicMapCellPosition: int = jm_get_1__hI(l_list, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_geographicMapCellPosition: int = jr_lset(3, jm_get_1__hI(l_list, l_index))
             if (jexc != 0) {
     break
     }
@@ -112,24 +128,26 @@ fn GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_update_2__hUI(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString(this), jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0(this), l_total), jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0(this)))
+        jm_update_2__hUI(jr_tmp(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString(this)), jr_tmp(jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0(this), l_total)), jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn GeologicalResourceInfoHudPaintable__m_paint_1__pO__xGraphics(this: int, p_graphics: int): int {
-    var l_graphics: int = p_graphics
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_graphics: int = jr_lhold(1, p_graphics)
         WaypointInfoHudPaintable__m_paint_1__hO__xGraphics(this, l_graphics)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_paint_2__hOI__xGraphics_int(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString(this), l_graphics, (ji(GeologicalResourceInfoHudPaintable__uget_y(this) + GeologicalResourceInfoHudPaintable__uget_fontHeight(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

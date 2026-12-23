@@ -15,13 +15,22 @@
 
 // jclass JarUtil extends Object
 // jfield JarUtil jarURL
+// jfieldref JarUtil jarURL
 var JarUtil__sinit: int = 0
 fn JarUtil__clinit(): int {
     if (JarUtil__sinit != 0) {
+        if (JarUtil__sinit == 2) {
+            return jr_noClassDef(jcid_JarUtil)
+        }
         return 0
     }
     JarUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        JarUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn JarUtil__initFields(this: int): int {
@@ -50,21 +59,24 @@ fn JarUtil__new_1(p_jarURL: int): int {
     return this
 }
 fn JarUtil__m_show_0(this: int): int {
-        var l_cache: int = jr_newArray(1024)
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+        var l_cache: int = jr_lset(1, jr_newArray(1024))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         for true {
-            var l_conn: int = jm_openConnection_0(JarUtil__uget_jarURL(this))
+            var l_conn: int = jr_lset(2, jm_openConnection_0(JarUtil__uget_jarURL(this)))
             if (jexc != 0) {
     break
     }
-            var l_jis: int = JarInputStream__new_1(jm_getInputStream_0(l_conn))
+            var l_jis: int = jr_lset(3, JarInputStream__new_1(jm_getInputStream_0(l_conn)))
             if (jexc != 0) {
     break
     }
             for jt(1) {
-                var l_entry: int = jm_getNextJarEntry_0(l_jis)
+                if jpendN > 0 { jr_safe() }
+                var l_entry: int = jr_lset(4, jm_getNextJarEntry_0(l_jis))
                 if (jexc != 0) {
     break
     }
@@ -73,9 +85,10 @@ fn JarUtil__m_show_0(this: int): int {
                         var l_offset: int = 0
                         var l_i: int = 0
                         for jt(jb((jasg(&l_i, jm_read_3__hAII(l_jis, l_cache, l_offset, ji(jr_alen(l_cache) - l_offset)))) != (-1))) && jexc == 0 {
+                            if jpendN > 0 { jr_safe() }
                             l_offset = ji(l_offset + l_i)
                             if jt(jb(l_offset >= jr_alen(l_cache))) && jexc == 0 {
-                                var l_newcache: int = jr_newArray(ji(jr_alen(l_cache) + 1024))
+                                var l_newcache: int = jr_lset(5, jr_newArray(ji(jr_alen(l_cache) + 1024)))
                                 if (jexc != 0) {
     break
     }
@@ -83,7 +96,7 @@ fn JarUtil__m_show_0(this: int): int {
                                 if (jexc != 0) {
     break
     }
-                                l_cache = l_newcache
+                                l_cache = jr_lset(1, l_newcache)
                             }
                             if (jexc != 0) {
     break
@@ -92,7 +105,7 @@ fn JarUtil__m_show_0(this: int): int {
                         if (jexc != 0) {
     break
     }
-                        var l_tmp: int = jr_newArray(l_offset)
+                        var l_tmp: int = jr_lset(6, jr_newArray(l_offset))
                         if (jexc != 0) {
     break
     }
@@ -118,29 +131,29 @@ fn JarUtil__m_show_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_IOException))) {
-            var l_ex: int = jexc
-            jexc = 0
+            var l_ex: int = jr_catchTake(7)
             jr_eprintln(jr_strOf(l_ex))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_printStackTrace_0(l_ex)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn JarUtil__s_main_1__pA(p_args: int): int {
+    jr_fenter2(1, 2)
     JarUtil__clinit()
-    var l_args: int = p_args
-        jm_show_0(JarUtil__new_1(URL__new_1(jr_str("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))))
+    var l_args: int = jr_lhold(1, p_args)
+        jm_show_0(jr_hold(0, JarUtil__new_1(URL__new_1(jr_str("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

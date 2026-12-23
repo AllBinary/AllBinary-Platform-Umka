@@ -23,16 +23,24 @@ fn PathData__sget_instance(): int {
 }
 fn PathData__sset_instance(v: int): int {
     PathData__clinit()
-    PathData__sv_instance = v
+    PathData__sv_instance = jr_swap(PathData__sv_instance, v)
     return v
 }
 fn PathData__clinit(): int {
     if (PathData__sinit != 0) {
+        if (PathData__sinit == 2) {
+            return jr_noClassDef(jcid_PathData)
+        }
         return 0
     }
     PathData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    PathData__sv_instance = PathData__new_0()
+    PathData__sv_instance = jr_swap(PathData__sv_instance, PathData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        PathData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn PathData__initFields(this: int): int {

@@ -22,16 +22,24 @@ fn DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR(): int {
 }
 fn DestroyedLayerProcessor__sset_DESTROYED_LAYER_PROCESSOR(v: int): int {
     DestroyedLayerProcessor__clinit()
-    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = v
+    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = jr_swap(DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR, v)
     return v
 }
 fn DestroyedLayerProcessor__clinit(): int {
     if (DestroyedLayerProcessor__sinit != 0) {
+        if (DestroyedLayerProcessor__sinit == 2) {
+            return jr_noClassDef(jcid_DestroyedLayerProcessor)
+        }
         return 0
     }
     DestroyedLayerProcessor__sinit = 1
+    jx0 := jexc
     BasicLayerProcessor__clinit()
-    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR()
+    DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR = jr_swap(DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR, BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR())
+    if (jexc != 0 && jx0 == 0) {
+        DestroyedLayerProcessor__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn DestroyedLayerProcessor__initFields(this: int): int {
@@ -70,47 +78,50 @@ fn DestroyedLayerProcessor__s_getInstance_0(): int {
         return DestroyedLayerProcessor__sget_DESTROYED_LAYER_PROCESSOR()
 }
 fn DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: int, p_allBinaryLayerManager: int): int {
-    var l_allBinaryLayerManager: int = p_allBinaryLayerManager
-        var l_list: int = jm_getList_0(this)
+    jr_fenter2(0, 9)
+    jr_lhold(0, this)
+    var l_allBinaryLayerManager: int = jr_lhold(1, p_allBinaryLayerManager)
+        var l_list: int = jr_lset(2, jm_getList_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_destroyedEventHandler: int = DestroyedEventHandler__s_getInstance_0()
+        var l_destroyedEventHandler: int = jr_lset(3, DestroyedEventHandler__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_destroyEventCircularStaticPool: int = DestroyEventCircularStaticPool__s_getInstance_0()
+        var l_destroyEventCircularStaticPool: int = jr_lset(4, DestroyEventCircularStaticPool__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_destroyedEvent: int = 0
-        var l_layerInterface: int = 0
+        var l_destroyedEvent: int = jr_lset(5, 0)
+        var l_layerInterface: int = jr_lset(6, 0)
         {
             var l_index: int = 0
-            var jfirst_N74068: bool = true
+            var jfirst_N74079: bool = true
             for true {
-                if (!jfirst_N74068) {
+                if (!jfirst_N74079) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N74068 = false
+                jfirst_N74079 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_layerInterfaceCanBeNull: int = jr_aget(jgetf_objectArray(l_list), l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_layerInterfaceCanBeNull: int = jr_lset(7, jr_aget(jgetf_objectArray(l_list), l_index))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_layerInterfaceCanBeNull != 0)) {
-                l_layerInterface = l_layerInterfaceCanBeNull
+                l_layerInterface = jr_lset(6, l_layerInterfaceCanBeNull)
                 jm_remove_1__hO__xAllBinaryLayer(l_allBinaryLayerManager, l_layerInterface)
                 if (jexc != 0) {
     break
     }
-                l_destroyedEvent = jm_getInstanceForLayer_1__hO__xAllBinaryLayer(l_destroyEventCircularStaticPool, l_layerInterface)
+                l_destroyedEvent = jr_lset(5, jm_getInstanceForLayer_1__hO__xAllBinaryLayer(l_destroyEventCircularStaticPool, l_layerInterface))
                 if (jexc != 0) {
     break
     }
@@ -123,7 +134,7 @@ fn DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: int, p
     break
     }
             } else {
-                var l_commonStrings: int = CommonStrings__s_getInstance_0()
+                var l_commonStrings: int = jr_lset(8, CommonStrings__s_getInstance_0())
                 if (jexc != 0) {
     break
     }
@@ -131,12 +142,12 @@ fn DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager(this: int, p
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_clear_0(l_list)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

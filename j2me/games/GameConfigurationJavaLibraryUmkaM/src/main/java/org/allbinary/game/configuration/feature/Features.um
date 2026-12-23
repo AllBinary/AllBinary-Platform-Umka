@@ -15,6 +15,7 @@
 
 // jclass Features extends Object
 // jfield Features logUtil commonStrings list defaultList
+// jfieldref Features logUtil commonStrings list defaultList
 var Features__sinit: int = 0
 var Features__sv_SINGLETON: int = 0
 fn Features__sget_SINGLETON(): int {
@@ -23,16 +24,24 @@ fn Features__sget_SINGLETON(): int {
 }
 fn Features__sset_SINGLETON(v: int): int {
     Features__clinit()
-    Features__sv_SINGLETON = v
+    Features__sv_SINGLETON = jr_swap(Features__sv_SINGLETON, v)
     return v
 }
 fn Features__clinit(): int {
     if (Features__sinit != 0) {
+        if (Features__sinit == 2) {
+            return jr_noClassDef(jcid_Features)
+        }
         return 0
     }
     Features__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    Features__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    Features__sv_SINGLETON = jr_swap(Features__sv_SINGLETON, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    if (jexc != 0 && jx0 == 0) {
+        Features__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Features__initFields(this: int): int {
@@ -48,7 +57,7 @@ fn Features__initFields(this: int): int {
 }
 fn Features__s_getInstance_0(): int {
     Features__clinit()
-        if jt(jb(Features__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
+        if jt(jb(jr_tmp(Features__sget_SINGLETON()) == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) && jexc == 0 {
             Features__sset_SINGLETON(Features__new_0())
             if (jexc != 0) {
     return 0
@@ -60,27 +69,29 @@ fn Features__s_getInstance_0(): int {
         return Features__sget_SINGLETON()
 }
 fn Features__init_0(this: int): int {
+    jr_fenter3(0, 1, 0)
+    jr_lhold(0, this)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     Features__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         Features__uset_list(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         Features__uset_defaultList(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_init_0(this)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Features__new_0(): int {
     Features__clinit()
@@ -92,95 +103,105 @@ fn Features__new_0(): int {
     return this
 }
 fn Features__m_addDefault_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameFeature: int = jr_lhold(1, p_gameFeature)
         jm_add_1__hO__xFeature(this, l_gameFeature)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_contains_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature))) && jexc == 0 {
             jm_add_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Features__m_add_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_gameFeature: int = jr_lhold(2, p_gameFeature)
         if jt(jnot(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature))) && jexc == 0 {
-            jm_putF_3__hSOS(Features__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_0(l_gameFeature))), this, jgetf_ADD(Features__uget_commonStrings(this)))
+            jm_putF_3__hSOS(jr_tmp(Features__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START_LABEL(CommonLabels__s_getInstance_0()))), jm_toString_0(l_gameFeature))), this, jgetf_ADD(Features__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_add_1__hO__xFeature(Features__uget_list(this), l_gameFeature)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_fireEvent_1__hO__xGameFeatureEvent(GameFeatureEventHandler__s_getInstance_0(), GameFeatureEvent__new_2(l_gameFeature, jm_toString_0(l_gameFeature)))
+            jm_fireEvent_1__hO__xGameFeatureEvent(jr_tmp(GameFeatureEventHandler__s_getInstance_0()), GameFeatureEvent__new_2(l_gameFeature, jm_toString_0(l_gameFeature)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Features__m_removeDefault_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
-        jm_putF_3__hSOS(Features__uget_logUtil(this), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_0(l_gameFeature))), this, jr_str("removeDefault"))
+    jr_fenter2(1, 3)
+    jr_lhold(1, this)
+    var l_gameFeature: int = jr_lhold(2, p_gameFeature)
+        jm_putF_3__hSOS(jr_tmp(Features__uget_logUtil(this)), jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jgetf_START_LABEL(CommonLabels__s_getInstance_0()))), jm_toString_0(l_gameFeature))), this, jr_str("removeDefault"))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_remove_1__hO__xFeature(this, l_gameFeature)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_remove_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Features__m_remove_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameFeature: int = jr_lhold(1, p_gameFeature)
         if jt(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature)) && jexc == 0 {
             jm_putF_3__hSOS(Features__uget_logUtil(this), jgetf_START(Features__uget_commonStrings(this)), this, jgetf_REMOVE(Features__uget_commonStrings(this)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_remove_1__hO__xFeature(Features__uget_list(this), l_gameFeature)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            jm_fireEvent_1__hO__xGameFeatureEvent(GameFeatureEventHandler__s_getInstance_0(), GameFeatureEvent__new_2(l_gameFeature, jm_toString_0(l_gameFeature)))
+            jm_fireEvent_1__hO__xGameFeatureEvent(jr_tmp(GameFeatureEventHandler__s_getInstance_0()), GameFeatureEvent__new_2(l_gameFeature, jm_toString_0(l_gameFeature)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Features__m_init_0(this: int): int {
+    jr_fenter2(0, 7)
+    jr_lhold(0, this)
         for true {
-            var l_gameFeatureFactory: int = GameFeatureFactory__s_getInstance_0()
+            var l_gameFeatureFactory: int = jr_lset(1, GameFeatureFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_inputFeatureFactory: int = InputFeatureFactory__s_getInstance_0()
+            var l_inputFeatureFactory: int = jr_lset(2, InputFeatureFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_sensorFeatureFactory: int = SensorFeatureFactory__s_getInstance_0()
+            var l_sensorFeatureFactory: int = jr_lset(3, SensorFeatureFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_touchFeatureFactory: int = TouchFeatureFactory__s_getInstance_0()
+            var l_touchFeatureFactory: int = jr_lset(4, TouchFeatureFactory__s_getInstance_0())
             if (jexc != 0) {
     break
     }
@@ -216,7 +237,7 @@ fn Features__m_init_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_operatingSystemInterface: int = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+            var l_operatingSystemInterface: int = jr_lset(5, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -257,42 +278,47 @@ fn Features__m_init_0(this: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(6)
             PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(Features__uget_commonStrings(this)), this, jgetf_INIT(Features__uget_commonStrings(this)), l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn Features__m_isDefault_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
-        return jm_contains_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameFeature: int = jr_lhold(1, p_gameFeature)
+        return jr_fret(jm_contains_1__hO__xFeature(Features__uget_defaultList(this), l_gameFeature))
 }
 fn Features__m_isFeature_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
-        return jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameFeature: int = jr_lhold(1, p_gameFeature)
+        return jr_fret(jm_contains_1__hO__xFeature(Features__uget_list(this), l_gameFeature))
 }
 fn Features__m_toggle_1__pO__xFeature(this: int, p_gameFeature: int): int {
-    var l_gameFeature: int = p_gameFeature
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_gameFeature: int = jr_lhold(1, p_gameFeature)
         if jt(jm_isFeature_1__hO__xFeature(this, l_gameFeature)) && jexc == 0 {
             jm_remove_1__hO__xFeature(this, l_gameFeature)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jm_add_1__hO__xFeature(this, l_gameFeature)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

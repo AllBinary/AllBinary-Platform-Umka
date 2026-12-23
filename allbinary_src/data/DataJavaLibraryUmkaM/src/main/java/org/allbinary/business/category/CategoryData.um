@@ -15,6 +15,7 @@
 
 // jclass CategoryData extends Object
 // jfield CategoryData PARENT NAME PATH LABEL VIEW LEVEL REQUEST ROOTCATEGORY UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+// jfieldref CategoryData PARENT NAME PATH LABEL VIEW LEVEL REQUEST ROOTCATEGORY UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
 var CategoryData__sinit: int = 0
 var CategoryData__sv_instance: int = 0
 fn CategoryData__sget_instance(): int {
@@ -23,16 +24,24 @@ fn CategoryData__sget_instance(): int {
 }
 fn CategoryData__sset_instance(v: int): int {
     CategoryData__clinit()
-    CategoryData__sv_instance = v
+    CategoryData__sv_instance = jr_swap(CategoryData__sv_instance, v)
     return v
 }
 fn CategoryData__clinit(): int {
     if (CategoryData__sinit != 0) {
+        if (CategoryData__sinit == 2) {
+            return jr_noClassDef(jcid_CategoryData)
+        }
         return 0
     }
     CategoryData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    CategoryData__sv_instance = CategoryData__new_0()
+    CategoryData__sv_instance = jr_swap(CategoryData__sv_instance, CategoryData__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        CategoryData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CategoryData__initFields(this: int): int {

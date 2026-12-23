@@ -15,13 +15,22 @@
 
 // jclass ProductListing extends Object implements ProductListingInterface
 // jfield ProductListing logUtil directory basicItemData storeFronts staticPages inventory searchRequest INVENTORY
+// jfieldref ProductListing logUtil directory basicItemData storeFronts staticPages inventory searchRequest INVENTORY
 var ProductListing__sinit: int = 0
 fn ProductListing__clinit(): int {
     if (ProductListing__sinit != 0) {
+        if (ProductListing__sinit == 2) {
+            return jr_noClassDef(jcid_ProductListing)
+        }
         return 0
     }
     ProductListing__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        ProductListing__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn ProductListing__initFields(this: int): int {
@@ -44,29 +53,31 @@ fn ProductListing__initFields(this: int): int {
     return 0
 }
 fn ProductListing__init_1(this: int, p_searchRequest: int): int {
-    var l_searchRequest: int = p_searchRequest
+    jr_fenter3(0, 2, 0)
+    jr_lhold(0, this)
+    var l_searchRequest: int = jr_lhold(1, p_searchRequest)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     ProductListing__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         ProductListing__uset_searchRequest(this, l_searchRequest)
         ProductListing__uset_storeFronts(this, StoreFrontsEntity__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ProductListing__uset_staticPages(this, StaticPagesEntity__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         ProductListing__uset_inventory(this, InventoryEntity__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ProductListing__new_1(p_searchRequest: int): int {
     ProductListing__clinit()
@@ -78,39 +89,42 @@ fn ProductListing__new_1(p_searchRequest: int): int {
     return this
 }
 fn ProductListing__m_getHashSet_1__pO__xStoreFrontInterface(this: int, p_storeFront: int): int {
-    var l_storeFront: int = p_storeFront
-        var l_inventoryColumnUtil: int = InventoryColumnUtil__s_getInstance_0()
+    jr_fenter2(1, 9)
+    jr_lhold(1, this)
+    var l_storeFront: int = jr_lhold(2, p_storeFront)
+        var l_inventoryColumnUtil: int = jr_lset(3, InventoryColumnUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keywords: int = jm_getColumnWhereLike_3__hOSS(l_inventoryColumnUtil, ProductListing__uget_inventory(this), jm_getCategoryPath_0(l_storeFront), jgetf_KEYWORDS(ProductListing__uget_basicItemData(this)))
+        var l_keywords: int = jr_lset(4, jm_getColumnWhereLike_3__hOSS(l_inventoryColumnUtil, jr_tmp(ProductListing__uget_inventory(this)), jm_getCategoryPath_0(l_storeFront), jgetf_KEYWORDS(ProductListing__uget_basicItemData(this))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_subStoreVector: int = jm_getSubStores_0(l_storeFront)
+        var l_subStoreVector: int = jr_lset(5, jm_getSubStores_0(l_storeFront))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_subStoreVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N79495: bool = true
+            var jfirst_N79536: bool = true
             for true {
-                if (!jfirst_N79495) {
+                if (!jfirst_N79536) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N79495 = false
+                jfirst_N79536 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_subStore: int = jm_get_1__hI(l_subStoreVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_subStore: int = jr_lset(6, jm_get_1__hI(l_subStoreVector, l_index))
             if (jexc != 0) {
     break
     }
-            var l_substoreKeywords: int = jm_getColumnWhereLike_3__hOSS(l_inventoryColumnUtil, ProductListing__uget_inventory(this), jr_concat(jgetf_SEPARATOR(AbPathData__s_getInstance_0()), l_subStore), jgetf_CATEGORY(ProductListing__uget_basicItemData(this)))
+            var l_substoreKeywords: int = jr_lset(7, jm_getColumnWhereLike_3__hOSS(l_inventoryColumnUtil, jr_tmp(ProductListing__uget_inventory(this)), jr_concat(jgetf_SEPARATOR(AbPathData__s_getInstance_0()), l_subStore), jgetf_CATEGORY(ProductListing__uget_basicItemData(this))))
             if (jexc != 0) {
     break
     }
@@ -121,156 +135,161 @@ fn ProductListing__m_getHashSet_1__pO__xStoreFrontInterface(this: int, p_storeFr
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_uniqueTokens: int = UniqueTokens__new_0()
+        var l_uniqueTokens: int = jr_hold(0, UniqueTokens__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keywordHashSet: int = jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO__xBasicArrayList(l_uniqueTokens, l_keywords)
+        var l_keywordHashSet: int = jr_lset(8, jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO__xBasicArrayList(l_uniqueTokens, l_keywords))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return l_keywordHashSet
+        return jr_fret(l_keywordHashSet)
 }
 fn ProductListing__m_savePage_2__pSS(this: int, p_file: int, p_data: int): int {
-    var l_file: int = p_file
-    var l_data: int = p_data
-        if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+    jr_fenter2(0, 5)
+    jr_lhold(0, this)
+    var l_file: int = jr_lhold(1, p_file)
+    var l_data: int = jr_lhold(2, p_data)
+        if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
             jm_putF_3__hSOS(ProductListing__uget_logUtil(this), jr_concat(jr_str("Creating File: "), l_file), this, jr_str("generateAll()"))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_newFile: int = AbFile__s_createAbFile_1__hS(l_file)
+        var l_newFile: int = jr_lset(3, AbFile__s_createAbFile_1__hS(l_file))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_exists_0(l_newFile)) && jexc == 0 {
             jm_delete_0(l_newFile)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_createNewFile_0(l_newFile)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jm_exists_0(l_newFile)) && jexc == 0 {
-            var l_idOutData: int = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
+            var l_idOutData: int = jr_lset(4, jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_writeBytes_1__hS(l_idOutData, l_data)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_flush_0(l_idOutData)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_idOutData)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(ProductListing__uget_logUtil(this), jr_concat(jr_str("Wrote Total Bytes: "), jr_strOfLong(jm_length_0(l_newFile))), this, jr_str("generateAll()"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(jr_tmp(ProductListing__uget_logUtil(this)), jr_concatF(jr_str("Wrote Total Bytes: "), jr_strOfLong(jm_length_0(l_newFile)), 0, 1), this, jr_str("generateAll()"))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else if jexc == 0 {
             jthrow(Exception__new_1(jr_concat(jr_str("Could Not Create: "), l_file)))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath(this: int, p_keywordData: int, p_keywordFilenameHashMap: int, p_vector: int, p_staticPath: int): int {
-    var l_keywordData: int = p_keywordData
-    var l_keywordFilenameHashMap: int = p_keywordFilenameHashMap
-    var l_vector: int = p_vector
-    var l_staticPath: int = p_staticPath
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 14)
+    jr_lhold(1, this)
+    var l_keywordData: int = jr_lhold(2, p_keywordData)
+    var l_keywordFilenameHashMap: int = jr_lhold(3, p_keywordFilenameHashMap)
+    var l_vector: int = jr_lhold(4, p_vector)
+    var l_staticPath: int = jr_lhold(5, p_staticPath)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_hashMap: int = SpecialCharacterUtil__s_getHashMap_0()
+        var l_hashMap: int = jr_lset(6, SpecialCharacterUtil__s_getHashMap_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        jm_put_2__hSS(l_hashMap, jgetf_SPACE(CommonSeps__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+        jm_put_2__hSS(l_hashMap, jr_tmp(jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_pageName: int = jm_all_1__hS(Replace__new_1(l_hashMap), l_keywordData)
+        var l_pageName: int = jr_lset(7, jm_all_1__hS(Replace__new_1(l_hashMap), l_keywordData))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_searchParams: int = jm_getParams_0(ProductListing__uget_searchRequest(this))
+        var l_searchParams: int = jr_lset(8, jm_getParams_0(ProductListing__uget_searchRequest(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_add_2__hSS(l_searchParams, jgetf_KEYWORDS(ProductListing__uget_basicItemData(this)), l_keywordData)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setStartPage_1__hS(l_searchParams, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setParams_1__hO__xSearchParams(ProductListing__uget_searchRequest(this), l_searchParams)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setFileBaseName_1__hS(ProductListing__uget_searchRequest(this), l_pageName)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_abeClientInformation: int = ServiceClientInformationInterfaceFactory__s_getInstance_0()
+        var l_abeClientInformation: int = jr_lset(9, ServiceClientInformationInterfaceFactory__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_inventorySearchUtil: int = InventorySearchUtil__s_getInstance_0()
+        var l_inventorySearchUtil: int = jr_lset(10, InventorySearchUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_productListingPages: int = jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, ProductListing__uget_searchRequest(this), l_vector)
+        var l_productListingPages: int = jr_lset(11, jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, ProductListing__uget_searchRequest(this), l_vector))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N81259: bool = true
+            var jfirst_N81358: bool = true
             for true {
-                if (!jfirst_N81259) {
+                if (!jfirst_N81358) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N81259 = false
+                jfirst_N81358 = false
                 if (!jt(jb(l_index < jr_alen(l_productListingPages))) || jexc != 0) {
                     break
                 }
+            if jpendN > 0 { jr_safe() }
             if jt(jb(jr_aget(l_productListingPages, l_index) == 0)) && jexc == 0 {
                 break
             }
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
-                jm_putF_3__hSOS(ProductListing__uget_logUtil(this), jr_concat(jr_str("Saving Listing: "), jr_strOfLong(l_index)), this, jr_str("generateAll()"))
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+                jm_putF_3__hSOS(ProductListing__uget_logUtil(this), jr_concatF(jr_str("Saving Listing: "), jr_strOfLong(l_index), 0, 1), this, jr_str("generateAll()"))
                 if (jexc != 0) {
     break
     }
@@ -278,12 +297,12 @@ fn ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath(this
             if (jexc != 0) {
     break
     }
-            var l_indexStr: int = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            var l_indexStr: int = jr_lset(12, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
             if jt(jb(l_index > 0)) {
-                l_indexStr = jm_toString_0(Integer__new_1(l_index))
+                l_indexStr = jr_lset(12, jm_toString_0(Integer__new_1(l_index)))
                 if (jexc != 0) {
     break
     }
@@ -316,7 +335,7 @@ fn ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath(this
             if (jexc != 0) {
     break
     }
-            var l_file: int = jm_toString_0(l_stringBuffer)
+            var l_file: int = jr_lset(13, jm_toString_0(l_stringBuffer))
             if (jexc != 0) {
     break
     }
@@ -336,45 +355,48 @@ fn ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath(this
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap(this: int, p_storeFront: int, p_keywordFilenameHashMap: int): int {
-    var l_storeFront: int = p_storeFront
-    var l_keywordFilenameHashMap: int = p_keywordFilenameHashMap
-        var l_keywordHashSet: int = jm_keySet_0(l_keywordFilenameHashMap)
+    jr_fenter2(0, 8)
+    jr_lhold(0, this)
+    var l_storeFront: int = jr_lhold(1, p_storeFront)
+    var l_keywordFilenameHashMap: int = jr_lhold(2, p_keywordFilenameHashMap)
+        var l_keywordHashSet: int = jr_lset(3, jm_keySet_0(l_keywordFilenameHashMap))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keywordArray: int = jm_toArray_0(l_keywordHashSet)
+        var l_keywordArray: int = jr_lset(4, jm_toArray_0(l_keywordHashSet))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jr_alen(l_keywordArray)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N82383: bool = true
+            var jfirst_N82510: bool = true
             for true {
-                if (!jfirst_N82383) {
+                if (!jfirst_N82510) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N82383 = false
+                jfirst_N82510 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_insertVector: int = BasicArrayListD__new_0()
+            if jpendN > 0 { jr_safe() }
+            var l_insertVector: int = jr_lset(5, BasicArrayListD__new_0())
             if (jexc != 0) {
     break
     }
-            var l_keywordData: int = jr_aget(l_keywordArray, l_index)
+            var l_keywordData: int = jr_lset(6, jr_aget(l_keywordArray, l_index))
             if (jexc != 0) {
     break
     }
-            var l_fileName: int = jm_get_1__hS(l_keywordFilenameHashMap, l_keywordData)
+            var l_fileName: int = jr_lset(7, jm_get_1__hS(l_keywordFilenameHashMap, l_keywordData))
             if (jexc != 0) {
     break
     }
@@ -397,18 +419,20 @@ fn ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_Ha
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ProductListing__m_generateAll_0(this: int): int {
-        var jret_N82834: int = 0
+    jr_fenter2(1, 11)
+    jr_lhold(1, this)
+        var jret_N82976: int = 0
         for true {
-            var l_storeFront: int = jm_getStoreFront_0(ProductListing__uget_searchRequest(this))
+            var l_storeFront: int = jr_lset(2, jm_getStoreFront_0(ProductListing__uget_searchRequest(this)))
             if (jexc != 0) {
     break
     }
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
@@ -428,11 +452,11 @@ fn ProductListing__m_generateAll_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_staticPath: int = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            var l_staticPath: int = jr_lset(3, AbPath__new_2(jr_tmp(jm_toString_0(l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
             if (jexc != 0) {
     break
     }
-            if jt(jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
+            if jt(jm_contains_1__hU(jr_tmp(LogConfigTypes__sget_LOGGING()), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0()))) && jexc == 0 {
                 jm_putF_3__hSOS(ProductListing__uget_logUtil(this), jr_concat(jr_str("Store Static Pages Path: "), jr_strOf(l_staticPath)), this, jr_str("generateAll()"))
                 if (jexc != 0) {
     break
@@ -441,11 +465,11 @@ fn ProductListing__m_generateAll_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_keywordHashSet: int = jm_getHashSet_1__hO__xStoreFrontInterface(this, l_storeFront)
+            var l_keywordHashSet: int = jr_lset(4, jm_getHashSet_1__hO__xStoreFrontInterface(this, l_storeFront))
             if (jexc != 0) {
     break
     }
-            var l_keywordArray: int = jm_toArray_0(l_keywordHashSet)
+            var l_keywordArray: int = jr_lset(5, jm_toArray_0(l_keywordHashSet))
             if (jexc != 0) {
     break
     }
@@ -453,7 +477,7 @@ fn ProductListing__m_generateAll_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            var l_keywordFilenameHashMap: int = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            var l_keywordFilenameHashMap: int = jr_lset(6, jm_createHashMap_0(StdUtil__s_getInstance_0()))
             if (jexc != 0) {
     break
     }
@@ -474,32 +498,33 @@ fn ProductListing__m_generateAll_0(this: int): int {
                 if (jexc != 0) {
     break
     }
-                jret_N82834 = jm_toString_0(l_stringBuffer)
+                jret_N82976 = jm_toString_0(l_stringBuffer)
                 if (jexc == 0) {
     jexc = -1
     }
                 break
             }
-            var l_inventorySearchUtil: int = InventorySearchUtil__s_getInstance_0()
+            var l_inventorySearchUtil: int = jr_lset(7, InventorySearchUtil__s_getInstance_0())
             if (jexc != 0) {
     break
     }
-            var l_vector: int = jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, ProductListing__uget_searchRequest(this))
+            var l_vector: int = jr_lset(8, jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, ProductListing__uget_searchRequest(this)))
             if (jexc != 0) {
     break
     }
             {
                 var l_index: int = 0
-                var jfirst_N83840: bool = true
+                var jfirst_N84011: bool = true
                 for true {
-                    if (!jfirst_N83840) {
+                    if (!jfirst_N84011) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N83840 = false
+                    jfirst_N84011 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
-                var l_keywordData: int = jr_aget(l_keywordArray, l_index)
+                if jpendN > 0 { jr_safe() }
+                var l_keywordData: int = jr_lset(9, jr_cast(jr_aget(l_keywordArray, l_index), jccid_String))
                 if (jexc != 0) {
     break
     }
@@ -545,40 +570,41 @@ fn ProductListing__m_generateAll_0(this: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N82834 = jm_toString_0(l_stringBuffer)
+            jret_N82976 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(10)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N82834
+    return jr_fret(jret_N82976)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn ProductListing__m_generateAll_1__pS(this: int, p_storeName: int): int {
-    var l_storeName: int = p_storeName
-        var jret_N84426: int = 0
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+    var l_storeName: int = jr_lhold(2, p_storeName)
+        var jret_N84619: int = 0
         for true {
-            var l_stringBuffer: int = StringMaker__new_0()
+            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
             if (jexc != 0) {
     break
     }
             if jt(jb(l_storeName != 0)) {
                 if jt(jb(jm_compareTo_1__hS(l_storeName, GLOBALS2__sget_GENERATEALLSTORES()) != 0)) && jexc == 0 {
-                    jm_setStoreFront_1__hU(ProductListing__uget_searchRequest(this), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this), l_storeName))
+                    jm_setStoreFront_1__hU(jr_tmp(ProductListing__uget_searchRequest(this)), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this), l_storeName))
                     if (jexc != 0) {
     break
     }
@@ -591,7 +617,7 @@ fn ProductListing__m_generateAll_1__pS(this: int, p_storeName: int): int {
     break
     }
                 } else if jexc == 0 {
-                    var l_storeFrontVector: int = jm_getStoreFrontNames_0(ProductListing__uget_storeFronts(this))
+                    var l_storeFrontVector: int = jr_lset(3, jm_getStoreFrontNames_0(ProductListing__uget_storeFronts(this)))
                     if (jexc != 0) {
     break
     }
@@ -601,20 +627,21 @@ fn ProductListing__m_generateAll_1__pS(this: int, p_storeName: int): int {
     }
                     {
                         var l_index: int = 0
-                        var jfirst_N84663: bool = true
+                        var jfirst_N84860: bool = true
                         for true {
-                            if (!jfirst_N84663) {
+                            if (!jfirst_N84860) {
                                 l_index = ji(l_index + 1)
                             }
-                            jfirst_N84663 = false
+                            jfirst_N84860 = false
                             if (!jt(jb(l_index < l_size))) {
                                 break
                             }
-                        l_storeName = jr_keep(jm_get_1__hI(l_storeFrontVector, l_index), l_storeName)
+                        if jpendN > 0 { jr_safe() }
+                        l_storeName = jr_keep(jr_cast(jm_get_1__hI(l_storeFrontVector, l_index), jccid_String), l_storeName)
                         if (jexc != 0) {
     break
     }
-                        jm_setStoreFront_1__hU(ProductListing__uget_searchRequest(this), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this), l_storeName))
+                        jm_setStoreFront_1__hU(jr_tmp(ProductListing__uget_searchRequest(this)), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this), l_storeName))
                         if (jexc != 0) {
     break
     }
@@ -636,7 +663,7 @@ fn ProductListing__m_generateAll_1__pS(this: int, p_storeName: int): int {
     break
     }
             } else {
-                jret_N84426 = jr_str("Generation Failed No Store Specified<br/>")
+                jret_N84619 = jr_str("Generation Failed No Store Specified<br/>")
                 if (jexc == 0) {
     jexc = -1
     }
@@ -646,27 +673,26 @@ fn ProductListing__m_generateAll_1__pS(this: int, p_storeName: int): int {
             if (jexc != 0) {
     break
     }
-            jret_N84426 = jm_toString_0(l_stringBuffer)
+            jret_N84619 = jm_toString_0(l_stringBuffer)
             if (jexc == 0) {
     jexc = -1
     }
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jexc
-            jexc = 0
+            var l_e: int = jr_catchTake(4)
             jthrow(l_e)
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
         if (jexc == -1) {
     jexc = 0
-    return jret_N84426
+    return jr_fret(jret_N84619)
     }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 

@@ -18,10 +18,18 @@
 var Capital__sinit: int = 0
 fn Capital__clinit(): int {
     if (Capital__sinit != 0) {
+        if (Capital__sinit == 2) {
+            return jr_noClassDef(jcid_Capital)
+        }
         return 0
     }
     Capital__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        Capital__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn Capital__initFields(this: int): int {

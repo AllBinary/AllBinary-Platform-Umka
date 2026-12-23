@@ -22,16 +22,24 @@ fn RectangleCollisionUtil__sget_instance(): int {
 }
 fn RectangleCollisionUtil__sset_instance(v: int): int {
     RectangleCollisionUtil__clinit()
-    RectangleCollisionUtil__sv_instance = v
+    RectangleCollisionUtil__sv_instance = jr_swap(RectangleCollisionUtil__sv_instance, v)
     return v
 }
 fn RectangleCollisionUtil__clinit(): int {
     if (RectangleCollisionUtil__sinit != 0) {
+        if (RectangleCollisionUtil__sinit == 2) {
+            return jr_noClassDef(jcid_RectangleCollisionUtil)
+        }
         return 0
     }
     RectangleCollisionUtil__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    RectangleCollisionUtil__sv_instance = RectangleCollisionUtil__new_0()
+    RectangleCollisionUtil__sv_instance = jr_swap(RectangleCollisionUtil__sv_instance, RectangleCollisionUtil__new_0())
+    if (jexc != 0 && jx0 == 0) {
+        RectangleCollisionUtil__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn RectangleCollisionUtil__initFields(this: int): int {

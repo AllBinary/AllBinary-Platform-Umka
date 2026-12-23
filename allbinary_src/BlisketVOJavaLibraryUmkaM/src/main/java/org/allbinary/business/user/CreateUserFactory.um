@@ -17,10 +17,18 @@
 var CreateUserFactory__sinit: int = 0
 fn CreateUserFactory__clinit(): int {
     if (CreateUserFactory__sinit != 0) {
+        if (CreateUserFactory__sinit == 2) {
+            return jr_noClassDef(jcid_CreateUserFactory)
+        }
         return 0
     }
     CreateUserFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        CreateUserFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn CreateUserFactory__initFields(this: int): int {
@@ -47,34 +55,35 @@ fn CreateUserFactory__new_0(): int {
     return this
 }
 fn CreateUserFactory__s_getInstance_1__pO(p_hashMap: int): int {
+    jr_fenter2(0, 3)
     CreateUserFactory__clinit()
-    var l_hashMap: int = p_hashMap
+    var l_hashMap: int = jr_lhold(0, p_hashMap)
         if jt(jb(l_hashMap != 0)) {
-            var l_roleString: int = jm_get_1__hS(l_hashMap, jm_toString_0(UserRoleData__sget_NAME()))
+            var l_roleString: int = jr_lset(1, jm_get_1__hS(l_hashMap, jm_toString_0(UserRoleData__sget_NAME())))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString))) && jexc == 0 {
-                var l_role: int = UserRoleB__s_getRole_1__hS(l_roleString)
+                var l_role: int = jr_lset(2, UserRoleB__s_getRole_1__hS(l_roleString))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-                return jm_getInstance_1__hO__xHashMap(jm_getUserFactory_0(l_role), l_hashMap)
+                return jr_fret(jm_getInstance_1__hO__xHashMap(jm_getUserFactory_0(l_role), l_hashMap))
             } else if jexc == 0 {
                 jthrow(Exception__new_1(jr_str("No Role Specified")))
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         } else {
             jthrow(Exception__new_1(jr_str("Null HashMap")))
             if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         }
-    return 0
+    return jr_fret(0)
 }
 

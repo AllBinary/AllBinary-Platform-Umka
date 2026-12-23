@@ -22,16 +22,24 @@ fn GlobalsData__sget_NAME(): int {
 }
 fn GlobalsData__sset_NAME(v: int): int {
     GlobalsData__clinit()
-    GlobalsData__sv_NAME = v
+    GlobalsData__sv_NAME = jr_swap(GlobalsData__sv_NAME, v)
     return v
 }
 fn GlobalsData__clinit(): int {
     if (GlobalsData__sinit != 0) {
+        if (GlobalsData__sinit == 2) {
+            return jr_noClassDef(jcid_GlobalsData)
+        }
         return 0
     }
     GlobalsData__sinit = 1
+    jx0 := jexc
     Object__clinit()
-    GlobalsData__sv_NAME = jr_str("GLOBALS_NAME")
+    GlobalsData__sv_NAME = jr_swap(GlobalsData__sv_NAME, jr_str("GLOBALS_NAME"))
+    if (jexc != 0 && jx0 == 0) {
+        GlobalsData__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn GlobalsData__initFields(this: int): int {

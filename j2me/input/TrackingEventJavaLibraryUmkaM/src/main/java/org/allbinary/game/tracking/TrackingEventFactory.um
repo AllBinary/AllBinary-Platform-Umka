@@ -17,10 +17,18 @@
 var TrackingEventFactory__sinit: int = 0
 fn TrackingEventFactory__clinit(): int {
     if (TrackingEventFactory__sinit != 0) {
+        if (TrackingEventFactory__sinit == 2) {
+            return jr_noClassDef(jcid_TrackingEventFactory)
+        }
         return 0
     }
     TrackingEventFactory__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        TrackingEventFactory__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn TrackingEventFactory__initFields(this: int): int {
@@ -47,6 +55,8 @@ fn TrackingEventFactory__new_0(): int {
     return this
 }
 fn TrackingEventFactory__m_getInstance_0(this: int): int {
-        return TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0())
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0()))
 }
 

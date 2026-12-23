@@ -15,101 +15,113 @@
 
 // jclass AbeClientLicense extends Object implements AbeLicenseInterface
 // jfield AbeClientLicense hashtable id servers special licenseType
+// jfieldref AbeClientLicense hashtable id servers special licenseType
 var AbeClientLicense__sinit: int = 0
 fn AbeClientLicense__clinit(): int {
     if (AbeClientLicense__sinit != 0) {
+        if (AbeClientLicense__sinit == 2) {
+            return jr_noClassDef(jcid_AbeClientLicense)
+        }
         return 0
     }
     AbeClientLicense__sinit = 1
+    jx0 := jexc
     Object__clinit()
+    if (jexc != 0 && jx0 == 0) {
+        AbeClientLicense__sinit = 2
+        return jr_clinitFail()
+    }
     return 0
 }
 fn AbeClientLicense__initFields(this: int): int {
     return 0
 }
 fn AbeClientLicense__init_1(this: int, p_hashtable: int): int {
-    var l_hashtable: int = p_hashtable
+    jr_fenter3(0, 7, 0)
+    jr_lhold(0, this)
+    var l_hashtable: int = jr_lhold(1, p_hashtable)
     Object__init_0(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
     AbeClientLicense__initFields(this)
     if (jexc != 0) {
-        return 0
+        return jr_fret(0)
     }
         AbeClientLicense__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_abeClientInformationData: int = AbeClientInformationData__s_getInstance_0()
+        var l_abeClientInformationData: int = jr_lset(2, AbeClientInformationData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_keyValue: int = jm_get_1__hS(l_hashtable, jgetf_KEY(l_abeClientInformationData))
+        var l_keyValue: int = jr_lset(3, jm_get_1__hS(l_hashtable, jgetf_KEY(l_abeClientInformationData)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(l_keyValue != 0)) {
             if jt(jb(jisa(jclass(l_keyValue), jcid_String))) {
                 jm_put_2__hSO__xString_Any(AbeClientLicense__uget_hashtable(this), jgetf_KEY(l_abeClientInformationData), l_keyValue)
                 if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
             }
         }
         AbeClientLicense__uset_id(this, jm_get_1__hS(l_hashtable, jgetf_LICENSEID(l_abeClientInformationData)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_vector: int = jm_get_1__hS(l_hashtable, jgetf_LICENSESERVERS(l_abeClientInformationData))
+        var l_vector: int = jr_lset(4, jm_get_1__hS(l_hashtable, jgetf_LICENSESERVERS(l_abeClientInformationData)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbeClientLicense__uset_servers(this, BasicArrayListD__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_vector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N69179: bool = true
+            var jfirst_N69219: bool = true
             for true {
-                if (!jfirst_N69179) {
+                if (!jfirst_N69219) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N69179 = false
+                jfirst_N69219 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            jm_add_1__hU(AbeClientLicense__uget_servers(this), jm_get_1__hI(l_vector, l_index))
+            if jpendN > 0 { jr_safe() }
+            jm_add_1__hU(jr_tmp(AbeClientLicense__uget_servers(this)), jm_get_1__hI(l_vector, l_index))
             if (jexc != 0) {
     break
     }
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_stringUtil: int = StringUtil__s_getInstance_0()
+        var l_stringUtil: int = jr_lset(5, StringUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_setSpecial_1__hS(this, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashtable, jgetf_SPECIAL(l_abeClientInformationData))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_licenseTypeString: int = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashtable, jgetf_LICENSE_TYPE(l_abeClientInformationData)))
+        var l_licenseTypeString: int = jr_lset(6, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_hashtable, jgetf_LICENSE_TYPE(l_abeClientInformationData))))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         AbeClientLicense__uset_licenseType(this, jm_getInstance_1__hS(LicenseTypeFactory__s_getInstance_0(), l_licenseTypeString))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeClientLicense__new_1(p_hashtable: int): int {
     AbeClientLicense__clinit()
@@ -121,28 +133,33 @@ fn AbeClientLicense__new_1(p_hashtable: int): int {
     return this
 }
 fn AbeClientLicense__s_hasRequiredKeys_1__pO(p_resultHashtable: int): int {
+    jr_fenter2(0, 2)
     AbeClientLicense__clinit()
-    var l_resultHashtable: int = p_resultHashtable
-        var l_abeClientInformationData: int = AbeClientInformationData__s_getInstance_0()
+    var l_resultHashtable: int = jr_lhold(0, p_resultHashtable)
+        var l_abeClientInformationData: int = jr_lset(1, AbeClientInformationData__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jb(jt(jb(jt(jb(jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSEID(l_abeClientInformationData))) && jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSESERVERS(l_abeClientInformationData))))) && jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_KEY(l_abeClientInformationData))))) && jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSE_TYPE(l_abeClientInformationData))))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         } else if jexc == 0 {
-            return 0
+            return jr_fret(0)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-    return 0
+    return jr_fret(0)
 }
 fn AbeClientLicense__m_hasKey_0(this: int): int {
-        return jm_isValid_0(this)
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        return jr_fret(jm_isValid_0(this))
 }
 fn AbeClientLicense__m_getKey_1__pS(this: int, p_keyName: int): int {
-    var l_keyName: int = p_keyName
-        return jm_get_1__hS(AbeClientLicense__uget_hashtable(this), l_keyName)
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+    var l_keyName: int = jr_lhold(1, p_keyName)
+        return jr_fret(jm_get_1__hS(AbeClientLicense__uget_hashtable(this), l_keyName))
 }
 fn AbeClientLicense__m_getLicenseId_0(this: int): int {
         return AbeClientLicense__uget_id(this)
@@ -151,80 +168,85 @@ fn AbeClientLicense__m_getServers_0(this: int): int {
         return AbeClientLicense__uget_servers(this)
 }
 fn AbeClientLicense__m_isValid_0(this: int): int {
-        var l_stringValidationUtil: int = StringValidationUtil__s_getInstance_0()
+    jr_fenter2(0, 2)
+    jr_lhold(0, this)
+        var l_stringValidationUtil: int = jr_lset(1, StringValidationUtil__s_getInstance_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         if jt(jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getKey_1__hS(this, jgetf_KEY(AbeClientInformationData__s_getInstance_0()))))) && jexc == 0 {
-            return 1
+            return jr_fret(1)
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return 0
+        return jr_fret(0)
 }
 fn AbeClientLicense__m_toString_0(this: int): int {
-        var l_stringBuffer: int = StringMaker__new_0()
+    jr_fenter2(1, 5)
+    jr_lhold(1, this)
+        var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_BREAK: int = jr_str("<br/>")
+        var l_BREAK: int = jr_lset(2, jr_str("<br/>"))
         jm_append_1__hS(l_stringBuffer, jr_str("License Id: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_getLicenseId_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_BREAK)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Is Valid: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_appendboolean_1__hZ(l_stringBuffer, jm_isValid_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_BREAK)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jr_str("Keys: "))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, jm_toString_0(AbeClientLicense__uget_hashtable(this)))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         jm_append_1__hS(l_stringBuffer, l_BREAK)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        var l_serverVector: int = jm_getServers_0(this)
+        var l_serverVector: int = jr_lset(3, jm_getServers_0(this))
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         var l_size: int = jm_size_0(l_serverVector)
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
         {
             var l_index: int = 0
-            var jfirst_N70835: bool = true
+            var jfirst_N70932: bool = true
             for true {
-                if (!jfirst_N70835) {
+                if (!jfirst_N70932) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70835 = false
+                jfirst_N70932 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
-            var l_nextServerString: int = jm_get_1__hI(l_serverVector, l_index)
+            if jpendN > 0 { jr_safe() }
+            var l_nextServerString: int = jr_lset(4, jm_get_1__hI(l_serverVector, l_index))
             if (jexc != 0) {
     break
     }
@@ -243,9 +265,9 @@ fn AbeClientLicense__m_toString_0(this: int): int {
             }
         }
         if (jexc != 0) {
-    return 0
+    return jr_fret(0)
     }
-        return jm_toString_0(l_stringBuffer)
+        return jr_fret(jm_toString_0(l_stringBuffer))
 }
 fn AbeClientLicense__m_setSpecial_1__pS(this: int, p_special: int): int {
     var l_special: int = p_special
