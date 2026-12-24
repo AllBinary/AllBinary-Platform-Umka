@@ -61,13 +61,14 @@ fi
 # A file more dependency modules have (Umka integration s13, 2026-12-23, coordinator decisions after the J2MEUtil finding):
 # the copy Java loads. 1) The JAVA module's class path order: java-classpath-order.txt next to this script (artifactIds,
 # from mvn dependency:build-classpath on the Java module, written by umkaint/javacp13.sh), a copy of module <a>Umka ranked
-# by <a>'s position. 2) Copies of modules the Java class path does not have (Umka-only dependencies) after those, in the
-# Umka module's own Maven class path order (dependency:build-classpath, execution umka-classpath,
-# target/umka-classpath.txt, same filters as the unpack; each jar carries its files under META-INF/umka/modules/<artifactId>,
-# so an entry's artifactId ranks the copies: a jar by its file name without -<version>.jar, a classes folder by its
-# modules/<artifactId> folder). Every pick that differs from the old rule (not a No*/Null*/None* stub, else more functions)
-# is logged ("Umka duplicate pick differs from the old rule"). A copy neither order ranks, or a missing order file when the
-# project has a duplicate, is logged as "Umka duplicate fallback:" and fails the project (0 required; no silent fallback).
+# by <a>'s position (Java X also ranks the polyglot fork X-for-polyglotUmka). 2) When the Java class path has NONE of the
+# modules (copies only from dependencies the Umka pom adds), the superset copy by the old rule (not a No*/Null*/None* stub,
+# else more functions), logged "by language-only: superset rule" (coordinator 12-24: the Java module that needs the class
+# depends on the full copy). The Umka Maven class path (dependency:build-classpath, execution umka-classpath,
+# target/umka-classpath.txt) is read and its size logged only. Every pick that differs from the old rule is logged
+# ("Umka duplicate pick differs from the old rule"). A missing java-classpath-order.txt when the project has a duplicate is
+# logged as "Umka duplicate fallback:" and fails the project (0 required; no silent fallback). Members only a dropped copy
+# has become NoSuchMethodError/NoSuchFieldError stubs in UmkaProgramGenerator (umka-dropped-members.txt).
 classpath_file="$(dirname "$object_dir")/umka-classpath.txt"
 java_order_file="$(dirname "$0")/java-classpath-order.txt"
 dropped_file="$object_dir/umka-dropped-members.txt"
@@ -193,20 +194,15 @@ if [ -d "$dependency_dir/modules" ]; then
                 }
             }
             print "Umka duplicate fallback: $relative: no java class path order file\n" if !$javafile;
-            print "Umka duplicate fallback: $relative: no umka class path file\n" if !$umkafile;
-            # Java order first, then Umka-only modules in Umka Maven order
-            my %key;
-            for my $module (@list) {
-                if (exists $javarank{$module}) { $key{$module} = $javarank{$module}; }
-                elsif (exists $rank{$module}) { $key{$module} = 1000000 + $rank{$module}; }
-            }
-            my @ranked = sort { $key{$a} <=> $key{$b} } grep { exists $key{$_} } @list;
-            my @unranked = grep { !exists $key{$_} } @list;
-            print "Umka duplicate fallback: $relative: on neither class path: @unranked\n" if @unranked;
+            # Java order when the Java class path has one of the modules; when it has none (the copies come only from
+            # dependencies the Umka pom adds), the superset copy (old rule: not a No*/Null*/None* stub, else more
+            # functions): in Java the module that needs the class depends on the full copy (coordinator 12-24, after
+            # f7rootb TouchButton). The Umka Maven order (umka-classpath.txt) is only logged.
+            my @ranked = sort { $javarank{$a} <=> $javarank{$b} } grep { exists $javarank{$_} } @list;
             my $best = @ranked ? $ranked[0] : $old;
-            my $by = exists $javarank{$best} ? "java" : (exists $rank{$best} ? "umka" : "old rule");
-            print "Umka duplicate file $relative: using $best (of @list) by $by class path\n";
-            print "Umka duplicate pick differs from the old rule: $relative: class path $best ($by), old rule $old\n" if $best ne $old;
+            my $by = @ranked ? "java class path" : "language-only: superset rule";
+            print "Umka duplicate file $relative: using $best (of @list) by $by\n";
+            print "Umka duplicate pick differs from the old rule: $relative: class path $best (java), old rule $old\n" if $best ne $old;
             system("cp", "$modules/$best/$relative", "$target/$relative");
             my %used = defined_members("$modules/$best/$relative");
             for my $module (grep { $_ ne $best } @list) {
