@@ -58,12 +58,101 @@ cp -R "$runtime_dir/." "$tree/"
 if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$tree/"
 fi
-# A file more dependency modules have: the one of a module that is not a No*/Null*/None* stub, else the one with more
-# functions (a superset satisfies code written against the smaller one)
+# A file more dependency modules have (Umka integration s13, 2026-12-23, coordinator decisions after the J2MEUtil finding):
+# the copy Java loads. 1) The JAVA module's class path order: java-classpath-order.txt next to this script (artifactIds,
+# from mvn dependency:build-classpath on the Java module, written by umkaint/javacp13.sh), a copy of module <a>Umka ranked
+# by <a>'s position. 2) Copies of modules the Java class path does not have (Umka-only dependencies) after those, in the
+# Umka module's own Maven class path order (dependency:build-classpath, execution umka-classpath,
+# target/umka-classpath.txt, same filters as the unpack; each jar carries its files under META-INF/umka/modules/<artifactId>,
+# so an entry's artifactId ranks the copies: a jar by its file name without -<version>.jar, a classes folder by its
+# modules/<artifactId> folder). Every pick that differs from the old rule (not a No*/Null*/None* stub, else more functions)
+# is logged ("Umka duplicate pick differs from the old rule"). A copy neither order ranks, or a missing order file when the
+# project has a duplicate, is logged as "Umka duplicate fallback:" and fails the project (0 required; no silent fallback).
+classpath_file="$(dirname "$object_dir")/umka-classpath.txt"
+java_order_file="$(dirname "$0")/java-classpath-order.txt"
+dropped_file="$object_dir/umka-dropped-members.txt"
+: > "$dropped_file"
+duplicates=""
 if [ -d "$dependency_dir/modules" ]; then
-    perl -e '
+    duplicates="$(perl -e '
         use strict;
-        my ($modules, $target) = @ARGV;
+        my ($modules, $target, $classpath, $javaorder, $droppedfile) = @ARGV;
+        # the members (functions fn Class__member, fields of // jfield lines) a dropped copy has and the used copy lacks:
+        # UmkaProgramGenerator makes them NoSuchMethodError/NoSuchFieldError stubs instead of failing (UMKA_DROPPED_MEMBERS)
+        my %dropped;
+        sub defined_members {
+            my ($file) = @_;
+            my %members;
+            open(my $in, "<", $file) or return %members;
+            while (my $line = <$in>) {
+                if ($line =~ /^fn ([A-Za-z0-9_]+?)__([A-Za-z0-9_]+)\(/) { $members{"$1 $2"} = 1; }
+                elsif ($line =~ /^\/\/\s*jfield\s+([A-Za-z0-9_]+)\s+(.*)$/) {
+                    my $class = $1;
+                    $members{"$class field_$_"} = 1 for grep { $_ ne "" } split(/\s+/, $2);
+                }
+            }
+            close($in);
+            return %members;
+        }
+        my %rank;
+        my %javarank;
+        my $javafile = 0;
+        if (open(my $jo, "<", $javaorder)) {
+            $javafile = 1;
+            my $position = 0;
+            while (my $line = <$jo>) {
+                $line =~ s/[\r\n\s]//g;
+                next if $line eq "";
+                $javarank{$line . "Umka"} = $position unless exists $javarank{$line . "Umka"};
+                # the Umka poms use the polyglot fork X-for-polyglot where Java has the upstream X (microemu-midp,
+                # microemu-cldc): the fork copy stands at the place of X
+                $javarank{$line . "-for-polyglotUmka"} = $position unless exists $javarank{$line . "-for-polyglotUmka"};
+                $position++;
+            }
+            close($jo);
+            print "Umka java class path order: " . scalar(keys %javarank) . " artifacts\n";
+        } else {
+            print "Umka java class path order: no file $javaorder\n";
+        }
+        my $umkafile = 0;
+        if (open(my $cp, "<", $classpath)) {
+            $umkafile = 1;
+            local $/;
+            my $text = <$cp>;
+            close($cp);
+            $text =~ s/[\r\n]//g;
+            my $position = 0;
+            for my $entry (split(/;/, $text)) {
+                next if $entry eq "";
+                $entry =~ s/\\/\//g;
+                my @names;
+                if ($entry =~ /\.jar$/i) {
+                    my $base = $entry;
+                    $base =~ s/^.*\///;
+                    # the version: digits and dots, then an optional -QUALIFIER (1.0.0-SNAPSHOT, 2.0.2-SPECIAL-SNAPSHOT); an
+                    # artifactId part like -135Umka (microemu-jsr-135Umka-2.0.4.jar) is not a version
+                    push @names, $1 if $base =~ /^(.+?)-(\d[\d.]*(?:-[A-Za-z][A-Za-z0-9-]*)?)\.jar$/i;
+                } else {
+                    my $folder = $entry;
+                    if (!-d "$folder/META-INF/umka/modules") {
+                        # a G:/... folder seen by an MSYS (/g/...) or Cygwin (/cygdrive/g/...) perl
+                        my ($msys, $cygwin) = ($folder, $folder);
+                        $msys =~ s/^([A-Za-z]):/\/\l$1/;
+                        $cygwin =~ s/^([A-Za-z]):/\/cygdrive\/\l$1/;
+                        $folder = -d "$msys/META-INF/umka/modules" ? $msys : $cygwin;
+                    }
+                    if (opendir(my $md, "$folder/META-INF/umka/modules")) {
+                        push @names, grep { !/^\./ } readdir($md);
+                        closedir($md);
+                    }
+                }
+                for my $name (@names) { $rank{$name} = $position unless exists $rank{$name}; }
+                $position++;
+            }
+            print "Umka class path order: " . scalar(keys %rank) . " artifacts\n";
+        } else {
+            print "Umka class path order: no class path file $classpath\n";
+        }
         my %candidates;
         opendir(my $dir, $modules) or exit 0;
         my @names = sort grep { !/^\./ && -d "$modules/$_" } readdir($dir);
@@ -94,19 +183,48 @@ if [ -d "$dependency_dir/modules" ]; then
         for my $relative (sort keys %candidates) {
             my @list = @{$candidates{$relative}};
             next if @list < 2;
-            my $best = $list[0];
+            my $old = $list[0];
             for my $module (@list[1..$#list]) {
-                my ($a, $b) = (stub($best), stub($module));
+                my ($a, $b) = (stub($old), stub($module));
                 if ($a != $b) {
-                    $best = $module if $a;
-                } elsif (members("$modules/$module/$relative") > members("$modules/$best/$relative")) {
-                    $best = $module;
+                    $old = $module if $a;
+                } elsif (members("$modules/$module/$relative") > members("$modules/$old/$relative")) {
+                    $old = $module;
                 }
             }
-            print "Umka duplicate file $relative: using $best (of @list)\n";
+            print "Umka duplicate fallback: $relative: no java class path order file\n" if !$javafile;
+            print "Umka duplicate fallback: $relative: no umka class path file\n" if !$umkafile;
+            # Java order first, then Umka-only modules in Umka Maven order
+            my %key;
+            for my $module (@list) {
+                if (exists $javarank{$module}) { $key{$module} = $javarank{$module}; }
+                elsif (exists $rank{$module}) { $key{$module} = 1000000 + $rank{$module}; }
+            }
+            my @ranked = sort { $key{$a} <=> $key{$b} } grep { exists $key{$_} } @list;
+            my @unranked = grep { !exists $key{$_} } @list;
+            print "Umka duplicate fallback: $relative: on neither class path: @unranked\n" if @unranked;
+            my $best = @ranked ? $ranked[0] : $old;
+            my $by = exists $javarank{$best} ? "java" : (exists $rank{$best} ? "umka" : "old rule");
+            print "Umka duplicate file $relative: using $best (of @list) by $by class path\n";
+            print "Umka duplicate pick differs from the old rule: $relative: class path $best ($by), old rule $old\n" if $best ne $old;
             system("cp", "$modules/$best/$relative", "$target/$relative");
+            my %used = defined_members("$modules/$best/$relative");
+            for my $module (grep { $_ ne $best } @list) {
+                my %other = defined_members("$modules/$module/$relative");
+                for my $member (keys %other) { $dropped{$member} = 1 unless exists $used{$member}; }
+            }
         }
-    ' "$dependency_dir/modules" "$tree"
+        if (open(my $out, ">", $droppedfile)) {
+            print $out "$_\n" for sort keys %dropped;
+            close($out);
+        }
+        print "Umka duplicate dropped members: " . scalar(keys %dropped) . "\n";
+    ' "$dependency_dir/modules" "$tree" "$classpath_file" "$java_order_file" "$dropped_file")"
+    echo "$duplicates"
+    fallbacks="$(echo "$duplicates" | grep -c -E '^Umka duplicate fallback:')"
+    if [ "$fallbacks" != "0" ]; then
+        failed "$fallbacks dependency file copies chosen without the class path order"
+    fi
 fi
 cp -R "$source_dir/." "$tree/"
 echo "Umka files: $(find "$source_dir" -type f -name '*.um' | wc -l)"
@@ -117,7 +235,9 @@ short_tree="$(mktemp -d /tmp/umkaXXXXXX)"
 trap 'rm -rf "$short_tree"' EXIT
 cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
-generated="$(java "$generator" . jprogram.um -clinits)" || { echo "$generated"; failed "UmkaProgramGenerator failed"; }
+generated="$(UMKA_DROPPED_MEMBERS="$(cygpath -w "$dropped_file")" java "$generator" . jprogram.um -clinits)" || { echo "$generated"; failed "UmkaProgramGenerator failed"; }
+# Members only a dropped duplicate copy has, used by the program: NoSuchMethodError/NoSuchFieldError stubs (logged, counted)
+echo "Umka NoSuchMethodError stubs: $(echo "$generated" | grep -c -E '^Umka NoSuchMethodError stub:')"
 generated="${generated//$'\r'/}"
 echo "$generated" | grep -v 'same name interface'
 # The classes the program has, so an optional dependency adder adds only classes no file defines
