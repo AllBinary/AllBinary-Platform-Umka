@@ -17,6 +17,16 @@
 // jfield TextAnimation updateMyFontProcessor myFontProcessor textArrayP anchor fontHeight offsetY textChangeListener
 // jfieldref TextAnimation updateMyFontProcessor myFontProcessor textArrayP textChangeListener
 var TextAnimation__sinit: int = 0
+var TextAnimation__sv_fontTextureOffset: int = 0
+fn TextAnimation__sget_fontTextureOffset(): int {
+    TextAnimation__clinit()
+    return TextAnimation__sv_fontTextureOffset
+}
+fn TextAnimation__sset_fontTextureOffset(v: int): int {
+    TextAnimation__clinit()
+    TextAnimation__sv_fontTextureOffset = v
+    return v
+}
 fn TextAnimation__clinit(): int {
     if (TextAnimation__sinit != 0) {
         if (TextAnimation__sinit == 2) {
@@ -27,6 +37,7 @@ fn TextAnimation__clinit(): int {
     TextAnimation__sinit = 1
     jx0 := jexc
     IndexedAnimation__clinit()
+    TextAnimation__sv_fontTextureOffset = 1
     if (jexc != 0 && jx0 == 0) {
         TextAnimation__sinit = 2
         return jr_clinitFail()
@@ -62,6 +73,16 @@ fn TextAnimation__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
+    return 0
+}
+fn TextAnimation__s_isFontTextureOffset_0(): int {
+    TextAnimation__clinit()
+        return TextAnimation__sget_fontTextureOffset()
+}
+fn TextAnimation__s_setFontTextureOffset_1__pZ(p_fontTextureOffset: int): int {
+    TextAnimation__clinit()
+    var l_fontTextureOffset: int = p_fontTextureOffset
+        TextAnimation__sset_fontTextureOffset(l_fontTextureOffset)
     return 0
 }
 fn TextAnimation__init_2(this: int, p_text: int, p_animationBehavior: int): int {
@@ -105,7 +126,7 @@ fn TextAnimation__m_updateMeasurement_1__pO__xGraphics(this: int, p_graphics: in
     return jr_fret(0)
     }
         var l_adjustedFontHeight: int = jr_d2i(jd(-jf((jd(jf(jl2d(TextAnimation__uget_fontHeight(this))) * jf(jd(2.0)))))))
-        TextAnimation__uset_offsetY(this, ((jt(jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()))) ? l_adjustedFontHeight : 0))
+        TextAnimation__uset_offsetY(this, ((jt(jb(jt(TextAnimation__sget_fontTextureOffset()) && jt(jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()))))) ? l_adjustedFontHeight : 0))
         if (jexc != 0) {
     return jr_fret(0)
     }
@@ -158,12 +179,12 @@ fn TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int(this: int, p_grap
     }
         {
             var l_index: int = 0
-            var jfirst_N77511: bool = true
+            var jfirst_N77793: bool = true
             for true {
-                if (!jfirst_N77511) {
+                if (!jfirst_N77793) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N77511 = false
+                jfirst_N77793 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -244,12 +265,12 @@ fn TextAnimation__m_setText_1__pS(this: int, p_text: int): int {
     }
             {
                 var l_index: int = 0
-                var jfirst_N78661: bool = true
+                var jfirst_N78943: bool = true
                 for true {
-                    if (!jfirst_N78661) {
+                    if (!jfirst_N78943) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N78661 = false
+                    jfirst_N78943 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }

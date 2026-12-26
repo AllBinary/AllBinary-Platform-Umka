@@ -13,10 +13,19 @@
 // Generated Code Do Not Modify
 // jpackage org.allbinary.media.audio
 
-// jclass PCClipWavPlayer extends BasicPlayer implements LineListener
-// jfield PCClipWavPlayer logUtil audioInputStream clip
-// jfieldref PCClipWavPlayer logUtil audioInputStream clip
+// jclass PCClipWavPlayer extends BasicPlayer implements LineListener RateControl
+// jfield PCClipWavPlayer logUtil clip sourceFormat samples rate nextStartMicros request
+// jfieldref PCClipWavPlayer logUtil clip sourceFormat samples
 var PCClipWavPlayer__sinit: int = 0
+var PCClipWavPlayer__sv_NORMAL_RATE: int = 100000
+fn PCClipWavPlayer__sget_NORMAL_RATE(): int {
+    return PCClipWavPlayer__sv_NORMAL_RATE
+}
+fn PCClipWavPlayer__sset_NORMAL_RATE(v: int): int {
+    PCClipWavPlayer__clinit()
+    PCClipWavPlayer__sv_NORMAL_RATE = v
+    return v
+}
 fn PCClipWavPlayer__clinit(): int {
     if (PCClipWavPlayer__sinit != 0) {
         if (PCClipWavPlayer__sinit == 2) {
@@ -27,6 +36,7 @@ fn PCClipWavPlayer__clinit(): int {
     PCClipWavPlayer__sinit = 1
     jx0 := jexc
     BasicPlayer__clinit()
+    PCClipWavPlayer__sv_NORMAL_RATE = 100000
     if (jexc != 0 && jx0 == 0) {
         PCClipWavPlayer__sinit = 2
         return jr_clinitFail()
@@ -38,10 +48,63 @@ fn PCClipWavPlayer__initFields(this: int): int {
     if (jexc != 0) {
         return 0
     }
+    PCClipWavPlayer__uset_clip(this, NullClip__new_0())
+    if (jexc != 0) {
+        return 0
+    }
+    PCClipWavPlayer__uset_sourceFormat(this, NullAudioFormat__sget_NULL_AUDIO_FORMAT())
+    if (jexc != 0) {
+        return 0
+    }
+    PCClipWavPlayer__uset_samples(this, jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
+    if (jexc != 0) {
+        return 0
+    }
+    PCClipWavPlayer__uset_rate(this, PCClipWavPlayer__sget_NORMAL_RATE())
+    if (jexc != 0) {
+        return 0
+    }
     return 0
 }
+fn PCClipWavPlayer__m_getMediaTime_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        var l_position: int = jm_getMicrosecondPosition_0(PCClipWavPlayer__uget_clip(this))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_duration: int = jm_getMicrosecondLength_0(PCClipWavPlayer__uget_clip(this))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_offset: int = ((jt(jb(jt(jb(jm_getLoopCount_0(this) < 0)) && jt(jb(l_duration > 0))))) ? jlrem(l_position, l_duration) : l_position)
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        return jr_fret(Math__s_round_1(jd(jr_ddiv(jf(jd(jf(jl2d(l_offset)) * jf(jl2d(PCClipWavPlayer__uget_rate(this))))), jf(jl2d(PCClipWavPlayer__sget_NORMAL_RATE()))))))
+}
+fn PCClipWavPlayer__m_setMediaTime_1__pL(this: int, p_micros: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+    var l_micros: int = p_micros
+        var l_position: int = jr_lmax(0, jr_lmin(Math__s_round_1(jd(jr_ddiv(jf(jd(jf(jl2d(l_micros)) * jf(jl2d(PCClipWavPlayer__sget_NORMAL_RATE())))), jf(jl2d(PCClipWavPlayer__uget_rate(this)))))), jm_getMicrosecondLength_0(PCClipWavPlayer__uget_clip(this))))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_setMicrosecondPosition_1__hL(PCClipWavPlayer__uget_clip(this), l_position)
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        if jt(jnot(jm_isRunning_0(PCClipWavPlayer__uget_clip(this)))) && jexc == 0 {
+            PCClipWavPlayer__uset_nextStartMicros(this, l_position)
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        return jr_fret(jm_getMediaTime_0(this))
+}
 fn PCClipWavPlayer__init_1(this: int, p_inputStream: int): int {
-    jr_fenter3(0, 5, 0)
+    jr_fenter3(0, 9, 0)
     jr_lhold(0, this)
     var l_inputStream: int = jr_lhold(1, p_inputStream)
     BasicPlayer__init_0(this)
@@ -52,29 +115,91 @@ fn PCClipWavPlayer__init_1(this: int, p_inputStream: int): int {
     if (jexc != 0) {
         return jr_fret(0)
     }
-        var l_audioInputStream: int = jr_lset(2, AudioInputStream__new_3(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), NullAudioFormat__sget_NULL_AUDIO_FORMAT(), 0))
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        var l_clip: int = jr_lset(3, NullClip__new_0())
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
         for true {
-            l_audioInputStream = jr_lset(2, jr_keep(AudioSystem__s_getAudioInputStream_1__hO__xInputStream(l_inputStream), l_audioInputStream))
-            if (jexc != 0) {
-    break
-    }
-            l_clip = jr_lset(3, jr_keep(jm_create_1__hO__xAudioInputStream(this, l_audioInputStream), l_clip))
-            if (jexc != 0) {
-    break
-    }
-            if jt(jb(l_clip == 0)) {
-                jm_put_4__hSOSO(jr_tmp(PCClipWavPlayer__uget_logUtil(this)), jr_str("Clip was null"), this, jr_tmp(jgetf_CONSTRUCTOR(PCClipWavPlayer__uget_commonStrings(this))), Exception__new_0())
+            {
+                var l_audio: int = jr_lset(3, AudioSystem__s_getAudioInputStream_1__hO__xInputStream(l_inputStream))
                 if (jexc != 0) {
     break
     }
-                jthrow(RuntimeException__new_0())
+                var l_jtrP2: int = jr_lset(4, 0)
+                for true {
+                    PCClipWavPlayer__uset_sourceFormat(this, jm_getFormat_0(l_audio))
+                    if (jexc != 0) {
+    break
+    }
+                    var l_bytes: int = jr_lset(6, ByteArrayOutputStream__new_0())
+                    if (jexc != 0) {
+    break
+    }
+                    var l_buffer: int = jr_lset(7, jr_newArray(8192))
+                    if (jexc != 0) {
+    break
+    }
+                    var l_count: int = 0
+                    for jt(jb((jasg(&l_count, jm_read_1__hA__xbyteA(l_audio, l_buffer))) != (-1))) && jexc == 0 {
+                        if jpendN > 0 { jr_safe() }
+                        jm_write_3__hAII__xbyteA_int_int(l_bytes, l_buffer, 0, l_count)
+                        if (jexc != 0) {
+    break
+    }
+                    }
+                    if (jexc != 0) {
+    break
+    }
+                    PCClipWavPlayer__uset_samples(this, jm_toByteArray_0(l_bytes))
+                    if (jexc != 0) {
+    break
+    }
+                    PCClipWavPlayer__uset_clip(this, jm_open_1__hI(this, PCClipWavPlayer__sget_NORMAL_RATE()))
+                    if (jexc != 0) {
+    break
+    }
+                    break
+                }
+                if (jexc != 0 && (jr_catch(jcid_Throwable))) {
+                    var l_jtrT2: int = jr_catchTake(8)
+                    for true {
+                    l_jtrP2 = jr_lset(4, l_jtrT2)
+                    jthrow(l_jtrT2)
+                    if (jexc != 0) {
+    break
+    }
+                    break
+                    }
+                }
+                {
+                    var jsave_N84804: int = jexc
+                    jexc = 0
+                    if jt(jb(l_audio != 0)) {
+                        if jt(jb(l_jtrP2 != 0)) {
+                            for true {
+                                jm_close_0(l_audio)
+                                if (jexc != 0) {
+    break
+    }
+                                break
+                            }
+                            if (jexc != 0 && (jr_catch(jcid_Throwable))) {
+                                var l_jtrX2: int = jr_catchTake(5)
+                                jm_addSuppressed_1__hU(l_jtrP2, l_jtrX2)
+                                if (jexc != 0) {
+    break
+    }
+                            }
+                            if (jexc != 0) {
+    break
+    }
+                        } else {
+                            jm_close_0(l_audio)
+                            if (jexc != 0) {
+    break
+    }
+                        }
+                    }
+                    if (jexc == 0) {
+    jexc = jsave_N84804
+    }
+                }
                 if (jexc != 0) {
     break
     }
@@ -82,8 +207,8 @@ fn PCClipWavPlayer__init_1(this: int, p_inputStream: int): int {
             break
         }
         if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jr_catchTake(4)
-            jm_put_4__hSOSU(PCClipWavPlayer__uget_logUtil(this), jgetf_EXCEPTION(PCClipWavPlayer__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(PCClipWavPlayer__uget_commonStrings(this)), l_e)
+            var l_failure: int = jr_catchTake(2)
+            jm_put_4__hSOSU(PCClipWavPlayer__uget_logUtil(this), jgetf_EXCEPTION(PCClipWavPlayer__uget_commonStrings(this)), this, jgetf_CONSTRUCTOR(PCClipWavPlayer__uget_commonStrings(this)), l_failure)
             if (jexc != 0) {
     return jr_fret(0)
     }
@@ -91,8 +216,6 @@ fn PCClipWavPlayer__init_1(this: int, p_inputStream: int): int {
         if (jexc != 0) {
     return jr_fret(0)
     }
-        PCClipWavPlayer__uset_audioInputStream(this, l_audioInputStream)
-        PCClipWavPlayer__uset_clip(this, l_clip)
     return jr_fret(0)
 }
 fn PCClipWavPlayer__new_1(p_inputStream: int): int {
@@ -104,27 +227,250 @@ fn PCClipWavPlayer__new_1(p_inputStream: int): int {
     }
     return this
 }
-fn PCClipWavPlayer__m_close_0(this: int): int {
-    jr_fenter2(0, 1)
+fn PCClipWavPlayer__m_open_1__pI(this: int, p_newRate: int): int {
+    jr_fenter2(0, 10)
     jr_lhold(0, this)
-        jm_runTask_1__hO__xARunnable(jr_tmp(MusicThreadPool__s_getInstance_0()), PCClipWavPlayer_1__new_1(this))
+    var l_newRate: int = p_newRate
+        var l_frequency: int = jd2f(jd(jr_ddiv(jf(jd2f(jd(jf(jm_getSampleRate_0(PCClipWavPlayer__uget_sourceFormat(this))) * jf(jd2f(jl2d(l_newRate)))))), jf(jd2f(jl2d(PCClipWavPlayer__sget_NORMAL_RATE()))))))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_playback: int = jr_lset(1, AudioFormat__new_7(jr_tmp(jm_getEncoding_0(PCClipWavPlayer__uget_sourceFormat(this))), l_frequency, jm_getSampleSizeInBits_0(PCClipWavPlayer__uget_sourceFormat(this)), jm_getChannels_0(PCClipWavPlayer__uget_sourceFormat(this)), jm_getFrameSize_0(PCClipWavPlayer__uget_sourceFormat(this)), l_frequency, jm_isBigEndian_0(PCClipWavPlayer__uget_sourceFormat(this))))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_raw: int = jr_lset(2, AudioInputStream__new_3(ByteArrayInputStream__new_1(PCClipWavPlayer__uget_samples(this)), l_playback, jidiv(jr_alen(PCClipWavPlayer__uget_samples(this)), jm_getFrameSize_0(l_playback))))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_output: int = jr_lset(3, ((jt(jb(jt(jb(jm_getChannels_0(PCClipWavPlayer__uget_sourceFormat(this)) == 1)) && jt(jb(jm_getSampleSizeInBits_0(PCClipWavPlayer__uget_sourceFormat(this)) == 16))))) ? AudioFormat__new_7(jr_tmp(jm_getEncoding_0(PCClipWavPlayer__uget_sourceFormat(this))), jm_getSampleRate_0(PCClipWavPlayer__uget_sourceFormat(this)), 16, 2, 4, jm_getFrameRate_0(PCClipWavPlayer__uget_sourceFormat(this)), jm_isBigEndian_0(PCClipWavPlayer__uget_sourceFormat(this))) : PCClipWavPlayer__uget_sourceFormat(this)))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_opened: int = jr_lset(4, AudioSystem__s_getClip_0())
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var jret_N86060: int = 0
+        for true {
+            {
+                var l_stream: int = jr_lset(6, ((jt(jb(jt(jb(l_newRate == PCClipWavPlayer__sget_NORMAL_RATE())) && jt(jb(l_output == PCClipWavPlayer__uget_sourceFormat(this)))))) ? l_raw : AudioSystem__s_getAudioInputStream_2__hOO__xAudioFormat_AudioInputStream(l_output, l_raw)))
+                if (jexc != 0) {
+    break
+    }
+                var l_jtrP1: int = jr_lset(7, 0)
+                for true {
+                    jm_open_1__hO__xAudioInputStream(l_opened, l_stream)
+                    if (jexc != 0) {
+    break
+    }
+                    if jt(Boolean__s_getBoolean_1__hS(jr_str("allbinary.test.mute"))) && jexc == 0 {
+                        if jt(jnot(jm_isControlSupported_1__hU(l_opened, jgetf_MUTE(BooleanControl__sget_Type())))) && jexc == 0 {
+                            jthrow(IllegalStateException__new_1(jr_str("The test requires a mute-capable mixer")))
+                            if (jexc != 0) {
+    break
+    }
+                        }
+                        if (jexc != 0) {
+    break
+    }
+                        jm_setValue_1__hZ((jr_cast(jm_getControl_1__hU(l_opened, jgetf_MUTE(BooleanControl__sget_Type())), jccid_BooleanControl)), 1)
+                        if (jexc != 0) {
+    break
+    }
+                    }
+                    if (jexc != 0) {
+    break
+    }
+                    jm_addLineListener_1__hO(l_opened, this)
+                    if (jexc != 0) {
+    break
+    }
+                    jret_N86060 = l_opened
+                    if (jexc == 0) {
+    jexc = -1
+    }
+                    break
+                }
+                if (jexc != 0 && (jr_catch(jcid_Throwable))) {
+                    var l_jtrT1: int = jr_catchTake(9)
+                    for true {
+                    l_jtrP1 = jr_lset(7, l_jtrT1)
+                    jthrow(l_jtrT1)
+                    if (jexc != 0) {
+    break
+    }
+                    break
+                    }
+                }
+                {
+                    var jsave_N86306: int = jexc
+                    jexc = 0
+                    if jt(jb(l_stream != 0)) {
+                        if jt(jb(l_jtrP1 != 0)) {
+                            for true {
+                                jm_close_0(l_stream)
+                                if (jexc != 0) {
+    break
+    }
+                                break
+                            }
+                            if (jexc != 0 && (jr_catch(jcid_Throwable))) {
+                                var l_jtrX1: int = jr_catchTake(8)
+                                jm_addSuppressed_1__hU(l_jtrP1, l_jtrX1)
+                                if (jexc != 0) {
+    break
+    }
+                            }
+                            if (jexc != 0) {
+    break
+    }
+                        } else {
+                            jm_close_0(l_stream)
+                            if (jexc != 0) {
+    break
+    }
+                        }
+                    }
+                    if (jexc == 0) {
+    jexc = jsave_N86306
+    }
+                }
+                if (jexc != 0) {
+    break
+    }
+            }
+            break
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            var l_failure: int = jr_catchTake(5)
+            jm_close_0(l_opened)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            jthrow(l_failure)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+        }
+        if (jexc == -1) {
+    jexc = 0
+    return jr_fret(jret_N86060)
+    }
         if (jexc != 0) {
     return jr_fret(0)
     }
     return jr_fret(0)
 }
-fn PCClipWavPlayer__m_close2_0(this: int): int {
-    jr_fenter2(0, 1)
+fn PCClipWavPlayer__m_getRate_0(this: int): int {
+        return PCClipWavPlayer__uget_rate(this)
+}
+fn PCClipWavPlayer__m_getMinRate_0(this: int): int {
+        return jidiv(PCClipWavPlayer__sget_NORMAL_RATE(), 2)
+}
+fn PCClipWavPlayer__m_getMaxRate_0(this: int): int {
+        return ji(PCClipWavPlayer__sget_NORMAL_RATE() * 4)
+}
+fn PCClipWavPlayer__m_setRate_1__pI(this: int, p_requested: int): int {
+    jr_fenter2(0, 4)
     jr_lhold(0, this)
-        jm_drain_0(PCClipWavPlayer__uget_clip(this))
+    var l_requested: int = p_requested
+        var l_next: int = jr_lmin(jm_getMaxRate_0(this), jr_lmax(jm_getMinRate_0(this), l_requested))
         if (jexc != 0) {
     return jr_fret(0)
     }
-        jm_flush_0(PCClipWavPlayer__uget_clip(this))
+        if jt(jb(jt(jb(l_next == PCClipWavPlayer__uget_rate(this))) || jt(jnot(jm_isOpen_0(PCClipWavPlayer__uget_clip(this)))))) && jexc == 0 {
+            return jr_fret(PCClipWavPlayer__uget_rate(this))
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        for true {
+            var l_replacement: int = jr_lset(1, jm_open_1__hI(this, l_next))
+            if (jexc != 0) {
+    break
+    }
+            var l_previous: int = jr_lset(2, PCClipWavPlayer__uget_clip(this))
+            var l_volume: int = jm_getVolume_0(this)
+            if (jexc != 0) {
+    break
+    }
+            var l_active: int = jm_isRunning_0(l_previous)
+            if (jexc != 0) {
+    break
+    }
+            var l_position: int = jm_getMediaTime_0(this)
+            if (jexc != 0) {
+    break
+    }
+            jm_removeLineListener_1__hO(l_previous, this)
+            if (jexc != 0) {
+    break
+    }
+            jm_stop_0(l_previous)
+            if (jexc != 0) {
+    break
+    }
+            PCClipWavPlayer__uset_clip(this, l_replacement)
+            PCClipWavPlayer__uset_rate(this, l_next)
+            jm_close_0(l_previous)
+            if (jexc != 0) {
+    break
+    }
+            jm_setVolumeF_1__hF(this, jr_dmin(jd(1.0), l_volume))
+            if (jexc != 0) {
+    break
+    }
+            jm_setMediaTime_1__hL(this, l_position)
+            if (jexc != 0) {
+    break
+    }
+            if jt(l_active) {
+                PCClipWavPlayer__uset_nextStartMicros(this, 0)
+                jm_loop_1__hI(l_replacement, jm_clipRepeatCount_0(this))
+                if (jexc != 0) {
+    break
+    }
+                jm_start_0(l_replacement)
+                if (jexc != 0) {
+    break
+    }
+            }
+            break
+        }
+        if (jexc != 0 && (jr_catch(jcid_Exception))) {
+            var l_failure: int = jr_catchTake(3)
+            jm_put_4__hSOSU(PCClipWavPlayer__uget_logUtil(this), jgetf_EXCEPTION(PCClipWavPlayer__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer__uget_commonStrings(this)), l_failure)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        return jr_fret(PCClipWavPlayer__uget_rate(this))
+}
+fn PCClipWavPlayer__m_close_0(this: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+        PCClipWavPlayer__uset_request(this, jladd(PCClipWavPlayer__uget_request(this), 1))
+        jm_removeLineListener_1__hO(PCClipWavPlayer__uget_clip(this), this)
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_stop_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
     return jr_fret(0)
     }
         jm_close_0(PCClipWavPlayer__uget_clip(this))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        PCClipWavPlayer__uset_samples(this, jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_setState_1__hI(this, Player__sget_CLOSED())
         if (jexc != 0) {
     return jr_fret(0)
     }
@@ -138,20 +484,42 @@ fn PCClipWavPlayer__m_getContentType_0(this: int): int {
 fn PCClipWavPlayer__m_start_0(this: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
-        jm_runTask_1__hO__xARunnable(jr_tmp(MusicThreadPool__s_getInstance_0()), PCClipWavPlayer_2__new_1(this))
+        jm_setState_1__hI(this, Player__sget_STARTED())
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        var l_token: int = PCClipWavPlayer__uset_request(this, jladd(PCClipWavPlayer__uget_request(this), 1))
+        jm_runTask_1__hO__xARunnable(jr_tmp(MusicThreadPool__s_getInstance_0()), PCClipWavPlayer_1__new_2(this, l_token))
         if (jexc != 0) {
     return jr_fret(0)
     }
     return jr_fret(0)
 }
-fn PCClipWavPlayer__m_start2_0(this: int): int {
+fn PCClipWavPlayer__m_clipRepeatCount_0(this: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
-        jm_setFramePosition_1__hI(PCClipWavPlayer__uget_clip(this), 0)
+        var l_count: int = jm_getLoopCount_0(this)
         if (jexc != 0) {
     return jr_fret(0)
     }
-        jm_loop_1__hI(jr_tmp(PCClipWavPlayer__uget_clip(this)), jm_getLoopCount_0(this))
+        return jr_fret(((jt(jb(l_count < 0))) ? Clip__sget_LOOP_CONTINUOUSLY() : jr_lmax(0, ji(l_count - 1))))
+}
+fn PCClipWavPlayer__m_start2_1__pL(this: int, p_token: int): int {
+    jr_fenter2(0, 1)
+    jr_lhold(0, this)
+    var l_token: int = p_token
+        if jt(jb(jt(jb(l_token != PCClipWavPlayer__uget_request(this))) || jt(jb(jm_getState_0(this) == Player__sget_CLOSED())))) && jexc == 0 {
+            return jr_fret(0)
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_setMicrosecondPosition_1__hL(PCClipWavPlayer__uget_clip(this), PCClipWavPlayer__uget_nextStartMicros(this))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        PCClipWavPlayer__uset_nextStartMicros(this, 0)
+        jm_loop_1__hI(jr_tmp(PCClipWavPlayer__uget_clip(this)), jm_clipRepeatCount_0(this))
         if (jexc != 0) {
     return jr_fret(0)
     }
@@ -165,36 +533,10 @@ fn PCClipWavPlayer__m_start2_0(this: int): int {
     }
     return jr_fret(0)
 }
-fn PCClipWavPlayer__m_create_1__pO__xAudioInputStream(this: int, p_audioInputStream: int): int {
-    jr_fenter2(0, 3)
-    jr_lhold(0, this)
-    var l_audioInputStream: int = jr_lhold(1, p_audioInputStream)
-        var l_clip: int = jr_lset(2, AudioSystem__s_getClip_0())
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        jm_addLineListener_1__hO(l_clip, this)
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        jm_open_1__hO__xAudioInputStream(l_clip, l_audioInputStream)
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        return jr_fret(l_clip)
-}
 fn PCClipWavPlayer__m_stop_0(this: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
-        jm_runTask_1__hO__xARunnable(jr_tmp(MusicThreadPool__s_getInstance_0()), PCClipWavPlayer_3__new_1(this))
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-    return jr_fret(0)
-}
-fn PCClipWavPlayer__m_stop2_0(this: int): int {
-    jr_fenter2(0, 1)
-    jr_lhold(0, this)
+        PCClipWavPlayer__uset_request(this, jladd(PCClipWavPlayer__uget_request(this), 1))
         jm_stop_0(PCClipWavPlayer__uget_clip(this))
         if (jexc != 0) {
     return jr_fret(0)
@@ -209,17 +551,40 @@ fn PCClipWavPlayer__m_getControl_1__pS(this: int, p_controlType: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_controlType: int = jr_lhold(1, p_controlType)
+        if jt(jb(jt(jm_equals_1__hS(jr_str("RateControl"), l_controlType)) || jt(jm_equals_1__hS(jr_str("javax.microedition.media.control.RateControl"), l_controlType)))) && jexc == 0 {
+            return jr_fret(this)
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
         return jr_fret(NullControl__new_0())
 }
 fn PCClipWavPlayer__m_getControls_0(this: int): int {
-        return jr_newArrayR(0)
+        return jr_arrayOfR([]int{this})
 }
 fn PCClipWavPlayer__m_setVolume_2__pII(this: int, p_leftVolume: int, p_rightVolume: int): int {
-    jr_fenter2(0, 1)
+    jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_leftVolume: int = p_leftVolume
     var l_rightVolume: int = p_rightVolume
-        jm_setVolumeF_1__hF(this, jd2f(jd(jr_ddiv(jf((jd2f(jl2d(l_leftVolume)))), jf(jd(100.0))))))
+        var l_louder: int = jr_lmax(l_leftVolume, l_rightVolume)
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_setVolumeF_1__hF(this, jd2f(jd(jr_ddiv(jf(jd2f(jl2d(l_louder))), jf(jd(100.0))))))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        if jt(jm_isControlSupported_1__hU(PCClipWavPlayer__uget_clip(this), jgetf_BALANCE(FloatControl__sget_Type()))) && jexc == 0 {
+            var l_balance: int = jr_lset(1, jm_getControl_1__hU(PCClipWavPlayer__uget_clip(this), jgetf_BALANCE(FloatControl__sget_Type())))
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            jm_setValue_1__hF(l_balance, ((jt(jb(l_louder == 0))) ? jd(0.0) : jd2f(jd(jr_ddiv(jf(jd2f(jl2d((ji(l_rightVolume - l_leftVolume))))), jf(jd2f(jl2d(l_louder))))))))
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+        }
         if (jexc != 0) {
     return jr_fret(0)
     }
@@ -248,7 +613,11 @@ fn PCClipWavPlayer__m_setVolumeF_1__pF(this: int, p_volume: int): int {
         if (jexc != 0) {
     return jr_fret(0)
     }
-        jm_setValue_1__hF(l_masterGainFloatControl, jd2f(jd(jf(jd(20.0)) * jf(jd2f(Math__s_log10_1(l_volume))))))
+        var l_gain: int = ((jt(jb(jf(l_volume) == jf(jd(0.0))))) ? jm_getMinimum_0(l_masterGainFloatControl) : jd2f(jd(jf(jd(20.0)) * jf(jd2f(Math__s_log10_1(l_volume))))))
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
+        jm_setValue_1__hF(l_masterGainFloatControl, jr_dmax(jm_getMinimum_0(l_masterGainFloatControl), jr_dmin(l_gain, jm_getMaximum_0(l_masterGainFloatControl))))
         if (jexc != 0) {
     return jr_fret(0)
     }
@@ -263,24 +632,40 @@ fn PCClipWavPlayer__m_update_1__pO__xLineEvent(this: int, p_event: int): int {
     jr_fenter2(0, 3)
     jr_lhold(0, this)
     var l_event: int = jr_lhold(1, p_event)
+        if jt(jb(jt(jb(jm_getLine_0(l_event) != PCClipWavPlayer__uget_clip(this))) || jt(jb(jm_getState_0(this) == Player__sget_CLOSED())))) && jexc == 0 {
+            return jr_fret(0)
+        }
+        if (jexc != 0) {
+    return jr_fret(0)
+    }
         if jt(jm_equals_1__hU(jm_getType_0(l_event), jgetf_STOP(LineEvent__sget_Type()))) && jexc == 0 {
+            if jt(jb(jt(jm_isRunning_0(PCClipWavPlayer__uget_clip(this))) || jt(jb(jm_getFramePosition_0(PCClipWavPlayer__uget_clip(this)) < jm_getFrameLength_0(PCClipWavPlayer__uget_clip(this)))))) && jexc == 0 {
+                return jr_fret(0)
+            }
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            jm_setState_1__hI(this, Player__sget_PREFETCHED())
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
             var l_size: int = jm_size_0(PCClipWavPlayer__uget_listenersList(this))
             if (jexc != 0) {
     return jr_fret(0)
     }
             {
                 var l_index: int = 0
-                var jfirst_N86030: bool = true
+                var jfirst_N90941: bool = true
                 for true {
-                    if (!jfirst_N86030) {
+                    if (!jfirst_N90941) {
                         l_index = ji(l_index + 1)
                     }
-                    jfirst_N86030 = false
+                    jfirst_N90941 = false
                     if (!jt(jb(l_index < l_size))) {
                         break
                     }
                 if jpendN > 0 { jr_safe() }
-                var l_listener: int = jr_lset(2, jm_get_1__hI(PCClipWavPlayer__uget_listenersList(this), l_size))
+                var l_listener: int = jr_lset(2, jm_get_1__hI(PCClipWavPlayer__uget_listenersList(this), l_index))
                 if (jexc != 0) {
     break
     }
@@ -301,7 +686,7 @@ fn PCClipWavPlayer__m_update_1__pO__xLineEvent(this: int, p_event: int): int {
 }
 
 // jclass PCClipWavPlayer_1 extends ARunnable
-// jfield PCClipWavPlayer_1 jouter
+// jfield PCClipWavPlayer_1 jouter c_token
 // jfieldref PCClipWavPlayer_1 jouter
 // jouter PCClipWavPlayer_1 PCClipWavPlayer
 fn PCClipWavPlayer_1__clinit(): int {
@@ -310,9 +695,10 @@ fn PCClipWavPlayer_1__clinit(): int {
 fn PCClipWavPlayer_1__initFields(this: int): int {
     return 0
 }
-fn PCClipWavPlayer_1__new_1(p_jouter: int): int {
+fn PCClipWavPlayer_1__new_2(p_jouter: int, p_c_token: int): int {
     var this: int = jnew(jcid_PCClipWavPlayer_1, jsize_PCClipWavPlayer_1)
     PCClipWavPlayer_1__uset_jouter(this, p_jouter)
+    PCClipWavPlayer_1__uset_c_token(this, p_c_token)
     ARunnable__init_0(this)
     if (jexc != 0) {
         return 0
@@ -327,7 +713,7 @@ fn PCClipWavPlayer_1__m_run_0(this: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
                 for true {
-                    PCClipWavPlayer_1__u_close2_0(this)
+                    jm_start2_1__hL(PCClipWavPlayer_1__uget_jouter(this), PCClipWavPlayer_1__uget_c_token(this))
                     if (jexc != 0) {
     break
     }
@@ -336,98 +722,6 @@ fn PCClipWavPlayer_1__m_run_0(this: int): int {
                 if (jexc != 0 && (jr_catch(jcid_Exception))) {
                     var l_e: int = jr_catchTake(1)
                     PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PCClipWavPlayer_1__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer_1__uget_commonStrings(this)), l_e)
-                    if (jexc != 0) {
-    return jr_fret(0)
-    }
-                }
-                if (jexc != 0) {
-    return jr_fret(0)
-    }
-    return jr_fret(0)
-}
-
-// jclass PCClipWavPlayer_2 extends ARunnable
-// jfield PCClipWavPlayer_2 jouter
-// jfieldref PCClipWavPlayer_2 jouter
-// jouter PCClipWavPlayer_2 PCClipWavPlayer
-fn PCClipWavPlayer_2__clinit(): int {
-    return 0
-}
-fn PCClipWavPlayer_2__initFields(this: int): int {
-    return 0
-}
-fn PCClipWavPlayer_2__new_1(p_jouter: int): int {
-    var this: int = jnew(jcid_PCClipWavPlayer_2, jsize_PCClipWavPlayer_2)
-    PCClipWavPlayer_2__uset_jouter(this, p_jouter)
-    ARunnable__init_0(this)
-    if (jexc != 0) {
-        return 0
-    }
-    PCClipWavPlayer_2__initFields(this)
-    if (jexc != 0) {
-        return 0
-    }
-    return this
-}
-fn PCClipWavPlayer_2__m_run_0(this: int): int {
-    jr_fenter2(0, 2)
-    jr_lhold(0, this)
-                for true {
-                    PCClipWavPlayer_2__u_start2_0(this)
-                    if (jexc != 0) {
-    break
-    }
-                    break
-                }
-                if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                    var l_e: int = jr_catchTake(1)
-                    PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PCClipWavPlayer_2__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer_2__uget_commonStrings(this)), l_e)
-                    if (jexc != 0) {
-    return jr_fret(0)
-    }
-                }
-                if (jexc != 0) {
-    return jr_fret(0)
-    }
-    return jr_fret(0)
-}
-
-// jclass PCClipWavPlayer_3 extends ARunnable
-// jfield PCClipWavPlayer_3 jouter
-// jfieldref PCClipWavPlayer_3 jouter
-// jouter PCClipWavPlayer_3 PCClipWavPlayer
-fn PCClipWavPlayer_3__clinit(): int {
-    return 0
-}
-fn PCClipWavPlayer_3__initFields(this: int): int {
-    return 0
-}
-fn PCClipWavPlayer_3__new_1(p_jouter: int): int {
-    var this: int = jnew(jcid_PCClipWavPlayer_3, jsize_PCClipWavPlayer_3)
-    PCClipWavPlayer_3__uset_jouter(this, p_jouter)
-    ARunnable__init_0(this)
-    if (jexc != 0) {
-        return 0
-    }
-    PCClipWavPlayer_3__initFields(this)
-    if (jexc != 0) {
-        return 0
-    }
-    return this
-}
-fn PCClipWavPlayer_3__m_run_0(this: int): int {
-    jr_fenter2(0, 2)
-    jr_lhold(0, this)
-                for true {
-                    PCClipWavPlayer_3__u_stop2_0(this)
-                    if (jexc != 0) {
-    break
-    }
-                    break
-                }
-                if (jexc != 0 && (jr_catch(jcid_Exception))) {
-                    var l_e: int = jr_catchTake(1)
-                    PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PCClipWavPlayer_3__uget_commonStrings(this)), this, jgetf_PROCESS(PCClipWavPlayer_3__uget_commonStrings(this)), l_e)
                     if (jexc != 0) {
     return jr_fret(0)
     }
