@@ -196,7 +196,7 @@ fn RunnableCanvas__m_setRunning_1__pZ(this: int, p_running: int): int {
         if jt(jnot(RunnableCanvas__uget_running(this))) {
             RunnableCanvas__uset_thread(this, NullThread__sget_NULL_THREAD())
             {
-                jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this), this)
+                jm_notifyObject_1__hU(RunnableCanvas__uget_threadObjectUtil(this), RunnableCanvas__uget_lockObject(this))
                 if (jexc != 0) {
     return jr_fret(0)
     }
@@ -211,38 +211,40 @@ fn RunnableCanvas__m_setRunning_1__pZ(this: int, p_running: int): int {
 fn RunnableCanvas__m_isRunning_0(this: int): int {
     jr_fenter2(1, 2)
     jr_lhold(1, this)
-        if jt(jb(RunnableCanvas__uget_thread(this) == RunnableCanvas__uget_currentThread(this))) {
-            return jr_fret(RunnableCanvas__uget_running(this))
-        } else {
-            var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
-            if (jexc != 0) {
-    return jr_fret(0)
-    }
-            jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_THREAD(this))
-            if (jexc != 0) {
-    return jr_fret(0)
-    }
-            if jt(jb(RunnableCanvas__uget_thread(this) != 0)) {
-                jm_append_1__hS(l_stringBuffer, jm_toString_0(RunnableCanvas__uget_thread(this)))
+        {
+            if jt(jb(RunnableCanvas__uget_thread(this) == RunnableCanvas__uget_currentThread(this))) {
+                return jr_fret(RunnableCanvas__uget_running(this))
+            } else {
+                var l_stringBuffer: int = jr_hold(0, StringMaker__new_0())
                 if (jexc != 0) {
     return jr_fret(0)
     }
-            }
-            jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_NOT_EQUAL(this))
-            if (jexc != 0) {
-    return jr_fret(0)
-    }
-            if jt(jb(RunnableCanvas__uget_currentThread(this) != 0)) {
-                jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), RunnableCanvas__uget_currentThread(this)))
+                jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_THREAD(this))
                 if (jexc != 0) {
     return jr_fret(0)
     }
-            }
-            jm_putF_3__hSOS(jr_tmp(RunnableCanvas__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, RunnableCanvas__uget_IS_RUNNING(this))
-            if (jexc != 0) {
+                if jt(jb(RunnableCanvas__uget_thread(this) != 0)) {
+                    jm_append_1__hS(l_stringBuffer, jm_toString_0(RunnableCanvas__uget_thread(this)))
+                    if (jexc != 0) {
     return jr_fret(0)
     }
-            return jr_fret(0)
+                }
+                jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_NOT_EQUAL(this))
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+                if jt(jb(RunnableCanvas__uget_currentThread(this) != 0)) {
+                    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), RunnableCanvas__uget_currentThread(this)))
+                    if (jexc != 0) {
+    return jr_fret(0)
+    }
+                }
+                jm_putF_3__hSOS(jr_tmp(RunnableCanvas__uget_logUtil(this)), jm_toString_0(l_stringBuffer), this, RunnableCanvas__uget_IS_RUNNING(this))
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+                return jr_fret(0)
+            }
         }
     return jr_fret(0)
 }
@@ -307,7 +309,7 @@ fn RunnableCanvas__m_stopWaiting_0(this: int): int {
     jr_lhold(0, this)
         RunnableCanvas__uset_notified(this, 1)
         {
-            jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this), this)
+            jm_notifyObject_1__hU(RunnableCanvas__uget_threadObjectUtil(this), RunnableCanvas__uget_lockObject(this))
             if (jexc != 0) {
     return jr_fret(0)
     }
@@ -322,17 +324,19 @@ fn RunnableCanvas__m_waitOnNotify_1__pL(this: int, p_wait: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
     var l_wait: int = p_wait
-        if jt(jnot(RunnableCanvas__uget_notified(this))) {
-            if jt(jb(l_wait > 0)) {
-                jm_waitObjectFor_2__hOL(RunnableCanvas__uget_threadObjectUtil(this), this, l_wait)
-                if (jexc != 0) {
+        {
+            if jt(jnot(RunnableCanvas__uget_notified(this))) {
+                if jt(jb(l_wait > 0)) {
+                    jm_waitObjectFor_2__hUL(RunnableCanvas__uget_threadObjectUtil(this), RunnableCanvas__uget_lockObject(this), l_wait)
+                    if (jexc != 0) {
     return jr_fret(0)
     }
-            } else {
-                jm_waitObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this), this)
-                if (jexc != 0) {
+                } else {
+                    jm_waitObject_1__hU(RunnableCanvas__uget_threadObjectUtil(this), RunnableCanvas__uget_lockObject(this))
+                    if (jexc != 0) {
     return jr_fret(0)
     }
+                }
             }
         }
     return jr_fret(0)

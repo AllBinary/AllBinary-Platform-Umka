@@ -15,6 +15,16 @@
 
 // jclass ColorChangeEventHandler extends BasicEventHandler
 var ColorChangeEventHandler__sinit: int = 0
+var ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT: int = 0
+fn ColorChangeEventHandler__sget_CLASS_LOCK_OBJECT(): int {
+    ColorChangeEventHandler__clinit()
+    return ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT
+}
+fn ColorChangeEventHandler__sset_CLASS_LOCK_OBJECT(v: int): int {
+    ColorChangeEventHandler__clinit()
+    ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT = jr_swap(ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT, v)
+    return v
+}
 var ColorChangeEventHandler__sv_eventHandler: int = 0
 fn ColorChangeEventHandler__sget_eventHandler(): int {
     ColorChangeEventHandler__clinit()
@@ -35,6 +45,7 @@ fn ColorChangeEventHandler__clinit(): int {
     ColorChangeEventHandler__sinit = 1
     jx0 := jexc
     BasicEventHandler__clinit()
+    ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT = jr_swap(ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT, Object__new_0())
     ColorChangeEventHandler__sv_eventHandler = jr_swap(ColorChangeEventHandler__sv_eventHandler, ColorChangeEventHandler__new_0())
     if (jexc != 0 && jx0 == 0) {
         ColorChangeEventHandler__sinit = 2
@@ -67,6 +78,9 @@ fn ColorChangeEventHandler__new_0(): int {
 }
 fn ColorChangeEventHandler__s_getInstance_0(): int {
     ColorChangeEventHandler__clinit()
-        return ColorChangeEventHandler__sget_eventHandler()
+        {
+            return ColorChangeEventHandler__sget_eventHandler()
+        }
+    return 0
 }
 

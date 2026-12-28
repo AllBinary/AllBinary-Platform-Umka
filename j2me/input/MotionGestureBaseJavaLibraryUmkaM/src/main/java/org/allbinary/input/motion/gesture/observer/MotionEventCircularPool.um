@@ -14,8 +14,8 @@
 // jpackage org.allbinary.input.motion.gesture.observer
 
 // jclass MotionEventCircularPool extends Object
-// jfield MotionEventCircularPool MIN eventPool
-// jfieldref MotionEventCircularPool eventPool
+// jfield MotionEventCircularPool lockObject MIN eventPool
+// jfieldref MotionEventCircularPool lockObject eventPool
 var MotionEventCircularPool__sinit: int = 0
 fn MotionEventCircularPool__clinit(): int {
     if (MotionEventCircularPool__sinit != 0) {
@@ -34,6 +34,10 @@ fn MotionEventCircularPool__clinit(): int {
     return 0
 }
 fn MotionEventCircularPool__initFields(this: int): int {
+    MotionEventCircularPool__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     MotionEventCircularPool__uset_MIN(this, jm_getId_0(jgetf_LAST_MOTION(TouchMotionGestureFactory__s_getInstance_0())))
     if (jexc != 0) {
         return 0
@@ -80,6 +84,9 @@ fn MotionEventCircularPool__m_getInstance_1__pO__xMotionGestureInput(this: int, 
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_motionGestureInput: int = jr_lhold(1, p_motionGestureInput)
-        return jr_fret(jm_getInstance_1__hI(jr_tmp(MotionEventCircularPool__uget_eventPool(this)), ji(jm_getId_0(l_motionGestureInput) - MotionEventCircularPool__uget_MIN(this))))
+        {
+            return jr_fret(jm_getInstance_1__hI(jr_tmp(MotionEventCircularPool__uget_eventPool(this)), ji(jm_getId_0(l_motionGestureInput) - MotionEventCircularPool__uget_MIN(this))))
+        }
+    return jr_fret(0)
 }
 

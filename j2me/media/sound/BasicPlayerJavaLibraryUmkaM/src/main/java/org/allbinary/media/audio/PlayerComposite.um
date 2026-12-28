@@ -14,8 +14,8 @@
 // jpackage org.allbinary.media.audio
 
 // jclass PlayerComposite extends Object implements Controllable Player
-// jfield PlayerComposite logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
-// jfieldref PlayerComposite logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
+// jfield PlayerComposite lockObject logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
+// jfieldref PlayerComposite lockObject logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
 var PlayerComposite__sinit: int = 0
 fn PlayerComposite__clinit(): int {
     if (PlayerComposite__sinit != 0) {
@@ -34,6 +34,10 @@ fn PlayerComposite__clinit(): int {
     return 0
 }
 fn PlayerComposite__initFields(this: int): int {
+    PlayerComposite__uset_lockObject(this, Object__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     PlayerComposite__uset_logUtil(this, LogUtil__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -83,10 +87,12 @@ fn PlayerComposite__m_addPlayerListener_1__pO__xPlayerListener(this: int, p_play
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_playerListener: int = jr_lhold(1, p_playerListener)
-        jm_addPlayerListener_1__hO__xPlayerListener(PlayerComposite__uget_player(this), l_playerListener)
-        if (jexc != 0) {
+        {
+            jm_addPlayerListener_1__hO__xPlayerListener(PlayerComposite__uget_player(this), l_playerListener)
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn PlayerComposite__m_removePlayerListener_1__pO__xPlayerListener(this: int, p_playerListener: int): int {
@@ -195,9 +201,9 @@ fn PlayerComposite__m_setMediaTime_1__pL(this: int, p_now: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_now: int = p_now
-        var jret_N81160: int = 0
+        var jret_N79128: int = 0
         for true {
-            jret_N81160 = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now)
+            jret_N79128 = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now)
             if (jexc == 0) {
     jexc = -1
     }
@@ -213,7 +219,7 @@ fn PlayerComposite__m_setMediaTime_1__pL(this: int, p_now: int): int {
         }
         if (jexc == -1) {
     jexc = 0
-    return jr_fret(jret_N81160)
+    return jr_fret(jret_N79128)
     }
         if (jexc != 0) {
     return jr_fret(0)

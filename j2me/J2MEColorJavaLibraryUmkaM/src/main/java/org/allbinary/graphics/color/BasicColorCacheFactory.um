@@ -14,8 +14,8 @@
 // jpackage org.allbinary.graphics.color
 
 // jclass BasicColorCacheFactory extends Object
-// jfield BasicColorCacheFactory hashtable
-// jfieldref BasicColorCacheFactory hashtable
+// jfield BasicColorCacheFactory lockObject hashtable
+// jfieldref BasicColorCacheFactory lockObject hashtable
 var BasicColorCacheFactory__sinit: int = 0
 var BasicColorCacheFactory__sv_instance: int = 0
 fn BasicColorCacheFactory__sget_instance(): int {
@@ -45,6 +45,10 @@ fn BasicColorCacheFactory__clinit(): int {
     return 0
 }
 fn BasicColorCacheFactory__initFields(this: int): int {
+    BasicColorCacheFactory__uset_lockObject(this, Object__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     BasicColorCacheFactory__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
     if (jexc != 0) {
         return 0
@@ -89,20 +93,23 @@ fn BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger(this: int, p_integer
     jr_fenter2(0, 3)
     jr_lhold(0, this)
     var l_integer: int = jr_lhold(1, p_integer)
-        var l_basicColor: int = jr_lset(2, jm_get_1__hO__xInteger(BasicColorCacheFactory__uget_hashtable(this), l_integer))
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        if jt(jb(l_basicColor == 0)) {
-            l_basicColor = jr_lset(2, jm_createInstance_1__hI(jr_tmp(BasicColorFactory__s_getInstance_0()), jm_intValue_0(l_integer)))
+        {
+            var l_basicColor: int = jr_lset(2, jm_get_1__hO__xInteger(BasicColorCacheFactory__uget_hashtable(this), l_integer))
             if (jexc != 0) {
     return jr_fret(0)
     }
-            jm_put_2__hOO__xInteger_BasicColor(BasicColorCacheFactory__uget_hashtable(this), l_integer, l_basicColor)
-            if (jexc != 0) {
+            if jt(jb(l_basicColor == 0)) {
+                l_basicColor = jr_lset(2, jm_createInstance_1__hI(jr_tmp(BasicColorFactory__s_getInstance_0()), jm_intValue_0(l_integer)))
+                if (jexc != 0) {
     return jr_fret(0)
     }
+                jm_put_2__hOO__xInteger_BasicColor(BasicColorCacheFactory__uget_hashtable(this), l_integer, l_basicColor)
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+            }
+            return jr_fret(l_basicColor)
         }
-        return jr_fret(l_basicColor)
+    return jr_fret(0)
 }
 

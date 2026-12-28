@@ -14,9 +14,19 @@
 // jpackage org.allbinary.game.score
 
 // jclass RecordStoreHighScores extends HighScores
-// jfield RecordStoreHighScores logUtil commonStrings platformRecordIdUtil tsUtil RECORD_ID MAXHIGHSCORES gameInfo abeClientInformation recordComparatorInterface
-// jfieldref RecordStoreHighScores logUtil commonStrings platformRecordIdUtil tsUtil RECORD_ID gameInfo abeClientInformation recordComparatorInterface
+// jfield RecordStoreHighScores lockObject logUtil commonStrings platformRecordIdUtil tsUtil RECORD_ID MAXHIGHSCORES gameInfo abeClientInformation recordComparatorInterface
+// jfieldref RecordStoreHighScores lockObject logUtil commonStrings platformRecordIdUtil tsUtil RECORD_ID gameInfo abeClientInformation recordComparatorInterface
 var RecordStoreHighScores__sinit: int = 0
+var RecordStoreHighScores__sv_CLASS_LOCK_OBJECT: int = 0
+fn RecordStoreHighScores__sget_CLASS_LOCK_OBJECT(): int {
+    RecordStoreHighScores__clinit()
+    return RecordStoreHighScores__sv_CLASS_LOCK_OBJECT
+}
+fn RecordStoreHighScores__sset_CLASS_LOCK_OBJECT(v: int): int {
+    RecordStoreHighScores__clinit()
+    RecordStoreHighScores__sv_CLASS_LOCK_OBJECT = jr_swap(RecordStoreHighScores__sv_CLASS_LOCK_OBJECT, v)
+    return v
+}
 var RecordStoreHighScores__sv_hashTable: int = 0
 fn RecordStoreHighScores__sget_hashTable(): int {
     RecordStoreHighScores__clinit()
@@ -37,6 +47,7 @@ fn RecordStoreHighScores__clinit(): int {
     RecordStoreHighScores__sinit = 1
     jx0 := jexc
     HighScores__clinit()
+    RecordStoreHighScores__sv_CLASS_LOCK_OBJECT = jr_swap(RecordStoreHighScores__sv_CLASS_LOCK_OBJECT, SynchObject__new_0())
     RecordStoreHighScores__sv_hashTable = jr_swap(RecordStoreHighScores__sv_hashTable, jm_createHashtable_0(StdUtil__s_getInstance_0()))
     if (jexc != 0 && jx0 == 0) {
         RecordStoreHighScores__sinit = 2
@@ -45,6 +56,10 @@ fn RecordStoreHighScores__clinit(): int {
     return 0
 }
 fn RecordStoreHighScores__initFields(this: int): int {
+    RecordStoreHighScores__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     RecordStoreHighScores__uset_logUtil(this, LogUtil__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -115,22 +130,25 @@ fn RecordStoreHighScores__s_getInstance_6__pOOSSSO(p_abeClientInformation: int, 
     var l_heading: int = jr_lhold(3, p_heading)
     var l_columnTwoHeading: int = jr_lhold(4, p_columnTwoHeading)
     var l_recordComparatorInterface: int = jr_lhold(5, p_recordComparatorInterface)
-        var l_highScoresCanBeNull: int = jr_lset(6, jm_get_1__hO__xAny(RecordStoreHighScores__sget_hashTable(), l_highScoreName))
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        if jt(jb(l_highScoresCanBeNull == 0)) {
-            var l_highScores: int = jr_lset(7, RecordStoreHighScores__new_6(l_abeClientInformation, l_gameInfo, l_highScoreName, l_heading, l_columnTwoHeading, l_recordComparatorInterface))
+        {
+            var l_highScoresCanBeNull: int = jr_lset(6, jm_get_1__hO__xAny(RecordStoreHighScores__sget_hashTable(), l_highScoreName))
             if (jexc != 0) {
     return jr_fret(0)
     }
-            jm_put_2__hSO__xString_HighScores(jr_tmp(RecordStoreHighScores__sget_hashTable()), jm_getName_0(l_highScores), l_highScores)
-            if (jexc != 0) {
+            if jt(jb(l_highScoresCanBeNull == 0)) {
+                var l_highScores: int = jr_lset(7, RecordStoreHighScores__new_6(l_abeClientInformation, l_gameInfo, l_highScoreName, l_heading, l_columnTwoHeading, l_recordComparatorInterface))
+                if (jexc != 0) {
     return jr_fret(0)
     }
-            return jr_fret(l_highScores)
+                jm_put_2__hSO__xString_HighScores(jr_tmp(RecordStoreHighScores__sget_hashTable()), jm_getName_0(l_highScores), l_highScores)
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+                return jr_fret(l_highScores)
+            }
+            return jr_fret(l_highScoresCanBeNull)
         }
-        return jr_fret(l_highScoresCanBeNull)
+    return jr_fret(0)
 }
 fn RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface(this: int, p_abeClientInformation: int): int {
     jr_fenter2(1, 3)
@@ -142,104 +160,106 @@ fn RecordStoreHighScores__m_addHighScore_1__pO__xHighScore(this: int, p_newHighS
     jr_fenter2(1, 9)
     jr_lhold(1, this)
     var l_newHighScore: int = jr_lhold(2, p_newHighScore)
-        var l_recordStore: int = jr_lset(3, NullRecordStore__sget_NULL_RECORD_STORE())
-        for true {
-            jm_putF_3__hSOS(jr_tmp(RecordStoreHighScores__uget_logUtil(this)), jm_toString_0(jm_appendlong_1__hL(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Adding HighScore: "))), jm_getScore_0(l_newHighScore))), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)))
-            if (jexc != 0) {
-    break
-    }
-            if jt(jm_isTooManyHighScores_0(this)) && jexc == 0 {
-                jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Removing Lowest Score"), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)))
-                if (jexc != 0) {
-    break
-    }
-                jm_removeLowestHighScore_0(this)
-                if (jexc != 0) {
-    break
-    }
-            }
-            if (jexc != 0) {
-    break
-    }
-            l_recordStore = jr_lset(3, jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO(this, RecordStoreHighScores__uget_abeClientInformation(this)), 1), l_recordStore))
-            if (jexc != 0) {
-    break
-    }
-            var l_highScoreBytes: int = jr_lset(5, jm_getAsBytes_0(l_newHighScore))
-            if (jexc != 0) {
-    break
-    }
-            var l_recordId: int = jm_addRecord_3__hAII__xbyteA_int_int(l_recordStore, l_highScoreBytes, 0, jr_alen(l_highScoreBytes))
-            if (jexc != 0) {
-    break
-    }
-            jm_load_0(this)
-            if (jexc != 0) {
-    break
-    }
-            break
-        }
-        if (jexc != 0 && (jr_catch(jcid_RecordStoreException))) {
-            var l_e: int = jr_catchTake(6)
-            for true {
-            jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
-            if (jexc != 0) {
-    break
-    }
-            break
-            }
-        } else if (jexc != 0 && (jr_catch(jcid_IOException))) {
-            var l_e: int = jr_catchTake(7)
-            for true {
-            jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
-            if (jexc != 0) {
-    break
-    }
-            break
-            }
-        } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jr_catchTake(8)
-            for true {
-            jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
-            if (jexc != 0) {
-    break
-    }
-            break
-            }
-        }
         {
-            var jsave_N74334: int = jexc
-            jexc = 0
+            var l_recordStore: int = jr_lset(3, NullRecordStore__sget_NULL_RECORD_STORE())
             for true {
-                if jt(jb(l_recordStore != 0)) {
-                    PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)))
+                jm_putF_3__hSOS(jr_tmp(RecordStoreHighScores__uget_logUtil(this)), jm_toString_0(jm_appendlong_1__hL(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("Adding HighScore: "))), jm_getScore_0(l_newHighScore))), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)))
+                if (jexc != 0) {
+    break
+    }
+                if jt(jm_isTooManyHighScores_0(this)) && jexc == 0 {
+                    jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Removing Lowest Score"), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)))
                     if (jexc != 0) {
     break
     }
-                    jm_closeRecordStore_0(l_recordStore)
+                    jm_removeLowestHighScore_0(this)
                     if (jexc != 0) {
     break
     }
                 }
+                if (jexc != 0) {
+    break
+    }
+                l_recordStore = jr_lset(3, jr_keep(RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO(this, RecordStoreHighScores__uget_abeClientInformation(this)), 1), l_recordStore))
+                if (jexc != 0) {
+    break
+    }
+                var l_highScoreBytes: int = jr_lset(5, jm_getAsBytes_0(l_newHighScore))
+                if (jexc != 0) {
+    break
+    }
+                var l_recordId: int = jm_addRecord_3__hAII__xbyteA_int_int(l_recordStore, l_highScoreBytes, 0, jr_alen(l_highScoreBytes))
+                if (jexc != 0) {
+    break
+    }
+                jm_load_0(this)
+                if (jexc != 0) {
+    break
+    }
                 break
             }
             if (jexc != 0 && (jr_catch(jcid_RecordStoreException))) {
-                var l_e: int = jr_catchTake(4)
+                var l_e: int = jr_catchTake(6)
+                for true {
                 jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
                 if (jexc != 0) {
+    break
+    }
+                break
+                }
+            } else if (jexc != 0 && (jr_catch(jcid_IOException))) {
+                var l_e: int = jr_catchTake(7)
+                for true {
+                jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
+                if (jexc != 0) {
+    break
+    }
+                break
+                }
+            } else if (jexc != 0 && (jr_catch(jcid_Exception))) {
+                var l_e: int = jr_catchTake(8)
+                for true {
+                jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
+                if (jexc != 0) {
+    break
+    }
+                break
+                }
+            }
+            {
+                var jsave_N70600: int = jexc
+                jexc = 0
+                for true {
+                    if jt(jb(l_recordStore != 0)) {
+                        PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)))
+                        if (jexc != 0) {
+    break
+    }
+                        jm_closeRecordStore_0(l_recordStore)
+                        if (jexc != 0) {
+    break
+    }
+                    }
+                    break
+                }
+                if (jexc != 0 && (jr_catch(jcid_RecordStoreException))) {
+                    var l_e: int = jr_catchTake(4)
+                    jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
+                    if (jexc != 0) {
     return jr_fret(0)
+    }
+                }
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+                if (jexc == 0) {
+    jexc = jsave_N70600
     }
             }
             if (jexc != 0) {
     return jr_fret(0)
     }
-            if (jexc == 0) {
-    jexc = jsave_N74334
-    }
         }
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
     return jr_fret(0)
 }
 fn RecordStoreHighScores__m_removeLowestHighScore_0(this: int): int {
@@ -340,7 +360,7 @@ fn RecordStoreHighScores__m_removeLowestHighScore_0(this: int): int {
             }
         }
         {
-            var jsave_N75465: int = jexc
+            var jsave_N71741: int = jexc
             jexc = 0
             for true {
                 if jt(jb(l_recordStore != 0)) {
@@ -366,7 +386,7 @@ fn RecordStoreHighScores__m_removeLowestHighScore_0(this: int): int {
     return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N75465
+    jexc = jsave_N71741
     }
         }
         if (jexc != 0) {
@@ -437,12 +457,12 @@ fn RecordStoreHighScores__m_load_0(this: int): int {
                         var l_lastIndex: int = l_size
                         {
                             var l_index: int = 0
-                            var jfirst_N78192: bool = true
+                            var jfirst_N74468: bool = true
                             for true {
-                                if (!jfirst_N78192) {
+                                if (!jfirst_N74468) {
                                     l_index = ji(l_index + 1)
                                 }
-                                jfirst_N78192 = false
+                                jfirst_N74468 = false
                                 if (!jt(jb(l_index < l_size))) {
                                     break
                                 }
@@ -528,7 +548,7 @@ fn RecordStoreHighScores__m_load_0(this: int): int {
             }
         }
         {
-            var jsave_N77115: int = jexc
+            var jsave_N73391: int = jexc
             jexc = 0
             for true {
                 if jt(jb(l_recordStore != 0)) {
@@ -554,7 +574,7 @@ fn RecordStoreHighScores__m_load_0(this: int): int {
     return jr_fret(0)
     }
             if (jexc == 0) {
-    jexc = jsave_N77115
+    jexc = jsave_N73391
     }
         }
         if (jexc != 0) {
@@ -583,94 +603,96 @@ fn RecordStoreHighScores__m_isBestScore_1__pO__xHighScore(this: int, p_newHighSc
     jr_fenter2(0, 5)
     jr_lhold(0, this)
     var l_newHighScore: int = jr_lhold(1, p_newHighScore)
-        var jret_N79352: int = 0
-        for true {
-            if jt(jnot(jm_isTooManyHighScores_0(this))) && jexc == 0 {
-                jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Slot Available for a High Score"), this, jr_str("isBestScore"))
-                if (jexc != 0) {
-    break
-    }
-                jret_N79352 = 1
-                if (jexc == 0) {
-    jexc = -1
-    }
-                break
-            } else if jexc == 0 {
-                var l_list: int = jr_lset(2, jm_getList_0(this))
-                if (jexc != 0) {
-    break
-    }
-                var l_size: int = jm_size_0(l_list)
-                if (jexc != 0) {
-    break
-    }
-                {
-                    var l_index: int = 0
-                    var jfirst_N79484: bool = true
-                    for true {
-                        if (!jfirst_N79484) {
-                            l_index = ji(l_index + 1)
-                        }
-                        jfirst_N79484 = false
-                        if (!jt(jb(l_index < l_size))) {
-                            break
-                        }
-                    if jpendN > 0 { jr_safe() }
-                    var l_highScore: int = jr_lset(3, jr_cast(jr_aget(jgetf_objectArray(l_list), l_index), jccid_HighScore))
+        {
+            var jret_N75636: int = 0
+            for true {
+                if jt(jnot(jm_isTooManyHighScores_0(this))) && jexc == 0 {
+                    jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Slot Available for a High Score"), this, jr_str("isBestScore"))
                     if (jexc != 0) {
     break
     }
-                    if jt(jb(jm_compare_2__hUU__xbyteA_byteA(jr_tmp(RecordStoreHighScores__uget_recordComparatorInterface(this)), jr_tmp(jm_getAsBytes_0(l_newHighScore)), jm_getAsBytes_0(l_highScore)) == RecordComparator__sget_FOLLOWS())) && jexc == 0 {
-                        jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Obtained a High Score"), this, jr_str("isBestScore"))
+                    jret_N75636 = 1
+                    if (jexc == 0) {
+    jexc = -1
+    }
+                    break
+                } else if jexc == 0 {
+                    var l_list: int = jr_lset(2, jm_getList_0(this))
+                    if (jexc != 0) {
+    break
+    }
+                    var l_size: int = jm_size_0(l_list)
+                    if (jexc != 0) {
+    break
+    }
+                    {
+                        var l_index: int = 0
+                        var jfirst_N75768: bool = true
+                        for true {
+                            if (!jfirst_N75768) {
+                                l_index = ji(l_index + 1)
+                            }
+                            jfirst_N75768 = false
+                            if (!jt(jb(l_index < l_size))) {
+                                break
+                            }
+                        if jpendN > 0 { jr_safe() }
+                        var l_highScore: int = jr_lset(3, jr_cast(jr_aget(jgetf_objectArray(l_list), l_index), jccid_HighScore))
                         if (jexc != 0) {
     break
     }
-                        jret_N79352 = 1
-                        if (jexc == 0) {
+                        if jt(jb(jm_compare_2__hUU__xbyteA_byteA(jr_tmp(RecordStoreHighScores__uget_recordComparatorInterface(this)), jr_tmp(jm_getAsBytes_0(l_newHighScore)), jm_getAsBytes_0(l_highScore)) == RecordComparator__sget_FOLLOWS())) && jexc == 0 {
+                            jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Obtained a High Score"), this, jr_str("isBestScore"))
+                            if (jexc != 0) {
+    break
+    }
+                            jret_N75636 = 1
+                            if (jexc == 0) {
     jexc = -1
     }
-                        break
+                            break
+                        }
+                        if (jexc != 0) {
+    break
+    }
+                        }
                     }
                     if (jexc != 0) {
     break
     }
-                    }
                 }
                 if (jexc != 0) {
     break
     }
-            }
-            if (jexc != 0) {
+                jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Not a High Score"), this, jr_str("isBestScore"))
+                if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Not a High Score"), this, jr_str("isBestScore"))
-            if (jexc != 0) {
-    break
-    }
-            jret_N79352 = 0
-            if (jexc == 0) {
+                jret_N75636 = 0
+                if (jexc == 0) {
     jexc = -1
     }
-            break
-        }
-        if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jr_catchTake(4)
-            jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
-            if (jexc != 0) {
+                break
+            }
+            if (jexc != 0 && (jr_catch(jcid_Exception))) {
+                var l_e: int = jr_catchTake(4)
+                jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil(this), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)), this, jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)), l_e)
+                if (jexc != 0) {
     return jr_fret(0)
     }
-            jthrow(l_e)
-            if (jexc != 0) {
+                jthrow(l_e)
+                if (jexc != 0) {
     return jr_fret(0)
     }
-        }
-        if (jexc == -1) {
+            }
+            if (jexc == -1) {
     jexc = 0
-    return jr_fret(jret_N79352)
+    return jr_fret(jret_N75636)
     }
-        if (jexc != 0) {
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn RecordStoreHighScores__m_toString_0(this: int): int {
@@ -694,12 +716,12 @@ fn RecordStoreHighScores__m_toString_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N80270: bool = true
+            var jfirst_N76564: bool = true
             for true {
-                if (!jfirst_N80270) {
+                if (!jfirst_N76564) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N80270 = false
+                jfirst_N76564 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }

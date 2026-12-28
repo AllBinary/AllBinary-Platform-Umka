@@ -14,8 +14,8 @@
 // jpackage org.allbinary.game.input.event
 
 // jclass GameKeyEventHandler extends Object
-// jfield GameKeyEventHandler logUtil commonStrings pressGameKeyEventHandler upGameKeyEventHandler downGameKeyEventHandler
-// jfieldref GameKeyEventHandler logUtil commonStrings pressGameKeyEventHandler upGameKeyEventHandler downGameKeyEventHandler
+// jfield GameKeyEventHandler lockObject logUtil commonStrings pressGameKeyEventHandler upGameKeyEventHandler downGameKeyEventHandler
+// jfieldref GameKeyEventHandler lockObject logUtil commonStrings pressGameKeyEventHandler upGameKeyEventHandler downGameKeyEventHandler
 var GameKeyEventHandler__sinit: int = 0
 var GameKeyEventHandler__sv_instance: int = 0
 fn GameKeyEventHandler__sget_instance(): int {
@@ -45,6 +45,10 @@ fn GameKeyEventHandler__clinit(): int {
     return 0
 }
 fn GameKeyEventHandler__initFields(this: int): int {
+    GameKeyEventHandler__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     GameKeyEventHandler__uset_logUtil(this, LogUtil__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -90,18 +94,20 @@ fn GameKeyEventHandler__s_getInstance_0(): int {
 fn GameKeyEventHandler__m_removeAllListeners_0(this: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
-        jm_removeAllListeners_0(GameKeyEventHandler__uget_pressGameKeyEventHandler(this))
-        if (jexc != 0) {
+        {
+            jm_removeAllListeners_0(GameKeyEventHandler__uget_pressGameKeyEventHandler(this))
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        jm_removeAllListeners_0(GameKeyEventHandler__uget_upGameKeyEventHandler(this))
-        if (jexc != 0) {
+            jm_removeAllListeners_0(GameKeyEventHandler__uget_upGameKeyEventHandler(this))
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        jm_removeAllListeners_0(GameKeyEventHandler__uget_downGameKeyEventHandler(this))
-        if (jexc != 0) {
+            jm_removeAllListeners_0(GameKeyEventHandler__uget_downGameKeyEventHandler(this))
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn GameKeyEventHandler__m_addListenerForPlayer_2__pOI__xEventListenerInterface_int(this: int, p_eventListenerInterface: int, p_playerInputId: int): int {

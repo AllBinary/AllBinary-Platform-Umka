@@ -17,6 +17,16 @@
 // jfield DestroyedEventHandler list
 // jfieldref DestroyedEventHandler list
 var DestroyedEventHandler__sinit: int = 0
+var DestroyedEventHandler__sv_CLASS_LOCK_OBJECT: int = 0
+fn DestroyedEventHandler__sget_CLASS_LOCK_OBJECT(): int {
+    DestroyedEventHandler__clinit()
+    return DestroyedEventHandler__sv_CLASS_LOCK_OBJECT
+}
+fn DestroyedEventHandler__sset_CLASS_LOCK_OBJECT(v: int): int {
+    DestroyedEventHandler__clinit()
+    DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = jr_swap(DestroyedEventHandler__sv_CLASS_LOCK_OBJECT, v)
+    return v
+}
 var DestroyedEventHandler__sv_instance: int = 0
 fn DestroyedEventHandler__sget_instance(): int {
     DestroyedEventHandler__clinit()
@@ -37,6 +47,7 @@ fn DestroyedEventHandler__clinit(): int {
     DestroyedEventHandler__sinit = 1
     jx0 := jexc
     BasicEventHandler__clinit()
+    DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = jr_swap(DestroyedEventHandler__sv_CLASS_LOCK_OBJECT, SynchObject__new_0())
     DestroyedEventHandler__sv_instance = jr_swap(DestroyedEventHandler__sv_instance, DestroyedEventHandler__new_0())
     if (jexc != 0 && jx0 == 0) {
         DestroyedEventHandler__sinit = 2
@@ -53,7 +64,10 @@ fn DestroyedEventHandler__initFields(this: int): int {
 }
 fn DestroyedEventHandler__s_getInstance_0(): int {
     DestroyedEventHandler__clinit()
-        return DestroyedEventHandler__sget_instance()
+        {
+            return DestroyedEventHandler__sget_instance()
+        }
+    return 0
 }
 fn DestroyedEventHandler__init_0(this: int): int {
     BasicEventHandler__init_0(this)
@@ -93,28 +107,32 @@ fn DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableL
 fn DestroyedEventHandler__m_removeAllListeners_0(this: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
-        jm_clear_0(DestroyedEventHandler__uget_list(this))
-        if (jexc != 0) {
+        {
+            jm_clear_0(DestroyedEventHandler__uget_list(this))
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        BasicEventHandler__m_removeAllListeners_0(this)
-        if (jexc != 0) {
+            BasicEventHandler__m_removeAllListeners_0(this)
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface(this: int, p_eventListenerInterface: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_eventListenerInterface: int = jr_lhold(1, p_eventListenerInterface)
-        jm_remove_1__hO__xEventListenerInterface(DestroyedEventHandler__uget_list(this), l_eventListenerInterface)
-        if (jexc != 0) {
+        {
+            jm_remove_1__hO__xEventListenerInterface(DestroyedEventHandler__uget_list(this), l_eventListenerInterface)
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
-        if (jexc != 0) {
+            BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_eventObject: int): int {
@@ -123,9 +141,9 @@ fn DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject(this: int, p_
     var l_eventObject: int = jr_lhold(1, p_eventObject)
         {
             var l_index: int = jm_size_0(DestroyedEventHandler__uget_list(this))
-            var jfirst_N74377: bool = true
+            var jfirst_N76267: bool = true
             for jexc == 0 {
-                jfirst_N74377 = false
+                jfirst_N76267 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }

@@ -14,8 +14,8 @@
 // jpackage org.allbinary.thread
 
 // jclass ThreadPool extends Object
-// jfield ThreadPool logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
-// jfieldref ThreadPool logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName taskQueue
+// jfield ThreadPool lockObject logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
+// jfieldref ThreadPool lockObject logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName taskQueue
 var ThreadPool__sinit: int = 0
 var ThreadPool__sv_ROOT_NAME: int = 0
 fn ThreadPool__sget_ROOT_NAME(): int {
@@ -56,6 +56,10 @@ fn ThreadPool__clinit(): int {
     return 0
 }
 fn ThreadPool__initFields(this: int): int {
+    ThreadPool__uset_lockObject(this, Object__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     ThreadPool__uset_logUtil(this, LogUtil__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -124,12 +128,12 @@ fn ThreadPool__m_init_0(this: int): int {
             var l_pooledThread: int = jr_lset(1, 0)
             {
                 var l_i: int = 0
-                var jfirst_N70740: bool = true
+                var jfirst_N68073: bool = true
                 for true {
-                    if (!jfirst_N70740) {
+                    if (!jfirst_N68073) {
                         l_i = ji(l_i + 1)
                     }
-                    jfirst_N70740 = false
+                    jfirst_N68073 = false
                     if (!jt(jb(l_i < ThreadPool__uget_numThreads(this)))) {
                         break
                     }
@@ -186,12 +190,12 @@ fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: int, p_task:
     }
                 {
                     var l_index: int = 0
-                    var jfirst_N71211: bool = true
+                    var jfirst_N68544: bool = true
                     for true {
-                        if (!jfirst_N71211) {
+                        if (!jfirst_N68544) {
                             l_index = ji(l_index + 1)
                         }
-                        jfirst_N71211 = false
+                        jfirst_N68544 = false
                         if (!jt(jb(l_index < l_size))) {
                             break
                         }
@@ -230,7 +234,7 @@ fn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: int, p_task:
                 if (jexc != 0) {
     return jr_fret(0)
     }
-                jm_notify_0(this)
+                jm_notify_0(ThreadPool__uget_lockObject(this))
                 if (jexc != 0) {
     return jr_fret(0)
     }
@@ -254,7 +258,7 @@ fn ThreadPool__m_runTask_1__pO__xRunnable(this: int, p_task: int): int {
                 if (jexc != 0) {
     return jr_fret(0)
     }
-                jm_notify_0(this)
+                jm_notify_0(ThreadPool__uget_lockObject(this))
                 if (jexc != 0) {
     return jr_fret(0)
     }
@@ -271,7 +275,7 @@ fn ThreadPool__m_getTask_0(this: int): int {
                 if jt(jnot(ThreadPool__uget_isAlive(this))) {
                     return jr_fret(ThreadPool__uget_NULL_RUNNABLE(this))
                 }
-                jm_wait_0(this)
+                jm_wait_0(ThreadPool__uget_lockObject(this))
                 if (jexc != 0) {
     break
     }
@@ -310,6 +314,10 @@ fn ThreadPool__m_close_0(this: int): int {
                 if (jexc != 0) {
     return jr_fret(0)
     }
+                jm_notifyAll_0(ThreadPool__uget_lockObject(this))
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
             }
         }
     return jr_fret(0)
@@ -323,7 +331,7 @@ fn ThreadPool__m_join_0(this: int): int {
             if (jexc != 0) {
     return jr_fret(0)
     }
-            jm_notifyAll_0(this)
+            jm_notifyAll_0(ThreadPool__uget_lockObject(this))
             if (jexc != 0) {
     return jr_fret(0)
     }

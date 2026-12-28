@@ -14,8 +14,8 @@
 // jpackage org.allbinary.game.input
 
 // jclass GameInput extends Object
-// jfield GameInput logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
-// jfieldref GameInput logUtil commonStrings gameKeyEventList removalGameKeyEventList
+// jfield GameInput lockObject logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
+// jfieldref GameInput lockObject logUtil commonStrings gameKeyEventList removalGameKeyEventList
 var GameInput__sinit: int = 0
 fn GameInput__clinit(): int {
     if (GameInput__sinit != 0) {
@@ -34,6 +34,10 @@ fn GameInput__clinit(): int {
     return 0
 }
 fn GameInput__initFields(this: int): int {
+    GameInput__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     GameInput__uset_logUtil(this, LogUtil__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -78,22 +82,24 @@ fn GameInput__m_add_1__pO__xGameKeyEvent(this: int, p_gameKeyEvent: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_gameKeyEvent: int = jr_lhold(1, p_gameKeyEvent)
-        if jt(jb(jt(GameInput__uget_isRemoveDuplicateKeyPresses(this)) && jt(jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(this), l_gameKeyEvent)))) && jexc == 0 {
-            return jr_fret(0)
-        }
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        if jt(jb(l_gameKeyEvent != 0)) {
-            jm_add_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(this), l_gameKeyEvent)
+        {
+            if jt(jb(jt(GameInput__uget_isRemoveDuplicateKeyPresses(this)) && jt(jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(this), l_gameKeyEvent)))) && jexc == 0 {
+                return jr_fret(0)
+            }
             if (jexc != 0) {
     return jr_fret(0)
     }
-        } else {
-            jm_putF_3__hSOS(GameInput__uget_logUtil(this), jr_str("Danger Passed Null GameKeyEvent"), this, jgetf_ADD(GameInput__uget_commonStrings(this)))
-            if (jexc != 0) {
+            if jt(jb(l_gameKeyEvent != 0)) {
+                jm_add_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(this), l_gameKeyEvent)
+                if (jexc != 0) {
     return jr_fret(0)
     }
+            } else {
+                jm_putF_3__hSOS(GameInput__uget_logUtil(this), jr_str("Danger Passed Null GameKeyEvent"), this, jgetf_ADD(GameInput__uget_commonStrings(this)))
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+            }
         }
     return jr_fret(0)
 }
@@ -101,97 +107,55 @@ fn GameInput__m_addForRemoval_1__pO__xGameKeyEvent(this: int, p_gameKeyEvent: in
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_gameKeyEvent: int = jr_lhold(1, p_gameKeyEvent)
-        jm_add_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(this), l_gameKeyEvent)
-        if (jexc != 0) {
+        {
+            jm_add_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(this), l_gameKeyEvent)
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn GameInput__m_isForRemoval_1__pO__xGameKeyEvent(this: int, p_gameKeyEvent: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_gameKeyEvent: int = jr_lhold(1, p_gameKeyEvent)
-        return jr_fret(jm_contains_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(this), l_gameKeyEvent))
+        {
+            return jr_fret(jm_contains_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(this), l_gameKeyEvent))
+        }
+    return jr_fret(0)
 }
 fn GameInput__m_clear_0(this: int): int {
     jr_fenter2(0, 1)
     jr_lhold(0, this)
-        jm_clear_0(GameInput__uget_gameKeyEventList(this))
-        if (jexc != 0) {
+        {
+            jm_clear_0(GameInput__uget_gameKeyEventList(this))
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn GameInput__m_removeNonAIInputGameKeyEvents_0(this: int): int {
     jr_fenter2(0, 3)
     jr_lhold(0, this)
-        var l_list: int = jr_lset(1, GameInput__uget_gameKeyEventList(this))
-        var l_gameKeyEvent: int = jr_lset(2, 0)
         {
-            var l_index: int = jm_size_0(l_list)
-            var jfirst_N69096: bool = true
-            for jexc == 0 {
-                jfirst_N69096 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
-                    break
-                }
-            if jpendN > 0 { jr_safe() }
-            l_gameKeyEvent = jr_lset(2, jr_aget(jgetf_objectArray(l_list), l_index))
-            if (jexc != 0) {
-    break
-    }
-            if jt(jb(jm_getSourceId_0(l_gameKeyEvent) != 1)) && jexc == 0 {
-                jm_removeAt_1__hI(l_list, l_index)
-                if (jexc != 0) {
-    break
-    }
-            }
-            if (jexc != 0) {
-    break
-    }
-            }
-        }
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-    return jr_fret(0)
-}
-fn GameInput__m_update_0(this: int): int {
-    jr_fenter2(0, 4)
-    jr_lhold(0, this)
-        var l_removeList: int = jr_lset(1, GameInput__uget_removalGameKeyEventList(this))
-        var l_list: int = jr_lset(2, GameInput__uget_gameKeyEventList(this))
-        var l_size: int = jm_size_0(l_removeList)
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        {
-            var l_index: int = 0
-            var jfirst_N69462: bool = true
-            for true {
-                if (!jfirst_N69462) {
-                    l_index = ji(l_index + 1)
-                }
-                jfirst_N69462 = false
-                if (!jt(jb(l_index < l_size))) {
-                    break
-                }
-            if jpendN > 0 { jr_safe() }
-            var l_anyType: int = jr_lset(3, jr_aget(jgetf_objectArray(l_removeList), l_index))
-            if (jexc != 0) {
-    break
-    }
+            var l_list: int = jr_lset(1, GameInput__uget_gameKeyEventList(this))
+            var l_gameKeyEvent: int = jr_lset(2, 0)
             {
-                var l_index2: int = jm_size_0(l_list)
-                var jfirst_N69529: bool = true
+                var l_index: int = jm_size_0(l_list)
+                var jfirst_N68104: bool = true
                 for jexc == 0 {
-                    jfirst_N69529 = false
-                    if (!jt(jb(jr_predec(&l_index2) >= 0))) {
+                    jfirst_N68104 = false
+                    if (!jt(jb(jr_predec(&l_index) >= 0))) {
                         break
                     }
                 if jpendN > 0 { jr_safe() }
-                if jt(jb(jr_aget(jgetf_objectArray(l_list), l_index2) == l_anyType)) && jexc == 0 {
-                    jm_removeAt_1__hI(l_list, l_index2)
+                l_gameKeyEvent = jr_lset(2, jr_aget(jgetf_objectArray(l_list), l_index))
+                if (jexc != 0) {
+    break
+    }
+                if jt(jb(jm_getSourceId_0(l_gameKeyEvent) != 1)) && jexc == 0 {
+                    jm_removeAt_1__hI(l_list, l_index)
                     if (jexc != 0) {
     break
     }
@@ -202,17 +166,70 @@ fn GameInput__m_update_0(this: int): int {
                 }
             }
             if (jexc != 0) {
+    return jr_fret(0)
+    }
+        }
+    return jr_fret(0)
+}
+fn GameInput__m_update_0(this: int): int {
+    jr_fenter2(0, 4)
+    jr_lhold(0, this)
+        {
+            var l_removeList: int = jr_lset(1, GameInput__uget_removalGameKeyEventList(this))
+            var l_list: int = jr_lset(2, GameInput__uget_gameKeyEventList(this))
+            var l_size: int = jm_size_0(l_removeList)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            {
+                var l_index: int = 0
+                var jfirst_N68488: bool = true
+                for true {
+                    if (!jfirst_N68488) {
+                        l_index = ji(l_index + 1)
+                    }
+                    jfirst_N68488 = false
+                    if (!jt(jb(l_index < l_size))) {
+                        break
+                    }
+                if jpendN > 0 { jr_safe() }
+                var l_anyType: int = jr_lset(3, jr_aget(jgetf_objectArray(l_removeList), l_index))
+                if (jexc != 0) {
     break
     }
+                {
+                    var l_index2: int = jm_size_0(l_list)
+                    var jfirst_N68555: bool = true
+                    for jexc == 0 {
+                        jfirst_N68555 = false
+                        if (!jt(jb(jr_predec(&l_index2) >= 0))) {
+                            break
+                        }
+                    if jpendN > 0 { jr_safe() }
+                    if jt(jb(jr_aget(jgetf_objectArray(l_list), l_index2) == l_anyType)) && jexc == 0 {
+                        jm_removeAt_1__hI(l_list, l_index2)
+                        if (jexc != 0) {
+    break
+    }
+                    }
+                    if (jexc != 0) {
+    break
+    }
+                    }
+                }
+                if (jexc != 0) {
+    break
+    }
+                }
             }
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            jm_clear_0(l_removeList)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
         }
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        jm_clear_0(l_removeList)
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
     return jr_fret(0)
 }
 fn GameInput__m_getRemovalGameKeyEventList_0(this: int): int {

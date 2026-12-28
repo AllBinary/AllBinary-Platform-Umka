@@ -15,6 +15,16 @@
 
 // jclass WebappClassLoaderInfo extends Object
 var WebappClassLoaderInfo__sinit: int = 0
+var WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT: int = 0
+fn WebappClassLoaderInfo__sget_CLASS_LOCK_OBJECT(): int {
+    WebappClassLoaderInfo__clinit()
+    return WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT
+}
+fn WebappClassLoaderInfo__sset_CLASS_LOCK_OBJECT(v: int): int {
+    WebappClassLoaderInfo__clinit()
+    WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT = jr_swap(WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT, v)
+    return v
+}
 var WebappClassLoaderInfo__sv_classLoader: int = 0
 fn WebappClassLoaderInfo__sget_classLoader(): int {
     WebappClassLoaderInfo__clinit()
@@ -35,6 +45,7 @@ fn WebappClassLoaderInfo__clinit(): int {
     WebappClassLoaderInfo__sinit = 1
     jx0 := jexc
     Object__clinit()
+    WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT = jr_swap(WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT, SynchObject__new_0())
     WebappClassLoaderInfo__sv_classLoader = jr_swap(WebappClassLoaderInfo__sv_classLoader, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
     if (jexc != 0 && jx0 == 0) {
         WebappClassLoaderInfo__sinit = 2
@@ -68,11 +79,16 @@ fn WebappClassLoaderInfo__new_0(): int {
 fn WebappClassLoaderInfo__s_setLoader_1__pO(p_classLoader: int): int {
     WebappClassLoaderInfo__clinit()
     var l_classLoader: int = p_classLoader
-        WebappClassLoaderInfo__sset_classLoader(l_classLoader)
+        {
+            WebappClassLoaderInfo__sset_classLoader(l_classLoader)
+        }
     return 0
 }
 fn WebappClassLoaderInfo__s_getLoader_0(): int {
     WebappClassLoaderInfo__clinit()
-        return WebappClassLoaderInfo__sget_classLoader()
+        {
+            return WebappClassLoaderInfo__sget_classLoader()
+        }
+    return 0
 }
 

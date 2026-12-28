@@ -14,8 +14,8 @@
 // jpackage org.allbinary.globals
 
 // jclass AppUrlGlobals extends UrlGlobalsInterface
-// jfield AppUrlGlobals path
-// jfieldref AppUrlGlobals path
+// jfield AppUrlGlobals lockObject path
+// jfieldref AppUrlGlobals lockObject path
 var AppUrlGlobals__sinit: int = 0
 var AppUrlGlobals__sv_NULL_APP_URL_GLOBALS: int = 0
 fn AppUrlGlobals__sget_NULL_APP_URL_GLOBALS(): int {
@@ -45,6 +45,10 @@ fn AppUrlGlobals__clinit(): int {
     return 0
 }
 fn AppUrlGlobals__initFields(this: int): int {
+    AppUrlGlobals__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     AppUrlGlobals__uset_path(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     if (jexc != 0) {
         return 0
@@ -77,13 +81,15 @@ fn AppUrlGlobals__m_setWebappPath_1__pS(this: int, p_path: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
     var l_path: int = jr_lhold(1, p_path)
-        AppUrlGlobals__uset_path(this, l_path)
-        if jt(jnot((jb(jt(jm_endsWith_1__hS(AppUrlGlobals__uget_path(this), jr_str("\\"))) || jt(jm_endsWith_1__hS(AppUrlGlobals__uget_path(this), jr_str("/"))))))) && jexc == 0 {
-            AppUrlGlobals__uset_path(this, jr_concat(AppUrlGlobals__uget_path(this), jr_str("\\")))
-        }
-        if (jexc != 0) {
+        {
+            AppUrlGlobals__uset_path(this, l_path)
+            if jt(jnot((jb(jt(jm_endsWith_1__hS(AppUrlGlobals__uget_path(this), jr_str("\\"))) || jt(jm_endsWith_1__hS(AppUrlGlobals__uget_path(this), jr_str("/"))))))) && jexc == 0 {
+                AppUrlGlobals__uset_path(this, jr_concat(AppUrlGlobals__uget_path(this), jr_str("\\")))
+            }
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn AppUrlGlobals__m_getTestHtmlPath_0(this: int): int {

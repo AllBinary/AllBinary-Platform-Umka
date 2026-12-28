@@ -15,6 +15,16 @@
 
 // jclass AnimationEventHandler extends BasicEventHandler
 var AnimationEventHandler__sinit: int = 0
+var AnimationEventHandler__sv_CLASS_LOCK_OBJECT: int = 0
+fn AnimationEventHandler__sget_CLASS_LOCK_OBJECT(): int {
+    AnimationEventHandler__clinit()
+    return AnimationEventHandler__sv_CLASS_LOCK_OBJECT
+}
+fn AnimationEventHandler__sset_CLASS_LOCK_OBJECT(v: int): int {
+    AnimationEventHandler__clinit()
+    AnimationEventHandler__sv_CLASS_LOCK_OBJECT = jr_swap(AnimationEventHandler__sv_CLASS_LOCK_OBJECT, v)
+    return v
+}
 var AnimationEventHandler__sv_eventHandler: int = 0
 fn AnimationEventHandler__sget_eventHandler(): int {
     AnimationEventHandler__clinit()
@@ -35,6 +45,7 @@ fn AnimationEventHandler__clinit(): int {
     AnimationEventHandler__sinit = 1
     jx0 := jexc
     BasicEventHandler__clinit()
+    AnimationEventHandler__sv_CLASS_LOCK_OBJECT = jr_swap(AnimationEventHandler__sv_CLASS_LOCK_OBJECT, SynchObject__new_0())
     AnimationEventHandler__sv_eventHandler = jr_swap(AnimationEventHandler__sv_eventHandler, AnimationEventHandler__new_0())
     if (jexc != 0 && jx0 == 0) {
         AnimationEventHandler__sinit = 2
@@ -67,6 +78,9 @@ fn AnimationEventHandler__new_0(): int {
 }
 fn AnimationEventHandler__s_getInstance_0(): int {
     AnimationEventHandler__clinit()
-        return AnimationEventHandler__sget_eventHandler()
+        {
+            return AnimationEventHandler__sget_eventHandler()
+        }
+    return 0
 }
 

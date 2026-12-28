@@ -14,8 +14,8 @@
 // jpackage org.allbinary.layer
 
 // jclass AllBinaryLayerManager extends LayerManager
-// jfield AllBinaryLayerManager layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
-// jfieldref AllBinaryLayerManager layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
+// jfield AllBinaryLayerManager lockObject layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
+// jfieldref AllBinaryLayerManager lockObject layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
 var AllBinaryLayerManager__sinit: int = 0
 fn AllBinaryLayerManager__clinit(): int {
     if (AllBinaryLayerManager__sinit != 0) {
@@ -34,6 +34,10 @@ fn AllBinaryLayerManager__clinit(): int {
     return 0
 }
 fn AllBinaryLayerManager__initFields(this: int): int {
+    AllBinaryLayerManager__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     AllBinaryLayerManager__uset_layerManagerEventHandler(this, LayerManagerEventHandler__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -89,12 +93,12 @@ fn AllBinaryLayerManager__m_log_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N70042: bool = true
+            var jfirst_N72142: bool = true
             for true {
-                if (!jfirst_N70042) {
+                if (!jfirst_N72142) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N70042 = false
+                jfirst_N72142 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -163,9 +167,9 @@ fn AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer(this: int, p
         var l_layerProcessorInterface: int = jr_lset(2, 0)
         {
             var l_index: int = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
-            var jfirst_N70687: bool = true
+            var jfirst_N72787: bool = true
             for jexc == 0 {
-                jfirst_N70687 = false
+                jfirst_N72787 = false
                 if (!jt(jb(jr_predec(&l_index) >= 0))) {
                     break
                 }
@@ -194,41 +198,43 @@ fn AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer(this: int, p_layerInte
     jr_fenter2(0, 3)
     jr_lhold(0, this)
     var l_layerInterface: int = jr_lhold(1, p_layerInterface)
-        jm_setLayerInterface_1__hO__xAllBinaryLayer(AllBinaryLayerManager__uget_deleteLayerManagerEvent(this), l_layerInterface)
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        jm_fireDeleteEvent_1__hO(AllBinaryLayerManager__uget_layerManagerEventHandler(this), AllBinaryLayerManager__uget_deleteLayerManagerEvent(this))
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        var l_layerProcessorInterface: int = jr_lset(2, 0)
         {
-            var l_index: int = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
-            var jfirst_N71076: bool = true
-            for jexc == 0 {
-                jfirst_N71076 = false
-                if (!jt(jb(jr_predec(&l_index) >= 0))) {
-                    break
+            jm_setLayerInterface_1__hO__xAllBinaryLayer(AllBinaryLayerManager__uget_deleteLayerManagerEvent(this), l_layerInterface)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            jm_fireDeleteEvent_1__hO(AllBinaryLayerManager__uget_layerManagerEventHandler(this), AllBinaryLayerManager__uget_deleteLayerManagerEvent(this))
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            var l_layerProcessorInterface: int = jr_lset(2, 0)
+            {
+                var l_index: int = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
+                var jfirst_N73184: bool = true
+                for jexc == 0 {
+                    jfirst_N73184 = false
+                    if (!jt(jb(jr_predec(&l_index) >= 0))) {
+                        break
+                    }
+                if jpendN > 0 { jr_safe() }
+                l_layerProcessorInterface = jr_lset(2, jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index))
+                if (jexc != 0) {
+    break
+    }
+                jm_remove_1__hO__xAllBinaryLayer(jm_getLayerManager_0(l_layerProcessorInterface), l_layerInterface)
+                if (jexc != 0) {
+    break
+    }
                 }
-            if jpendN > 0 { jr_safe() }
-            l_layerProcessorInterface = jr_lset(2, jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index))
-            if (jexc != 0) {
-    break
-    }
-            jm_remove_1__hO__xAllBinaryLayer(jm_getLayerManager_0(l_layerProcessorInterface), l_layerInterface)
-            if (jexc != 0) {
-    break
-    }
             }
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            LayerManager__m_remove_1__hO__xAllBinaryLayer(this, l_layerInterface)
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
         }
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        LayerManager__m_remove_1__hO__xAllBinaryLayer(this, l_layerInterface)
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
     return jr_fret(0)
 }
 fn AllBinaryLayerManager__m_process_0(this: int): int {
@@ -241,12 +247,12 @@ fn AllBinaryLayerManager__m_process_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N71426: bool = true
+            var jfirst_N73544: bool = true
             for true {
-                if (!jfirst_N71426) {
+                if (!jfirst_N73544) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71426 = false
+                jfirst_N73544 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
@@ -276,12 +282,12 @@ fn AllBinaryLayerManager__m_cleanup_0(this: int): int {
     }
         {
             var l_index: int = 0
-            var jfirst_N71700: bool = true
+            var jfirst_N73818: bool = true
             for true {
-                if (!jfirst_N71700) {
+                if (!jfirst_N73818) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N71700 = false
+                jfirst_N73818 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }

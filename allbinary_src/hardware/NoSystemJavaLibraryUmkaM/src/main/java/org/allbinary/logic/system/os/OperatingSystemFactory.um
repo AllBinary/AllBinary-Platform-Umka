@@ -14,8 +14,8 @@
 // jpackage org.allbinary.logic.system.os
 
 // jclass OperatingSystemFactory extends Object
-// jfield OperatingSystemFactory logUtil genericOperatingSystem
-// jfieldref OperatingSystemFactory logUtil genericOperatingSystem
+// jfield OperatingSystemFactory lockObject logUtil genericOperatingSystem
+// jfieldref OperatingSystemFactory lockObject logUtil genericOperatingSystem
 var OperatingSystemFactory__sinit: int = 0
 var OperatingSystemFactory__sv_instance: int = 0
 fn OperatingSystemFactory__sget_instance(): int {
@@ -45,6 +45,10 @@ fn OperatingSystemFactory__clinit(): int {
     return 0
 }
 fn OperatingSystemFactory__initFields(this: int): int {
+    OperatingSystemFactory__uset_lockObject(this, Object__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     OperatingSystemFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
     if (jexc != 0) {
         return 0
@@ -82,35 +86,38 @@ fn OperatingSystemFactory__new_0(): int {
 fn OperatingSystemFactory__m_getOperatingSystemInstance_0(this: int): int {
     jr_fenter2(1, 5)
     jr_lhold(1, this)
-        var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
-        if (jexc != 0) {
+        {
+            var l_commonStrings: int = jr_lset(2, CommonStrings__s_getInstance_0())
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        for true {
-            var l_osString: int = jr_lset(3, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("OperatingSystem Info: "))), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this)))))
-            if (jexc != 0) {
+            for true {
+                var l_osString: int = jr_lset(3, jm_toString_0(jm_append_1__hS(jr_tmp(jm_append_1__hS(jr_hold(0, StringMaker__new_0()), jr_str("OperatingSystem Info: "))), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this)))))
+                if (jexc != 0) {
     break
     }
-            jr_println(l_osString)
-            if (jexc != 0) {
+                jr_println(l_osString)
+                if (jexc != 0) {
     break
     }
-            jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), l_osString, this, jgetf_GET_INSTANCE(l_commonStrings))
-            if (jexc != 0) {
+                jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this), l_osString, this, jgetf_GET_INSTANCE(l_commonStrings))
+                if (jexc != 0) {
     break
     }
-            break
+                break
+            }
+            if (jexc != 0 && (jr_catch(jcid_Exception))) {
+                var l_e: int = jr_catchTake(4)
+                jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
+                if (jexc != 0) {
+    return jr_fret(0)
+    }
+            }
+            if (jexc != 0) {
+    return jr_fret(0)
+    }
+            return jr_fret(OperatingSystemFactory__uget_genericOperatingSystem(this))
         }
-        if (jexc != 0 && (jr_catch(jcid_Exception))) {
-            var l_e: int = jr_catchTake(4)
-            jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this), jgetf_EXCEPTION(l_commonStrings), this, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) {
     return jr_fret(0)
-    }
-        }
-        if (jexc != 0) {
-    return jr_fret(0)
-    }
-        return jr_fret(OperatingSystemFactory__uget_genericOperatingSystem(this))
 }
 

@@ -14,8 +14,8 @@
 // jpackage org.allbinary.input.motion.button
 
 // jclass TouchButtonFactory extends Object
-// jfield TouchButtonFactory LIST list savedList saved
-// jfieldref TouchButtonFactory LIST list savedList
+// jfield TouchButtonFactory lockObject LIST list savedList saved
+// jfieldref TouchButtonFactory lockObject LIST list savedList
 var TouchButtonFactory__sinit: int = 0
 var TouchButtonFactory__sv_SINGLETON: int = 0
 fn TouchButtonFactory__sget_SINGLETON(): int {
@@ -45,6 +45,10 @@ fn TouchButtonFactory__clinit(): int {
     return 0
 }
 fn TouchButtonFactory__initFields(this: int): int {
+    TouchButtonFactory__uset_lockObject(this, SynchObject__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     TouchButtonFactory__uset_LIST(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
     if (jexc != 0) {
         return 0
@@ -102,27 +106,29 @@ fn TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList(this: int, p_sav
     jr_lhold(0, this)
     var l_save: int = p_save
     var l_list: int = jr_lhold(1, p_list)
-        if jt(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))) && jexc == 0 {
-            TouchButtonFactory__uset_savedList(this, l_list)
-            if jt(jnot(TouchButtonFactory__uget_saved(this))) {
-                TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
-            }
-        } else if jexc == 0 {
-            if jt(l_save) {
+        {
+            if jt(jb(l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))) && jexc == 0 {
+                TouchButtonFactory__uset_savedList(this, l_list)
                 if jt(jnot(TouchButtonFactory__uget_saved(this))) {
-                    TouchButtonFactory__uset_saved(this, 1)
-                    TouchButtonFactory__uset_savedList(this, TouchButtonFactory__uget_list(this))
-                    TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_LIST(this))
-                } else {
+                    TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
                 }
-            } else {
-                TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
-                TouchButtonFactory__uset_saved(this, 0)
+            } else if jexc == 0 {
+                if jt(l_save) {
+                    if jt(jnot(TouchButtonFactory__uget_saved(this))) {
+                        TouchButtonFactory__uset_saved(this, 1)
+                        TouchButtonFactory__uset_savedList(this, TouchButtonFactory__uget_list(this))
+                        TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_LIST(this))
+                    } else {
+                    }
+                } else {
+                    TouchButtonFactory__uset_list(this, TouchButtonFactory__uget_savedList(this))
+                    TouchButtonFactory__uset_saved(this, 0)
+                }
             }
-        }
-        if (jexc != 0) {
+            if (jexc != 0) {
     return jr_fret(0)
     }
+        }
     return jr_fret(0)
 }
 fn TouchButtonFactory__m_setList_1__pO__xBasicArrayList(this: int, p_list: int): int {

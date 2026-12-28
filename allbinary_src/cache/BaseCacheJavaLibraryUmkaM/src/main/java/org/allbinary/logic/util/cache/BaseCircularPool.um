@@ -14,8 +14,8 @@
 // jpackage org.allbinary.logic.util.cache
 
 // jclass BaseCircularPool extends Object
-// jfield BaseCircularPool circularIndexUtil OBJECT_ARRAY
-// jfieldref BaseCircularPool circularIndexUtil OBJECT_ARRAY
+// jfield BaseCircularPool lockObject circularIndexUtil OBJECT_ARRAY
+// jfieldref BaseCircularPool lockObject circularIndexUtil OBJECT_ARRAY
 var BaseCircularPool__sinit: int = 0
 fn BaseCircularPool__clinit(): int {
     if (BaseCircularPool__sinit != 0) {
@@ -34,6 +34,10 @@ fn BaseCircularPool__clinit(): int {
     return 0
 }
 fn BaseCircularPool__initFields(this: int): int {
+    BaseCircularPool__uset_lockObject(this, Object__new_0())
+    if (jexc != 0) {
+        return 0
+    }
     BaseCircularPool__uset_circularIndexUtil(this, CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL())
     if (jexc != 0) {
         return 0
@@ -63,15 +67,18 @@ fn BaseCircularPool__new_0(): int {
 fn BaseCircularPool__m_getNextInstance_0(this: int): int {
     jr_fenter2(0, 2)
     jr_lhold(0, this)
-        var l_anyType: int = jr_lset(1, jr_aget(jr_tmp(BaseCircularPool__uget_OBJECT_ARRAY(this)), jm_getIndex_0(BaseCircularPool__uget_circularIndexUtil(this))))
-        if (jexc != 0) {
+        {
+            var l_anyType: int = jr_lset(1, jr_aget(jr_tmp(BaseCircularPool__uget_OBJECT_ARRAY(this)), jm_getIndex_0(BaseCircularPool__uget_circularIndexUtil(this))))
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        jm_next_0(BaseCircularPool__uget_circularIndexUtil(this))
-        if (jexc != 0) {
+            jm_next_0(BaseCircularPool__uget_circularIndexUtil(this))
+            if (jexc != 0) {
     return jr_fret(0)
     }
-        return jr_fret(l_anyType)
+            return jr_fret(l_anyType)
+        }
+    return jr_fret(0)
 }
 fn BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface(this: int, p_allBinaryObjectFactoryInterface: int): int {
     jr_fenter2(0, 2)
@@ -87,12 +94,12 @@ fn BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface(this: int, p
     }
         {
             var l_index: int = 0
-            var jfirst_N66726: bool = true
+            var jfirst_N66385: bool = true
             for true {
-                if (!jfirst_N66726) {
+                if (!jfirst_N66385) {
                     l_index = ji(l_index + 1)
                 }
-                jfirst_N66726 = false
+                jfirst_N66385 = false
                 if (!jt(jb(l_index < l_size))) {
                     break
                 }
